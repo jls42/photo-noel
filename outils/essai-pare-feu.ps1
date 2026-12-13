@@ -6,8 +6,7 @@
 # Pour l'intégration continue : demande Docker et un programme déjà lancé. Change le pare-feu de la machine.
 
 $ErrorActionPreference = 'Stop'
-# Dans le dossier du programme une fois assemblé, dans windows/ tant qu'il est dans le dépôt.
-. ("$PSScriptRoot\dire.ps1", "$PSScriptRoot\..\windows\dire.ps1" | Where-Object { Test-Path $_ } | Select-Object -First 1)
+. (Join-Path $PSScriptRoot '..\windows\dire.ps1')
 $regle = 'Trombine'
 # Un conteneur Windows doit avoir la même version que la machine.
 $version = if ([Environment]::OSVersion.Version.Build -ge 26100) { 'ltsc2025' } else { 'ltsc2022' }

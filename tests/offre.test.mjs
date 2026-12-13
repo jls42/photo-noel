@@ -106,7 +106,13 @@ test('« Sans personnages humains » : les poupées, les animaux et les dessins 
   }
   for (const cle of ['farceur-vert', 'renne-vrai', 'ours-vrai', 'pingouin'])
     assert.ok(noms(apres).includes(cle), cle);
-  assert.equal(apres.themes.length, avant.themes.length, 'les bonnets et les lieux restent');
+  assert.equal(apres.themes.length, avant.themes.length, 'les bonnets restent');
+  const retires = avant.fonds.filter(({ id }) => !apres.fonds.some((fond) => fond.id === id));
+  assert.deepEqual(
+    retires.map(({ id }) => id),
+    ['pere-noel-en-route', 'chez-le-pere-noel'],
+    'les lieux où l’on voit un visage partent aussi',
+  );
   const decorations = (await vitrine()).decorations.map(({ cle }) => cle);
   assert.ok(!decorations.includes('personnage/fee-noel') && decorations.includes('personnage/farceur-vert'));
   await soiree.regler('sansHumains', false);

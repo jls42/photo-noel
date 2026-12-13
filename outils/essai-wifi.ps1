@@ -1,17 +1,19 @@
 ﻿# Ce PC sait-il créer son propre Wi-Fi ? Essaie les deux méthodes de Windows, et garde un compte rendu.
 #
-#   powershell -ExecutionPolicy Bypass -File programme\essai-wifi.ps1
+#   powershell -ExecutionPolicy Bypass -File outils\essai-wifi.ps1
 #
 # 1. Wi-Fi Direct, celle du programme (borne\borne.ps1) : marche sans aucune connexion.
 # 2. Le « point d'accès mobile » des réglages de Windows : il lui faut une connexion à partager. Son nom et son mot de
 #    passe ne sont ni changés, ni écrits dans le compte rendu.
 #
 # Rien n'est installé, et chaque Wi-Fi ouvert ici est refermé à la fin.
+# Essaie le programme installé, et non celui du dépôt.
 param([int]$Patience = 120)
 
 $ErrorActionPreference = 'Stop'
-# Dans le dossier du programme une fois assemblé, dans windows/ tant qu'il est dans le dépôt.
-. ("$PSScriptRoot\dire.ps1", "$PSScriptRoot\..\windows\dire.ps1" | Where-Object { Test-Path $_ } | Select-Object -First 1)
+. (Join-Path $PSScriptRoot '..\windows\dire.ps1')
+$ouvreur = Join-Path $env:ProgramFiles 'Trombine\programme\borne\borne.ps1'
+if (-not (Test-Path $ouvreur)) { throw 'Trombine n''est pas installé sur ce PC.' }
 $nom = 'Photos essai'
 $cle = -join (1..10 | ForEach-Object { 'abcdefghjkmnpqrstuvwxyz23456789'[(Get-Random -Maximum 31)] })
 $dossier = Join-Path $env:USERPROFILE 'Trombine'
@@ -61,7 +63,7 @@ function NoterAdresses {
 Noter ''
 Noter '1. Wi-Fi Direct, sans Internet' 'White'
 $demande = New-Object Diagnostics.ProcessStartInfo 'powershell.exe'
-$demande.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$(Join-Path $PSScriptRoot 'borne\borne.ps1')`""
+$demande.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$ouvreur`""
 $demande.UseShellExecute = $false
 $demande.RedirectStandardInput = $true
 $demande.RedirectStandardOutput = $true

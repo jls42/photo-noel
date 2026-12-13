@@ -16,6 +16,16 @@
 
     function Fr($texte) { [regex]::Unescape($texte) }
 
+    # Une fenetre ouverte, ou un antivirus qui l'examine, peut retenir un dossier. Vide, il ne gene plus.
+    function Vider([string]$dossier) {
+        foreach ($tentative in 1..15) {
+            Remove-Item $dossier -Recurse -Force -ErrorAction SilentlyContinue
+            if (-not (Get-ChildItem $dossier -Recurse -File -Force -ErrorAction SilentlyContinue)) { return }
+            Start-Sleep -Seconds 1
+        }
+        throw ((Fr 'ce dossier est encore utilis\u00e9, supprime-le puis recommence : ') + $dossier)
+    }
+
     # Comme dans dire.ps1, qui n'est pas encore sur ce PC.
     function Dire([string]$texte = '', [string]$couleur = '') {
         $message = New-Object Management.Automation.HostInformationMessage
@@ -39,7 +49,7 @@
         Dire (Fr '2/3  Extraction dans T\u00e9l\u00e9chargements...')
         # Une ancienne version, extraite au meme endroit, ne doit pas se melanger a la nouvelle.
         $kit = Join-Path $la 'Trombine'
-        if (Test-Path (Join-Path $kit 'programme\node.exe')) { Remove-Item $kit -Recurse -Force }
+        if (Test-Path (Join-Path $kit 'programme')) { Vider $kit }
         Expand-Archive $zip $la -Force
         Remove-Item $zip
 

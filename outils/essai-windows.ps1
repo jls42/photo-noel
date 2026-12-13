@@ -1,15 +1,15 @@
 ﻿# Installe, lance, arrête et met à jour le programme sous Windows, comme le ferait la personne.
 #
-# Sur un vrai PC, dans un PowerShell administrateur ouvert dans le dossier Trombine :
-#   powershell -ExecutionPolicy Bypass -File programme\essai.ps1 -Kit .
+# Sur un vrai PC, dans un PowerShell administrateur ouvert dans le dépôt, avec le chemin du dossier Trombine extrait :
+#   powershell -ExecutionPolicy Bypass -File outils\essai-windows.ps1 -Kit <dossier Trombine>
+# Il coupe, relance et désinstalle : un antivirus peut le prendre pour un virus. Il ne fait donc pas partie du kit.
 #
 # L'intégration continue s'en sert aussi. Les photos déjà présentes ne sont pas touchées.
 # -MachineJetable : un compte au nom difficile, et un second appareil qui traverse le pare-feu. Change ses réglages.
 param([Parameter(Mandatory)][string]$Kit, [string]$Captures = $env:TEMP, [switch]$MachineJetable)
 
 $ErrorActionPreference = 'Stop'
-# Dans le dossier du programme une fois assemblé, dans windows/ tant qu'il est dans le dépôt.
-. ("$PSScriptRoot\dire.ps1", "$PSScriptRoot\..\windows\dire.ps1" | Where-Object { Test-Path $_ } | Select-Object -First 1)
+. (Join-Path $PSScriptRoot '..\windows\dire.ps1')
 if ($MachineJetable) { $env:USERPROFILE = New-Item -ItemType Directory -Force (Join-Path $env:TEMP "Noëlle d'Été & co") }
 $Kit = (Resolve-Path $Kit).ProviderPath
 $installe = Join-Path $env:ProgramFiles 'Trombine'
@@ -86,6 +86,9 @@ Installer
 Verifier 'programme installé' { Test-Path $node }
 Verifier 'et rien d''autre de la clé' {
     (Test-Path (Join-Path $installe 'GUIDE.pdf')) -and -not (Test-Path (Join-Path $installe 'photo de vacances.jpg'))
+}
+Verifier 'aucun script d''essai : un antivirus les prend pour des virus' {
+    -not (Get-ChildItem $Kit, $installe -Recurse -Filter 'essai*')
 }
 Verifier 'le Wi-Fi de ce PC est prêt à s''ouvrir' {
     powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $installe 'programme\borne\borne.ps1') -Preparer
@@ -216,7 +219,7 @@ if ($borne.voie -eq 'borne') { Dire "  OUVERT sur $($borne.url), Wi-Fi « $($bor
 else { Dire "  impossible ici : $($borne.message)" 'Yellow' }
 $null = Relier 'commun'
 if ($MachineJetable) {
-    & (Join-Path $installe 'programme\essai-wifi.ps1') -Patience 2
+    & (Join-Path $PSScriptRoot 'essai-wifi.ps1') -Patience 2
     Verifier 'le diagnostic du Wi-Fi va au bout' { @((Get-Content "$donnees\essai-wifi.txt" -Encoding utf8) -match 'réponse : |impossible : ').Count -eq 2 }
 }
 
@@ -270,12 +273,22 @@ if ($MachineJetable) {
     Copy-Item "$Kit\*" "$publie\Trombine" -Recurse -Force
     tar.exe -a -c -f "$publie\Trombine.zip" -C $publie Trombine
     $env:TROMBINE_SOURCE = 'file:///' + $publie.Replace('\', '/')
+    # Une version d'avant est restée là, et quelque chose retient son dossier : un antivirus, une fenêtre ouverte.
+    $telecharge = Join-Path $env:USERPROFILE 'Downloads\Trombine'
+    New-Item -ItemType Directory -Force "$telecharge\programme" | Out-Null
+    Set-Content "$telecharge\programme\essai.ps1" 'ancien'
+    $occupant = Start-Process ping.exe '-n 600 127.0.0.1' -WorkingDirectory "$telecharge\programme" -WindowStyle Hidden -PassThru
+    Verifier 'son dossier est retenu (le contrôle est donc réel)' {
+        try { [IO.Directory]::Delete("$telecharge\programme", $true); $false } catch { $true }
+    }
+    Set-Content "$telecharge\programme\essai.ps1" 'ancien'
     & ([scriptblock]::Create((Get-Content -Raw (Join-Path $PSScriptRoot '..\windows\installer.ps1'))))
     Remove-Item Env:\TROMBINE_SOURCE
-    $telecharge = Join-Path $env:USERPROFILE 'Downloads\Trombine'
     Verifier 'elle télécharge, extrait et installe' {
         (Test-Path "$telecharge\INSTALLER.cmd") -and (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine')
     }
+    Verifier 'sans rien garder de la version d''avant' { -not (Test-Path "$telecharge\programme\essai.ps1") }
+    Stop-Process -Id $occupant.Id -Force
     powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $installe 'programme\desinstallation.ps1') -SansQuestion
     Verifier 'la désinstallation emporte aussi le dossier des Téléchargements' { -not (Test-Path $telecharge) -and -not (Test-Path $installe) }
     New-Item -ItemType Directory -Force "$donnees\photos" | Out-Null
