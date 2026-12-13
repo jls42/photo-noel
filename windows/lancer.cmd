@@ -3,7 +3,7 @@ rem Fait tourner le programme, et le relance tout seul en cas d'arret. ASCII pur
 title Diaporama de photos - ne pas fermer cette fenetre
 cd /d "%~dp0"
 rem Le dossier personnel : invisible pour les autres comptes de ce PC, et hors de OneDrive.
-set "DONNEES=%USERPROFILE%\PhotosNoel"
+set "DONNEES=%USERPROFILE%\Trombine"
 echo Le diaporama tourne. Laisse cette fenetre ouverte, reduite si tu veux.
 :boucle
 rem Le gardien lance le programme enferme, et ouvre pour lui le Wi-Fi ou le passage par Internet.

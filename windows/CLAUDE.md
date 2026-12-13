@@ -1,10 +1,10 @@
-# Essai sous Windows de « Photo de Noël »
+# Essai sous Windows de « Trombine »
 
 Tu es sur un PC Windows, pour essayer ce programme avec la personne présente. Le PC sert une page au téléphone, reçoit les
 photos et les montre en diaporama dans Edge. Ports 8420 (http) et 8421 (https).
 
 **Ici, il n'y a que le programme assemblé.** Pour le corriger, il faut le dépôt : `git clone
-https://github.com/jls42/photo-noel`. Son `CLAUDE.md` dit comment il est fait et comment l'essayer.
+https://github.com/jls42/trombine`. Son `CLAUDE.md` dit comment il est fait et comment l'essayer.
 
 ## Dans cet ordre
 
@@ -18,8 +18,8 @@ https://github.com/jls42/photo-noel`. Son `CLAUDE.md` dit comment il est fait et
    vient donc de ce PC, et c'est ce qui nous intéresse.
 3. **Le Wi-Fi créé par ce PC**, deux minutes, un téléphone à la main :
    `powershell -ExecutionPolicy Bypass -File programme\essai-wifi.ps1`
-   Compte rendu dans `%USERPROFILE%\PhotosNoel\essai-wifi.txt`.
-4. **L'icône « Photos de Noël »** : Edge doit s'ouvrir en plein écran. Puis les trois façons de relier le téléphone, en haut
+   Compte rendu dans `%USERPROFILE%\Trombine\essai-wifi.txt`.
+4. **L'icône « Trombine »** : Edge doit s'ouvrir en plein écran. Puis les trois façons de relier le téléphone, en haut
    de l'écran. Pour chacune : scanner, prendre, envoyer, retirer, couper et rallumer le réseau.
 5. « Voir le filtre en direct », en passant l'avertissement du certificat (inutile par Internet).
 6. Redémarrer le PC, relancer l'icône : la voie choisie et les photos reviennent.
@@ -28,7 +28,7 @@ https://github.com/jls42/photo-noel`. Son `CLAUDE.md` dit comment il est fait et
 
 - Ne touche qu'à ce programme : pas d'autre règle de pare-feu, pas d'autre processus.
 - **Les photos sont privées.** N'en ouvre pas, n'en copie pas, n'en envoie pas. Les compter suffit.
-- Commandes utiles : `Get-Content ~\PhotosNoel\journal.log -Tail 40 -Encoding utf8`,
-  `Get-NetFirewallRule -DisplayName 'Photo de Noel'`, `Get-NetConnectionProfile`, `netsh wlan show drivers`,
+- Commandes utiles : `Get-Content ~\Trombine\journal.log -Tail 40 -Encoding utf8`,
+  `Get-NetFirewallRule -DisplayName 'Trombine'`, `Get-NetConnectionProfile`, `netsh wlan show drivers`,
   `Get-NetTCPConnection -LocalPort 8420`.
 - Après chaque étape, un rapport court : ce qui s'est passé, et le message exact s'il y en a un.

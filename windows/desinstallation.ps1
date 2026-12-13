@@ -7,13 +7,13 @@ param([switch]$SansQuestion, [switch]$PartieDuPC)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'commun.ps1')
 Set-Location $env:TEMP # un dossier ouvert ne s'efface pas
-$donnees = Join-Path $env:USERPROFILE 'PhotosNoel'
-$profilEdge = Join-Path $env:LOCALAPPDATA 'PhotoNoel'
+$donnees = Join-Path $env:USERPROFILE 'Trombine'
+$profilEdge = Join-Path $env:LOCALAPPDATA 'Trombine'
 
 function Enlever-DuPC {
     Arreter-LeProgramme
     Get-NetFirewallRule -DisplayName $regle -ErrorAction SilentlyContinue | Remove-NetFirewallRule
-    foreach ($nom in 'Photos de Noël', 'Dossier des photos de Noël') {
+    foreach ($nom in 'Trombine', 'Photos de Trombine') {
         Remove-Item (Join-Path $bureau "$nom.lnk"), (Join-Path $bureau "$nom.cmd") -Force -ErrorAction SilentlyContinue
     }
     Remove-Item $menu, $fiche -Recurse -Force -ErrorAction SilentlyContinue
@@ -43,7 +43,7 @@ try {
     if ($PartieDuPC) { Enlever-DuPC; exit 0 }
 
     Write-Host ''
-    Write-Host 'Désinstallation de Photos de Noël' -ForegroundColor Green
+    Write-Host 'Désinstallation de Trombine' -ForegroundColor Green
     $avecLesPhotos = Demander-LesPhotos
     if ($administrateur) { Enlever-DuPC }
     else {

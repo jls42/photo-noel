@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # Lance le programme s'il ne tourne pas déjà, puis ouvre le diaporama en plein écran.
 #
-#   photo-noel                     le diaporama
-#   photo-noel --dossier           le dossier des photos : une image copiée ici passe au diaporama
-#   photo-noel --mettre-a-jour     la dernière version publiée ; photos et réglages restent
-#   photo-noel --arreter           ferme le programme
-#   photo-noel --desinstaller      enlève tout, sauf les photos
+#   trombine                     le diaporama
+#   trombine --dossier           le dossier des photos : une image copiée ici passe au diaporama
+#   trombine --mettre-a-jour     la dernière version publiée ; photos et réglages restent
+#   trombine --arreter           ferme le programme
+#   trombine --desinstaller      enlève tout, sauf les photos
 set -euo pipefail
 
 ICI=$(dirname "$(readlink -f "$0")")
-DONNEES="$HOME/PhotosNoel"
+DONNEES="$HOME/Trombine"
 PAGE="http://localhost:8420/ecran"
-PUBLIEE="${PHOTONOEL_SOURCE:-https://github.com/jls42/photo-noel/releases/latest/download}"
+PUBLIEE="${TROMBINE_SOURCE:-https://github.com/jls42/trombine/releases/latest/download}"
 
 case "${1:-}" in
   --dossier)

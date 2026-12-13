@@ -3,7 +3,7 @@
 # Parle et s'arrête comme borne.ps1 : voir lib/gardien/borne.mjs.
 set -euo pipefail
 
-PREFIXE="photo-noel-borne"
+PREFIXE="trombine-borne"
 PROFIL="$PREFIXE-$$"
 TABLE=8420
 CARTE=$(nmcli -t -f DEVICE,TYPE device | awk -F: '$2 == "wifi" { print $1; exit }')

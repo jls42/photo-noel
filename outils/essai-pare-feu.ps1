@@ -6,7 +6,7 @@
 # Pour l'intégration continue : demande Docker et un programme déjà lancé. Change le pare-feu de la machine.
 
 $ErrorActionPreference = 'Stop'
-$regle = 'Photo de Noel'
+$regle = 'Trombine'
 # Un conteneur Windows doit avoir la même version que la machine.
 $version = if ([Environment]::OSVersion.Version.Build -ge 26100) { 'ltsc2025' } else { 'ltsc2022' }
 $image = "mcr.microsoft.com/windows/nanoserver:$version"
@@ -43,6 +43,6 @@ try {
 } finally {
     Enable-NetFirewallRule -DisplayName $regle
 }
-Verifier 'avec la règle, le téléphone joint la page' ((Demander 8420) -eq 'photo-noel')
-Verifier 'et la page sécurisée du filtre en direct' ((Demander 8421) -eq 'photo-noel')
+Verifier 'avec la règle, le téléphone joint la page' ((Demander 8420) -eq 'trombine')
+Verifier 'et la page sécurisée du filtre en direct' ((Demander 8421) -eq 'trombine')
 Write-Host 'Le pare-feu laisse passer le téléphone.' -ForegroundColor Green

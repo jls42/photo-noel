@@ -1,4 +1,4 @@
-// Photo de Noël : le PC reçoit les photos du téléphone et les montre en diaporama.
+// Trombine : le PC reçoit les photos du téléphone et les montre en diaporama.
 //
 //   node serveur.mjs [--dossier <chemin>] [--port 8420]
 //

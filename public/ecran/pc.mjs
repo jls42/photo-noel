@@ -14,7 +14,7 @@ export async function lire(chemin) {
 export async function agir(chemin, { method = 'POST', corps } = {}) {
   const reponse = await fetch(`/api/ecran/${chemin}`, {
     method,
-    headers: { 'X-Photo-Noel': 'ecran' },
+    headers: { 'X-Trombine': 'ecran' },
     body: corps && JSON.stringify(corps),
   });
   return reponse.json();
@@ -22,7 +22,7 @@ export async function agir(chemin, { method = 'POST', corps } = {}) {
 
 /** @param {Blob} image un PNG. @returns les réglages à jour */
 export async function envoyerLogo(image) {
-  const headers = { 'X-Photo-Noel': 'ecran', 'Content-Type': image.type };
+  const headers = { 'X-Trombine': 'ecran', 'Content-Type': image.type };
   return (await fetch('/api/ecran/logo', { method: 'POST', headers, body: image })).json();
 }
 

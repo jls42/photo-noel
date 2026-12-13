@@ -9,12 +9,12 @@ set -euo pipefail
 DIST=$(readlink -f "$1")
 JETABLE=$(mktemp -d)
 export HOME="$JETABLE/Noëlle d'Été & co"
-export PHOTONOEL_SOURCE="file://$DIST" NAVIGATEUR=true
+export TROMBINE_SOURCE="file://$DIST" NAVIGATEUR=true
 unset XDG_DATA_HOME
 mkdir -p "$HOME"
-CIBLE="$HOME/.local/share/photo-noel"
-PHOTOS="$HOME/PhotosNoel/photos"
-trap '[ ! -x "$CIBLE/photo-noel" ] || "$CIBLE/photo-noel" --arreter; rm -rf "$JETABLE"' EXIT
+CIBLE="$HOME/.local/share/trombine"
+PHOTOS="$HOME/Trombine/photos"
+trap '[ ! -x "$CIBLE/trombine" ] || "$CIBLE/trombine" --arreter; rm -rf "$JETABLE"' EXIT
 
 # verifier <quoi> <commande…> : attend qu'elle réussisse, vingt secondes au plus.
 verifier() {
@@ -26,7 +26,7 @@ verifier() {
     sleep 0.5
   done
   echo "ÉCHEC : $1" >&2
-  tail -20 "$HOME/PhotosNoel/journal.log" >&2 || true
+  tail -20 "$HOME/Trombine/journal.log" >&2 || true
   exit 1
 }
 repond() { curl -fsS --max-time 1 http://localhost:8420/sante; }
@@ -37,18 +37,18 @@ aucun_programme() { [ ! -e "$CIBLE/en-cours" ] && ne_repond_plus; }
 echo "Installation en une ligne"
 # Un dossier piégé, d'où la personne colle la ligne : le programme qui s'y trouve ne doit pas servir.
 mkdir -p "$JETABLE/piege/programme"
-printf '#!/bin/sh\ntouch "%s/piege/tombe"\n' "$JETABLE" | tee "$JETABLE/piege/programme/node" > "$JETABLE/piege/photo-noel"
-chmod +x "$JETABLE/piege/programme/node" "$JETABLE/piege/photo-noel"
+printf '#!/bin/sh\ntouch "%s/piege/tombe"\n' "$JETABLE" | tee "$JETABLE/piege/programme/node" > "$JETABLE/piege/trombine"
+chmod +x "$JETABLE/piege/programme/node" "$JETABLE/piege/trombine"
 (cd "$JETABLE/piege" && bash < "$DIST/installer.sh")
 verifier "rien n'est pris dans le dossier courant" test -f "$CIBLE/programme/gardien.mjs"
 verifier "programme installé" test -x "$CIBLE/programme/node"
-verifier "quatre icônes dans le menu" test "$(find "$HOME/.local/share/applications" -name 'photo-noel*.desktop' | wc -l)" -eq 4
+verifier "quatre icônes dans le menu" test "$(find "$HOME/.local/share/applications" -name 'trombine*.desktop' | wc -l)" -eq 4
 if command -v desktop-file-validate > /dev/null; then
   verifier "elles sont bien écrites" desktop-file-validate "$HOME"/.local/share/applications/*.desktop
 fi
 
 echo "Lancement par la commande"
-"$HOME/.local/bin/photo-noel"
+"$HOME/.local/bin/trombine"
 verifier "le programme répond" repond
 verifier "il est enfermé" pgrep -g "$(cat "$CIBLE/en-cours")" -f "node --permission"
 mkdir -p "$PHOTOS"
@@ -62,20 +62,20 @@ sleep 1
 verifier "tout repart seul" repond
 
 echo "Mise à jour"
-"$CIBLE/photo-noel" --mettre-a-jour
+"$CIBLE/trombine" --mettre-a-jour
 verifier "l'ancien programme est arrêté" aucun_programme
-"$CIBLE/photo-noel"
+"$CIBLE/trombine"
 verifier "le nouveau répond, et retrouve la photo" photos 1
 
 echo "Depuis le dossier extrait, sans Internet"
-tar -xzf "$DIST/PhotoNoel-linux.tar.gz" -C "$JETABLE"
-PHOTONOEL_SOURCE=nulle-part bash "$JETABLE/PhotoNoel/installer.sh"
-"$CIBLE/photo-noel"
+tar -xzf "$DIST/Trombine-linux.tar.gz" -C "$JETABLE"
+TROMBINE_SOURCE=nulle-part bash "$JETABLE/Trombine/installer.sh"
+"$CIBLE/trombine"
 verifier "il répond" repond
 
 echo "Désinstallation, pendant qu'il tourne"
-"$CIBLE/photo-noel" --desinstaller < /dev/null
+"$CIBLE/trombine" --desinstaller < /dev/null
 verifier "le programme est arrêté" ne_repond_plus
-verifier "il n'en reste rien" test -z "$(find "$HOME" -name '*photo-noel*')"
+verifier "il n'en reste rien" test -z "$(find "$HOME" -name '*trombine*')"
 verifier "sauf les photos" test -f "$PHOTOS/duo.jpg"
 echo "Tout est bon."

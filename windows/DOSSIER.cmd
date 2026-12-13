@@ -1,5 +1,5 @@
 @echo off
 rem Ouvre le dossier des photos. Une image copiee ici passe au diaporama.
-set "PHOTOS=%USERPROFILE%\PhotosNoel\photos"
+set "PHOTOS=%USERPROFILE%\Trombine\photos"
 if not exist "%PHOTOS%\" mkdir "%PHOTOS%"
 start "" explorer.exe "%PHOTOS%"

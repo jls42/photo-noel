@@ -12,7 +12,7 @@ param([int]$Patience = 120)
 $ErrorActionPreference = 'Stop'
 $nom = 'Photos essai'
 $cle = -join (1..10 | ForEach-Object { 'abcdefghjkmnpqrstuvwxyz23456789'[(Get-Random -Maximum 31)] })
-$dossier = Join-Path $env:USERPROFILE 'PhotosNoel'
+$dossier = Join-Path $env:USERPROFILE 'Trombine'
 $rapport = Join-Path $dossier 'essai-wifi.txt'
 New-Item -ItemType Directory -Force $dossier | Out-Null
 Set-Content $rapport "Essai du $(Get-Date -Format 'dd/MM/yyyy HH:mm')" -Encoding utf8

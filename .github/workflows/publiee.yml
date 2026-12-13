@@ -17,15 +17,15 @@ jobs:
       - name: Installation, puis lancement
         shell: powershell
         run: |
-          irm https://github.com/jls42/photo-noel/releases/latest/download/installer.ps1 | iex
-          $installe = Join-Path $env:ProgramFiles 'PhotoNoel'
-          $fiche = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PhotoNoel'
+          irm https://github.com/jls42/trombine/releases/latest/download/installer.ps1 | iex
+          $installe = Join-Path $env:ProgramFiles 'Trombine'
+          $fiche = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
           foreach ($seconde in 1..120) { if (Test-Path $fiche) { break }; Start-Sleep 1 }
           "Version installée : $((Get-ItemProperty $fiche).DisplayVersion)"
           cmd /c "`"$installe\DEMARRER.cmd`""
           foreach ($seconde in 1..30) {
             $reponse = curl.exe -s --max-time 1 http://localhost:8420/sante
-            if ($reponse -eq 'photo-noel') { 'Le programme répond.'; exit 0 }
+            if ($reponse -eq 'trombine') { 'Le programme répond.'; exit 0 }
             Start-Sleep 1
           }
           throw 'Le programme publié ne répond pas.'
@@ -37,6 +37,6 @@ jobs:
     steps:
       - name: Installation, puis lancement
         run: |
-          curl -fsSL https://github.com/jls42/photo-noel/releases/latest/download/installer.sh | bash
-          NAVIGATEUR=true ~/.local/bin/photo-noel
+          curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
+          NAVIGATEUR=true ~/.local/bin/trombine
           curl -fsS http://localhost:8420/sante

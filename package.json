@@ -1,10 +1,10 @@
 {
-  "name": "photo-noel",
+  "name": "trombine",
   "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Photos de Noël prises au téléphone, décorées, et projetées en diaporama. Tout reste sur place.",
-  "repository": "github:jls42/photo-noel",
+  "description": "On photographie les gens au téléphone, ils se retrouvent dans un décor de fête, et la photo passe sur le grand écran. Tout reste sur place.",
+  "repository": "github:jls42/trombine",
   "engines": {
     "node": ">=24"
   },

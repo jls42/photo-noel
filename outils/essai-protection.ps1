@@ -1,15 +1,15 @@
 ﻿# Smart App Control, actif d'office sur des Windows 11 récents, refuse les programmes qu'il ne connaît pas. Ici, la même
 # politique, fournie avec Windows, est posée sur la machine : tout doit marcher quand même.
 #
-#   powershell -ExecutionPolicy Bypass -File outils\essai-protection.ps1 -Kit <dossier PhotoNoel>
+#   powershell -ExecutionPolicy Bypass -File outils\essai-protection.ps1 -Kit <dossier Trombine>
 #
 # Pour l'intégration continue : la politique reste, la machine doit être jetable.
 param([Parameter(Mandatory)][string]$Kit)
 
 $ErrorActionPreference = 'Stop'
-$programme = Join-Path $env:ProgramFiles 'PhotoNoel\programme'
+$programme = Join-Path $env:ProgramFiles 'Trombine\programme'
 $dll = Join-Path $programme 'borne\borne.dll'
-$rapport = Join-Path $env:USERPROFILE 'PhotosNoel\essai-wifi.txt'
+$rapport = Join-Path $env:USERPROFILE 'Trombine\essai-wifi.txt'
 
 function Verifier([string]$Quoi, [bool]$Resultat) {
     if (-not $Resultat) { throw "ÉCHEC : $Quoi" }
@@ -58,6 +58,6 @@ foreach ($outil in 'node.exe', 'cloudflared.exe') {
     $version = & (Join-Path $programme $outil) --version
     Verifier "$outil est accepté ($version)" ($LASTEXITCODE -eq 0)
 }
-cmd /c "`"$(Join-Path $env:ProgramFiles 'PhotoNoel\DESINSTALLER.cmd')`" -SansQuestion <nul" | Out-Null
-Verifier 'la désinstallation va au bout' (-not (Test-Path (Join-Path $env:ProgramFiles 'PhotoNoel')))
+cmd /c "`"$(Join-Path $env:ProgramFiles 'Trombine\DESINSTALLER.cmd')`" -SansQuestion <nul" | Out-Null
+Verifier 'la désinstallation va au bout' (-not (Test-Path (Join-Path $env:ProgramFiles 'Trombine')))
 Write-Host 'Tout marche avec Smart App Control.' -ForegroundColor Green

@@ -14,7 +14,7 @@ const UN_JOUR = 24 * 3600 * 1000;
 // L'adresse contient le code secret, qui change à chaque « Tout effacer ».
 export const soiree = location.pathname;
 
-const rayon = creerRayon({ base: 'photo-de-noel', rayon: 'envois', cle: 'cle' });
+const rayon = creerRayon({ base: 'trombine', rayon: 'envois', cle: 'cle' });
 
 const essayer = (action) =>
   rayon(action).catch((erreur) => signaler(`réserve du téléphone : ${erreur?.message ?? erreur}`));

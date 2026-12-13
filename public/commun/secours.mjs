@@ -5,7 +5,7 @@
 
 const ESSAIS_MAX = 6;
 const PATIENCE = 30_000; // au-delà, elle ne finira pas de se charger toute seule
-const CLE = 'photo-noel-rechargements';
+const CLE = 'trombine-rechargements';
 const STYLE = {
   ...{ position: 'fixed', zIndex: 99, inset: 'auto 0 0', margin: 0, padding: '1em' },
   ...{ background: '#f0bd5b', color: '#2b1a00', font: '600 1rem system-ui, sans-serif', textAlign: 'center' },

@@ -1,15 +1,15 @@
 ﻿# Ce que l'installation et la désinstallation ont en commun : où tout se trouve, et comment arrêter le programme.
 
-$cible = Join-Path $env:ProgramFiles 'PhotoNoel'
+$cible = Join-Path $env:ProgramFiles 'Trombine'
 $programme = Join-Path $cible 'programme'
 $node = Join-Path $programme 'node.exe'
 $tunnel = Join-Path $programme 'cloudflared.exe'
 $arret = Join-Path $programme 'arret'
 $bureau = Join-Path $env:PUBLIC 'Desktop'
-$menu = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Photos de Noël'
-$regle = 'Photo de Noel'
+$menu = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Trombine'
+$regle = 'Trombine'
 # Ce que Windows montre dans « Applications installées ».
-$fiche = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PhotoNoel'
+$fiche = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
 
 function Etape($texte) { Write-Host "  - $texte" }
 

@@ -14,7 +14,7 @@ const AN = 365 * 24 * 3600 * 1000;
 test('le certificat fait maison est valable, pour les adresses du PC', () => {
   const { cle, certificat } = fabriquerCertificat(['192.168.0.12', '10.0.0.7']);
   const lu = new X509Certificate(certificat);
-  assert.equal(lu.subject, 'CN=Photo de Noel');
+  assert.equal(lu.subject, 'CN=Trombine');
   assert.equal(lu.verify(lu.publicKey), true, 'signé par sa propre clé');
   assert.equal(lu.checkIP('192.168.0.12'), '192.168.0.12');
   assert.equal(lu.checkIP('192.168.0.1'), undefined);
@@ -34,7 +34,7 @@ test('un serveur et un client s’entendent avec ce certificat', async () => {
 });
 
 test('il est gardé d’un lancement à l’autre, et refait s’il se périme ou s’abîme', async () => {
-  const dossier = await fs.mkdtemp(path.join(os.tmpdir(), 'photo-noel-certificat-'));
+  const dossier = await fs.mkdtemp(path.join(os.tmpdir(), 'trombine-certificat-'));
   const premier = await certificatDuPC(dossier, []);
   assert.deepEqual(await certificatDuPC(dossier, []), premier);
   const fichier = path.join(dossier, 'certificat.json');

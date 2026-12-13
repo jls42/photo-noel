@@ -22,7 +22,7 @@ export function jpeg(largeur = 1, hauteur = 1) {
 }
 export const JPEG = jpeg();
 export const PNG = Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), Buffer.alloc(64)]);
-export const ECRAN = { 'x-photo-noel': 'ecran' };
+export const ECRAN = { 'x-trombine': 'ecran' };
 
 /** Une clé d'envoi, comme le téléphone en choisit une par photo. */
 export const nouvelleCle = () => crypto.randomBytes(12).toString('hex');
@@ -30,7 +30,7 @@ export const nouvelleCle = () => crypto.randomBytes(12).toString('hex');
 export class Soiree {
   /** Après « arreter », reprend le même dossier et le même port, comme un programme relancé. */
   async demarrer() {
-    this.dossier ??= await fs.mkdtemp(path.join(os.tmpdir(), 'photo-noel-'));
+    this.dossier ??= await fs.mkdtemp(path.join(os.tmpdir(), 'trombine-'));
     const { dossier, gardien = null } = this;
     this.application = await creerApplication({ dossier, gardien, journal: () => {} });
     this.serveur = http.createServer(this.application.traiter);

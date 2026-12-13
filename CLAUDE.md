@@ -1,4 +1,4 @@
-# Photo de Noël
+# Trombine
 
 Une fête de fin d'année : une personne qui n'est pas du métier photographie les participants avec un téléphone
 Android, les voilà dans un décor de Noël avec un bonnet sur la tête, et la photo validée passe en diaporama sur un PC portable
@@ -115,7 +115,7 @@ du fichier.
 - **Windows** : `INSTALLER.cmd` (une fois, administrateur) installe le programme dans `Program Files`, où les
   comptes ordinaires ne peuvent rien remplacer, et le déclare dans les applications de Windows. `DESINSTALLER.cmd` ne laisse
   que les photos. Photos, réglages et journal vont dans
-  `%USERPROFILE%\PhotosNoel`, hors de OneDrive et invisible pour les autres comptes.
+  `%USERPROFILE%\Trombine`, hors de OneDrive et invisible pour les autres comptes.
 
 ## Intégration continue
 

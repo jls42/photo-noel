@@ -14,7 +14,7 @@ export const envois = { enAttente: new Map(), recus: new Map(), retraits: new Se
 
 /** Dépanne si le PC ne revient pas : la photo passe dans le téléphone, puis par le câble. */
 function lienGarder({ adresse }) {
-  const proprietes = { href: adresse, download: 'photo-de-noel.jpg', textContent: 'Garder' };
+  const proprietes = { href: adresse, download: 'photo-souvenir.jpg', textContent: 'Garder' };
   return creer('a', { ...proprietes, className: 'petit', hidden: !peutGarder({ sansReponse: true }) });
 }
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fait tourner le programme, et le relance tout seul en cas d'arrêt. Le seul argument : où ranger photos et réglages.
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
-echo $$ > en-cours # voir « photo-noel --arreter »
+echo $$ > en-cours # voir « trombine --arreter »
 trap 'rm -f en-cours' EXIT
 while [ -x programme/node ]; do
   # Le gardien lance le programme enfermé, et ouvre pour lui le Wi-Fi ou le passage par Internet.

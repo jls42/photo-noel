@@ -1,4 +1,4 @@
-# Photo de Noël
+# Trombine
 
 On photographie les gens au téléphone. En deux secondes, les voilà au pays de Noël : dans un village de lutins, sous une
 aurore boréale ou devant un traîneau, un bonnet sur la tête. La photo passe aussitôt sur un PC relié à un projecteur. Comme un
@@ -28,19 +28,19 @@ Deux minutes, une seule fois par PC. Il faut Internet, et pouvoir répondre « O
 2. Copie cette ligne avec le bouton à sa droite, colle-la dans la fenêtre d'un clic droit, puis **Entrée** :
 
    ```powershell
-   irm https://github.com/jls42/photo-noel/releases/latest/download/installer.ps1 | iex
+   irm https://github.com/jls42/trombine/releases/latest/download/installer.ps1 | iex
    ```
 
 3. Windows demande une autorisation : **Oui**.
-4. Quand la fenêtre dit « C'est prêt », ouvre l'icône **Photos de Noël**, sur le bureau.
+4. Quand la fenêtre dit « C'est prêt », ouvre l'icône **Trombine**, sur le bureau.
 
-Le [mode d'emploi](https://github.com/jls42/photo-noel/releases/latest/download/GUIDE.pdf) tient sur une page recto verso. Il
+Le [mode d'emploi](https://github.com/jls42/trombine/releases/latest/download/GUIDE.pdf) tient sur une page recto verso. Il
 s'ouvre aussi dans le programme, avec la touche A.
 
 <details>
 <summary>Sans le Terminal, ou sans Internet</summary>
 
-1. Prends [`PhotoNoel.zip`](https://github.com/jls42/photo-noel/releases/latest/download/PhotoNoel.zip), ou le dossier `PhotoNoel`
+1. Prends [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), ou le dossier `Trombine`
    sur une clé USB.
 2. Pour le ZIP : clic droit, « Propriétés », coche **« Débloquer »**, OK. Puis « Extraire tout ». Sans cela, Windows 11 peut
    refuser de l'ouvrir : « Contrôle intelligent des applications a bloqué un fichier potentiellement dangereux ».
@@ -53,16 +53,16 @@ s'ouvre aussi dans le programme, avec la touche A.
 Une ligne, sans droits particuliers, pour un PC 64 bits. La même ligne met à jour.
 
 ```bash
-curl -fsSL https://github.com/jls42/photo-noel/releases/latest/download/installer.sh | bash
+curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
 ```
 
-« Photos de Noël » est alors dans le menu des applications. Si un pare-feu est actif, l'installation dit quoi lui demander.
+« Trombine » est alors dans le menu des applications. Si un pare-feu est actif, l'installation dit quoi lui demander.
 
 ### Ce que l'installation fait, et comment revenir en arrière
 
-Sous Windows, elle copie le programme dans `C:\Program Files\PhotoNoel`, autorise les téléphones du réseau local à le joindre
-(pare-feu), et pose deux icônes sur le bureau. Sous Linux, tout va dans `~/.local/share/photo-noel`. Rien ne démarre avec le PC.
-Les photos vont dans le dossier personnel, `PhotosNoel` ; « Fin de soirée » permet de tout effacer.
+Sous Windows, elle copie le programme dans `C:\Program Files\Trombine`, autorise les téléphones du réseau local à le joindre
+(pare-feu), et pose deux icônes sur le bureau. Sous Linux, tout va dans `~/.local/share/trombine`. Rien ne démarre avec le PC.
+Les photos vont dans le dossier personnel, `Trombine` ; « Fin de soirée » permet de tout effacer.
 
 **Mettre à jour** et **désinstaller** : dans le menu des applications, ou dans les Paramètres de Windows, comme toute
 application. Les photos restent, sauf si on demande de les effacer.

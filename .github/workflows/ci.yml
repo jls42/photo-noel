@@ -100,8 +100,8 @@ jobs:
       - name: Mise à disposition de l'essai Windows
         uses: actions/upload-artifact@v7
         with:
-          name: PhotoNoel
-          path: dist/PhotoNoel
+          name: Trombine
+          path: dist/Trombine
           retention-days: 1
           if-no-files-found: error
 
@@ -132,7 +132,7 @@ jobs:
       - name: Récupération de la version assemblée
         uses: actions/download-artifact@v8
         with:
-          name: PhotoNoel
+          name: Trombine
           path: kit
 
       # Le pare-feu est vérifié depuis un conteneur, qui se présente comme un autre appareil du réseau.
@@ -147,7 +147,7 @@ jobs:
       - name: Journal du programme
         if: always()
         shell: powershell
-        run: Get-ChildItem journal-windows.log, "$env:TEMP\No*\PhotosNoel\journal.log" -ErrorAction SilentlyContinue | Get-Content -Encoding utf8
+        run: Get-ChildItem journal-windows.log, "$env:TEMP\No*\Trombine\journal.log" -ErrorAction SilentlyContinue | Get-Content -Encoding utf8
 
       - name: Capture de l'écran
         if: always()

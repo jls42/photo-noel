@@ -15,7 +15,7 @@ export class Parcours {
   dehors = []; // requêtes qui quittent le PC : il ne doit y en avoir aucune
 
   /** @param {{sortie?: string, args?: string[], gardien?: object}} options captures, options de Chrome, gardien factice */
-  static async ouvrir({ sortie = path.join(os.tmpdir(), 'photo-noel-essai'), args = [], gardien } = {}) {
+  static async ouvrir({ sortie = path.join(os.tmpdir(), 'trombine-essai'), args = [], gardien } = {}) {
     const parcours = new Parcours();
     parcours.soiree.gardien = gardien;
     parcours.sortie = sortie;

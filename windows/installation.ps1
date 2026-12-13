@@ -35,13 +35,13 @@ function Declarer {
     $poids = (Get-ChildItem $cible -Recurse -File | Measure-Object Length -Sum).Sum / 1kb
     New-Item -Path $fiche -Force | Out-Null
     $textes = @{
-        DisplayName     = 'Photos de Noël'
+        DisplayName     = 'Trombine'
         DisplayVersion  = $version
         Publisher       = 'jls42'
         DisplayIcon     = Join-Path $programme 'icone.ico'
         InstallLocation = $cible
         UninstallString = 'cmd.exe /c "{0}"' -f (Join-Path $cible 'DESINSTALLER.cmd')
-        URLInfoAbout    = 'https://github.com/jls42/photo-noel'
+        URLInfoAbout    = 'https://github.com/jls42/trombine'
     }
     foreach ($nom in $textes.Keys) { Set-ItemProperty $fiche $nom $textes[$nom] }
     foreach ($nom in 'NoModify', 'NoRepair') { Set-ItemProperty $fiche $nom 1 -Type DWord }
@@ -50,7 +50,7 @@ function Declarer {
 
 try {
     Write-Host ''
-    Write-Host "Installation de Photos de Noël $version" -ForegroundColor Green
+    Write-Host "Installation de Trombine $version" -ForegroundColor Green
 
     if ($source.TrimEnd('\') -ne $cible) {
         Arreter-LeProgramme
@@ -93,13 +93,13 @@ try {
         Etape 'Windows a pu annoncer un fichier bloqué : sans conséquence, le programme s''en passe'
     }
 
-    Poser $bureau 'Photos de Noël' 'DEMARRER.cmd'
-    Poser $bureau 'Dossier des photos de Noël' 'DOSSIER.cmd'
+    Poser $bureau 'Trombine' 'DEMARRER.cmd'
+    Poser $bureau 'Photos de Trombine' 'DOSSIER.cmd'
     Etape 'deux icônes posées sur le bureau'
     New-Item -ItemType Directory -Path $menu -Force | Out-Null
-    Poser $menu 'Photos de Noël' 'DEMARRER.cmd'
-    Poser $menu 'Mettre à jour Photos de Noël' 'METTRE-A-JOUR.cmd'
-    Poser $menu 'Désinstaller Photos de Noël' 'DESINSTALLER.cmd'
+    Poser $menu 'Trombine' 'DEMARRER.cmd'
+    Poser $menu 'Mettre à jour Trombine' 'METTRE-A-JOUR.cmd'
+    Poser $menu 'Désinstaller Trombine' 'DESINSTALLER.cmd'
     Declarer
     Etape 'dans le menu Démarrer : mettre à jour, désinstaller'
 
@@ -107,7 +107,7 @@ try {
     if ($controle) { Etape "Smart App Control : $controle" }
 
     Write-Host ''
-    Write-Host "C'est prêt. Double-clique sur « Photos de Noël », sur le bureau." -ForegroundColor Green
+    Write-Host "C'est prêt. Double-clique sur « Trombine », sur le bureau." -ForegroundColor Green
 } catch {
     Remove-Item $arret -Force -ErrorAction SilentlyContinue
     Write-Host ''

@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const ICI = import.meta.dirname;
-const [photos = path.join(ICI, 'photos'), sortie = path.join(os.tmpdir(), 'photo-noel-essais')] =
+const [photos = path.join(ICI, 'photos'), sortie = path.join(os.tmpdir(), 'trombine-essais')] =
   process.argv.slice(2);
 const groupe = path.join(photos, 'groupe.jpg');
 await fs.mkdir(sortie, { recursive: true });

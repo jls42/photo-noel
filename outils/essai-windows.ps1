@@ -1,6 +1,6 @@
 ﻿# Installe, lance, arrête et met à jour le programme sous Windows, comme le ferait la personne.
 #
-# Sur un vrai PC, dans un PowerShell administrateur ouvert dans le dossier PhotoNoel :
+# Sur un vrai PC, dans un PowerShell administrateur ouvert dans le dossier Trombine :
 #   powershell -ExecutionPolicy Bypass -File programme\essai.ps1 -Kit .
 #
 # L'intégration continue s'en sert aussi. Les photos déjà présentes ne sont pas touchées.
@@ -10,8 +10,8 @@ param([Parameter(Mandatory)][string]$Kit, [string]$Captures = $env:TEMP, [switch
 $ErrorActionPreference = 'Stop'
 if ($MachineJetable) { $env:USERPROFILE = New-Item -ItemType Directory -Force (Join-Path $env:TEMP "Noëlle d'Été & co") }
 $Kit = (Resolve-Path $Kit).ProviderPath
-$installe = Join-Path $env:ProgramFiles 'PhotoNoel'
-$donnees = Join-Path $env:USERPROFILE 'PhotosNoel'
+$installe = Join-Path $env:ProgramFiles 'Trombine'
+$donnees = Join-Path $env:USERPROFILE 'Trombine'
 $node = Join-Path $installe 'programme\node.exe'
 $bureau = Join-Path $env:PUBLIC 'Desktop'
 
@@ -38,7 +38,7 @@ function Installer {
 }
 
 function Repond([string]$Hote) {
-    (Invoke-WebRequest "http://${Hote}:8420/sante" -UseBasicParsing -TimeoutSec 3).Content -eq 'photo-noel'
+    (Invoke-WebRequest "http://${Hote}:8420/sante" -UseBasicParsing -TimeoutSec 3).Content -eq 'trombine'
 }
 
 function Compter { @((Invoke-RestMethod 'http://localhost:8420/api/ecran/liste').photos).Count }
@@ -52,7 +52,7 @@ function LeProgramme {
 }
 
 function Relier([string]$Voie) {
-    Invoke-RestMethod 'http://localhost:8420/api/ecran/voie' -Method Post -Headers @{ 'X-Photo-Noel' = 'ecran' } `
+    Invoke-RestMethod 'http://localhost:8420/api/ecran/voie' -Method Post -Headers @{ 'X-Trombine' = 'ecran' } `
         -Body (@{ voie = $Voie } | ConvertTo-Json)
 }
 
@@ -62,7 +62,7 @@ Remove-Item (Join-Path $env:TEMP 'droits'), (Join-Path $env:TEMP 'cle-usb') -Rec
 
 Write-Host 'Demande de droits'
 # Cette machine est déjà administrateur : dans la copie essayée, le premier passage fait comme si elle ne l'était pas.
-foreach ($nom in 'PhotoNoel (1)', "Fête de l'asso & co") {
+foreach ($nom in 'Trombine (1)', "Fête de l'asso & co") {
     $copie = Join-Path $env:TEMP "droits\$nom"
     New-Item -ItemType Directory -Force "$copie\programme" | Out-Null
     $texte = Get-Content -Raw (Join-Path $Kit 'INSTALLER.cmd')
@@ -90,15 +90,15 @@ Verifier 'le Wi-Fi de ce PC est prêt à s''ouvrir' {
     $LASTEXITCODE -eq 0
 }
 Verifier 'icônes sur le bureau' {
-    (Test-Path (Join-Path $bureau 'Photos de Noël.lnk')) -and (Test-Path (Join-Path $bureau 'Dossier des photos de Noël.lnk'))
+    (Test-Path (Join-Path $bureau 'Trombine.lnk')) -and (Test-Path (Join-Path $bureau 'Photos de Trombine.lnk'))
 }
 Verifier 'dans les applications de Windows et dans le menu Démarrer' {
-    $fiche = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PhotoNoel'
+    $fiche = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
     $fiche.DisplayVersion -eq (Get-Content (Join-Path $Kit 'programme\version.txt')).Trim() -and
-        @(Get-ChildItem (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Photos de Noël') -Filter *.lnk).Count -eq 3
+        @(Get-ChildItem (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Trombine') -Filter *.lnk).Count -eq 3
 }
 Verifier 'règle de pare-feu active, réseau local seulement' {
-    $regle = Get-NetFirewallRule -DisplayName 'Photo de Noel'
+    $regle = Get-NetFirewallRule -DisplayName 'Trombine'
     $adresse = ($regle | Get-NetFirewallAddressFilter).RemoteAddress
     $ports = ($regle | Get-NetFirewallPortFilter).LocalPort
     $regle.Enabled -eq 'True' -and $regle.Action -eq 'Allow' -and $adresse -eq 'LocalSubnet' -and $ports -contains '8420'
@@ -111,7 +111,7 @@ Verifier 'il est enfermé' { (LeProgramme).CommandLine -like '*--permission*' }
 $ip = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | Select-Object -First 1).IPv4Address.IPAddress
 Verifier "le programme répond à l'adresse du réseau ($ip)" { Repond $ip }
 Verifier 'la page sécurisée répond, avec le certificat de ce PC' {
-    (curl.exe -sk --max-time 3 https://localhost:8421/sante) -eq 'photo-noel' -and (Test-Path "$donnees\certificat.json")
+    (curl.exe -sk --max-time 3 https://localhost:8421/sante) -eq 'trombine' -and (Test-Path "$donnees\certificat.json")
 }
 Verifier 'Edge est ouvert sur le diaporama' {
     Get-CimInstance Win32_Process -Filter "name='msedge.exe'" | Where-Object { $_.CommandLine -like '*localhost:8420/ecran*' }
@@ -153,7 +153,7 @@ if ((Adresse).voie -ne 'internet') { Write-Host "  non essayé : $((Adresse).mes
 else {
     $url = (Adresse).url
     $dehors = ([uri]$url).GetLeftPart('Authority')
-    Verifier 'la page du téléphone répond depuis Internet' { (curl.exe -s --max-time 5 "$dehors/sante") -eq 'photo-noel' }
+    Verifier 'la page du téléphone répond depuis Internet' { (curl.exe -s --max-time 5 "$dehors/sante") -eq 'trombine' }
     Verifier 'le grand écran, non' { (curl.exe -s -o NUL -w '%{http_code}' --max-time 5 "$dehors/ecran") -eq '403' }
     LeProgramme | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
     Verifier 'après un plantage, les téléphones retrouvent la même adresse' { (Adresse).url -eq $url -and (Adresse).etat -eq 'ouverte' }
@@ -194,7 +194,7 @@ Verifier 'et retrouve la photo' { (Compter) -eq ($avant + 1) }
 if ($MachineJetable) { & (Join-Path $PSScriptRoot 'essai-pare-feu.ps1') }
 
 Write-Host 'Quitter depuis l''écran'
-$null = Invoke-RestMethod 'http://localhost:8420/api/ecran/quitter' -Method Post -Headers @{ 'X-Photo-Noel' = 'ecran' }
+$null = Invoke-RestMethod 'http://localhost:8420/api/ecran/quitter' -Method Post -Headers @{ 'X-Trombine' = 'ecran' }
 Start-Sleep -Seconds 6
 Verifier 'le programme est arrêté et ne repart pas' { -not (NotreNode) -and -not (Tunnels) }
 
@@ -206,14 +206,14 @@ $sortie | Write-Host
 Verifier 'il n''en reste rien' {
     $restes = @(
         $installe
-        (Join-Path $env:LOCALAPPDATA 'PhotoNoel')
-        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PhotoNoel'
-        (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Photos de Noël')
-        (Join-Path $bureau 'Photos de Noël.lnk')
-        (Join-Path $bureau 'Dossier des photos de Noël.lnk')
+        (Join-Path $env:LOCALAPPDATA 'Trombine')
+        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
+        (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Trombine')
+        (Join-Path $bureau 'Trombine.lnk')
+        (Join-Path $bureau 'Photos de Trombine.lnk')
     ) | Where-Object { Test-Path $_ }
     if ($restes) { throw "il reste : $restes" }
-    -not (NotreNode) -and -not (Get-NetFirewallRule -DisplayName 'Photo de Noel' -ErrorAction SilentlyContinue)
+    -not (NotreNode) -and -not (Get-NetFirewallRule -DisplayName 'Trombine' -ErrorAction SilentlyContinue)
 }
 Verifier 'sauf les photos' { Test-Path "$donnees\photos\essai à la main.jpg" }
 if ($MachineJetable) {

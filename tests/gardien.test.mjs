@@ -22,7 +22,7 @@ const RACINE = path.join(import.meta.dirname, '..');
 let dossier;
 
 before(async () => {
-  dossier = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'photo-noel-')));
+  dossier = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'trombine-')));
 });
 after(() => fs.rm(dossier, { recursive: true, force: true }));
 
