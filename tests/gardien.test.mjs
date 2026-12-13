@@ -5,6 +5,7 @@ import { execFile, spawn } from 'node:child_process';
 import { randomInt } from 'node:crypto';
 import { once } from 'node:events';
 import fs from 'node:fs/promises';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
@@ -256,6 +257,23 @@ test('icône cliquée deux fois au tout premier lancement : le code gardé est c
     const fins = lances.filter(({ exitCode }) => exitCode === null).map((gardien) => once(gardien, 'exit'));
     for (const gardien of lances) gardien.kill();
     await Promise.all(fins);
+  }
+});
+
+test('quitté puis relancé aussitôt, le programme attend que le port se libère', async () => {
+  const port = portLibre();
+  const ancien = net.createServer().listen(port);
+  await once(ancien, 'listening');
+  const gardien = lancerGardien(path.join(dossier, 'suivant'), port);
+  const fin = once(gardien, 'exit');
+  try {
+    await attendre(700);
+    ancien.close();
+    await attendreReponse(`http://localhost:${port}`);
+    assert.equal(gardien.exitCode, null, 'il n’a pas cru que le programme tournait déjà');
+  } finally {
+    gardien.kill();
+    await fin;
   }
 });
 

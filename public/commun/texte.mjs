@@ -8,3 +8,6 @@ export function compter(nombre, mot) {
   if (nombre === 0) return `Aucune ${mot}`;
   return nombre === 1 ? `Une ${mot}` : accorder(nombre, mot);
 }
+
+/** Un guillemet ne reste pas seul d'un côté de la coupure, et une ligne ne commence ni par « : » ni par « ? ». */
+export const insecable = (texte) => texte.replaceAll('« ', '«\u00a0').replaceAll(/ (?=[»:;!?])/g, '\u00a0');

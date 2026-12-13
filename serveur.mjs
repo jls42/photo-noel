@@ -10,7 +10,8 @@ import { creerJournal, ouvrirPorts, resister } from './lib/demarrage.mjs';
 import { lienAvecLeGardien } from './lib/gardien/lien.mjs';
 import { lireLancement } from './lib/lancement.mjs';
 
-const FINI = 3; // ce code dit à windows/lancer.cmd de ne pas relancer le programme
+const FINI = 3; // on l'a quitté depuis l'écran
+const PRIS = 4; // son port est pris : gardien.mjs insiste un peu, puis renonce
 const { dossier, port, voie } = await lireLancement(import.meta.dirname);
 const journal = creerJournal(dossier);
 
@@ -35,11 +36,11 @@ async function demarrer() {
 try {
   await demarrer();
 } catch (error) {
-  const dejaLance = error.code === 'EADDRINUSE';
+  const pris = error.code === 'EADDRINUSE';
   journal(
-    dejaLance
+    pris
       ? `le programme tourne déjà, ou un autre programme occupe le port ${error.port}`
       : `démarrage impossible : ${error.stack}`,
   );
-  process.exit(dejaLance ? FINI : 1);
+  process.exit(pris ? PRIS : 1);
 }
