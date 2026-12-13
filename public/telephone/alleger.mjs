@@ -32,9 +32,14 @@ const faireLeMenage = () =>
     INTROUVABLES.forEach(demander);
   });
 
+/** Derrière un certificat fait maison, celui du direct, Chrome ne met rien en cache : il faudrait tout retélécharger. */
+const sansCache = location.protocol === 'https:' && location.port !== '';
+
 export function alleger() {
-  fermerDetecteur();
-  fermerDecoupeur();
+  if (!sansCache) {
+    fermerDetecteur();
+    fermerDecoupeur();
+  }
   oublierLaScene();
   return faireLeMenage();
 }

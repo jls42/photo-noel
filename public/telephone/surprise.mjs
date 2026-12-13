@@ -1,7 +1,9 @@
 // « Surprise » : un autre lieu, d'autres tenues et une autre mascotte, à chaque photo. Ce qui a été choisi reste.
 
+import { $ } from '../commun/dom.mjs';
 import { nouvelleGraine } from '../commun/hasard.mjs';
 
+import { AIDE_LIEU } from './conseils.mjs';
 import { inviterLaMascotte } from './decorations.mjs';
 import { changer, etat } from './etat.mjs';
 import { rhabiller } from './habillage.mjs';
@@ -23,7 +25,10 @@ export async function surprendre() {
  * @param {{unFond?: boolean}} voulu vrai dans la rangée des lieux : « Sans fond » ne tient plus
  */
 export async function demanderSurprise({ unFond = false } = {}) {
-  if (unFond) retenir(false);
+  if (unFond) {
+    retenir(false);
+    $('aide-retouche').textContent = AIDE_LIEU; // « Sans fond » n'est plus vrai
+  }
   const sansFond = etat.sansFond && !unFond;
   for (const pose of etat.poses) pose.choisie = false;
   changer({ sansFond, surprise: true, themeChoisi: false, tenueCommune: null, graine: nouvelleGraine() });

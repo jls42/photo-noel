@@ -29,6 +29,7 @@ async function decoller() {
   $('attente').textContent = 'La magie arrive…';
   $('attente').hidden = false;
   await imagePeinte();
+  if (source !== etat.source) return; // refaite entre-temps
   const debut = performance.now();
   const silhouettes = await decouper(source, poses);
   if (source !== etat.source) return; // une autre photo a pris sa place
@@ -61,7 +62,7 @@ export async function changerDeFond(voulu) {
   const fond = etat.sansFond ? null : voulu;
   changer({ fond }, 'choix');
   const lieu = fond && (await imageDuFond(fond).catch((error) => signaler(`fond non chargé : ${error}`)));
-  if (etat.fond !== fond || (fond && !lieu)) return;
+  if (etat.fond?.id !== fond?.id || (fond && !lieu)) return; // un autre choix, ou un lieu retiré depuis le PC
   changer({ lieu }, 'scene');
   await partir();
 }

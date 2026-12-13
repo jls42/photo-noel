@@ -177,6 +177,23 @@ const ESSAIS = {
     assert.doesNotMatch(await accueil(relancee), /mémoire/, 'lu : il ne revient pas');
   },
 
+  'trois photos de suite par le vrai bouton : la mémoire rendue, les visages sont toujours trouvés':
+    async () => {
+      const page = await parcours.telephone();
+      for (const bouton of ['#accueil .geant', '#suivante', '#suivante']) {
+        const [appareil] = await Promise.all([page.waitForEvent('filechooser'), page.click(bouton)]);
+        await page.waitForTimeout(700); // le temps de l'alléger
+        await appareil.setFiles(photo);
+        await page.waitForFunction(() =>
+          /trouvés/.test(document.querySelector('#aide-retouche').textContent),
+        );
+        await parcours.voyager(page);
+        await page.click('#envoyer');
+        await attendreResultat(page);
+      }
+      assert.equal(await nombre(), 3);
+    },
+
   'appareil photo annulé : l’écran d’attente s’efface tout seul, même si Android ne le dit pas': async () => {
     const page = await parcours.telephone();
     const ouvrir = () => Promise.all([page.waitForEvent('filechooser'), page.click('#accueil .geant')]);

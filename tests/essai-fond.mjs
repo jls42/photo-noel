@@ -94,7 +94,27 @@ const ESSAIS = {
     await page.locator('#rangee-fonds .choix', { hasText: 'Sans fond' }).click();
     await page.locator('#rangee-fonds .choix', { hasText: 'Surprise' }).click();
     await page.waitForTimeout(800);
+    assert.doesNotMatch(await page.textContent('#aide-retouche'), /Sans fond/);
     assert.notEqual((await photoEnCours(page)).fond, null, 'dans les lieux, « Surprise » en demande un');
+  },
+
+  'le lieu choisi disparaît du PC : la photo suivante en tire un autre': async () => {
+    const page = await parcours.telephone();
+    await parcours.photographier(page, photo);
+    await page.locator('#rangee-fonds .choix', { hasText: 'Chez le père Noël' }).click();
+    await parcours.voyager(page);
+    await parcours.soiree.regler('sansPereNoel', true);
+    await page.waitForFunction(
+      () => !/père Noël/.test(document.querySelector('#rangee-fonds').textContent),
+      null,
+      {
+        timeout: 30_000,
+      },
+    );
+    assert.equal((await photoEnCours(page)).fond, null, 'il n’en reste rien');
+    await parcours.photographier(page, photo);
+    await parcours.voyager(page);
+    assert.notEqual((await photoEnCours(page)).fond, null);
   },
 
   'enlevé pendant le découpage, le fond ne revient pas tout seul': async () => {

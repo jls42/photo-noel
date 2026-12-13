@@ -22,7 +22,9 @@ export function retirerLeReste() {
   const objets = etat.objets.filter(({ fichier }) => permis.has(fichier));
   for (const pose of etat.poses) pose.choisie &&= tenueProposee(pose.tenue);
   const tenueCommune = tenueProposee(etat.tenueCommune) ? etat.tenueCommune : null;
-  changer({ fond, lieu: fond && etat.lieu, objets, objetChoisi: null, tenueCommune });
+  // Le lieu choisi n'existe plus : les photos suivantes en tirent un autre au sort, plutôt que de rester sans fond.
+  const surprise = etat.surprise || Boolean(etat.fond && !fond);
+  changer({ fond, surprise, lieu: fond && etat.lieu, objets, objetChoisi: null, tenueCommune });
   rhabiller();
   changer({}, 'scene', 'choix');
 }
