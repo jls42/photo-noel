@@ -12,7 +12,7 @@ import { brancherRattrapage } from './envoi/rattrapage.mjs';
 import { brancherGestes } from './gestes.mjs';
 import { surveillerLiaison } from './liaison.mjs';
 import { brancherMarque } from './marque.mjs';
-import { signalerErreurs } from './pc.mjs';
+import { signalerErreurs } from './filet.mjs';
 import { brancherPermissions } from './permissions.mjs';
 import { brancherPastilles } from './pastilles.mjs';
 import { brancherReprise } from './reprise.mjs';

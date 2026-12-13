@@ -27,6 +27,9 @@ export const ECRAN = { 'x-trombine': 'ecran' };
 /** Une clé d'envoi, comme le téléphone en choisit une par photo. */
 export const nouvelleCle = () => crypto.randomBytes(12).toString('hex');
 
+const appeler = ({ hote, port, chemin, ...options }) =>
+  fetch(`http://${hote}:${port}${chemin}`, { redirect: 'manual', ...options });
+
 export class Soiree {
   /** Après « arreter », reprend le même dossier et le même port, comme un programme relancé. */
   async demarrer() {
@@ -52,13 +55,13 @@ export class Soiree {
 
   /** Le navigateur du PC. */
   pc(chemin, options) {
-    return fetch(`http://localhost:${this.port}${chemin}`, { redirect: 'manual', ...options });
+    return appeler({ hote: 'localhost', port: this.port, chemin, ...options });
   }
 
   /** Un autre appareil : il passe par l'adresse réseau du PC. */
   ailleurs(chemin, options) {
     const [{ ip }] = adressesPossibles();
-    return fetch(`http://${ip}:${this.port}${chemin}`, { redirect: 'manual', ...options });
+    return appeler({ hote: ip, port: this.port, chemin, ...options });
   }
 
   envoyer({ corps = JPEG, entetes = {}, cle, code = this.application.reglages.code } = {}) {

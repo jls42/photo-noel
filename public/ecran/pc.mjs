@@ -1,29 +1,25 @@
 // Parler au programme, qui tourne sur ce même PC.
 
 const DELAI = 5000;
+const ENTETE = { 'X-Trombine': 'ecran' }; // prouve qu'une action vient bien de cette page
 
-export async function lire(chemin) {
-  const reponse = await fetch(`/api/ecran/${chemin}`, {
-    cache: 'no-store',
-    signal: AbortSignal.timeout(DELAI),
-  });
+async function demander({ chemin, ...options }) {
+  const reponse = await fetch(`/api/ecran/${chemin}`, options);
   return reponse.json();
 }
 
-/** Une action. L'en-tête maison prouve qu'elle vient bien de cette page. */
-export async function agir(chemin, { method = 'POST', corps } = {}) {
-  const reponse = await fetch(`/api/ecran/${chemin}`, {
-    method,
-    headers: { 'X-Trombine': 'ecran' },
-    body: corps && JSON.stringify(corps),
-  });
-  return reponse.json();
-}
+export const lire = (chemin) => demander({ chemin, cache: 'no-store', signal: AbortSignal.timeout(DELAI) });
+
+export const agir = (chemin, { method = 'POST', corps } = {}) =>
+  demander({ chemin, method, headers: ENTETE, body: corps && JSON.stringify(corps) });
 
 /** @param {Blob} image un PNG. @returns les réglages à jour */
-export async function envoyerLogo(image) {
-  const headers = { 'X-Trombine': 'ecran', 'Content-Type': image.type };
-  return (await fetch('/api/ecran/logo', { method: 'POST', headers, body: image })).json();
-}
+export const envoyerLogo = (image) =>
+  demander({
+    chemin: 'logo',
+    method: 'POST',
+    headers: { ...ENTETE, 'Content-Type': image.type },
+    body: image,
+  });
 
 export const retirerLogo = () => agir('logo', { method: 'DELETE' });
