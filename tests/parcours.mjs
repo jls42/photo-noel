@@ -46,9 +46,10 @@ export class Parcours {
       appareil = devices['Pixel 7'],
     } = options;
     const { url, invites } = await this.soiree.application.liaison.adresse();
-    const page = await this.#page(invite ? 'invité' : 'téléphone', { ...appareil });
+    const [nom, adresse] = invite ? ['invité', invites] : ['téléphone', url];
+    const page = await this.#page(nom, { ...appareil });
     await avant(page);
-    await page.goto(invite ? invites : url);
+    await page.goto(adresse);
     await page.waitForFunction(() => document.querySelector('#liaison').textContent === 'Relié au PC');
     if (attendreThemes) await page.waitForSelector('#rangee-themes .choix', { state: 'attached' });
     return page;

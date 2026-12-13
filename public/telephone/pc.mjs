@@ -17,7 +17,7 @@ export const estPerimee = async (reponse) =>
 
 /** Écrit dans le journal du PC : c'est là qu'on cherche quand quelque chose coince. */
 export function signaler(message) {
-  demander('/journal', { method: 'POST', body: String(message).slice(0, 1500) }).catch(() => {});
+  demander('/journal', { method: 'POST', body: String(message).slice(0, 1500) }).catch(() => null);
 }
 
 export function signalerErreurs() {

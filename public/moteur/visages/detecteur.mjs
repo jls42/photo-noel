@@ -9,7 +9,7 @@ const SEUIL_CANDIDAT = 0.3;
 let chargement = null;
 
 async function charger() {
-  const { FilesetResolver, FaceDetector } = await import(`${MOTEUR}/vision_bundle.mjs`);
+  const { FilesetResolver, FaceDetector } = await import('../../vendor/mediapipe/vision_bundle.mjs');
   const fichiers = await FilesetResolver.forVisionTasks(`${MOTEUR}/wasm`);
   return FaceDetector.createFromOptions(fichiers, {
     baseOptions: { modelAssetPath: MODELE, delegate: 'CPU' },
@@ -33,5 +33,5 @@ export async function prechauffer() {
   const fichiers = ['vision_bundle.mjs', 'wasm/vision_wasm_internal.js', 'wasm/vision_wasm_internal.wasm'];
   const adresses = [...fichiers.map((fichier) => `${MOTEUR}/${fichier}`), MODELE];
   const charger = async (adresse) => (await fetch(adresse)).arrayBuffer();
-  await Promise.all(adresses.map((adresse) => charger(adresse).catch(() => {})));
+  await Promise.all(adresses.map((adresse) => charger(adresse).catch(() => null)));
 }

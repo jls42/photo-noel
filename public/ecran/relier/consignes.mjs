@@ -6,7 +6,7 @@ import { avertissement } from './choix.mjs';
 import { VOIES } from './voies.mjs';
 
 export function expliquer({ url, voie, etat: ouverture, message, carte, total }) {
-  const { etapes, attente, coupee, note = '' } = VOIES[voie];
+  const { etapes, attente, coupee, note = '' } = VOIES.get(voie);
   if ($('etapes').dataset.voie !== voie) {
     $('etapes').replaceChildren(...etapes.map((textContent) => creer('li', { textContent })));
     $('etapes').dataset.voie = voie;

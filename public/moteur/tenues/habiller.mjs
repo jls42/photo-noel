@@ -34,7 +34,7 @@ function deplacerPartie(ctx, pose, calque) {
   const partie = PARTIES[calque.pose];
   if (!partie) return;
   const { x, y, taille, angle } = reglageDe(pose, partie);
-  const [px, py] = PIVOTS[partie];
+  const [px, py] = PIVOTS.get(partie);
   ctx.translate(px + x, py + y);
   ctx.rotate(angle);
   ctx.scale(taille, taille);

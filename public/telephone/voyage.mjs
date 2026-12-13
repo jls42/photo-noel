@@ -16,11 +16,16 @@ const RATE =
 let enRoute = Promise.resolve();
 let essai = {}; // la photo déjà découpée, et le nombre de visages d'alors
 
-/** Découpe les gens de la photo en cours, une seule fois. Sans visage, il n'y a personne à emmener. */
+/** Une seule fois par photo, sauf si un visage s'ajoute. Sans visage, il n'y a personne à emmener. */
+function aDecouper({ source, poses, gens }) {
+  const deja = essai.source === source && essai.nombre === poses.length;
+  return Boolean(source) && !gens && poses.length > 0 && !deja;
+}
+
+/** Découpe les gens de la photo en cours. */
 async function decoller() {
-  const { source, poses, gens } = etat;
-  if (!source || gens || poses.length === 0) return;
-  if (essai.source === source && essai.nombre === poses.length) return;
+  const { source, poses } = etat;
+  if (!aDecouper(etat)) return;
   essai = { source, nombre: poses.length };
   $('attente').textContent = 'La magie arrive…';
   $('attente').hidden = false;

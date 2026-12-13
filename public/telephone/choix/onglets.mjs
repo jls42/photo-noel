@@ -1,6 +1,7 @@
 // Les onglets de la retouche : un seul choix à la fois, pour laisser la place à la photo.
 
 import { $ } from '../../commun/dom.mjs';
+import { prendre } from '../../commun/prendre.mjs';
 
 import { changer, ecouter, etat } from '../etat.mjs';
 import { montrerLActif } from './rangees.mjs';
@@ -20,7 +21,7 @@ function ouvrir(nom, { parler = true } = {}) {
     $(`rangee-${autre}`).hidden = !choisi;
   }
   montrerLActif($(`rangee-${nom}`));
-  if (parler) $('aide-retouche').textContent = ONGLETS[nom];
+  if (parler) $('aide-retouche').textContent = prendre(ONGLETS, nom);
 }
 
 /** Au clavier, les flèches passent d'un onglet à l'autre. */

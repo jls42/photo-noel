@@ -32,7 +32,7 @@ première fête est Noël ; les suivantes ne demanderont que des images.
 Vérifiée par ESLint (`eslint.config.js`), sans exception :
 
 - 25 lignes par fonction, 5 fonctions par fichier, 150 lignes par fichier, 8 méthodes par classe ;
-- 4 paramètres, 3 niveaux d'imbrication, complexité de 10.
+- 4 paramètres, 3 niveaux d'imbrication, complexité de 8.
 
 Un fichier trop long ou trop riche se découpe par sujet ; il ne se serre pas. Les noms et les commentaires
 sont en français. Un commentaire dit pourquoi, pas comment.

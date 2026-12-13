@@ -9,7 +9,7 @@ import { retirerLeReste } from './offre.mjs';
 import { demander, signaler } from './pc.mjs';
 
 /** La police du message : sans elle, le premier dessin utiliserait une police de secours. */
-const chargerPolice = () => document.fonts.load('80px "Carter One"', 'Joyeux Noël').catch(() => {});
+const chargerPolice = () => document.fonts.load('80px "Carter One"', 'Joyeux Noël').catch(() => null);
 
 export async function changerTheme(theme) {
   for (const pose of etat.poses) pose.choisie = false; // une tenue n'existe que dans son thème

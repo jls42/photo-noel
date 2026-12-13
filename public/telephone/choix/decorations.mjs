@@ -1,11 +1,13 @@
 // La rangée des décorations : chaque appui en pose une de plus sur la photo.
 
+import { prendre } from '../../commun/prendre.mjs';
+
 import { ajouterAuHasard, ajouterDecoration, garderDecorations } from '../decorations.mjs';
 import { etat } from '../etat.mjs';
 import { tousLesPersonnages } from '../personnages.mjs';
 import { icone } from './boutons.mjs';
 
-const nomDe = ({ cle, theme }) => theme.images[cle].nom ?? cle.replaceAll('-', ' ');
+const nomDe = ({ cle, theme }) => prendre(theme.images, cle).nom ?? cle.replaceAll('-', ' ');
 
 export function choixDesDecorations() {
   const posees = new Set(etat.objets.map(({ fichier }) => fichier));

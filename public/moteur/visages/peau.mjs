@@ -19,9 +19,9 @@ function moyenne(ctx, gauche, haut, cote) {
   const { width, height } = ctx.canvas;
   if (gauche < 0 || haut < 0 || gauche + cote > width || haut + cote > height) return null;
   const { data } = ctx.getImageData(gauche, haut, cote, cote);
-  const somme = [0, 0, 0];
-  for (let i = 0; i < data.length; i++) if (i % 4 < 3) somme[i % 4] += data[i];
-  return somme.map((total) => total / (cote * cote));
+  const additionner = (total, valeur) => total + valeur;
+  const canal = (rang) => data.filter((_, i) => i % 4 === rang).reduce(additionner, 0) / cote ** 2;
+  return [canal(0), canal(1), canal(2)];
 }
 
 /** @returns {number[] | null} rouge, vert, bleu ; null si aucune joue n'est lisible */
@@ -33,5 +33,5 @@ export function couleurPeau(toile, pose) {
     .map(([gauche, haut]) => moyenne(ctx, gauche, haut, cote))
     .filter(Boolean);
   if (mesures.length === 0) return null;
-  return [0, 1, 2].map((i) => mesures.reduce((total, mesure) => total + mesure[i], 0) / mesures.length);
+  return [0, 1, 2].map((i) => mesures.reduce((total, mesure) => total + mesure.at(i), 0) / mesures.length);
 }

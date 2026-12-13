@@ -2,7 +2,7 @@
 
 async function retenir() {
   if (document.visibilityState !== 'visible') return;
-  await navigator.wakeLock?.request('screen').catch(() => {});
+  await navigator.wakeLock?.request('screen').catch(() => null);
 }
 
 export function garderAllume() {

@@ -38,6 +38,11 @@ for (const { id, theme, defauts } of examines) {
     const elements = [...(theme.decor.derriere ?? []), ...(theme.decor.devant ?? [])];
     for (const { element } of elements)
       assert.ok(Object.hasOwn(ELEMENTS, element), `décor inconnu : ${element}`);
+    const personnages = elements.flatMap(({ element, images }) => (element === 'personnage' ? images : []));
+    for (const cle of personnages) assert.ok(theme.images[cle].nom, `${cle} n'a pas de nom`);
+  });
+
+  test(`thème « ${id} » : assez léger pour le Wi-Fi`, async () => {
     const pese = async (fichier, maximum) => {
       const { size } = await fs.stat(path.join(THEMES, id, fichier));
       assert.ok(size <= maximum, `${fichier} : ${Math.round(size / 1024)} Ko, trop lourd pour le Wi-Fi`);
@@ -46,8 +51,6 @@ for (const { id, theme, defauts } of examines) {
       await pese(fichier, POIDS_MAX);
       await pese(path.join('petit', fichier), POIDS_MAX_PETITE);
     }
-    const personnages = elements.flatMap(({ element, images }) => (element === 'personnage' ? images : []));
-    for (const cle of personnages) assert.ok(theme.images[cle].nom, `${cle} n'a pas de nom`);
   });
 }
 

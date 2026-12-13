@@ -21,7 +21,7 @@ async function effacer() {
   const suite = confirmation.appuyer();
   if (suite === 'demander') $('fin-attente').textContent = 'Appuie encore pour les effacer';
   if (suite !== 'agir') return;
-  await agir('effacer-attente').catch(() => {});
+  await agir('effacer-attente').catch(() => null);
   await relire();
   montrerAttente();
 }

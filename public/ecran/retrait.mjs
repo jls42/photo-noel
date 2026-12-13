@@ -50,7 +50,7 @@ export async function retirer() {
   if (suite === 'demander') demander(id);
   if (suite !== 'agir') return;
   annuler();
-  await agir(`photos/${id}`, { method: 'DELETE' }).catch(() => {});
+  await agir(`photos/${id}`, { method: 'DELETE' }).catch(() => null);
   await relire();
 }
 

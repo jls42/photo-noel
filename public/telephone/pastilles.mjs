@@ -1,6 +1,7 @@
 // Les pastilles posées sur la photo : elles agissent sur ce que le doigt a désigné, une personne ou une décoration.
 
 import { $ } from '../commun/dom.mjs';
+import { prendre } from '../commun/prendre.mjs';
 import { peutPartir } from '../moteur/fond/transporter.mjs';
 
 import { AIDE_DECORATION, AIDE_PERSONNE } from './conseils.mjs';
@@ -34,7 +35,7 @@ function enlever() {
 
 /** @param {'miroir' | 'derriere'} cote */
 function basculer(cote) {
-  etat.objetChoisi[cote] = !etat.objetChoisi[cote];
+  Object.assign(etat.objetChoisi, { [cote]: !prendre(etat.objetChoisi, cote) });
   changer({}, 'scene', 'choix');
 }
 

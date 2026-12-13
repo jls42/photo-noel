@@ -8,7 +8,7 @@ import { direAdieu } from '../vues.mjs';
 
 export async function quitter() {
   arreterLeSuivi();
-  await agir('quitter').catch(() => {});
+  await agir('quitter').catch(() => null);
   $('fin').close();
   direAdieu();
   // Accepté dans la fenêtre qu'ouvre l'icône du bureau. Dans un onglet ordinaire, l'adieu reste affiché.

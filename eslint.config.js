@@ -12,7 +12,7 @@ const norme = {
   'max-lines': ['error', { max: 150, skipBlankLines: true, skipComments: true }],
   'max-params': ['error', 4],
   'max-depth': ['error', 3],
-  complexity: ['error', 10],
+  complexity: ['error', 8],
   'norme/max-fonctions': ['error', { fichier: 5, classe: 8 }],
 };
 

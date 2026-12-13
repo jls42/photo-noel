@@ -1,6 +1,7 @@
 // Le panneau des réglages. Il se construit tout seul à partir de la description donnée par le PC.
 
 import { $, creer } from '../../commun/dom.mjs';
+import { prendre } from '../../commun/prendre.mjs';
 
 import { ecouter, etat } from '../etat.mjs';
 import { lire } from '../pc.mjs';
@@ -11,7 +12,10 @@ import { creerChamp } from './champs.mjs';
 import { brancherVitrine } from './vitrine.mjs';
 
 /** Ceux qui s'enregistrent eux-mêmes. */
-const A_PART = { logo: champLogo, ecartes: champVitrine };
+const A_PART = new Map([
+  ['logo', champLogo],
+  ['ecartes', champVitrine],
+]);
 
 const signaler = (souci) => ($('souci-reglages').textContent = souci);
 
@@ -26,19 +30,21 @@ function actualiser() {
   for (const ligne of document.querySelectorAll('[data-si]')) ligne.hidden = !etat.reglages[ligne.dataset.si];
 }
 
-function ligne([cle, description], valeurs) {
-  const modifier = async (valeur) => {
-    const souci = await regler(cle, valeur);
+function ligne([cle, description], valeur) {
+  const id = `reglage-${cle}`;
+  const modifier = async (voulue) => {
+    const souci = await regler(cle, voulue);
     signaler(souci);
     if (!souci) return;
-    if (champ.type === 'text') champ.value = etat.reglages[cle];
+    if (champ.type === 'text') champ.value = prendre(etat.reglages, cle);
     actualiser(); // en panne, le champ redit ce qui vaut vraiment
   };
   const champ =
-    A_PART[description.type]?.(valeurs[cle], (recues) => signaler(retenir(recues))) ??
-    creerChamp(description, valeurs[cle], modifier);
-  champ.id = `reglage-${cle}`;
-  const titre = creer('label', { htmlFor: champ.id, textContent: description.titre });
+    A_PART.get(description.type)?.(valeur, (recues) => signaler(retenir(recues))) ??
+    creerChamp(description, valeur, modifier);
+  champ.id = id;
+  const titre = creer('label', { textContent: description.titre });
+  titre.setAttribute('for', id);
   const texte = creer('div', {}, titre);
   if (description.aide) texte.append(creer('p', { textContent: description.aide }));
   const rangee = creer('div', { className: 'reglage' }, texte, champ);
@@ -51,7 +57,9 @@ export async function ouvrirReglages() {
   if (!reponse) return;
   const { schema, valeurs } = reponse;
   etat.reglages = valeurs;
-  $('liste-reglages').replaceChildren(...Object.entries(schema).map((reglage) => ligne(reglage, valeurs)));
+  $('liste-reglages').replaceChildren(
+    ...Object.entries(schema).map((reglage) => ligne(reglage, prendre(valeurs, reglage[0]))),
+  );
   actualiser();
   $('reglages').showModal();
 }

@@ -45,21 +45,29 @@ def en_ligne(valeur):
     return brut(valeur)
 
 
+def compose(valeur):
+    return isinstance(valeur, (dict, list))
+
+
 def a_couper(valeur):
     """Prettier coupe toujours une liste de plusieurs objets, et donc tout ce qui la contient."""
-    if not isinstance(valeur, (dict, list)):
+    if not compose(valeur):
         return False
-    enfants = list(valeur.values()) if isinstance(valeur, dict) else valeur
-    composes = [v for v in enfants if isinstance(v, (dict, list)) and len(v) > 1]
-    liste = isinstance(valeur, list) and len(valeur) > 1 and len(composes) == len(valeur)
+    enfants = list(valeur.values() if isinstance(valeur, dict) else valeur)
+    longs = [v for v in enfants if compose(v) and len(v) > 1]
+    liste = isinstance(valeur, list) and len(longs) == len(valeur) > 1
     return liste or any(map(a_couper, enfants))
+
+
+def reste_en_ligne(valeur, ligne, occupe):
+    tient = occupe + len(ligne) <= COLONNES and not a_couper(valeur)
+    return tient or not valeur or not compose(valeur)
 
 
 def mettre_en_forme(valeur, marge='', occupe=0):
     """Le JSON tel que Prettier l'écrit : sur une ligne s'il tient, sinon un élément par ligne."""
     ligne = en_ligne(valeur)
-    tient = occupe + len(ligne) <= COLONNES and not a_couper(valeur)
-    if tient or not valeur or not isinstance(valeur, (dict, list)):
+    if reste_en_ligne(valeur, ligne, occupe):
         return ligne
     objet = isinstance(valeur, dict)
     elements = list(valeur.items() if objet else enumerate(valeur))

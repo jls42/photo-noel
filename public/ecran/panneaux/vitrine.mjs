@@ -8,7 +8,11 @@ import { MUET } from '../regler.mjs';
 import { brancherFiltres, montrerFiltres } from './filtres.mjs';
 import { creerRayon, marquer } from './rayon-vitrine.mjs';
 
-const RAYONS = { fonds: 'Les fonds', accessoires: 'Les accessoires', decorations: 'Les décorations' };
+const RAYONS = new Map([
+  ['fonds', 'Les fonds'],
+  ['accessoires', 'Les accessoires'],
+  ['decorations', 'Les décorations'],
+]);
 
 let envoi = Promise.resolve(); // l'un après l'autre : le dernier choix est toujours celui qui reste
 
@@ -38,7 +42,7 @@ async function remplir(souci = '') {
   const offre = await lire('vitrine').catch(() => null);
   $('souci-vitrine').textContent = offre ? souci : MUET;
   if (!offre) return;
-  const rayons = Object.entries(RAYONS).map(([nom, titre]) => creerRayon(nom, titre, offre[nom], changer));
+  const rayons = Object.entries(offre).map(([nom, un]) => creerRayon(nom, RAYONS.get(nom), un, changer));
   $('rayons').replaceChildren(...rayons);
   for (const rayon of rayons) marquer(rayon, new Set(etat.reglages.ecartes));
   $('rayons').scrollTop = 0;

@@ -1,6 +1,6 @@
 // Les décorations de la photo : la mascotte, qui vient toute seule, et celles qu'on ajoute.
 
-import { hasard } from '../commun/hasard.mjs';
+import { auHasard, hasard } from '../commun/hasard.mjs';
 import { poserObjet } from '../moteur/objets.mjs';
 import { imagesDuTheme } from '../moteur/themes.mjs';
 
@@ -36,7 +36,7 @@ export async function ajouterDecoration({ cle, fichier, theme }) {
 export function ajouterAuHasard() {
   const posees = new Set(etat.objets.map(({ fichier }) => fichier));
   const autres = tousLesPersonnages(etat.themes).filter(({ fichier }) => !posees.has(fichier));
-  const choix = autres[Math.floor(Math.random() * autres.length)];
+  const choix = autres[Math.floor(auHasard() * autres.length)];
   return choix && ajouterDecoration(choix);
 }
 

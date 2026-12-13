@@ -14,7 +14,7 @@ import { brancherRetrait, retirer } from './retrait.mjs';
 function basculerPleinEcran() {
   const plein = document.fullscreenElement;
   const demande = plein ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-  demande.catch(() => {});
+  demande.catch(() => null);
 }
 
 /** Bouton, touche, action. Une commande de plus tient en une ligne. */

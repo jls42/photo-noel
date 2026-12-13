@@ -1,6 +1,10 @@
 // Décide quoi montrer ensuite. Aucune image ni minuterie ici : seulement l'ordre de passage.
 
-const MINIMUM = { mur: 4, sapin: 3 }; // photos nécessaires pour qu'une scène ait de l'allure
+/** Les photos nécessaires pour qu'une scène ait de l'allure. */
+const MINIMUM = new Map([
+  ['mur', 4],
+  ['sapin', 3],
+]);
 const PHOTOS_ENTRE_SCENES = 6; // dans « un peu de tout »
 const SOUS_VERRE = 3; // de ces photos, celle qui passe dans la boule à neige
 
@@ -45,14 +49,14 @@ export class Programme {
     const depart = this.#photos.indexOf(this.#boucle);
     let rang = (depart + pas + n) % n;
     // Ne pas remontrer tout de suite la photo qui vient de passer comme nouveauté.
-    if (this.#photos[rang] === actuelle && n > 1) rang = (rang + pas + n) % n;
-    this.#boucle = this.#photos[rang];
+    if (this.#photos.at(rang) === actuelle && n > 1) rang = (rang + pas + n) % n;
+    this.#boucle = this.#photos.at(rang);
     return this.#boucle;
   }
 
   #grandeScene(affichage) {
-    const possible = (scene) => this.#photos.length >= MINIMUM[scene];
-    if (affichage !== 'melange') return affichage in MINIMUM && possible(affichage) ? affichage : null;
+    const possible = (scene) => this.#photos.length >= MINIMUM.get(scene);
+    if (affichage !== 'melange') return MINIMUM.has(affichage) && possible(affichage) ? affichage : null;
     if (this.#seules < PHOTOS_ENTRE_SCENES) return null;
     const prochaine = this.#grande === 'sapin' ? 'mur' : 'sapin';
     if (!possible(prochaine)) return null;

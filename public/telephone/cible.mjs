@@ -29,7 +29,7 @@ export function viser(etat, point) {
 
 /** Une partie bouge dans le repère de la personne : penchée ou loin, elle suit quand même le doigt. */
 function reglerPartie({ pose, partie }, points, geste) {
-  const [px, py] = PIVOTS[partie];
+  const [px, py] = PIVOTS.get(partie);
   const { x, y, taille, angle } = reglageDe(pose, partie);
   const centre = { x: px + x, y: py + y, taille, angle };
   geste(

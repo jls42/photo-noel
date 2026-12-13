@@ -34,9 +34,8 @@ export function message(ctx, { texte, couleur = '#a3161f' }, scene) {
   const debut = l > 0 ? l + petit * MARGE * 1.2 : petit * MARGE;
   const place = largeur - debut - (scene.placeDuPersonnage ?? 0);
   const { lignes, corps } = composerMot(ctx, marque?.message ?? texte, { place, taille: petit * MOT });
-  Object.assign(ctx, { font: police(corps), textBaseline: 'alphabetic' });
-  ctx.textAlign = cote === 'gauche' ? 'right' : 'left';
-  const x = cote === 'gauche' ? largeur - debut : debut;
+  const [textAlign, x] = cote === 'gauche' ? ['right', largeur - debut] : ['left', debut];
+  Object.assign(ctx, { font: police(corps), textBaseline: 'alphabetic', textAlign });
   for (const [rang, ligne] of lignes.toReversed().entries()) {
     ecrire(ctx, ligne, [x, hauteur - petit * 0.03 - rang * corps * 1.08], { couleur, corps });
   }

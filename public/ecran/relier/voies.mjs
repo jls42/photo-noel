@@ -5,7 +5,7 @@ const OU_EST_LE_WIFI = /Windows/.test(navigator.userAgent) ? ' Les Wi-Fi sont so
 
 const SCANNER = "Scanne ce code avec l'appareil photo. S'il pose une question : « Autoriser ».";
 
-export const VOIES = {
+const TEXTES = {
   commun: {
     bouton: 'Le même Wi-Fi',
     etapes: [
@@ -32,3 +32,5 @@ export const VOIES = {
     note: 'Les photos passent alors par un service extérieur, Cloudflare. À dire aux personnes photographiées.',
   },
 };
+
+export const VOIES = new Map(Object.entries(TEXTES));

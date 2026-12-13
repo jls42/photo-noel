@@ -21,7 +21,7 @@ function accorde(voie) {
 }
 
 function bouton(voie, choisir) {
-  const element = creer('button', { type: 'button', textContent: VOIES[voie].bouton });
+  const element = creer('button', { type: 'button', textContent: VOIES.get(voie).bouton });
   element.dataset.voie = voie;
   element.addEventListener('click', () => choisir(accorde(voie) ? voie : null));
   return element;

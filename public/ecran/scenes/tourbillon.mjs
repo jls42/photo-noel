@@ -1,21 +1,23 @@
 // La neige de la boule : on vient de la secouer, elle tourbillonne, se calme, puis tombe doucement.
 // Repère : le centre du verre en zéro, son bord à une distance de 1.
 
+import { auHasard } from '../../commun/hasard.mjs';
+
 const FLOCONS = 170;
 const CALME = 2.4; // secondes : le temps que le tourbillon perde les deux tiers de sa force
 const BORD = 0.97;
 const SOL = 0.8;
 
-const auHasard = (bas, haut) => bas + Math.random() * (haut - bas);
+const entre = (bas, haut) => bas + auHasard() * (haut - bas);
 
 function nouveauFlocon() {
-  const angle = auHasard(0, Math.PI * 2);
-  const distance = Math.sqrt(Math.random()) * BORD;
+  const angle = entre(0, Math.PI * 2);
+  const distance = Math.sqrt(auHasard()) * BORD;
   return {
     x: Math.cos(angle) * distance,
     y: Math.sin(angle) * distance,
-    rayon: auHasard(0.004, 0.015),
-    phase: auHasard(0, 7),
+    rayon: entre(0.004, 0.015),
+    phase: entre(0, 7),
   };
 }
 
@@ -28,12 +30,12 @@ function avancer(flocon, age, secondes) {
   const distance = Math.hypot(flocon.x, flocon.y);
   if (distance > BORD) {
     // Il rebondit sur le verre, plus ou moins loin : sans cela, les flocons s'aligneraient au bord.
-    const retour = (BORD / distance) * auHasard(0.82, 1);
+    const retour = (BORD / distance) * entre(0.82, 1);
     flocon.x *= retour;
     flocon.y *= retour;
   }
   // Arrivé en bas, il repart d'en haut : la neige tombe tant que la boule est à l'écran.
-  if (flocon.y > SOL) Object.assign(flocon, { x: auHasard(-0.5, 0.5), y: -0.84 });
+  if (flocon.y > SOL) Object.assign(flocon, { x: entre(-0.5, 0.5), y: -0.84 });
 }
 
 export class Tourbillon {

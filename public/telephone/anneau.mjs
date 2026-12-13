@@ -11,7 +11,7 @@ let partieMontree = null;
 /** Le centre et les rayons de l'anneau, dans le repère de la personne : en largeurs de visage. */
 function autourDe(pose, partie) {
   if (!partie) return { x: 0, y: -0.3, l: 0.85, h: 1.15 };
-  const [px, py] = PIVOTS[partie];
+  const [px, py] = PIVOTS.get(partie);
   const { x, y, taille } = reglageDe(pose, partie);
   return {
     x: px + x,

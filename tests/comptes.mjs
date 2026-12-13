@@ -33,17 +33,20 @@ export function temoigner() {
     return { couleurs, depuis: performance.now() - affichee };
   }
 
+  function direLEnvoi() {
+    const couleurs = voirLaToile();
+    if (couleurs) dire('envoyer', { couleurs });
+    // Chargée à l'instant, elle se dessine à la prochaine image : on la voit en même temps qu'on appuie.
+    else requestAnimationFrame(() => dire('envoyer', { couleurs: voirLaToile() }));
+  }
+
   function regarder({ target }) {
     const bouton = target.closest('button');
     retrait = null;
-    if (bouton?.id === 'envoyer') {
-      const couleurs = voirLaToile();
-      if (couleurs) dire('envoyer', { couleurs });
-      // Chargée à l'instant, elle se dessine à la prochaine image : on la voit en même temps qu'on appuie.
-      else requestAnimationFrame(() => dire('envoyer', { couleurs: voirLaToile() }));
-    }
-    if (bouton?.matches('#accepter, #refuser')) dire(bouton.id, voirLaPhoto(trouver('#validation-photo')));
-    if (bouton?.matches('#retirer, #accueil li button')) {
+    if (!bouton) return;
+    if (bouton.id === 'envoyer') direLEnvoi();
+    if (bouton.matches('#accepter, #refuser')) dire(bouton.id, voirLaPhoto(trouver('#validation-photo')));
+    if (bouton.matches('#retirer, #accueil li button')) {
       const image = bouton.closest('li')?.querySelector('img') ?? trouver('#vignette');
       retrait = { bouton, vue: voirLaPhoto(image), lignes: lignes() };
     }
@@ -62,6 +65,10 @@ export function temoigner() {
 }
 
 const nommer = (numero) => (numero === null ? 'une photo méconnaissable' : `la photo ${numero}`);
+
+const manque = ({ validee, aLEcran, accordExige }) => validee && !aLEcran && !accordExige;
+const passeOutre = ({ invitee, accordee, aLEcran, accordExige }) =>
+  aLEcran && !accordee && (invitee || accordExige);
 
 export class Comptes {
   #validees = new Set();
@@ -135,9 +142,9 @@ export class Comptes {
 
   #autoriser(numero, { aLEcran, accordExige }) {
     const [invitee, validee] = [this.#invitees.has(numero), this.#validees.has(numero)];
+    const photo = { invitee, validee, accordee: this.#accordees.has(numero), aLEcran, accordExige };
     if (!invitee && !validee) this.signaler(`${nommer(numero)} est sur le PC, et personne ne l'a validée`);
-    if (validee && !aLEcran && !accordExige) this.signaler(`photo ${numero} : validée, et pas à l'écran`);
-    if (!aLEcran || this.#accordees.has(numero)) return;
-    if (invitee || accordExige) this.signaler(`photo ${numero} : à l'écran sans accord`);
+    if (manque(photo)) this.signaler(`photo ${numero} : validée, et pas à l'écran`);
+    if (passeOutre(photo)) this.signaler(`photo ${numero} : à l'écran sans accord`);
   }
 }

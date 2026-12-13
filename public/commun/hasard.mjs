@@ -12,12 +12,11 @@ export function hasard(graine) {
 
 export const nouvelleGraine = () => 1 + (crypto.getRandomValues(new Uint32Array(1))[0] % (PLAGE - 2));
 
-/** Mélange équitable (Fisher-Yates), sans toucher à la liste reçue. */
-export function melanger(liste, tirage) {
-  const melangee = [...liste];
-  for (let i = melangee.length - 1; i > 0; i--) {
-    const j = Math.floor(tirage() * (i + 1));
-    [melangee[i], melangee[j]] = [melangee[j], melangee[i]];
-  }
-  return melangee;
-}
+/** Un nombre entre 0 et 1, pour ce qui n'a pas à se redessiner pareil. */
+export const auHasard = hasard(nouvelleGraine());
+
+/** Mélange équitable, sans toucher à la liste reçue : chacun tire un numéro, et on les range. */
+export const melanger = (liste, tirage) =>
+  Array.from(liste, (element) => ({ element, numero: tirage() }))
+    .sort((a, b) => a.numero - b.numero)
+    .map(({ element }) => element);

@@ -32,7 +32,7 @@ export function ouvrirFin() {
 
 async function garder() {
   if (document.fullscreenElement) await document.exitFullscreen();
-  await agir('ouvrir-dossier').catch(() => {});
+  await agir('ouvrir-dossier').catch(() => null);
   $('fin').close();
 }
 

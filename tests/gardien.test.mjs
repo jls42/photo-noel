@@ -2,6 +2,7 @@
 
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
+import { randomInt } from 'node:crypto';
 import { once } from 'node:events';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -224,7 +225,7 @@ async function attendreReponse(adresse) {
 
 test('arrêté pendant qu’il allait relancer le programme, le gardien ne relance rien', async (essai) => {
   if (process.platform === 'win32') return essai.skip('les signaux n’y existent pas');
-  const port = 20_000 + Math.floor(Math.random() * 20_000);
+  const port = 20_000 + randomInt(20_000);
   const gardien = lancerGardien(path.join(dossier, 'arret'), port);
   const fin = once(gardien, 'exit');
   await attendreReponse(`http://localhost:${port}`);
@@ -240,7 +241,7 @@ test('arrêté pendant qu’il allait relancer le programme, le gardien ne relan
 test('icône cliquée deux fois au tout premier lancement : le code gardé est celui qui est affiché', async () => {
   for (let tour = 0; tour < 4; tour++) {
     const neuf = await fs.mkdtemp(path.join(dossier, 'premier-'));
-    const port = 20_000 + Math.floor(Math.random() * 20_000);
+    const port = 20_000 + randomInt(20_000);
     const lances = [1, 2].map(() => lancerGardien(neuf, port));
     const [code] = await Promise.race(lances.map((gardien) => once(gardien, 'exit')));
     assert.equal(code, 3, 'celui de trop s’en va sans rien dire');
@@ -256,7 +257,7 @@ test('icône cliquée deux fois au tout premier lancement : le code gardé est c
 });
 
 test('lancé par son gardien, le programme répond, puis s’arrête quand on le quitte', async () => {
-  const port = 20_000 + Math.floor(Math.random() * 20_000);
+  const port = 20_000 + randomInt(20_000);
   const adresse = `http://localhost:${port}`;
   const gardien = lancerGardien(dossier, port);
   const fin = once(gardien, 'exit');

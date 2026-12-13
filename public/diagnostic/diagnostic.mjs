@@ -8,7 +8,7 @@ const API = `/api${location.pathname.replace(/\/diagnostic\/?$/, '')}`;
 const $ = (id) => document.getElementById(id);
 
 const noter = (texte) =>
-  fetch(`${API}/journal`, { method: 'POST', body: `diagnostic : ${texte}` }).catch(() => {});
+  fetch(`${API}/journal`, { method: 'POST', body: `diagnostic : ${texte}` }).catch(() => null);
 
 function afficher(titre, detail, bon = true) {
   const ligne = document.createElement('li');

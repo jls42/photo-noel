@@ -38,7 +38,7 @@ function inclinaison({ oeilG, oeilD, bouche }, [x, y], taille) {
   const ecart = Math.hypot(...yeux) || 1;
   const longueur = Math.hypot(...axe) || 1;
   const confiance = Math.min(1, ecart / (0.35 * taille)) ** 2;
-  const somme = (i) => (confiance * yeux[i]) / ecart + (0.6 * axe[i]) / longueur;
+  const somme = (i) => (confiance * yeux.at(i)) / ecart + (0.6 * axe.at(i)) / longueur;
   return Math.atan2(somme(1), somme(0));
 }
 

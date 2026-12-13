@@ -1,5 +1,17 @@
 ---
 # Codacy lit ce fichier à chaque analyse : https://docs.codacy.com/repositories-configure/codacy-configuration-file/
-# Les bibliothèques livrées telles quelles ne sont pas de nous ; leur licence est à côté d'elles.
 exclude_paths:
+  # Livrées telles quelles, elles ne sont pas de nous ; leur licence est à côté d'elles.
   - 'public/vendor/**'
+  # Des consignes pour les assistants de code, et non du code.
+  - 'CLAUDE.md'
+  - 'windows/CLAUDE.md'
+engines:
+  # La CI contrôle aussi ces fichiers, avec un ESLint plus récent et une norme plus stricte : voir eslint.config.js.
+  eslint-8:
+    exclude_paths:
+      # Du calcul sur des pixels : chaque « masque[i] » y passe pour une attaque.
+      - 'public/moteur/fond/**'
+      - 'public/moteur/teinte.mjs'
+      # Des outils de développement, qui lisent et écrivent nos propres images.
+      - 'outils/**'

@@ -6,7 +6,7 @@ const MODELE = '/vendor/modeles/personnes.tflite';
 let chargement = null;
 
 async function charger() {
-  const { FilesetResolver, ImageSegmenter } = await import(`${MOTEUR}/vision_bundle.mjs`);
+  const { FilesetResolver, ImageSegmenter } = await import('../../vendor/mediapipe/vision_bundle.mjs');
   const fichiers = await FilesetResolver.forVisionTasks(`${MOTEUR}/wasm`);
   return ImageSegmenter.createFromOptions(fichiers, {
     baseOptions: { modelAssetPath: MODELE, delegate: 'CPU' },
@@ -31,5 +31,5 @@ export const prechaufferDecoupeur = () =>
     ? undefined
     : fetch(MODELE).then(
         (reponse) => reponse.arrayBuffer(),
-        () => {},
+        () => null,
       );

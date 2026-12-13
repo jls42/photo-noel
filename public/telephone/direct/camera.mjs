@@ -32,7 +32,7 @@ export async function ouvrirCamera(arriere, voulue) {
   }
   video.srcObject = flux;
   // Sans attendre : la boucle patiente jusqu'à la première image, et on peut refermer à tout moment.
-  video.play().catch(() => {});
+  video.play().catch(() => null);
   return { video, fermer };
 }
 
