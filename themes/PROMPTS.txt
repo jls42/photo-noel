@@ -1,0 +1,625 @@
+PROMPTS DES IMAGES DES THÈMES
+
+Toutes les images des thèmes ont été générées par une IA.
+Outil : image_gen, l'outil d'image intégré au CLI Codex 0.176.0 (OpenAI ; métadonnées C2PA des fichiers bruts : ChatGPT, gpt-image),
+appelé par la skill genere-image, option --moteur codex. Fond transparent natif, sans détourage.
+Images d'origine, retouches et calcul des points d'accroche : sources/accessoires/.
+
+==============================================================================
+bonnet-lutin.webp   900 x 840 px
+Outil : image_gen (OpenAI), par le CLI Codex 0.176.0, skill genere-image --moteur codex
+Date : 2026-12-11 23:55:33   Option de format : -r 1:1
+Prompt exact :
+
+Un bonnet de lutin de Noël, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Bonnet vert en feutre, dont la pointe retombe légèrement vers la droite de l'image, avec un grelot doré au bout. Large bord rouge en feutre tout en bas du bonnet : une bande bien droite, dont le bas est horizontal et va d'un côté à l'autre de l'image. Vu strictement de face, à hauteur du bord. Bonnet VIDE : aucune tête dedans, aucun visage, aucun mannequin, aucune oreille ; l'ouverture et l'intérieur du bonnet ne se voient pas.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, fourrure), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage (sauf le lutin), aucune ombre au sol.
+FOND : réellement transparent. PNG avec un vrai canal alpha, pixels du fond entièrement vides, aucun damier peint, aucun fond de couleur, aucun halo ni lueur qui déborde autour de l'objet, bords nets et lissés. Matières mates. Petite marge vide tout autour de l'objet.
+EXÉCUTION : un seul appel à image_gen avec fond transparent, aucune retouche, aucune seconde tentative, aucun détourage par script ; conserve tel quel le canal alpha rendu par l'outil.
+
+==============================================================================
+oreille-lutin.webp   725 x 900 px
+Outil : image_gen (OpenAI), par le CLI Codex 0.176.0, skill genere-image --moteur codex
+Date : 2026-12-11 23:59:54   Option de format : -r 1:1
+Retouche propre à cette image : bord gauche recoupé de 32 px sur l'image brute pour un bord d'attache vertical ; teinte adoucie en Lab (L* + 6, a* x 0,68, b* x 0,80), l'image brute étant trop rouge pour une peau claire neutre.
+Prompt exact :
+
+UNE SEULE oreille de lutin pointue, accessoire à poser sur le côté de la tête d'une personne adulte dans un filtre photo. Une oreille unique, surtout pas une paire. Peau claire neutre et mate, avec le relief naturel de l'oreille (ourlet, creux) à peine rosé. C'est l'oreille qu'on voit à droite de l'image quand la personne est de face : elle s'attache à la tête par son bord gauche, net, droit et vertical, et sa longue pointe part vers le haut à droite. Aucune tête, aucun visage, aucun cheveu, aucun cou, aucun bijou.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, fourrure), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage (sauf le lutin), aucune ombre au sol.
+FOND : réellement transparent. PNG avec un vrai canal alpha, pixels du fond entièrement vides, aucun damier peint, aucun fond de couleur, aucun halo ni lueur qui déborde autour de l'objet, bords nets et lissés. Matières mates. Petite marge vide tout autour de l'objet.
+EXÉCUTION : un seul appel à image_gen avec fond transparent, aucune retouche, aucune seconde tentative, aucun détourage par script ; conserve tel quel le canal alpha rendu par l'outil.
+
+==============================================================================
+bonnet-pere-noel.webp   900 x 685 px
+Outil : image_gen (OpenAI), par le CLI Codex 0.176.0, skill genere-image --moteur codex
+Date : 2026-12-11 23:58:29   Option de format : -r 1:1
+Prompt exact :
+
+Un bonnet de père Noël, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Bonnet rouge en feutre, dont la pointe retombe d'un côté, vers la droite de l'image, avec un pompon blanc en fourrure au bout. Large bord de fourrure blanche, épaisse et bien opaque, tout en bas du bonnet : une bande bien droite, dont le bas est horizontal et va d'un côté à l'autre de l'image. Vu strictement de face, à hauteur du bord. Bonnet VIDE : aucune tête dedans, aucun visage, aucun mannequin, aucune oreille ; l'ouverture et l'intérieur du bonnet ne se voient pas.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, fourrure), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage (sauf le lutin), aucune ombre au sol.
+FOND : réellement transparent. PNG avec un vrai canal alpha, pixels du fond entièrement vides, aucun damier peint, aucun fond de couleur, aucun halo ni lueur qui déborde autour de l'objet, bords nets et lissés. Matières mates. Petite marge vide tout autour de l'objet.
+EXÉCUTION : un seul appel à image_gen avec fond transparent, aucune retouche, aucune seconde tentative, aucun détourage par script ; conserve tel quel le canal alpha rendu par l'outil.
+
+==============================================================================
+barbe-pere-noel.webp   853 x 900 px
+Outil : image_gen (OpenAI), par le CLI Codex 0.176.0, skill genere-image --moteur codex
+Date : 2026-12-12 00:00:30   Option de format : -r 1:1
+Prompt exact :
+
+Une barbe blanche de père Noël, très fournie, avec sa moustache, accessoire à poser sur le bas du visage d'une personne adulte dans un filtre photo. Vue strictement de face, symétrique. Le haut de la barbe monte le long des joues des deux côtés, en deux favoris qui s'amincissent vers le haut, en forme de U ; entre ces deux favoris, au-dessus de la moustache, à la place du nez et des joues, il n'y a rien : c'est vide et transparent. La moustache, en deux belles mèches, rejoint la barbe sur les côtés. Juste sous la moustache, une petite ouverture horizontale pour la bouche, réellement percée : on voit le fond transparent à travers, sans lèvres, sans dents, sans noir. Barbe pleine, en mèches souples et ondulées, arrondie en bas, bien opaque. Aucun visage, aucune peau, aucun nez, aucune tête, aucun élastique.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, fourrure), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage (sauf le lutin), aucune ombre au sol.
+FOND : réellement transparent. PNG avec un vrai canal alpha, pixels du fond entièrement vides, aucun damier peint, aucun fond de couleur, aucun halo ni lueur qui déborde autour de l'objet, bords nets et lissés. Matières mates. Petite marge vide tout autour de l'objet.
+EXÉCUTION : un seul appel à image_gen avec fond transparent, aucune retouche, aucune seconde tentative, aucun détourage par script ; conserve tel quel le canal alpha rendu par l'outil.
+
+==============================================================================
+bois-renne.webp   900 x 723 px
+Outil : image_gen (OpenAI), par le CLI Codex 0.176.0, skill genere-image --moteur codex
+Date : 2026-12-11 23:59:58   Option de format : -r 4:3
+Prompt exact :
+
+Un serre-tête de renne, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Vu strictement de face, symétrique. Un bandeau fin en feutre brun foncé, en arc large et peu bombé qui épouse le haut d'un crâne ; ses deux extrémités, en bas à gauche et en bas à droite, sont à la même hauteur et forment la base de l'image. Sur cet arc, deux grands bois bruns symétriques, aux branches arrondies, et deux petites oreilles de renne brunes à l'intérieur beige, de part et d'autre. Sous l'arc et entre les bois, c'est vide et transparent. Serre-tête VIDE : aucune tête, aucun visage, aucun cheveu, aucun mannequin.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, fourrure), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage (sauf le lutin), aucune ombre au sol.
+FOND : réellement transparent. PNG avec un vrai canal alpha, pixels du fond entièrement vides, aucun damier peint, aucun fond de couleur, aucun halo ni lueur qui déborde autour de l'objet, bords nets et lissés. Matières mates. Petite marge vide tout autour de l'objet.
+EXÉCUTION : un seul appel à image_gen avec fond transparent, aucune retouche, aucune seconde tentative, aucun détourage par script ; conserve tel quel le canal alpha rendu par l'outil.
+
+==============================================================================
+lutin.webp   482 x 900 px
+Outil : image_gen (OpenAI), par le CLI Codex 0.176.0, skill genere-image --moteur codex
+Date : 2026-12-12 00:00:03   Option de format : -r 2:3
+Prompt exact :
+
+Un lutin de Noël en pied, debout, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. C'est un adulte malicieux, chaleureux et drôle, avec un visage et des proportions d'adulte : ni enfant, ni bébé, ni vieillard, rien d'inquiétant. Grand sourire complice, sourcil levé, oreilles pointues. Il lève la main du côté gauche de l'image pour saluer, l'autre main sur la hanche, et il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Bonnet vert en feutre à large bord rouge avec un grelot doré, tunique verte en feutre à bordure de fourrure blanche, ceinture brune à boucle dorée, collants rayés rouge et blanc, chaussons verts à pointe recourbée. Entier, de la pointe du bonnet au bout des chaussons, rien de coupé, les deux pieds posés à la même hauteur.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, fourrure), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage (sauf le lutin), aucune ombre au sol.
+FOND : réellement transparent. PNG avec un vrai canal alpha, pixels du fond entièrement vides, aucun damier peint, aucun fond de couleur, aucun halo ni lueur qui déborde autour de l'objet, bords nets et lissés. Matières mates. Petite marge vide tout autour de l'objet.
+EXÉCUTION : un seul appel à image_gen avec fond transparent, aucune retouche, aucune seconde tentative, aucun détourage par script ; conserve tel quel le canal alpha rendu par l'outil.
+
+==============================================================================
+guirlande.webp   1600 x 299 px
+Outil : image_gen (OpenAI), par le CLI Codex 0.176.0, skill genere-image --moteur codex
+Date : 2026-12-11 23:59:48   Option de format : -r 21:9
+Retouche propre à cette image : 19 px recoupés en haut de la guirlande pour un bord franc. Un second essai, plus haut (3 fois plus large que haut), a été écarté : ses détails devenaient trop petits sur la photo.
+Prompt exact :
+
+Une guirlande de Noël horizontale, pour orner le haut d'une photo de fête. Branches de sapin bien fournies, feuilles de houx, baies rouges et petites ampoules allumées à la lumière chaude. Format très allongé : environ trois fois plus large que haute. Elle traverse toute la largeur de l'image et touche les bords gauche et droit, où le cadre la coupe net. Son bord supérieur est droit et horizontal ; son bord inférieur est irrégulier, avec des rameaux, du houx et des baies qui pendent à des hauteurs différentes. Garniture dense et opaque, sans trouée. Aucun ruban, aucun nœud, aucune boule, aucun personnage.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, fourrure), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage (sauf le lutin), aucune ombre au sol.
+FOND : réellement transparent. PNG avec un vrai canal alpha, pixels du fond entièrement vides, aucun damier peint, aucun fond de couleur, aucun halo ni lueur qui déborde autour de l'objet, bords nets et lissés. Matières mates. Marge vide au-dessus et au-dessous seulement, aucune marge à gauche ni à droite.
+EXÉCUTION : un seul appel à image_gen avec fond transparent, aucune retouche, aucune seconde tentative, aucun détourage par script ; conserve tel quel le canal alpha rendu par l'outil.
+
+==============================================================================
+LES DIX THÈMES
+
+Chaque prompt est le texte de l'image, suivi des trois paragraphes ci-dessous. Entre crochets, ce qui change d'une image à l'autre :
+MATIÈRES et VUE sont données avec chaque image ; SAUF ne sert qu'aux personnages, par exemple « (sauf la lutine) ».
+
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes ([MATIÈRES]), lumière douce venant de face, couleurs franches, [VUE], objet seul et entier, centré, aucun texte, aucun personnage [(sauf SAUF)], aucune ombre au sol.
+FOND : réellement transparent. PNG avec un vrai canal alpha, pixels du fond entièrement vides, aucun damier peint, aucun fond de couleur, aucun halo ni lueur qui déborde autour de l'objet, bords nets et lissés. Matières mates. Petite marge vide tout autour de l'objet.
+EXÉCUTION : un seul appel à image_gen avec fond transparent, aucune retouche, aucune seconde tentative, aucun détourage par script ; conserve tel quel le canal alpha rendu par l'outil. Ensuite, copie simplement le fichier : ne l'ouvre pas, ne l'analyse pas.
+
+==============================================================================
+lutine.webp   atelier-des-lutins   337 x 900 px
+Date : 2026-12-12 03:44:57   Option de format : -r 2:3
+MATIÈRES : feutre, fourrure   VUE : vu de face   SAUF : la lutine
+
+Une lutine de Noël en pied, debout, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. C'est une femme adulte à la peau noire, aux cheveux noirs bouclés et volumineux, rieuse, chaleureuse et drôle, avec un visage et des proportions d'adulte : ni enfant, ni bébé, ni poupée, rien d'inquiétant. Grand rire franc, yeux pétillants, oreilles pointues. Elle serre dans ses bras un gros cadeau rouge à ruban doré et regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Bonnet vert en feutre à large bord rouge avec un grelot doré, robe-tunique verte en feutre à bordure de fourrure blanche, ceinture brune à boucle dorée, collants rayés rouge et blanc, chaussons verts à pointe recourbée. Entière, de la pointe du bonnet au bout des chaussons, rien de coupé, les deux pieds posés à la même hauteur.
+
+==============================================================================
+lutine-fauteuil.webp   atelier-des-lutins   524 x 900 px
+Date : 2026-12-12 03:45:06   Option de format : -r 3:4
+MATIÈRES : feutre, fourrure   VUE : vu de face   SAUF : la lutine
+
+Une lutine de Noël assise dans son fauteuil roulant, vue en entier, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. C'est une femme adulte d'une cinquantaine d'années, rousse, aux cheveux ondulés mi-longs, avec des taches de rousseur et des rides du sourire, complice, chaleureuse et drôle : ni enfant, ni poupée, rien d'inquiétant. Sourire en coin, sourcil levé, oreilles pointues. Assise bien droite dans un fauteuil roulant manuel moderne, rouge vif, décoré de branches de houx à baies rouges, elle lève la main du côté gauche de l'image pour saluer, l'autre main posée sur la roue, et regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Bonnet vert en feutre à large bord rouge avec un grelot doré, tunique verte en feutre à bordure de fourrure blanche, ceinture brune à boucle dorée, collants rayés rouge et blanc, chaussons verts à pointe recourbée posés sur le repose-pieds. Entiers, la lutine et le fauteuil, de la pointe du bonnet au bas des roues, rien de coupé, les roues posées à la même hauteur.
+
+==============================================================================
+bonnet-tresses.webp   atelier-des-lutins   683 x 900 px
+Date : 2026-12-12 03:45:14   Option de format : -r 1:1
+MATIÈRES : laine tricotée   VUE : vu de face
+
+Un bonnet de lutin à tresses, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Bonnet arrondi en grosse maille de laine, à larges rayures horizontales rouges et vertes, avec un gros pompon crème au sommet. Tout en bas du bonnet, un bord en côtes de laine rouge : une bande bien droite, dont le bas est horizontal. De chaque côté, une grosse tresse de laine rouge et verte part du bord du bonnet et pend à la verticale, aussi longue que le bonnet est haut, terminée par un nœud de ruban doré. Entre les deux tresses, sous le bord, c'est vide et transparent : c'est la place du visage. Vu strictement de face, à hauteur du bord, symétrique. Bonnet VIDE : aucune tête dedans, aucun visage, aucun cheveu, aucun mannequin, aucune oreille ; l'ouverture et l'intérieur ne se voient pas.
+
+==============================================================================
+pere-noel.webp   chez-les-noel   593 x 900 px
+Date : 2026-12-12 03:45:08   Option de format : -r 2:3
+MATIÈRES : feutre, fourrure   VUE : vu de face   SAUF : le père Noël
+
+Le père Noël en pied, debout, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. C'est un homme âgé, jovial et malicieux, à la silhouette ronde, avec une barbe blanche fournie, des sourcils blancs et des joues roses ; chaleureux et drôle, rien d'inquiétant. Grand rire franc. Il ouvre en grand le bras du côté gauche de l'image, paume ouverte, pour accueillir les gens, l'autre main posée sur son ventre, et il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Bonnet rouge à bord de fourrure blanche et pompon blanc, manteau rouge en feutre à bordures de fourrure blanche, large ceinture noire à boucle dorée, pantalon rouge, bottes noires. Entier, de la pointe du bonnet au bout des bottes, rien de coupé, les deux pieds posés à la même hauteur.
+
+==============================================================================
+mere-noel.webp   chez-les-noel   443 x 900 px
+Date : 2026-12-12 03:45:52   Option de format : -r 2:3
+MATIÈRES : feutre, fourrure   VUE : vu de face   SAUF : la mère Noël
+Note : elle regarde à droite et non à gauche : c'est indiqué dans son theme.json.
+
+La mère Noël en pied, debout, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. C'est une femme d'une soixantaine d'années, à la peau mate, aux cheveux gris argenté relevés en chignon, avec de petites lunettes rondes dorées ; pleine d'énergie, chaleureuse et drôle, avec un visage et des proportions d'adulte, rien d'inquiétant. Grand sourire éclatant. Elle lève le poing du côté gauche de l'image, comme pour donner joyeusement le signal du départ, l'autre main sur la hanche, et elle regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Robe rouge en feutre à bordures de fourrure blanche, qui s'arrête aux genoux, tablier blanc orné de brins de houx, collants verts, bottines rouges. Entière, du poing levé au bout des bottines, rien de coupé, les deux pieds posés à la même hauteur.
+
+==============================================================================
+lunettes-dorees.webp   chez-les-noel   900 x 367 px
+Date : 2026-12-12 03:45:48   Option de format : -r 16:9
+MATIÈRES : métal doré   VUE : vu de face
+
+Une paire de petites lunettes rondes à monture dorée, accessoire à poser sur le nez d'une personne adulte dans un filtre photo. Vues strictement de face, bien horizontales, symétriques, elles occupent presque toute la largeur de l'image. Deux cercles de métal doré, à la monture assez épaisse pour se voir de loin, reliés par un petit pont courbe. Les verres sont ABSENTS : l'intérieur de chaque monture est un vrai trou, on voit le fond transparent à travers, sans vitre, sans reflet, sans teinte, sans ombre. Les branches sont repliées vers l'arrière : on n'en voit que la petite charnière de chaque côté. Aucun visage, aucun nez, aucun œil, aucun étui.
+
+==============================================================================
+charlotte-mere-noel.webp   chez-les-noel   900 x 877 px
+Date : 2026-12-12 03:46:19   Option de format : -r 1:1
+MATIÈRES : coton, satin   VUE : vu de face
+
+Une coiffe de mère Noël à l'ancienne, de type charlotte, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Coiffe bouffante en coton blanc, froncée à sa base par un ruban de satin rouge, avec un brin de houx et trois baies rouges piqués dans le ruban, du côté droit de l'image. Sous le ruban, un large volant blanc froncé, dont le bas forme une ligne presque horizontale d'un côté à l'autre. De chaque côté, sous le volant, deux ou trois boucles de cheveux blancs descendent le long des tempes. Entre ces boucles, sous le volant, c'est vide et transparent : c'est la place du visage. Vue strictement de face, symétrique. Coiffe VIDE : aucune tête dedans, aucun visage, aucun mannequin, aucune oreille ; l'ouverture et l'intérieur ne se voient pas.
+
+==============================================================================
+renne.webp   foret-des-rennes   449 x 900 px
+Date : 2026-12-12 03:50:04   Option de format : -r 2:3
+MATIÈRES : pelage, laine   VUE : vu de face   SAUF : le renne
+
+Un renne de Noël en pied, debout sur ses deux pattes arrière comme une personne, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. C'est un renne adulte, sympathique et drôle, au regard pétillant et au sourire en coin, au pelage brun et crème, avec de grands bois bruns et un museau brun foncé : ni bébé, ni peluche, pas de nez rouge, rien d'inquiétant. Il lève la patte avant du côté gauche de l'image pour saluer et il regarde vers la GAUCHE de l'image, la tête tournée de trois quarts vers la gauche. Il porte une grosse écharpe en laine verte et rouge nouée autour du cou. Personnage original, aucun personnage connu. Entier, de la pointe des bois au bout des sabots, rien de coupé, les deux sabots posés à la même hauteur.
+
+==============================================================================
+echarpe-grelots.webp   foret-des-rennes   884 x 900 px
+Date : 2026-12-12 03:50:14   Option de format : -r 1:1
+MATIÈRES : laine tricotée   VUE : vu de face
+Note : echarpe-rouge.webp, dans le thème « Bonhomme de neige », est la même image : seule la laine y est recolorée, par script.
+
+Une écharpe de Noël, accessoire à poser autour du cou d'une personne adulte dans un filtre photo. Grosse maille de laine verte, moelleuse. Vue strictement de face, symétrique : l'écharpe forme un large tour de cou, plus haut sur les côtés et creusé au milieu pour laisser la place du menton ; au centre, un nœud, d'où descendent deux pans côte à côte, de la même longueur, terminés par de courtes franges et quelques grelots dorés bien visibles. Au-dessus du creux, c'est vide et transparent. On ne voit que l'avant de l'écharpe : ni l'arrière du col, ni l'intérieur. Aucun cou, aucune tête, aucun buste, aucun mannequin.
+
+==============================================================================
+bonhomme-de-neige.webp   bonhomme-de-neige   604 x 900 px
+Date : 2026-12-12 03:50:15   Option de format : -r 3:4
+MATIÈRES : neige, laine   VUE : vu de face   SAUF : le bonhomme de neige
+
+Un bonhomme de neige en pied, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Trois grosses boules de neige bien rondes, deux branches en guise de bras, deux yeux et un large sourire en charbon, une carotte pour le nez, trois boutons noirs. Chaleureux, malicieux et drôle, l'air d'un vieux copain : ni bébé, ni peluche, rien d'inquiétant. Il lève le bras du côté gauche de l'image pour saluer et il regarde vers la GAUCHE de l'image, la tête et la carotte tournées de trois quarts vers la gauche. Il porte un chapeau haut-de-forme noir à ruban rouge et une écharpe rouge. Personnage original, aucun personnage connu. Entier, du haut du chapeau au bas de la dernière boule, rien de coupé.
+
+==============================================================================
+haut-de-forme.webp   bonhomme-de-neige   900 x 591 px
+Date : 2026-12-12 03:50:03   Option de format : -r 1:1
+MATIÈRES : feutre, satin   VUE : vu de face
+
+Un chapeau haut-de-forme, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Feutre noir, forme haute, légèrement évasée vers le haut, large ruban de satin rouge à la base, avec un brin de houx et trois baies rouges glissés dans le ruban, du côté droit de l'image. Le bord rond du chapeau est vu exactement par la tranche : une bande mince, bien droite et horizontale, qui dépasse un peu de chaque côté. Vu strictement de face, à hauteur du bord. Chapeau VIDE : aucune tête dedans, aucun visage, aucun cheveu, aucun mannequin, aucune oreille ; l'ouverture et l'intérieur ne se voient pas.
+
+==============================================================================
+nez-carotte.webp   bonhomme-de-neige   900 x 876 px
+Date : 2026-12-12 03:51:04   Option de format : -r 1:1
+MATIÈRES : carotte fraîche   VUE : vu de trois quarts
+
+Une carotte courte et pointue, en guise de nez de bonhomme de neige, accessoire à poser sur le nez d'une personne adulte dans un filtre photo. Carotte orange, un peu tordue, avec de fines rainures en travers. Vue de trois quarts : sa base ronde et large est en haut à gauche de l'image, tournée vers l'arrière, et sa pointe vient vers nous, vers le bas à droite de l'image. Sans fanes, sans feuilles, sans tige, sans visage, sans neige.
+
+==============================================================================
+pingouin.webp   banquise   599 x 900 px
+Date : 2026-12-12 03:50:58   Option de format : -r 2:3
+MATIÈRES : plumage, laine   VUE : vu de face   SAUF : le manchot
+
+Un manchot, le « pingouin » des images de Noël, en pied, debout, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. C'est un manchot adulte, dodu, à l'allure de grand seigneur et au regard rieur, chaleureux et drôle : ni bébé, ni peluche, rien d'inquiétant. Il lève une aile du côté gauche de l'image pour saluer et il regarde vers la GAUCHE de l'image, la tête tournée de trois quarts vers la gauche. Il porte un bonnet en laine bleu et blanc à pompon et une écharpe assortie. Personnage original, aucun personnage connu. Entier, du pompon au bout des pattes, rien de coupé, les deux pattes posées à la même hauteur.
+
+==============================================================================
+ours-polaire.webp   banquise   615 x 900 px
+Date : 2026-12-12 03:51:13   Option de format : -r 2:3
+MATIÈRES : pelage, laine   VUE : vu de face   SAUF : l'ours
+
+Un ours polaire en pied, debout sur ses deux pattes arrière comme une personne, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. C'est un ours adulte, costaud et tendre, au pelage blanc crème, au large sourire bienveillant, sans crocs ni griffes menaçantes, chaleureux et drôle : ni bébé, ni peluche, rien d'inquiétant. Il ouvre le bras du côté gauche de l'image pour accueillir les gens et il regarde vers la GAUCHE de l'image, la tête tournée de trois quarts vers la gauche. Il porte une écharpe en laine bleu nuit. Personnage original, aucune marque, aucun personnage connu. Entier, du haut de la tête au bout des pattes, rien de coupé, les deux pattes posées à la même hauteur.
+
+==============================================================================
+bonnet-pompon.webp   banquise   835 x 900 px
+Date : 2026-12-12 03:51:07   Option de format : -r 1:1
+MATIÈRES : laine tricotée   VUE : vu de face
+
+Un bonnet en laine à pompon, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Laine tricotée à motifs nordiques bleu marine, bleu ciel et blancs : flocons, losanges et frises. Gros pompon de laine blanche au sommet. Large revers en côtes bleu marine tout en bas du bonnet : une bande bien droite, dont le bas est horizontal et va d'un côté à l'autre de l'image. Vu strictement de face, à hauteur du bord. Bonnet VIDE : aucune tête dedans, aucun visage, aucun cheveu, aucun mannequin, aucune oreille ; l'ouverture et l'intérieur ne se voient pas.
+
+==============================================================================
+cache-oreilles.webp   banquise   900 x 569 px
+Date : 2026-12-12 03:58:31   Option de format : -r 1:1
+MATIÈRES : velours, fourrure   VUE : vu de face
+Note : second essai (le premier avait des boules trop grosses, qui mordaient sur les yeux) ; arceau allongé de 35 % par script.
+
+Un cache-oreilles d'hiver, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Vu strictement de face, symétrique. Un arceau recouvert de velours bleu, en demi-cercle, qui passe par-dessus le crâne ; à chaque bout, en bas à gauche et en bas à droite, une boule de fourrure blanche bien ronde, à la même hauteur. PROPORTIONS, point essentiel : entre les deux boules, il reste un grand espace vide, large comme deux boules et demie, la place d'un visage entier ; l'arceau est large, nettement moins haut que large. Sous l'arceau, entre les boules, c'est vide et transparent. Aucune tête, aucun visage, aucun cheveu, aucun mannequin.
+
+==============================================================================
+masque-ski.webp   banquise   900 x 438 px
+Date : 2026-12-12 03:51:49   Option de format : -r 16:9
+MATIÈRES : plastique, verre   VUE : vu de face
+
+Un masque de ski, accessoire à poser sur le front d'une personne adulte dans un filtre photo. Vu strictement de face, bien horizontal, symétrique, il occupe presque toute la largeur de l'image. Large monture blanche et bleue, grand écran panoramique en verre orangé, opaque, avec un reflet doux ; de chaque côté, le début de la sangle élastique bleue, qui part vers l'arrière et s'arrête net. Aucun logo, aucune marque, aucune lettre. Aucun visage, aucune tête, aucun casque.
+
+==============================================================================
+pain-d-epices.webp   pain-d-epices   900 x 824 px
+Date : 2026-12-12 03:52:02   Option de format : -r 1:1
+MATIÈRES : biscuit, glaçage   VUE : vu de face   SAUF : ce couple
+
+Un couple en pain d'épices qui se tient par la main, en pied, debout, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Deux biscuits dorés et dodus, en relief, en forme de personnages : une femme en jupe, avec un nœud rouge sur la tête et des boucles d'oreilles en perles de sucre, et un homme avec un nœud papillon vert et des boutons en bonbons. Contours, yeux et sourires en glaçage blanc. Complices, amoureux et drôles, l'air d'un vieux couple heureux : ni bébés, rien d'inquiétant. Tous deux regardent vers la GAUCHE de l'image, la tête tournée de trois quarts vers la gauche, et celui de gauche lève la main pour saluer. Personnages originaux, aucun personnage connu. Entiers, rien de coupé, les quatre pieds posés à la même hauteur.
+
+==============================================================================
+serre-tete-sucres.webp   pain-d-epices   900 x 695 px
+Date : 2026-12-12 03:52:17   Option de format : -r 4:3
+MATIÈRES : velours, sucre   VUE : vu de face
+
+Un serre-tête de fête, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Vu strictement de face, symétrique. Un bandeau fin en velours rouge, en arc, qui épouse le haut d'un crâne ; ses deux extrémités, en bas à gauche et en bas à droite, sont à la même hauteur et forment la base de l'image. Sur cet arc, deux gros sucres d'orge rayés rouge et blanc, dressés, la crosse recourbée vers l'extérieur, et au milieu un nœud de ruban vert avec un bonbon rond. Sous l'arc et entre les sucres d'orge, c'est vide et transparent. Serre-tête VIDE : aucune tête, aucun visage, aucun cheveu, aucun mannequin.
+
+==============================================================================
+moustache-glacage.webp   pain-d-epices   900 x 266 px
+Date : 2026-12-12 03:52:21   Option de format : -r 16:9
+MATIÈRES : glaçage, sucre   VUE : vu de face
+
+Une moustache en glaçage de pâtisserie, accessoire à poser au-dessus de la bouche d'une personne adulte dans un filtre photo. Glaçage blanc épais, tracé à la poche à douille, en relief, parsemé de quelques petites perles de sucre rouges et vertes. Vue strictement de face, symétrique, bien horizontale, elle occupe presque toute la largeur de l'image : deux belles volutes épaisses qui partent du milieu et dont les pointes remontent sur les côtés. Rien que la moustache : aucun visage, aucune bouche, aucun nez, aucun biscuit, aucune assiette.
+
+==============================================================================
+toque-patissier.webp   pain-d-epices   900 x 746 px
+Date : 2026-12-12 03:52:38   Option de format : -r 1:1
+MATIÈRES : coton, satin   VUE : vu de face
+
+Une toque de chef pâtissier, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Coton blanc, haute et bouffante, à grands plis souples. En bas, un bandeau blanc lisse, rayé de deux fins galons rouges, avec un petit cœur en pain d'épices au glaçage blanc en son milieu : une bande bien droite, dont le bas est horizontal et va d'un côté à l'autre. Vue strictement de face, à hauteur du bandeau. Toque VIDE : aucune tête dedans, aucun visage, aucun cheveu, aucun mannequin, aucune oreille ; l'ouverture et l'intérieur ne se voient pas.
+
+==============================================================================
+soldat-de-bois.webp   casse-noisette   405 x 900 px
+Date : 2026-12-12 03:52:57   Option de format : -r 2:3
+MATIÈRES : bois peint   VUE : vu de face   SAUF : le soldat de bois
+
+Un soldat de bois de Noël, façon casse-noisette, en pied, debout, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Personnage adulte en bois peint, fier et bon vivant : joues rouges, grande moustache noire aux pointes relevées, sourire bouche fermée, sans dents visibles ni mâchoire articulée, regard rieur ; chaleureux et drôle, rien d'inquiétant. Il salue, la main du côté gauche de l'image levée contre son chapeau, l'autre main sur la hanche, et il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Haut chapeau noir à galon doré et plumet rouge, veste rouge à brandebourgs dorés, pantalon bleu nuit, bottes noires. Aucune arme, aucun drapeau, aucun insigne. Entier, du plumet au bout des bottes, rien de coupé, les deux pieds posés à la même hauteur.
+
+==============================================================================
+danseuse.webp   casse-noisette   587 x 900 px
+Date : 2026-12-12 03:53:00   Option de format : -r 2:3
+MATIÈRES : satin, tulle   VUE : vu de face   SAUF : la danseuse
+
+Une danseuse de ballet en pied, debout, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. C'est une femme adulte d'une trentaine d'années, à la silhouette ronde et généreuse, gracieuse et sûre d'elle, aux traits d'Asie de l'Est, aux cheveux noirs en chignon avec un petit diadème doré : ni enfant, ni poupée, rien d'inquiétant. Sourire lumineux. Un bras arrondi au-dessus de la tête, l'autre tendu vers la gauche de l'image, paume ouverte, et elle regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Justaucorps prune à broderies dorées, tutu rose poudré, collants clairs, chaussons de danse roses. Entière, de la main levée au bout des chaussons, rien de coupé, les deux pieds posés à la même hauteur.
+
+==============================================================================
+chapeau-soldat.webp   casse-noisette   736 x 900 px
+Date : 2026-12-12 03:58:35   Option de format : -r 3:4
+MATIÈRES : feutre, galon doré   VUE : vu de face
+Note : second essai (le premier était deux fois plus haut qu'un bonnet et sortait des photos de groupe).
+
+Un haut chapeau de soldat de bois, façon casse-noisette, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Chapeau cylindrique en feutre noir, droit, trapu : sans compter le plumet, il est aussi large que haut. Un galon doré tout en haut, un cordon doré tressé qui retombe en courbe sur le devant, un gros bouton doré au milieu et un petit plumet rouge, très court, au sommet. Tout en bas, une large bande dorée bien droite, dont le bas est horizontal et va d'un côté à l'autre de l'image. Sans visière, sans jugulaire, sans insigne, sans aigle, sans drapeau. Vu strictement de face, à hauteur du bord. Chapeau VIDE : aucune tête dedans, aucun visage, aucun cheveu, aucun mannequin, aucune oreille ; l'ouverture et l'intérieur ne se voient pas.
+
+==============================================================================
+moustache-ciree.webp   casse-noisette   900 x 241 px
+Date : 2026-12-12 03:53:10   Option de format : -r 16:9
+MATIÈRES : poil ciré   VUE : vu de face
+
+Une grande moustache noire cirée, accessoire à poser au-dessus de la bouche d'une personne adulte dans un filtre photo. Poils noirs bien peignés, épaisse au milieu, aux pointes fines relevées en boucle de chaque côté. Vue strictement de face, symétrique, bien horizontale, elle occupe presque toute la largeur de l'image. Rien que la moustache : aucun visage, aucune bouche, aucun nez, aucune barbe.
+
+==============================================================================
+diademe.webp   casse-noisette   900 x 502 px
+Date : 2026-12-12 03:53:48   Option de format : -r 16:9
+MATIÈRES : métal doré   VUE : vu de face
+
+Un diadème de danseuse, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Vu strictement de face, symétrique. Métal doré ajouré, haut et généreux, aux volutes larges et épaisses, lisibles même en tout petit, plus haut au milieu, orné de grosses perles blanches et de cristaux roses. Sa base est un arc peu bombé, dont les deux extrémités, en bas à gauche et en bas à droite, sont à la même hauteur et forment la base de l'image. Sous l'arc et dans les jours du métal, c'est vide et transparent. Diadème VIDE : aucune tête, aucun visage, aucun cheveu, aucun mannequin.
+
+==============================================================================
+reine-des-glaces.webp   reine-des-glaces   596 x 900 px
+Date : 2026-12-12 03:53:47   Option de format : -r 2:3
+MATIÈRES : givre, fourrure   VUE : vu de face   SAUF : la reine
+
+Une reine des glaces en pied, debout, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Personnage original : aucune ressemblance avec un personnage de film, de dessin animé ou de conte. C'est une femme adulte d'une quarantaine d'années, à la peau brune, aux cheveux argentés courts et bouclés, majestueuse mais chaleureuse et malicieuse : ni enfant, ni poupée, rien de sévère ni d'inquiétant. Sourire amusé. Elle tend la main du côté gauche de l'image, paume vers le haut, où flotte un flocon de glace, et elle regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Couronne de pointes de glace, long manteau de givre blanc et bleu pâle, évasé, à grand col de cristal et à bordures de fourrure blanche, gants argentés. Ni tresse, ni cheveux blonds, ni robe bleue moulante. Entière, de la couronne au bas du manteau, rien de coupé.
+
+==============================================================================
+couronne-glace.webp   reine-des-glaces   900 x 540 px
+Date : 2026-12-12 03:53:56   Option de format : -r 4:3
+MATIÈRES : glace dépolie   VUE : vu de face
+
+Une couronne de glace, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Vue strictement de face, symétrique. Une base en glace givrée bien droite, dont le bas est horizontal et va d'un côté à l'autre de l'image, surmontée de larges pointes de glace de hauteurs différentes, la plus haute au milieu. Glace dépolie, laiteuse et bien opaque, blanche et bleu pâle, avec quelques éclats de givre. On ne voit que l'avant de la couronne, ni l'intérieur ni l'arrière. Couronne VIDE : aucune tête, aucun visage, aucun cheveu, aucun mannequin, aucun coussin.
+
+==============================================================================
+boucle-glacon.webp   reine-des-glaces   213 x 900 px
+Date : 2026-12-12 03:55:19   Option de format : -r 9:16
+MATIÈRES : glace dépolie   VUE : vu de face
+
+UNE SEULE boucle d'oreille en forme de glaçon, accessoire à accrocher sous l'oreille d'une personne adulte dans un filtre photo. Une boucle unique, surtout pas une paire. Vue strictement de face, bien verticale, elle occupe presque toute la hauteur de l'image. En haut, un petit crochet argenté ; dessous, une perle argentée, puis un gros glaçon facetté, large en haut et pointu en bas, en glace bleu pâle, laiteuse et bien opaque. Aucune oreille, aucun visage, aucun présentoir.
+
+==============================================================================
+flocon.webp   reine-des-glaces   831 x 900 px
+Date : 2026-12-12 03:55:43   Option de format : -r 1:1
+MATIÈRES : nacre, paillettes   VUE : vu de face
+
+UN SEUL flocon de neige, décor à poser sur la joue d'une personne adulte, comme un maquillage de fête, dans un filtre photo. Flocon à six branches épaisses et simples, lisible même en tout petit, symétrique, vu strictement de face, en léger relief, blanc nacré avec un fin contour bleu glacier qui le détache de la peau, bien opaque, avec un petit brillant au centre. Entre les branches, c'est vide et transparent. Rien d'autre : aucun visage, aucun second flocon.
+
+==============================================================================
+allumeuse-d-etoiles.webp   nuit-etoilee   418 x 900 px
+Date : 2026-12-12 03:55:27   Option de format : -r 2:3
+MATIÈRES : laine, velours   VUE : vu de face   SAUF : l'allumeuse d'étoiles
+
+Une allumeuse d'étoiles en pied, debout, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Personnage original. C'est une femme d'une soixantaine d'années, au visage rieur, à la peau claire, aux cheveux gris courts et ébouriffés, rêveuse, chaleureuse et drôle : rien d'inquiétant. Elle tient à deux mains une longue perche fine, en biais, qui monte vers le haut à gauche de l'image, un peu plus haut que sa tête, et dont le bout allume une petite étoile dorée. Elle regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche, vers son étoile, en souriant. Long manteau bleu nuit parsemé de petites étoiles dorées, grande écharpe jaune d'or, bottes brunes. Aucune aile, aucune auréole, aucun symbole religieux. Entière, de l'étoile au bout des bottes, rien de coupé, les deux pieds posés à la même hauteur.
+
+==============================================================================
+couronne-etoiles.webp   nuit-etoilee   900 x 735 px
+Date : 2026-12-12 03:55:39   Option de format : -r 4:3
+MATIÈRES : métal doré   VUE : vu de face
+
+Un serre-tête étoilé, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Vu strictement de face, symétrique. Un fin bandeau doré en arc, qui épouse le haut d'un crâne ; ses deux extrémités, en bas à gauche et en bas à droite, sont à la même hauteur et forment la base de l'image. Sur cet arc, sept étoiles dorées à cinq branches, de tailles différentes, la plus grande au milieu, légèrement pailletées. Sous l'arc, c'est vide et transparent. Serre-tête VIDE : aucune tête, aucun visage, aucun cheveu, aucun mannequin. Aucune auréole, aucun symbole religieux.
+
+==============================================================================
+lunettes-etoiles.webp   nuit-etoilee   900 x 456 px
+Date : 2026-12-12 03:56:15   Option de format : -r 16:9
+MATIÈRES : métal doré   VUE : vu de face
+
+Une paire de lunettes de fête en forme d'étoiles, accessoire à poser sur le nez d'une personne adulte dans un filtre photo. Vues strictement de face, bien horizontales, symétriques, elles occupent presque toute la largeur de l'image. Deux grandes étoiles à cinq branches, côte à côte, reliées par un petit pont : chaque étoile est un simple contour très épais, doré et pailleté, qui se voit de loin. Les verres sont ABSENTS : l'intérieur de chaque monture est un vrai trou, on voit le fond transparent à travers, sans vitre, sans reflet, sans teinte, sans ombre. Les branches sont repliées vers l'arrière : on n'en voit que la petite charnière de chaque côté. Aucun visage, aucun nez, aucun œil.
+
+==============================================================================
+noeud-papillon.webp   nuit-etoilee   900 x 488 px
+Date : 2026-12-12 03:56:06   Option de format : -r 16:9
+MATIÈRES : satin   VUE : vu de face
+
+Un nœud papillon, accessoire à poser sous le menton d'une personne adulte dans un filtre photo. Satin bleu nuit parsemé de petites étoiles dorées. Vu strictement de face, symétrique, bien horizontal, il occupe presque toute la largeur de l'image : deux ailes larges et un nœud central. Rien que le nœud papillon : sans tour de cou, sans col, sans chemise, sans mannequin.
+
+==============================================================================
+sapin-souriant.webp   sapin-de-fete   598 x 900 px
+Date : 2026-12-12 03:56:30   Option de format : -r 2:3
+MATIÈRES : aiguilles de pin, verre   VUE : vu de face   SAUF : le sapin
+
+Un sapin de Noël vivant qui sourit, en pied, debout, mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Un sapin bien touffu et un peu rond, avec un visage expressif d'adulte au milieu des branches : yeux rieurs, gros sourcils en aiguilles de pin, large sourire ; deux branches en guise de bras et deux grosses bottes rouges. Décoré de boules rouges et dorées, d'une guirlande lumineuse et d'une étoile dorée au sommet. Bon vivant, chaleureux et drôle : ni bébé, rien d'inquiétant. Il lève le bras du côté gauche de l'image pour saluer et il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Personnage original, aucun personnage connu. Entier, de l'étoile au bout des bottes, rien de coupé, les deux pieds posés à la même hauteur.
+
+==============================================================================
+chapeau-sapin.webp   sapin-de-fete   739 x 900 px
+Date : 2026-12-12 03:56:32   Option de format : -r 4:5
+MATIÈRES : feutre   VUE : vu de face
+
+Un chapeau en forme de sapin de Noël, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Feutre vert épais, trois étages de branches en pointes posés les uns sur les autres, petites boules rouges, dorées et bleues cousues dessus, étoile dorée au sommet. Tout en bas, un bord en feutre rouge : une bande bien droite, dont le bas est horizontal et va d'un côté à l'autre de l'image. Vu strictement de face, à hauteur du bord. Chapeau VIDE : aucune tête dedans, aucun visage, aucun cheveu, aucun mannequin, aucune oreille ; l'ouverture et l'intérieur ne se voient pas.
+
+==============================================================================
+boule-oreille.webp   sapin-de-fete   485 x 900 px
+Date : 2026-12-12 03:58:38   Option de format : -r 2:3
+MATIÈRES : verre, métal doré   VUE : vu de face
+Note : second essai (la frise du premier ressemblait à une fleur de lys).
+
+UNE SEULE boucle d'oreille en forme de boule de Noël, accessoire à accrocher sous l'oreille d'une personne adulte dans un filtre photo. Une boucle unique, surtout pas une paire. Vue strictement de face, bien verticale, elle occupe presque toute la hauteur de l'image. En haut, un petit crochet doré ; dessous, une grosse boule de Noël rouge bien ronde, à large frise dorée en simple zigzag, sans fleur ni symbole, avec sa coiffe dorée. Aucune oreille, aucun visage, aucun sapin, aucun présentoir.
+
+==============================================================================
+lunettes-fete.webp   sapin-de-fete   900 x 527 px
+Date : 2026-12-12 03:56:56   Option de format : -r 16:9
+MATIÈRES : plastique, verre   VUE : vu de face
+
+Une paire de lunettes de fête, accessoire à poser sur le nez d'une personne adulte dans un filtre photo. Vues strictement de face, bien horizontales, symétriques, elles occupent presque toute la largeur de l'image. Monture ronde et très épaisse, rouge vif, qui se voit de loin ; au-dessus de chaque verre, vers l'extérieur, un petit sapin vert décoré de boules colorées, dressé sur la monture. Les verres sont ABSENTS : l'intérieur de chaque monture est un vrai trou, on voit le fond transparent à travers, sans vitre, sans reflet, sans teinte, sans ombre. Les branches sont repliées vers l'arrière : on n'en voit que la petite charnière de chaque côté. Aucun visage, aucun nez, aucun œil.
+
+==============================================================================
+IMAGES DU 13 DÉCEMBRE 2026
+Outil : image_gen (OpenAI), par le CLI Codex 0.176.0, skill genere-image --moteur codex
+Pour toutes, après le sujet, les mêmes clauses « FOND » et « EXÉCUTION » que plus haut.
+
+bonnet-raye.webp
+Un très long bonnet de lutin farceur, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Laine tricotée à larges rayures rouges et blanches, la pointe retombe vers la droite de l'image avec un gros pompon blanc au bout. Large revers rouge tout en bas : une bande bien droite, dont le bas est horizontal et va d'un côté à l'autre de l'image. Vu strictement de face, à hauteur du bord. VIDE : aucune tête dedans, aucun visage, aucun mannequin, aucune oreille humaine ; l'ouverture et l'intérieur ne se voient pas.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (laine tricotée), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+collerette-grelots.webp
+Une collerette de lutin en feutre, accessoire à poser autour du cou d'une personne adulte dans un filtre photo. Vu strictement de face, symétrique dans l'ensemble, les deux bouts gauche et droit à la même hauteur. Aucun cou, aucune tête, aucun buste, aucun mannequin : au-dessus, là où serait le cou, c'est vide et transparent. Un collier de grandes pointes triangulaires tombantes, alternativement vertes et rouges, avec un petit grelot doré au bout de chaque pointe.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, métal), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+lutine-farine.webp
+Une lutine farceuse. Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte. C'est une adulte d'une quarantaine d'années, peau noire, cheveux bouclés, oreilles pointues, hilare, le nez et la tunique saupoudrés de farine. Elle tient contre elle un grand saladier et brandit un fouet de cuisine. Long bonnet rayé rouge et blanc, tunique verte, collants rayés, chaussons pointus.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, farine), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf la lutine), aucune ombre au sol.
+
+lutin-boite.webp
+Un lutin farceur qui surgit d'une grande boîte cadeau ouverte, les deux bras levés comme pour crier « surprise ». Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte. C'est un adulte d'une cinquantaine d'années, peau mate, moustache brune, oreilles pointues, grand éclat de rire. Bonnet vert à grelot, tunique rouge. La boîte est verte à ruban rouge, le couvercle penché à côté.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, carton), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le lutin), aucune ombre au sol.
+
+renne-pilote.webp
+Un renne debout sur ses pattes arrière, pilote du traîneau. Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte. Pelage brun, bois courts, casque d'aviateur en cuir aux lunettes relevées, longue écharpe rouge qui vole vers la droite, blouson de cuir à col de mouton. Il salue d'une patte levée.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (fourrure, cuir), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le renne), aucune ombre au sol.
+
+pere-noel-traineau.webp
+Le père Noël assis dans un petit traîneau rouge à liserés dorés, tourné vers la GAUCHE de l'image, une main levée pour saluer, un gros sac de cadeaux derrière lui. Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte. Barbe blanche, joues roses, grand sourire. Traîneau court et compact, vu de trois quarts, sans renne.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, bois laqué), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le père Noël), aucune ombre au sol.
+
+bonnet-de-nuit.webp
+Un long bonnet de nuit à l'ancienne, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Flanelle bleu nuit à fines rayures crème, la pointe retombe vers la droite de l'image avec un pompon crème au bout. Large revers crème tout en bas : une bande bien droite, dont le bas est horizontal et va d'un côté à l'autre de l'image. Vu strictement de face, à hauteur du bord. VIDE : aucune tête dedans, aucun visage, aucun mannequin, aucune oreille humaine ; l'ouverture et l'intérieur ne se voient pas.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (flanelle), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+moustache-chocolat.webp
+Une moustache de chocolat chaud, accessoire à poser au-dessus de la bouche d'une personne adulte dans un filtre photo, comme si elle venait de boire dans une grande tasse. Mousse de lait épaisse et chocolat au lait, en forme de belle moustache symétrique aux deux pointes légèrement relevées, avec trois petites guimauves blanches posées dessus. Vue strictement de face. Aucun visage, aucune bouche, aucune tasse.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (mousse de lait, chocolat), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+echarpe-jacquard.webp
+Une grosse écharpe tricotée, accessoire à poser autour du cou d'une personne adulte dans un filtre photo. Vu strictement de face, symétrique dans l'ensemble, les deux bouts gauche et droit à la même hauteur. Aucun cou, aucune tête, aucun buste, aucun mannequin : au-dessus, là où serait le cou, c'est vide et transparent. Motif jacquard rouge et crème avec des flocons et de petits rennes, nouée devant, les deux pans pendent avec des franges.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (grosse laine tricotée), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+chat-chocolat.webp
+Un gros chat roux assis, pelage épais, écharpe rouge tricotée, qui tient entre ses pattes une tasse de chocolat chaud fumante. Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte. Air ravi, moustaches un peu tachées de chocolat.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (fourrure, laine), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le chat), aucune ombre au sol.
+
+ours-fauteuil.webp
+Un ours brun en robe de chambre à carreaux rouges et chaussons, confortablement assis dans un petit fauteuil en cuir, une tasse fumante à la main, l'autre patte levée pour saluer. Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (fourrure, tissu écossais), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf l'ours), aucune ombre au sol.
+
+chapeau-plume.webp
+Un chapeau de feutre vert sapin à bord court légèrement relevé, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Cordelière rouge et or autour, une plume et un brin de houx à baies rouges sur le côté droit. Le bord du chapeau va d'un côté à l'autre de l'image, horizontal. Vu strictement de face, à hauteur du bord. VIDE : aucune tête dedans, aucun visage, aucun mannequin, aucune oreille humaine ; l'ouverture et l'intérieur ne se voient pas.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, plume), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+couronne-houx.webp
+Une couronne de houx à porter sur les cheveux, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Vu strictement de face. Un bandeau fin en arc large et peu bombé qui épouse le haut d'un crâne ; ses deux extrémités, en bas à gauche et en bas à droite, sont à la même hauteur et forment la base de l'image. Sous l'arc, c'est vide et transparent. Serre-tête VIDE : aucune tête, aucun visage, aucun cheveu, aucun mannequin. Le bandeau est entièrement recouvert de feuilles de houx brillantes, de baies rouges et de petites pommes de pin, plus fourni au milieu.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feuillage, baies), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+echarpe-carreaux.webp
+Une écharpe en laine à carreaux écossais, rouge, vert sapin et crème, accessoire à poser autour du cou d'une personne adulte dans un filtre photo. Vu strictement de face, symétrique dans l'ensemble, les deux bouts gauche et droit à la même hauteur. Aucun cou, aucune tête, aucun buste, aucun mannequin : au-dessus, là où serait le cou, c'est vide et transparent. Nouée devant en un nœud souple, les deux pans pendent avec des franges.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (laine), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+marchand-marrons.webp
+Un marchand de marrons chauds de marché de Noël. Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte. C'est un homme d'une soixantaine d'années, peau mate, moustache grise, casquette en laine, gros manteau brun, tablier vert, mitaines. Il tend un cornet en papier rempli de marrons grillés fumants.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (laine, papier kraft), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le marchand), aucune ombre au sol.
+
+marchande-pains-d-epices.webp
+Une marchande de biscuits de marché de Noël. Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte. C'est une femme d'une quarantaine d'années, d'origine asiatique, bonnet de laine rouge, manteau crème, tablier à carreaux. Elle porte un plateau de biscuits en pain d'épices et en propose un.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (laine, biscuit), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf la marchande), aucune ombre au sol.
+
+noeud-geant.webp
+Un immense nœud de ruban cadeau monté sur un serre-tête, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Vu strictement de face. Un bandeau fin en arc large et peu bombé qui épouse le haut d'un crâne ; ses deux extrémités, en bas à gauche et en bas à droite, sont à la même hauteur et forment la base de l'image. Sous l'arc, c'est vide et transparent. Serre-tête VIDE : aucune tête, aucun visage, aucun cheveu, aucun mannequin. Le nœud, énorme et bien gonflé, en satin rouge à fines rayures dorées, est posé au milieu de l'arc, les pans retombent un peu de chaque côté.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (satin), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+chapeau-cadeau.webp
+Une boîte cadeau carrée portée comme un petit chapeau, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Papier vert sapin à petites étoiles dorées, ruban rouge en croix et gros nœud rouge sur le dessus. Le bas de la boîte est bien droit, horizontal, et va d'un côté à l'autre de l'image. Vu strictement de face, à hauteur du bord. VIDE : aucune tête dedans, aucun visage, aucun mannequin, aucune oreille humaine ; l'ouverture et l'intérieur ne se voient pas.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (papier cadeau, satin), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+ruban-cadeau.webp
+Un large ruban de satin rouge noué en un très gros nœud, accessoire à poser autour du cou d'une personne adulte dans un filtre photo. Vu strictement de face, symétrique dans l'ensemble, les deux bouts gauche et droit à la même hauteur. Aucun cou, aucune tête, aucun buste, aucun mannequin : au-dessus, là où serait le cou, c'est vide et transparent. Une étiquette cadeau en carton kraft, vierge, sans aucun texte, pend au nœud par une ficelle.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (satin, carton kraft), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+cadeau-vivant.webp
+Un cadeau de Noël vivant : une grosse boîte carrée en papier rouge à pois blancs, avec un gros nœud vert sur le dessus, un visage souriant et malicieux sur le devant, deux bras gantés de blanc et deux jambes en collants rayés. Il salue de la main. Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (papier cadeau, satin), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le cadeau), aucune ombre au sol.
+
+ourson-cadeau.webp
+Un ours en peluche couleur caramel, coutures visibles, bonnet de lutin vert à grelot posé de travers (surtout pas un bonnet rouge de père Noël), qui porte dans ses bras un paquet cadeau presque aussi grand que lui et jette un œil par-dessus. Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (peluche, papier cadeau), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf l'ourson), aucune ombre au sol.
+
+oreilles-ours.webp
+Un serre-tête à oreilles d'ourson, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Vu strictement de face. Un bandeau fin en arc large et peu bombé qui épouse le haut d'un crâne ; ses deux extrémités, en bas à gauche et en bas à droite, sont à la même hauteur et forment la base de l'image. Sous l'arc, c'est vide et transparent. Serre-tête VIDE : aucune tête, aucun visage, aucun cheveu, aucun mannequin. Deux petites oreilles rondes en peluche caramel, intérieur crème, et un petit nœud rouge au milieu de l'arc.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (fausse fourrure), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+renard-lanterne.webp
+Un renard roux debout sur ses pattes arrière, écharpe verte tricotée et petite cape de laine, qui tient une lanterne allumée. Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (fourrure, laine), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le renard), aucune ombre au sol.
+
+hibou-courrier.webp
+Un hibou grand-duc rondouillard posé sur une souche enneigée, bonnet tricoté à pompon rouge et blanc, petite sacoche de facteur, une enveloppe cachetée dans une patte. Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (plumes, laine), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le hibou), aucune ombre au sol.
+
+cheval-a-bascule.webp
+Un cheval à bascule en bois peint, jouet ancien, crème avec selle rouge et dorures, crinière et queue en laine, arceaux verts. Mascotte à poser dans le coin en bas à droite d'une photo de fête. Entier, tourné vers la GAUCHE de l'image, vu de trois quarts, l'air joyeux, compact.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (bois peint, laine), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le cheval), aucune ombre au sol.
+
+robot-jouet.webp
+Un petit robot jouet ancien en fer-blanc rouge et vert, rivets, cadran rond sur le ventre sans aucun chiffre, yeux ronds et grand sourire, bonnet de lutin vert à grelot posé de travers (surtout pas un bonnet rouge de père Noël). Il salue d'un bras. Mascotte en pied, à poser dans le coin en bas à droite d'une photo de fête entre adultes. Chaleureux, drôle et complice, rien d'inquiétant, rien de bébé. Il regarde vers la GAUCHE de l'image, le visage tourné de trois quarts vers la gauche. Entier, des pieds à la tête, silhouette compacte.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (fer-blanc peint), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le robot), aucune ombre au sol.
+
+bois-lumineux.webp
+Un serre-tête de renne, accessoire à poser sur la tête d'une personne adulte dans un filtre photo. Vu strictement de face. Un bandeau fin en arc large et peu bombé qui épouse le haut d'un crâne ; ses deux extrémités, en bas à gauche et en bas à droite, sont à la même hauteur et forment la base de l'image. Sous l'arc, c'est vide et transparent. Serre-tête VIDE : aucune tête, aucun visage, aucun cheveu, aucun mannequin. Deux grands bois bruns en feutre aux branches arrondies, entourés d'une petite guirlande électrique aux ampoules multicolores allumées, et deux petites oreilles de renne brunes à l'intérieur beige.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, petites ampoules), lumière douce venant de face, couleurs franches, vu de face, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+lutine-cadeaux.webp
+Une lutine de Noël d'une trentaine d'années, taches de rousseur, longue tresse rousse, oreilles pointues, qui éclate de rire en portant une haute pile de cadeaux qui penche. Mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Rayonnant de joie, sourire immense et sincère, bonne humeur contagieuse, rien d'inquiétant, rien de bébé. Entier, des pieds à la tête, silhouette compacte, tourné vers la GAUCHE de l'image, le visage de trois quarts vers la gauche. Aucune barbe blanche, aucun bonnet rouge à fourrure blanche, rien qui rappelle le père Noël. Tunique rouge brodée de flocons, collants rayés vert et blanc, bonnet vert à grelot doré.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, papier cadeau), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf la lutine), aucune ombre au sol.
+
+lutin-guirlande.webp
+Un lutin de Noël d'une trentaine d'années, peau brune, barbe courte noire bien taillée, oreilles pointues, joyeusement emmêlé dans une guirlande électrique multicolore allumée, bras ouverts, mort de rire. Mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Rayonnant de joie, sourire immense et sincère, bonne humeur contagieuse, rien d'inquiétant, rien de bébé. Entier, des pieds à la tête, silhouette compacte, tourné vers la GAUCHE de l'image, le visage de trois quarts vers la gauche. Aucune barbe blanche, aucun bonnet rouge à fourrure blanche, rien qui rappelle le père Noël. Tunique verte, ceinture dorée, bonnet rayé vert et blanc.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, petites ampoules), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le lutin), aucune ombre au sol.
+
+lutine-danse.webp
+Une lutine de Noël d'une soixantaine d'années, cheveux argentés relevés en chignon, rides rieuses, oreilles pointues, qui danse une jambe levée, les bras au ciel. Mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Rayonnant de joie, sourire immense et sincère, bonne humeur contagieuse, rien d'inquiétant, rien de bébé. Entier, des pieds à la tête, silhouette compacte, tourné vers la GAUCHE de l'image, le visage de trois quarts vers la gauche. Aucune barbe blanche, aucun bonnet rouge à fourrure blanche, rien qui rappelle le père Noël. Robe de velours vert à volants rouges, bottines dorées, petit bonnet à grelot.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, velours), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf la lutine), aucune ombre au sol.
+
+lutin-cloche.webp
+Un lutin de Noël d'une cinquantaine d'années, rond et jovial, visage rasé, joues rouges, cheveux bruns, oreilles pointues, qui fait sonner à tour de bras une grosse cloche dorée à ruban rouge. Mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Rayonnant de joie, sourire immense et sincère, bonne humeur contagieuse, rien d'inquiétant, rien de bébé. Entier, des pieds à la tête, silhouette compacte, tourné vers la GAUCHE de l'image, le visage de trois quarts vers la gauche. Aucune barbe blanche, aucun bonnet rouge à fourrure blanche, rien qui rappelle le père Noël. Gilet rouge, chemise à carreaux, culotte verte, chaussons pointus, bonnet vert.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, laiton), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le lutin), aucune ombre au sol.
+
+lutine-etoile.webp
+Une lutine de Noël d'une vingtaine d'années, d'origine indienne, longs cheveux noirs, oreilles pointues, qui serre dans ses bras une étoile dorée géante et lève les yeux au ciel de bonheur. Mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Rayonnant de joie, sourire immense et sincère, bonne humeur contagieuse, rien d'inquiétant, rien de bébé. Entier, des pieds à la tête, silhouette compacte, tourné vers la GAUCHE de l'image, le visage de trois quarts vers la gauche. Aucune barbe blanche, aucun bonnet rouge à fourrure blanche, rien qui rappelle le père Noël. Tunique bleu nuit semée d'étoiles, bonnet assorti à grelot.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, métal doré), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf la lutine), aucune ombre au sol.
+
+lutin-saut.webp
+Un lutin de Noël d'une vingtaine d'années, peau noire, oreilles pointues, saisi en plein saut de joie, un cadeau brandi à bout de bras. Mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Rayonnant de joie, sourire immense et sincère, bonne humeur contagieuse, rien d'inquiétant, rien de bébé. Entier, des pieds à la tête, silhouette compacte, tourné vers la GAUCHE de l'image, le visage de trois quarts vers la gauche. Aucune barbe blanche, aucun bonnet rouge à fourrure blanche, rien qui rappelle le père Noël. Tunique à losanges rouges et verts, collants rayés, bonnet vert dont la pointe vole.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre, papier cadeau), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le lutin), aucune ombre au sol.
+
+duo-lutins.webp
+Deux lutins de Noël bras dessus bras dessous, une femme d'une quarantaine d'années aux cheveux courts blonds et un homme d'une soixantaine d'années à la moustache grise, oreilles pointues, qui rient ensemble et saluent de la main. Mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Rayonnant de joie, sourire immense et sincère, bonne humeur contagieuse, rien d'inquiétant, rien de bébé. Entier, des pieds à la tête, silhouette compacte, tourné vers la GAUCHE de l'image, le visage de trois quarts vers la gauche. Aucune barbe blanche, aucun bonnet rouge à fourrure blanche, rien qui rappelle le père Noël. Tuniques assorties, l'une verte, l'autre rouge, bonnets verts à grelot.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (feutre), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf les deux lutins), aucune ombre au sol.
+
+renne-majestueux.webp
+Un renne magnifique debout sur ses quatre pattes, pelage brun et crème très soigné, grands bois majestueux décorés de houx, harnais de cuir rouge à grelots dorés, regard doux et vrai sourire. Mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Rayonnant de joie, sourire immense et sincère, bonne humeur contagieuse, rien d'inquiétant, rien de bébé. Entier, des pieds à la tête, silhouette compacte, tourné vers la GAUCHE de l'image, le visage de trois quarts vers la gauche. Aucune barbe blanche, aucun bonnet rouge à fourrure blanche, rien qui rappelle le père Noël.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (fourrure, cuir, laiton), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le renne), aucune ombre au sol.
+
+renneau-joyeux.webp
+Un jeune renne qui bondit de joie, les quatre pattes en l'air, petits bois, écharpe rouge tricotée qui vole, yeux pétillants, grand sourire. Mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Rayonnant de joie, sourire immense et sincère, bonne humeur contagieuse, rien d'inquiétant, rien de bébé. Entier, des pieds à la tête, silhouette compacte, tourné vers la GAUCHE de l'image, le visage de trois quarts vers la gauche. Aucune barbe blanche, aucun bonnet rouge à fourrure blanche, rien qui rappelle le père Noël.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (fourrure, laine), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le jeune renne), aucune ombre au sol.
+
+renne-cadeaux.webp
+Un beau renne souriant debout sur ses quatre pattes, une petite guirlande lumineuse dans les bois, qui porte sur son dos une montagne de cadeaux colorés bien ficelés. Mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Rayonnant de joie, sourire immense et sincère, bonne humeur contagieuse, rien d'inquiétant, rien de bébé. Entier, des pieds à la tête, silhouette compacte, tourné vers la GAUCHE de l'image, le visage de trois quarts vers la gauche. Aucune barbe blanche, aucun bonnet rouge à fourrure blanche, rien qui rappelle le père Noël.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (fourrure, papier cadeau), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf le renne), aucune ombre au sol.
+
+traineau-cadeaux.webp
+Un magnifique traîneau de Noël ancien, rouge laqué à volutes dorées, garni de velours, qui déborde de cadeaux de toutes les couleurs, de sucres d'orge et de rubans. Personne dedans. Décor à poser dans le coin en bas à droite d'une photo de fête. Entier, compact, tourné vers la GAUCHE de l'image, vu de trois quarts.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (bois laqué, dorures, satin), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage, aucune ombre au sol.
+
+pile-cadeaux.webp
+Une lutine de Noël d'une quarantaine d'années, peau mate, cheveux bruns bouclés, oreilles pointues, assise en riant au sommet d'une grande pile de cadeaux multicolores, les jambes dans le vide, qui envoie un baiser de la main. Mascotte à poser dans le coin en bas à droite d'une photo de fête entre adultes. Rayonnant de joie, sourire immense et sincère, bonne humeur contagieuse, rien d'inquiétant, rien de bébé. Entier, des pieds à la tête, silhouette compacte, tourné vers la GAUCHE de l'image, le visage de trois quarts vers la gauche. Aucune barbe blanche, aucun bonnet rouge à fourrure blanche, rien qui rappelle le père Noël. Tunique verte, collants rayés rouge et blanc, bonnet vert à grelot.
+STYLE : Illustration 3D douce et nette, façon accessoire de réalité augmentée, matières réalistes (papier cadeau, satin), lumière douce venant de face, couleurs franches, vue de trois quarts, objet seul et entier, centré, aucun texte, aucun personnage (sauf la lutine), aucune ombre au sol.
+
+==============================================================================
+LES FONDS (themes/_fonds), 13 DÉCEMBRE 2026
+Deux outils, au choix de la plus belle image : image_gen par le CLI Codex 0.176.0, et Nano Banana 3 (gemini-nano-banana-3,
+API Gemini, 2K, carré). « Traîneau dans la nuit » vient de Nano Banana Pro (gemini-3-pro-image, 2K).
+Réduits à 1500 px. Chaque prompt commence par ce texte, puis décrit le lieu :
+
+VRAIE PHOTOGRAPHIE, carrée, la plus grande possible, prise sur place avec un appareil plein format, objectif 35 mm, f/5,6. Un lieu qui existe pour de vrai, construit en dur par les meilleurs décorateurs de cinéma, photographié comme pour un grand magazine de voyage. De vrais matériaux, de la vraie neige avec ses grains et ses traces, de vraies plantes, de vraies ampoules, des textures et des petites imperfections naturelles, des ombres justes, une profondeur réelle. INTERDIT : dessin, illustration, rendu 3D, image de synthèse, dessin animé, plastique lisse, couleurs saturées artificielles, objets flottants impossibles.
+Fond pour un photomaton de Noël : de vraies personnes seront posées debout au premier plan. Donc AUCUNE personne, aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun père Noël. Vue à hauteur des yeux, horizon vers le milieu. Le tiers du bas est un sol simple et dégagé ; l'intérêt est en haut et sur les côtés. AMBIANCE : la magie de Noël comme dans un rêve d'enfant, mais crédible. Moderne, chaleureux, joyeux, lumineux, généreux, lumière dorée, douce et très chaleureuse, beaucoup de petites ampoules allumées, des couleurs franches et gaies, une impression immédiate d'émerveillement. Jamais froid, jamais vide, jamais sombre ni vieillot, aucune arche, aucune colonne, aucun vitrail, rien qui rappelle une église ou un château.
+
+traineau-dans-la-nuit.webp   (Nano Banana Pro ; prompt complet)
+Square background plate for a Christmas photo booth. Real people, photographed indoors, will later be composited standing in the foreground. Therefore: NO people, NO human figures, no text, no letters, no numbers, no signs with writing, no logos, no watermark, no border. Camera at adult eye level, natural 35mm perspective, horizon close to the middle of the frame. The lower third is simple, open, walkable ground. The main interest is in the upper two thirds and towards the left and right edges; the centre stays beautiful but calm behind a group of people. Photorealistic and cinematic, breathtaking, magical Christmas atmosphere, enormous depth, volumetric light, rich but tasteful colours, soft warm light also falling towards the viewer, very slightly shallow depth of field, crisp details, no blown highlights.
+
+SCENE: High in the sky on Christmas Eve, standing on a sea of thick moonlit clouds. A gigantic full moon, a team of flying reindeer in silhouette crossing in front of the moon, pulling an unoccupied ornate sleigh piled high with wrapped presents and nothing else: absolutely nobody sits in the sleigh, no driver, no Santa Claus, no human silhouette. They leave a long swirling trail of golden sparkles. A twinkling snowy village far below between the clouds.
+
+traineau-devant-la-lune.webp   (Nano Banana 3)
+une vraie photo de nuit prise au-dessus d'une mer de nuages moelleux éclairés par une énorme pleine lune dorée : un attelage de huit rennes au galop, en silhouette devant la lune, tire dans le ciel un beau traîneau chargé de cadeaux où il n'y a personne, en laissant une longue traînée de poussière d'or scintillante ; un petit village illuminé brille très loin en dessous.
+
+rennes-au-soleil.webp   (Codex)
+une clairière enneigée de Laponie au lever du soleil, trois vrais rennes magnifiques au pelage épais, harnais rouges à grelots et écharpes rouges, deux à gauche et un à droite, un vrai traîneau en bois laqué rouge et or chargé de dizaines de cadeaux colorés, sapins naturels décorés de guirlandes d'ampoules chaudes et de boules, poudre de neige qui scintille dans le contre-jour.
+
+mur-de-cadeaux.webp   (Codex)
+un vrai décor de grand magasin : des centaines de vrais paquets cadeaux empilés jusqu'au plafond, papiers rouges, verts, dorés et crème, rubans de satin, quelques boules géantes en verre, sol de neige de studio, éclairage chaleureux de vitrine, confettis dorés qui tombent.
+
+village-des-lutins.webp   (Codex)
+un vrai hameau miniature construit dans la forêt enneigée, petites maisons rondes en bois et en mousse aux portes rouges et vertes minuscules, fenêtres allumées, ponts de bois garnis d'ampoules, lanternes suspendues aux branches, champignons rouges sous la neige, lumière chaude du soir.
+
+aurore-boreale.webp   (Codex)
+un vrai paysage de Laponie la nuit sous une aurore boréale verte et rose spectaculaire, un grand sapin isolé décoré d'ampoules dorées, un igloo de verre éclairé de l'intérieur à droite, un traîneau en bois chargé de cadeaux à gauche, neige qui reflète les couleurs du ciel.
+
+reine-des-neiges.webp   (Codex)
+une vraie forêt de givre au lever du soleil en Laponie, arbres entièrement couverts de cristaux blancs étincelants, un grand pavillon en vraie glace sculptée, transparent et lumineux, éclairé de rose et de doré, milliers de paillettes de givre en suspension, neige intacte, lumière chaude.
+
+atelier-des-lutins.webp   (Codex)
+un vrai grand atelier de jouets, clair et plein de vie, établis en bois blond couverts de jouets en bois peints, peluches, pots de peinture, rouleaux de papier cadeau, étagères colorées jusqu'au plafond, guirlandes d'ampoules, larges fenêtres modernes sur la neige au soleil, copeaux au sol.
+
+carrousel.webp   (Codex)
+un vrai manège à chevaux de bois illuminé sur une place enneigée au crépuscule, grande roue éclairée derrière, stands de friandises rayés rouge et blanc, guirlandes d'ampoules, neige qui tombe doucement, reflets chauds au sol.
+
+pole-nord.webp   (Nano Banana 3)
+un vrai petit village de chalets en bois peints en rouge, jaune et vert d'eau, sous une épaisse neige fraîche, au soleil, guirlandes d'ampoules tendues entre les toits, sapins décorés, cadeaux empilés devant les portes, fumée des cheminées, ciel bleu, deux vraies montgolfières rouge et dorée dans le ciel.
+
+grand-sapin.webp   (Codex)
+un vrai sapin de Noël géant de vingt mètres sur une place de village enneigée à l'heure dorée, couvert de milliers d'ampoules chaudes et de grosses boules rouges et dorées, montagne de cadeaux au pied, maisons colorées aux fenêtres allumées autour.
+
+train-des-cadeaux.webp   (Codex)
+un vrai petit train à vapeur rouge et vert, décoré de guirlandes de sapin et d'ampoules, arrêté dans une gare de montagne sous la neige au soleil couchant, wagons découverts débordant de vrais cadeaux, vapeur dorée par la lumière, lanternes le long du quai.
+
+pain-d-epices.webp   (Codex)
+un vrai village de pain d'épices grandeur nature construit par des pâtissiers, murs en biscuit doré avec leurs fissures et leurs miettes, glaçage royal blanc qui coule, vrais sucres d'orge et bonbons géants, fenêtres éclairées de l'intérieur, sucre glace au sol, lumière de fin d'après-midi.
+
+envol-du-traineau.webp   (Nano Banana 3)
+une piste de neige en Laponie bordée de lanternes allumées, sous une aurore boréale verte et rose, huit vrais rennes au harnais à grelots attelés à un grand traîneau rouge et or débordant de cadeaux, prêts à s'envoler au second plan, poudre de neige dorée qui vole, petits chalets illuminés sur les côtés.
+
+ecurie-des-rennes.webp   (Codex)
+une vraie écurie claire en bois blond décorée pour Noël, de vrais rennes au harnais rouge à grelots qui passent la tête hors de leurs boxes de chaque côté, paille dorée, guirlandes de sapin et d'ampoules, un beau traîneau rouge plein de cadeaux au milieu du fond, grande porte ouverte sur la neige au soleil.
+
+marche-de-noel.webp   (Codex)
+un vrai marché de Noël à la tombée de la nuit, chalets en bois clair débordant de guirlandes de sapin, de boules, de biscuits et de jouets, plafond d'ampoules chaudes au-dessus de l'allée, neige fraîche, vapeur de chocolat chaud, au fond un sapin illuminé.
+
+allee-de-lumieres.webp   (Codex)
+une vraie allée de parc sous la neige le soir, plongée dans des dizaines de milliers de petites LED dorées accrochées aux branches de grands arbres naturels, sapins décorés de boules rouges et dorées de chaque côté, neige tassée au sol, ambiance de festival des lumières.
+
+traineau-au-village.webp   (Nano Banana 3)
+la place d'un village de montagne enneigé, la nuit de Noël, toutes les fenêtres allumées, guirlandes d'ampoules, grand sapin décoré sur le côté, et dans le ciel étoilé, au-dessus des toits, un traîneau chargé de cadeaux tiré par des rennes qui passe en laissant une traînée de lumière dorée, personne dedans.
+
+patinoire.webp   (Codex)
+une vraie patinoire de ville en plein air à la tombée du jour, ciel rose, des centaines de guirlandes d'ampoules colorées tendues au-dessus, la glace qui reflète les lumières, de grands sapins naturels illuminés, petits chalets rouges aux vitrines allumées.
+
+coin-du-feu.webp   (Nano Banana 3)
+le grand salon d'un chalet contemporain le soir de Noël, grande cheminée allumée avec des chaussettes tricotées rouges, canapé clair couvert de plaids et de coussins, immense sapin naturel illuminé, cadeaux partout, guirlandes d'ampoules au plafond, grande baie vitrée sur la neige et la nuit bleue.
+
+cuisine-des-lutins.webp   (Nano Banana 3)
+une vraie grande cuisine de campagne moderne et claire, en pleine préparation de Noël : plan de travail couvert de biscuits étoiles et de maisons en pain d'épices, nuage de farine dans la lumière, bocaux de bonbons colorés, guirlandes d'ampoules, torchons à carreaux accrochés, absolument aucun bonnet, fenêtre sur la neige au soleil.
+
+montagne-de-jouets.webp   (Nano Banana 3)
+la réserve secrète des jouets, un vrai décor chaleureux : des montagnes de peluches, de trains en bois, de ballons, de poupées et de chevaux à bascule, mêlées à des paquets cadeaux brillants, guirlandes d'ampoules colorées, tapis rouge, parquet clair, confettis.
+
+foret-aux-lanternes.webp   (Nano Banana 3)
+une forêt de sapins enneigés à la nuit tombante, des centaines de lanternes et d'ampoules chaudes suspendues aux branches, un chemin de neige, deux vrais rennes au loin, des lucioles dorées, une brume légère éclairée par les lumières.
+
+parc-aux-boules.webp   (Nano Banana 3)
+un parc enneigé au crépuscule où l'on a posé de vraies boules de Noël géantes en verre rouge, or et vert, hautes de deux mètres, éclairées de l'intérieur, entre de grands sapins couverts d'ampoules, reflets sur la neige, ciel rose.
+
+clairiere-des-rennes.webp   (Nano Banana 3)
+une clairière enneigée de Laponie au lever du soleil, trois vrais rennes magnifiques au pelage épais, harnais rouges à grelots et écharpes rouges, deux à gauche et un à droite, un vrai traîneau en bois laqué rouge et or chargé de dizaines de cadeaux colorés, sapins naturels décorés de guirlandes d'ampoules chaudes et de boules, poudre de neige qui scintille dans le contre-jour.
+
+matin-de-noel.webp   (Codex)
+un vrai salon contemporain baigné de soleil un matin de Noël, murs clairs, parquet de chêne blond, grande baie vitrée sur un jardin enneigé, un immense sapin naturel chargé de boules rouges, dorées et vertes, des dizaines de cadeaux au pied, plaids en grosse maille, guirlandes d'ampoules.
+
+mille-cadeaux.webp   (Nano Banana 3)
+un vrai décor de grand magasin : des centaines de vrais paquets cadeaux empilés jusqu'au plafond, papiers rouges, verts, dorés et crème, rubans de satin, quelques boules géantes en verre, sol de neige de studio, éclairage chaleureux de vitrine, confettis dorés qui tombent.
+
+pere-noel-en-route.webp   (Nano Banana 3) Ici, le père Noël est voulu : la phrase qui l'interdit est retirée.
+la place d'un village de montagne enneigé la nuit de Noël, fenêtres allumées, guirlandes d'ampoules, et sur le côté droit, à l'arrière-plan, un vrai père Noël à la belle barbe blanche, costume rouge et regard plein de bonté, assis dans son grand traîneau rouge et or débordant de cadeaux, qui salue de la main en souriant, deux rennes attelés.
+
+chez-le-pere-noel.webp   (Nano Banana 3) Ici, le père Noël est voulu : la phrase qui l'interdit est retirée.
+le bureau lumineux et chaleureux du père Noël au pôle Nord, bois clair, murs couverts de lettres d'enfants et de jouets colorés, cheminée allumée, grand sapin illuminé, et à gauche à l'arrière-plan, dans un confortable fauteuil rouge, un vrai père Noël souriant et bienveillant qui salue, des cadeaux partout.

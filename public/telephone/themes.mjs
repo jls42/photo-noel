@@ -1,0 +1,59 @@
+// Les thèmes proposés par le PC, et celui qui est porté.
+
+import { imagesDuTheme } from '/moteur/themes.mjs';
+
+import { prendreDeLAvance, toutEstPret } from './avance.mjs';
+import { changer, ecouter, etat } from './etat.mjs';
+import { rhabiller } from './habillage.mjs';
+import { retirerLeReste } from './offre.mjs';
+import { demander, signaler } from './pc.mjs';
+
+/** La police du message : sans elle, le premier dessin utiliserait une police de secours. */
+const chargerPolice = () => document.fonts.load('80px "Carter One"', 'Joyeux Noël').catch(() => {});
+
+export async function changerTheme(theme) {
+  for (const pose of etat.poses) pose.choisie = false; // une tenue n'existe que dans son thème
+  changer({ theme, tenueCommune: null, choisie: null }, 'choix');
+  const images = await imagesDuTheme(theme, signaler);
+  if (etat.theme !== theme) return; // un autre a été choisi entre-temps
+  etat.images = images;
+  rhabiller();
+  changer({}, 'scene', 'choix');
+}
+
+/** Relue si elle change sur le PC : le thème porté reste s'il y est encore, sinon le premier le remplace. */
+async function chargerLaListe() {
+  await chargerPolice();
+  const reponse = await demander('/themes');
+  if (!reponse.ok) throw new Error(`le PC répond ${reponse.status}`);
+  Object.assign(etat, await reponse.json()); // { themes, fonds }
+  const porte = etat.themes.find(({ id }) => id === etat.theme.id);
+  if (porte) etat.theme = porte;
+  else await changerTheme(etat.themes[0]);
+  retirerLeReste();
+}
+
+/** Charge les thèmes, et reprend où il en était chaque fois que le PC répond, si le Wi-Fi a coupé. */
+export function brancherThemes() {
+  let enCours = false;
+  const poursuivre = async () => {
+    if (enCours || toutEstPret()) return;
+    enCours = true;
+    try {
+      if (etat.themes.length === 0) await chargerLaListe();
+      await prendreDeLAvance();
+    } catch (erreur) {
+      signaler(`thèmes non chargés : ${erreur}`);
+    } finally {
+      enCours = false;
+    }
+  };
+  let offre; // l'empreinte de ce que le PC propose
+  ecouter('liaison', () => {
+    const change = offre !== undefined && offre !== etat.pc.offre;
+    ({ offre } = etat.pc);
+    if (change) chargerLaListe().catch(() => (offre = undefined));
+  });
+  ecouter('pc-revenu', poursuivre);
+  poursuivre();
+}

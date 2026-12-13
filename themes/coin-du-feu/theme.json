@@ -1,0 +1,115 @@
+{
+  "nom": "Coin du feu",
+  "ordre": 12,
+  "icone": "chat",
+  "fonds": ["coin-du-feu", "matin-de-noel"],
+  "images": {
+    "bonnet": {
+      "fichier": "bonnet-de-nuit.webp",
+      "gauche": [2, 780],
+      "droite": [764, 780]
+    },
+    "chocolat": {
+      "fichier": "moustache-chocolat.webp",
+      "bouche": [450, 246],
+      "gauche": [1, 142],
+      "droite": [898, 138]
+    },
+    "echarpe": {
+      "fichier": "echarpe-jacquard.webp",
+      "gauche": [1, 836],
+      "droite": [703, 508]
+    },
+    "chat": {
+      "nom": "Chat",
+      "fichier": "chat-chocolat.webp",
+      "regard": "gauche"
+    },
+    "ours": {
+      "nom": "Ours en pantoufles",
+      "fichier": "ours-fauteuil.webp",
+      "regard": "gauche"
+    },
+    "pile-cadeaux": {
+      "nom": "Lutine perchée",
+      "fichier": "pile-cadeaux.webp",
+      "regard": "gauche"
+    }
+  },
+  "tenues": {
+    "chocolat": {
+      "nom": "Chocolat chaud",
+      "icone": "chocolat",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "echarpe",
+          "largeur": 1.05,
+          "y": 0.86
+        },
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "bouche",
+          "image": "chocolat",
+          "largeur": 0.62,
+          "y": -0.05
+        }
+      ]
+    },
+    "bonnet-de-nuit": {
+      "nom": "Bonnet de nuit",
+      "icone": "bonnet",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet",
+          "largeur": 1.2,
+          "y": -0.3
+        }
+      ]
+    },
+    "echarpe": {
+      "nom": "Grosse écharpe",
+      "icone": "echarpe",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "echarpe",
+          "largeur": 1.05,
+          "y": 0.86
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [],
+    "devant": [
+      {
+        "element": "neige-au-sol",
+        "couleurs": ["#8c2a22", "#4f1411"]
+      },
+      {
+        "element": "personnage",
+        "images": ["chat", "ours", "pile-cadeaux"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#f6dfa8"
+      },
+      {
+        "element": "flocons",
+        "nombre": 35,
+        "couleur": "255, 190, 110"
+      }
+    ]
+  }
+}

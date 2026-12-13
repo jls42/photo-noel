@@ -1,0 +1,8 @@
+# Bibliothèques figées, livrées telles quelles.
+public/vendor/
+dist/
+donnees/
+demonstration/
+package-lock.json
+# Mise en page au millimètre, vérifiée à l'impression.
+guide/guide.html

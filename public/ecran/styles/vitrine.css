@@ -1,0 +1,95 @@
+/* Ce que les téléphones proposent : des images à toucher. */
+.panneau.vitrine {
+  width: min(78rem, 94vw);
+  height: 92vh;
+}
+.panneau.vitrine[open] {
+  grid-template-rows: auto auto 1fr auto;
+}
+.rayons {
+  overflow-y: auto;
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
+}
+.rayon + .rayon {
+  margin-top: 1.6rem;
+}
+.rayon .tete {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0 0.6rem;
+  background: var(--nuit);
+}
+.rayon h3 {
+  margin: 0 auto 0 0;
+  font-size: 1.25rem;
+}
+.rayon .compte {
+  margin-left: 0.4rem;
+  font-size: 0.8em;
+  font-weight: 500;
+  color: var(--creme-doux);
+}
+.rayon .tete button {
+  font-size: 0.9rem;
+}
+.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.2rem, 1fr));
+  gap: 0.6rem;
+}
+.fonds .cases {
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+}
+.case {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding: 0.5rem 0.4rem;
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+.case img {
+  width: 100%;
+  height: 5.2rem;
+  object-fit: contain;
+}
+.fonds .case img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.4rem;
+  object-fit: cover;
+}
+/* Proposée : cochée, en couleurs. Retirée : éteinte. */
+.case[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px #2f9e63;
+}
+.case[aria-pressed='true']::after {
+  content: '✓';
+  position: absolute;
+  inset: 0.35rem 0.35rem auto auto;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #1f7a4a;
+  color: #fff;
+  font-size: 0.95rem;
+}
+.case[aria-pressed='false'] {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px rgb(251 244 230 / 0.25);
+  color: var(--creme-doux);
+}
+.case[aria-pressed='false'] img {
+  opacity: 0.35;
+  filter: grayscale(1);
+}

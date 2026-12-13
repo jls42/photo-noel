@@ -1,0 +1,110 @@
+{
+  "nom": "Reine des neiges",
+  "ordre": 5,
+  "icone": "reine",
+  "fonds": ["reine-des-neiges", "aurore-boreale"],
+  "images": {
+    "couronne": {
+      "fichier": "couronne-glace.webp",
+      "gauche": [1, 528],
+      "droite": [899, 528]
+    },
+    "boucle": {
+      "fichier": "boucle-glacon.webp",
+      "attache": [105, 0]
+    },
+    "flocon": {
+      "fichier": "flocon.webp"
+    },
+    "reine": {
+      "nom": "Reine des neiges",
+      "fichier": "reine-des-glaces.webp",
+      "regard": "gauche"
+    },
+    "lutine-etoile": {
+      "nom": "Lutine à l’étoile",
+      "fichier": "lutine-etoile.webp",
+      "regard": "gauche"
+    }
+  },
+  "tenues": {
+    "reine": {
+      "nom": "Reine des glaces",
+      "icone": "reine",
+      "calques": [
+        {
+          "pose": "joues",
+          "image": "flocon",
+          "largeur": 0.22
+        },
+        {
+          "pose": "pendants",
+          "image": "boucle",
+          "hauteur": 0.5
+        },
+        {
+          "pose": "tete",
+          "image": "couronne",
+          "largeur": 0.98,
+          "y": -0.4
+        }
+      ]
+    },
+    "couronne": {
+      "nom": "Couronne de glace",
+      "icone": "couronne",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "couronne",
+          "largeur": 0.98,
+          "y": -0.4
+        }
+      ]
+    },
+    "flocons": {
+      "nom": "Flocons et glaçons",
+      "icone": "flocon",
+      "calques": [
+        {
+          "pose": "joues",
+          "image": "flocon",
+          "largeur": 0.22
+        },
+        {
+          "pose": "pendants",
+          "image": "boucle",
+          "hauteur": 0.5
+        }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [],
+    "devant": [
+      {
+        "element": "givre"
+      },
+      {
+        "element": "neige-au-sol",
+        "couleurs": ["#ffffff", "#cfe6f8"]
+      },
+      {
+        "element": "personnage",
+        "images": ["reine", "lutine-etoile"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#2b5c8a"
+      },
+      {
+        "element": "flocons",
+        "nombre": 110
+      }
+    ]
+  }
+}

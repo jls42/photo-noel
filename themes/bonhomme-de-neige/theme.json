@@ -1,0 +1,115 @@
+{
+  "nom": "Village de neige",
+  "ordre": 7,
+  "icone": "bonhomme",
+  "fonds": ["pole-nord", "patinoire", "parc-aux-boules"],
+  "images": {
+    "haut-de-forme": {
+      "fichier": "haut-de-forme.webp",
+      "gauche": [1, 578],
+      "droite": [898, 578]
+    },
+    "carotte": {
+      "fichier": "nez-carotte.webp",
+      "attache": [233, 231]
+    },
+    "echarpe": {
+      "fichier": "echarpe-rouge.webp",
+      "gauche": [0, 226],
+      "droite": [883, 234]
+    },
+    "bonhomme": {
+      "nom": "Bonhomme de neige",
+      "fichier": "bonhomme-de-neige.webp",
+      "regard": "gauche"
+    },
+    "lutin-cloche": {
+      "nom": "Lutin à la cloche",
+      "fichier": "lutin-cloche.webp",
+      "regard": "gauche"
+    }
+  },
+  "tenues": {
+    "bonhomme": {
+      "nom": "Bonhomme de neige",
+      "icone": "carotte",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "echarpe",
+          "largeur": 1.05,
+          "y": 0.86
+        },
+        {
+          "pose": "nez",
+          "image": "carotte",
+          "largeur": 0.42
+        },
+        {
+          "pose": "tete",
+          "image": "haut-de-forme",
+          "largeur": 1.5,
+          "y": -0.34
+        }
+      ]
+    },
+    "haut-de-forme": {
+      "nom": "Haut-de-forme",
+      "icone": "haut-de-forme",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "haut-de-forme",
+          "largeur": 1.5,
+          "y": -0.34
+        }
+      ]
+    },
+    "echarpe": {
+      "nom": "Écharpe et carotte",
+      "icone": "echarpe",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "echarpe",
+          "largeur": 1.05,
+          "y": 0.86
+        },
+        {
+          "pose": "nez",
+          "image": "carotte",
+          "largeur": 0.42
+        }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [
+      {
+        "element": "ampoules",
+        "couleurs": ["255, 214, 140", "235, 70, 70"]
+      }
+    ],
+    "devant": [
+      {
+        "element": "neige-au-sol"
+      },
+      {
+        "element": "personnage",
+        "images": ["bonhomme", "lutin-cloche"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#1f4e79"
+      },
+      {
+        "element": "flocons",
+        "nombre": 150
+      }
+    ]
+  }
+}

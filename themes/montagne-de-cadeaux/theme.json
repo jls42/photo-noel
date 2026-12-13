@@ -1,0 +1,127 @@
+{
+  "nom": "Montagne de cadeaux",
+  "ordre": 4,
+  "icone": "cadeau",
+  "fonds": ["mur-de-cadeaux", "mille-cadeaux", "train-des-cadeaux"],
+  "images": {
+    "noeud": {
+      "fichier": "noeud-geant.webp",
+      "gauche": [82, 673],
+      "droite": [790, 674]
+    },
+    "boite": {
+      "fichier": "chapeau-cadeau.webp",
+      "gauche": [3, 890],
+      "droite": [868, 890]
+    },
+    "ruban": {
+      "fichier": "ruban-cadeau.webp",
+      "gauche": [0, 216],
+      "droite": [899, 215]
+    },
+    "cadeau": {
+      "nom": "Cadeau",
+      "fichier": "cadeau-vivant.webp",
+      "regard": "gauche"
+    },
+    "ourson": {
+      "nom": "Ourson",
+      "fichier": "ourson-cadeau.webp",
+      "regard": "gauche"
+    },
+    "lutine-cadeaux": {
+      "nom": "Lutine aux cadeaux",
+      "fichier": "lutine-cadeaux.webp",
+      "regard": "gauche"
+    },
+    "lutin-saut": {
+      "nom": "Lutin qui saute",
+      "fichier": "lutin-saut.webp",
+      "regard": "gauche"
+    },
+    "pile-cadeaux": {
+      "nom": "Lutine perchée",
+      "fichier": "pile-cadeaux.webp",
+      "regard": "gauche"
+    }
+  },
+  "tenues": {
+    "noeud": {
+      "nom": "Gros nœud",
+      "icone": "noeud",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "noeud",
+          "largeur": 1.06,
+          "y": -0.17
+        }
+      ]
+    },
+    "boite": {
+      "nom": "Boîte cadeau",
+      "icone": "boite",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "boite",
+          "largeur": 0.92,
+          "y": -0.44
+        }
+      ]
+    },
+    "paquet": {
+      "nom": "Paquet surprise",
+      "icone": "ruban",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "ruban",
+          "largeur": 0.95,
+          "y": 0.92
+        },
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "noeud",
+          "largeur": 1.06,
+          "y": -0.17
+        }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [
+      {
+        "element": "etoiles"
+      }
+    ],
+    "devant": [
+      {
+        "element": "neige-au-sol"
+      },
+      {
+        "element": "personnage",
+        "images": ["cadeau", "ourson", "lutine-cadeaux", "lutin-saut", "pile-cadeaux"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#14643a"
+      },
+      {
+        "element": "flocons",
+        "nombre": 70,
+        "couleur": "246, 207, 107"
+      }
+    ]
+  }
+}

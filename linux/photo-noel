@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Lance le programme s'il ne tourne pas déjà, puis ouvre le diaporama en plein écran.
+#
+#   photo-noel                     le diaporama
+#   photo-noel --dossier           le dossier des photos : une image copiée ici passe au diaporama
+#   photo-noel --mettre-a-jour     la dernière version publiée ; photos et réglages restent
+#   photo-noel --arreter           ferme le programme
+#   photo-noel --desinstaller      enlève tout, sauf les photos
+set -euo pipefail
+
+ICI=$(dirname "$(readlink -f "$0")")
+DONNEES="$HOME/PhotosNoel"
+PAGE="http://localhost:8420/ecran"
+PUBLIEE="${PHOTONOEL_SOURCE:-https://github.com/jls42/photo-noel/releases/latest/download}"
+
+case "${1:-}" in
+  --dossier)
+    mkdir -p "$DONNEES/photos"
+    exec xdg-open "$DONNEES/photos"
+    ;;
+  --mettre-a-jour)
+    curl -fsSL "$PUBLIEE/installer.sh" | bash
+    exit
+    ;;
+  --arreter)
+    # Le numéro de lancer.sh est aussi celui de son groupe : le gardien, le programme et le tunnel partent avec lui.
+    numero=$(cat "$ICI/en-cours" 2> /dev/null) || exit 0
+    grep -qs lancer.sh "/proc/$numero/cmdline" && kill -- "-$numero"
+    rm -f "$ICI/en-cours"
+    exit 0
+    ;;
+  --desinstaller) exec bash "$ICI/desinstaller.sh" ;;
+esac
+
+repond() { curl -fsS --max-time 1 http://localhost:8420/sante > /dev/null 2>&1; }
+
+if ! repond; then
+  # Dans son propre groupe : fermer le terminal ne l'arrête pas.
+  setsid "$ICI/lancer.sh" "$DONNEES" < /dev/null > /dev/null 2>&1 &
+fi
+for _ in $(seq 60); do
+  repond && break
+  sleep 0.5
+done
+repond || { echo "Le programme ne s'ouvre pas. Regarde le fichier $DONNEES/journal.log." >&2; exit 1; }
+
+# Un profil à part : sinon, si le navigateur est déjà ouvert, le plein écran est sans effet. Ceux installés par snap ne
+# peuvent pas écrire ici : ils s'en passent.
+for navigateur in ${NAVIGATEUR:-google-chrome google-chrome-stable microsoft-edge chromium chromium-browser}; do
+  chemin=$(command -v "$navigateur") || continue
+  profil=(--user-data-dir="$ICI/navigateur" --no-first-run --no-default-browser-check)
+  [[ $(readlink -f "$chemin") == */snap* ]] && profil=()
+  "$chemin" "${profil[@]}" --start-fullscreen --app="$PAGE"
+  exit
+done
+exec xdg-open "$PAGE"

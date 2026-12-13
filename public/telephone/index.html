@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e2a23" />
+    <title>Photo de Noël</title>
+    <link rel="icon" href="/images/icone.webp" />
+    <script type="module" src="/commun/secours.mjs"></script>
+    <link rel="stylesheet" href="/telephone/telephone.css" />
+  </head>
+  <body>
+    <!-- Les deux entrées vivent hors des vues : elles servent depuis plusieurs boutons. Elles s'ouvrent une fois la
+         page prête : avant, une photo prise serait perdue. -->
+    <input
+      type="file"
+      id="appareil"
+      accept="image/*"
+      capture="environment"
+      disabled
+      class="cache"
+      tabindex="-1"
+      aria-hidden="true"
+    />
+    <input
+      type="file"
+      id="galerie"
+      accept="image/*"
+      disabled
+      class="cache"
+      tabindex="-1"
+      aria-hidden="true"
+    />
+
+    <p id="liaison" class="liaison" role="status">Connexion au PC…</p>
+
+    <main id="accueil" class="vue accueil">
+      <h1>Photo de Noël</h1>
+      <p class="aide" id="aide-accueil">Prends la photo, les bonnets se posent tout seuls.</p>
+      <div class="actions">
+        <label for="appareil" class="bouton principal geant" role="button" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2L9 5h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"
+            />
+            <circle cx="12" cy="13" r="3.5" />
+          </svg>
+          Prendre la photo
+        </label>
+        <button type="button" id="reprendre" class="bouton secondaire" hidden>
+          Reprendre la photo en cours
+        </button>
+        <button type="button" id="ouvrir-direct" class="bouton secondaire" hidden>
+          Voir le filtre en direct
+        </button>
+        <label id="choisir" for="galerie" class="bouton discret" role="button" tabindex="0"
+          >Choisir une photo du téléphone</label
+        >
+      </div>
+      <button type="button" class="bouton valider" hidden></button>
+      <p id="retraits" class="aide" role="status" hidden></p>
+      <section id="en-attente" class="envoyees" hidden>
+        <h2>En attente : elles partiront dès que le PC répondra</h2>
+        <ul id="liste-en-attente"></ul>
+      </section>
+      <section id="envoyees" class="envoyees" hidden>
+        <h2>Déjà envoyées</h2>
+        <ul id="liste-envoyees"></ul>
+      </section>
+      <p class="souci"><a href="diagnostic">Un souci ?</a></p>
+    </main>
+
+    <main id="direct" class="vue direct" hidden>
+      <div class="scene">
+        <video id="video" playsinline muted class="cache"></video>
+        <canvas id="toile-direct"></canvas>
+        <p id="compte" class="compte" role="status" hidden></p>
+        <div class="pastilles haut">
+          <button type="button" id="quitter-direct" class="pastille">Fermer</button>
+          <button type="button" id="minuteur" class="pastille" aria-pressed="false">Minuteur</button>
+          <button type="button" id="retourner" class="pastille">Retourner</button>
+        </div>
+      </div>
+      <div id="rangee-themes" class="rangee" role="group" aria-label="Thèmes"></div>
+      <div id="rangee-tenues" class="rangee tenues" role="group" aria-label="Tenues"></div>
+      <button type="button" id="declencher" class="declencheur" aria-label="Prendre la photo"></button>
+    </main>
+
+    <main id="retouche" class="vue retouche" hidden>
+      <div class="scene">
+        <canvas id="toile" aria-label="Aperçu de la photo"></canvas>
+        <p id="attente" class="attente" role="status" hidden>Je cherche les visages…</p>
+        <div class="pastilles">
+          <button type="button" id="ajouter" class="pastille">+ Visage</button>
+          <button type="button" id="enlever" class="pastille" hidden>− Enlever</button>
+          <button type="button" id="tous" class="pastille" hidden>Tous</button>
+          <button type="button" id="miroir" class="pastille" hidden>Retourner</button>
+          <button type="button" id="derriere" class="pastille" hidden>Derrière</button>
+          <button type="button" id="decor" class="pastille" aria-pressed="true">Cadre</button>
+        </div>
+      </div>
+      <p id="aide-retouche" class="aide" role="status"></p>
+      <div id="onglets" class="onglets" role="tablist" aria-label="Ce qu'on change">
+        <button
+          type="button"
+          role="tab"
+          id="onglet-fonds"
+          class="onglet"
+          aria-controls="rangee-fonds"
+          aria-selected="true"
+        >
+          Fonds
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="onglet-accessoires"
+          class="onglet"
+          aria-controls="rangee-accessoires"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Accessoires
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="onglet-decorations"
+          class="onglet"
+          aria-controls="rangee-decorations"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Décorations
+        </button>
+      </div>
+      <div id="rangee-fonds" class="rangee grande" role="tabpanel" aria-labelledby="onglet-fonds"></div>
+      <div
+        id="rangee-accessoires"
+        class="rangee grande"
+        role="tabpanel"
+        aria-labelledby="onglet-accessoires"
+        hidden
+      ></div>
+      <div
+        id="rangee-decorations"
+        class="rangee grande"
+        role="tabpanel"
+        aria-labelledby="onglet-decorations"
+        hidden
+      ></div>
+      <div class="actions duo">
+        <label id="refaire" for="appareil" class="bouton secondaire" role="button" tabindex="0"
+          >Refaire</label
+        >
+        <button type="button" id="envoyer" class="bouton principal">Envoyer à l'écran</button>
+      </div>
+    </main>
+
+    <main id="envoi" class="vue envoi" hidden>
+      <img id="vignette" alt="La photo envoyée" />
+      <p id="resultat" class="resultat" role="status">Envoi…</p>
+      <div class="actions">
+        <label for="appareil" id="suivante" class="bouton principal geant" role="button" tabindex="0"
+          >Nouvelle photo</label
+        >
+        <button type="button" id="reessayer" class="bouton secondaire" hidden>Réessayer</button>
+        <button type="button" id="direct-suivant" class="bouton secondaire" hidden>
+          Nouvelle photo en direct
+        </button>
+        <a id="garder" class="bouton secondaire" download="photo-de-noel.jpg" hidden>Garder la photo</a>
+        <button type="button" class="bouton valider" hidden></button>
+        <button type="button" id="retirer" class="bouton secondaire">Retirer cette photo</button>
+        <button type="button" id="retour" class="bouton discret">Retour à l'accueil</button>
+      </div>
+    </main>
+
+    <main id="validation" class="vue validation" hidden>
+      <p id="validation-reste" class="aide" role="status"></p>
+      <div class="scene"><img id="validation-photo" alt="Photo d'un invité" /></div>
+      <div class="actions duo">
+        <button type="button" id="refuser" class="bouton secondaire">Refuser</button>
+        <button type="button" id="accepter" class="bouton principal">Afficher</button>
+      </div>
+      <button type="button" id="plus-tard" class="bouton discret">Plus tard</button>
+    </main>
+
+    <noscript>Cette page a besoin de JavaScript.</noscript>
+    <script type="module" src="/telephone/telephone.mjs"></script>
+  </body>
+</html>

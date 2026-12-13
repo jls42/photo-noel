@@ -1,0 +1,229 @@
+﻿# Installe, lance, arrête et met à jour le programme sous Windows, comme le ferait la personne.
+#
+# Sur un vrai PC, dans un PowerShell administrateur ouvert dans le dossier PhotoNoel :
+#   powershell -ExecutionPolicy Bypass -File programme\essai.ps1 -Kit .
+#
+# L'intégration continue s'en sert aussi. Les photos déjà présentes ne sont pas touchées.
+# -MachineJetable : un compte au nom difficile, et un second appareil qui traverse le pare-feu. Change ses réglages.
+param([Parameter(Mandatory)][string]$Kit, [string]$Captures = $env:TEMP, [switch]$MachineJetable)
+
+$ErrorActionPreference = 'Stop'
+if ($MachineJetable) { $env:USERPROFILE = New-Item -ItemType Directory -Force (Join-Path $env:TEMP "Noëlle d'Été & co") }
+$Kit = (Resolve-Path $Kit).ProviderPath
+$installe = Join-Path $env:ProgramFiles 'PhotoNoel'
+$donnees = Join-Path $env:USERPROFILE 'PhotosNoel'
+$node = Join-Path $installe 'programme\node.exe'
+$bureau = Join-Path $env:PUBLIC 'Desktop'
+
+# Attend qu'une condition devienne vraie, 40 secondes au plus.
+function Verifier([string]$Quoi, [scriptblock]$Controle) {
+    # Le bloc contrôlé voit les variables d'ici : un nom banal remplacerait l'une des siennes.
+    foreach ($tentativeDeVerifier in 1..40) {
+        try { if (& $Controle) { Write-Host "  bon   : $Quoi"; return } } catch { $derniere = $_ }
+        Start-Sleep -Seconds 1
+    }
+    # Qui tourne, lancé par qui, depuis quand : c'est souvent là qu'est la réponse.
+    Get-CimInstance Win32_Process -Filter "name='node.exe' or name='cloudflared.exe' or name='cmd.exe'" |
+        Sort-Object CreationDate | ForEach-Object {
+            Write-Host ('    {0:HH:mm:ss} {1} (lancé par {2}) {3}' -f $_.CreationDate, $_.ProcessId, $_.ParentProcessId, $_.CommandLine)
+        }
+    throw "ÉCHEC : $Quoi $derniere"
+}
+
+# Comme un double-clic. INSTALLER.cmd finit par attendre une touche : l'entrée vide en tient lieu.
+function Installer {
+    $sortie = cmd /c "`"$(Join-Path $Kit 'INSTALLER.cmd')`" <nul"
+    $sortie | Write-Host
+    if (-not ($sortie -match "C'est pr")) { throw 'L''installation a échoué.' }
+}
+
+function Repond([string]$Hote) {
+    (Invoke-WebRequest "http://${Hote}:8420/sante" -UseBasicParsing -TimeoutSec 3).Content -eq 'photo-noel'
+}
+
+function Compter { @((Invoke-RestMethod 'http://localhost:8420/api/ecran/liste').photos).Count }
+
+# Deux : le gardien, et le programme qu'il enferme.
+function NotreNode { Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $node } }
+
+function LeProgramme {
+    Get-CimInstance Win32_Process -Filter "name='node.exe'" |
+        Where-Object { $_.ExecutablePath -eq $node -and $_.CommandLine -like '*serveur.mjs*' }
+}
+
+function Relier([string]$Voie) {
+    Invoke-RestMethod 'http://localhost:8420/api/ecran/voie' -Method Post -Headers @{ 'X-Photo-Noel' = 'ecran' } `
+        -Body (@{ voie = $Voie } | ConvertTo-Json)
+}
+
+function Adresse { Invoke-RestMethod 'http://localhost:8420/api/ecran/adresse' }
+
+Remove-Item (Join-Path $env:TEMP 'droits'), (Join-Path $env:TEMP 'cle-usb') -Recurse -Force -ErrorAction SilentlyContinue
+
+Write-Host 'Demande de droits'
+# Cette machine est déjà administrateur : dans la copie essayée, le premier passage fait comme si elle ne l'était pas.
+foreach ($nom in 'PhotoNoel (1)', "Fête de l'asso & co") {
+    $copie = Join-Path $env:TEMP "droits\$nom"
+    New-Item -ItemType Directory -Force "$copie\programme" | Out-Null
+    $texte = Get-Content -Raw (Join-Path $Kit 'INSTALLER.cmd')
+    $texte = $texte.Replace('fltmc >nul 2>&1', 'if "%~1"=="eleve" (ver >nul) else (cmd /c exit 1)').Replace('pause', 'rem')
+    Set-Content "$copie\INSTALLER.cmd" $texte -Encoding ascii
+    Set-Content "$copie\programme\installation.ps1" 'Set-Content (Join-Path $PSScriptRoot passe) oui'
+    Start-Process "$copie\INSTALLER.cmd"
+    Verifier "elle aboutit depuis « $nom »" { Test-Path "$copie\programme\passe" }
+}
+
+Write-Host 'Installation, depuis la racine d''une clé USB'
+$cle = Join-Path $env:TEMP 'cle-usb'
+Copy-Item $Kit $cle -Recurse
+New-Item -ItemType File (Join-Path $cle 'photo de vacances.jpg') | Out-Null
+$lecteur = 'P:', 'Q:', 'R:', 'S:' | Where-Object { -not (Test-Path "$_\") } | Select-Object -First 1
+subst $lecteur $cle
+$Kit = "$lecteur\"
+Installer
+Verifier 'programme installé' { Test-Path $node }
+Verifier 'et rien d''autre de la clé' {
+    (Test-Path (Join-Path $installe 'GUIDE.pdf')) -and -not (Test-Path (Join-Path $installe 'photo de vacances.jpg'))
+}
+Verifier 'le Wi-Fi de ce PC est prêt à s''ouvrir' {
+    powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $installe 'programme\borne\borne.ps1') -Preparer
+    $LASTEXITCODE -eq 0
+}
+Verifier 'icônes sur le bureau' {
+    (Test-Path (Join-Path $bureau 'Photos de Noël.lnk')) -and (Test-Path (Join-Path $bureau 'Dossier des photos de Noël.lnk'))
+}
+Verifier 'dans les applications de Windows et dans le menu Démarrer' {
+    $fiche = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PhotoNoel'
+    $fiche.DisplayVersion -eq (Get-Content (Join-Path $Kit 'programme\version.txt')).Trim() -and
+        @(Get-ChildItem (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Photos de Noël') -Filter *.lnk).Count -eq 3
+}
+Verifier 'règle de pare-feu active, réseau local seulement' {
+    $regle = Get-NetFirewallRule -DisplayName 'Photo de Noel'
+    $adresse = ($regle | Get-NetFirewallAddressFilter).RemoteAddress
+    $ports = ($regle | Get-NetFirewallPortFilter).LocalPort
+    $regle.Enabled -eq 'True' -and $regle.Action -eq 'Allow' -and $adresse -eq 'LocalSubnet' -and $ports -contains '8420'
+}
+
+Write-Host "Lancement par l'icône"
+cmd /c "`"$installe\DEMARRER.cmd`""
+Verifier 'le programme répond sur ce PC' { Repond 'localhost' }
+Verifier 'il est enfermé' { (LeProgramme).CommandLine -like '*--permission*' }
+$ip = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | Select-Object -First 1).IPv4Address.IPAddress
+Verifier "le programme répond à l'adresse du réseau ($ip)" { Repond $ip }
+Verifier 'la page sécurisée répond, avec le certificat de ce PC' {
+    (curl.exe -sk --max-time 3 https://localhost:8421/sante) -eq 'photo-noel' -and (Test-Path "$donnees\certificat.json")
+}
+Verifier 'Edge est ouvert sur le diaporama' {
+    Get-CimInstance Win32_Process -Filter "name='msedge.exe'" | Where-Object { $_.CommandLine -like '*localhost:8420/ecran*' }
+}
+Verifier 'le journal donne la bonne adresse' { (Get-Content "$donnees\journal.log" -Encoding utf8) -match [regex]::Escape($ip) }
+
+$edge = @("${env:ProgramFiles(x86)}", $env:ProgramFiles) | ForEach-Object { "$_\Microsoft\Edge\Application\msedge.exe" } |
+    Where-Object { Test-Path $_ } | Select-Object -First 1
+$capture = Join-Path $Captures 'ecran-windows.png'
+& $edge --headless=new --user-data-dir="$env:TEMP\edge-essai" --window-size=1280,720 --virtual-time-budget=4000 --screenshot="$capture" http://localhost:8420/ecran | Out-Null
+Verifier "la page s'affiche dans Edge" { (Get-Item $capture).Length -gt 20kb }
+
+Write-Host 'Photo copiée à la main'
+$avant = Compter
+Copy-Item (Join-Path $Kit 'programme\node.exe') "$donnees\photos\pas-une-image.jpg"
+Add-Type -AssemblyName System.Drawing
+$image = New-Object System.Drawing.Bitmap 320, 240
+$image.Save("$donnees\photos\essai à la main.jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg)
+Verifier 'elle passe au diaporama, le faux fichier non' {
+    (Compter) -eq ($avant + 1)
+}
+
+Write-Host 'Arrêt brutal'
+foreach ($quoi in 'le programme', 'le gardien et le programme') {
+    $avantArret = (LeProgramme).ProcessId
+    if ($quoi -eq 'le programme') { Stop-Process -Id $avantArret -Force } else { NotreNode | Stop-Process -Force }
+    Verifier "$quoi : tout repart seul" { (LeProgramme).ProcessId -notin $null, $avantArret -and (Repond 'localhost') }
+}
+
+function Tunnels { @(Get-Process cloudflared -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$installe*" }) }
+
+Write-Host 'Passage par Internet'
+$null = Relier 'internet'
+# Cloudflare refuse parfois une machine qui en ouvre trop, et celles de GitHub partagent leurs adresses : le programme
+# réessaie alors pendant deux minutes. S'il n'y arrive pas, ce n'est pas lui qui est en cause.
+$fin = (Get-Date).AddSeconds(200)
+while ((Adresse).etat -ne 'ouverte' -and (Get-Date) -lt $fin) { Start-Sleep -Seconds 2 }
+if ((Adresse).voie -ne 'internet') { Write-Host "  non essayé : $((Adresse).message)" -ForegroundColor Yellow }
+else {
+    $url = (Adresse).url
+    $dehors = ([uri]$url).GetLeftPart('Authority')
+    Verifier 'la page du téléphone répond depuis Internet' { (curl.exe -s --max-time 5 "$dehors/sante") -eq 'photo-noel' }
+    Verifier 'le grand écran, non' { (curl.exe -s -o NUL -w '%{http_code}' --max-time 5 "$dehors/ecran") -eq '403' }
+    LeProgramme | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+    Verifier 'après un plantage, les téléphones retrouvent la même adresse' { (Adresse).url -eq $url -and (Adresse).etat -eq 'ouverte' }
+    Verifier 'et un seul tunnel tourne' { (Tunnels).Count -eq 1 }
+    $ancien = (Tunnels)[0].Id
+    Get-CimInstance Win32_Process -Filter "name='node.exe'" |
+        Where-Object { $_.ExecutablePath -eq $node -and $_.CommandLine -like '*gardien.mjs*' } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+    Verifier 'le gardien mort, son tunnel ne lui survit pas' { -not (Get-Process -Id $ancien -ErrorAction SilentlyContinue) }
+    Verifier 'et tout repart seul' { (LeProgramme) -and (Repond 'localhost') }
+}
+
+Write-Host 'Wi-Fi de ce PC'
+$null = Relier 'borne'
+Verifier 'le tunnel s''est fermé' { -not (Tunnels) }
+Verifier 'une réponse claire' { (Adresse).etat -eq 'ouverte' }
+$borne = Adresse
+if ($borne.voie -eq 'borne') { Write-Host "  OUVERT sur $($borne.url), Wi-Fi « $($borne.wifi.nom) »" -ForegroundColor Green }
+else { Write-Host "  impossible ici : $($borne.message)" -ForegroundColor Yellow }
+$null = Relier 'commun'
+if ($MachineJetable) {
+    & (Join-Path $installe 'programme\essai-wifi.ps1') -Patience 2
+    Verifier 'le diagnostic du Wi-Fi va au bout' { @((Get-Content "$donnees\essai-wifi.txt" -Encoding utf8) -match 'réponse : |impossible : ').Count -eq 2 }
+}
+
+Write-Host "Second double-clic sur l'icône"
+cmd /c "`"$installe\DEMARRER.cmd`""
+Verifier 'un seul programme tourne' { @(NotreNode).Count -eq 2 -and @(LeProgramme).Count -eq 1 -and (Repond 'localhost') }
+
+Write-Host 'Mise à jour'
+Installer
+Verifier 'la photo est toujours là' { Test-Path "$donnees\photos\essai à la main.jpg" }
+Verifier "l'ancien programme est bien arrêté" { -not (NotreNode) }
+cmd /c "`"$installe\DEMARRER.cmd`""
+Verifier 'la nouvelle version répond' { Repond 'localhost' }
+Verifier 'et retrouve la photo' { (Compter) -eq ($avant + 1) }
+
+if ($MachineJetable) { & (Join-Path $PSScriptRoot 'essai-pare-feu.ps1') }
+
+Write-Host 'Quitter depuis l''écran'
+$null = Invoke-RestMethod 'http://localhost:8420/api/ecran/quitter' -Method Post -Headers @{ 'X-Photo-Noel' = 'ecran' }
+Start-Sleep -Seconds 6
+Verifier 'le programme est arrêté et ne repart pas' { -not (NotreNode) -and -not (Tunnels) }
+
+Write-Host 'Désinstallation'
+cmd /c "`"$installe\DEMARRER.cmd`""
+Verifier 'le programme tourne encore quand on le désinstalle' { Repond 'localhost' }
+$sortie = cmd /c "`"$installe\DESINSTALLER.cmd`" -SansQuestion <nul"
+$sortie | Write-Host
+Verifier 'il n''en reste rien' {
+    $restes = @(
+        $installe
+        (Join-Path $env:LOCALAPPDATA 'PhotoNoel')
+        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PhotoNoel'
+        (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Photos de Noël')
+        (Join-Path $bureau 'Photos de Noël.lnk')
+        (Join-Path $bureau 'Dossier des photos de Noël.lnk')
+    ) | Where-Object { Test-Path $_ }
+    if ($restes) { throw "il reste : $restes" }
+    -not (NotreNode) -and -not (Get-NetFirewallRule -DisplayName 'Photo de Noel' -ErrorAction SilentlyContinue)
+}
+Verifier 'sauf les photos' { Test-Path "$donnees\photos\essai à la main.jpg" }
+if ($MachineJetable) {
+    Copy-Item "$donnees\journal.log" (Join-Path $Captures 'journal-windows.log') # pour le lire après coup
+    Installer
+    'EFFACER' | powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $installe 'programme\desinstallation.ps1')
+    Verifier 'et si on le demande, les photos partent aussi' { -not (Test-Path $donnees) -and -not (Test-Path $installe) }
+    New-Item -ItemType Directory -Force "$donnees\photos" | Out-Null
+}
+
+Remove-Item "$donnees\photos\essai à la main.jpg", "$donnees\photos\pas-une-image.jpg" -ErrorAction SilentlyContinue
+subst $lecteur /D
+Write-Host 'Tout est bon.' -ForegroundColor Green

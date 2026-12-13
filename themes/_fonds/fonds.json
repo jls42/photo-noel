@@ -1,0 +1,217 @@
+{
+  "decors": {
+    "neige": {
+      "devant": [
+        {
+          "element": "neige-au-sol"
+        },
+        {
+          "element": "message",
+          "texte": "Joyeux Noël",
+          "couleur": "#a3161f"
+        },
+        {
+          "element": "flocons"
+        }
+      ]
+    },
+    "nuit": {
+      "devant": [
+        {
+          "element": "neige-au-sol",
+          "couleurs": ["#eef3fb", "#a9bedd"]
+        },
+        {
+          "element": "message",
+          "texte": "Joyeux Noël",
+          "couleur": "#1f3b6b"
+        },
+        {
+          "element": "flocons",
+          "nombre": 70,
+          "couleur": "255, 240, 205"
+        }
+      ]
+    },
+    "or": {
+      "devant": [
+        {
+          "element": "neige-au-sol"
+        },
+        {
+          "element": "message",
+          "texte": "Joyeux Noël",
+          "couleur": "#a3161f"
+        },
+        {
+          "element": "flocons",
+          "nombre": 70,
+          "couleur": "246, 207, 107"
+        }
+      ]
+    },
+    "interieur": {
+      "devant": [
+        {
+          "element": "message",
+          "texte": "Joyeux Noël",
+          "couleur": "#a3161f"
+        },
+        {
+          "element": "flocons",
+          "nombre": 45,
+          "couleur": "255, 226, 150"
+        }
+      ]
+    }
+  },
+  "fonds": [
+    {
+      "id": "traineau-dans-la-nuit",
+      "nom": "Traîneau dans la nuit",
+      "decor": "nuit"
+    },
+    {
+      "id": "traineau-devant-la-lune",
+      "nom": "Traîneau devant la lune",
+      "decor": "nuit"
+    },
+    {
+      "id": "rennes-au-soleil",
+      "nom": "Rennes au soleil",
+      "decor": "neige"
+    },
+    {
+      "id": "mur-de-cadeaux",
+      "nom": "Mur de cadeaux",
+      "decor": "or"
+    },
+    {
+      "id": "village-des-lutins",
+      "nom": "Village des lutins",
+      "decor": "neige"
+    },
+    {
+      "id": "aurore-boreale",
+      "nom": "Aurore boréale",
+      "decor": "nuit"
+    },
+    {
+      "id": "reine-des-neiges",
+      "nom": "Reine des neiges",
+      "decor": "neige"
+    },
+    {
+      "id": "atelier-des-lutins",
+      "nom": "Atelier des lutins",
+      "decor": "interieur"
+    },
+    {
+      "id": "carrousel",
+      "nom": "Carrousel",
+      "decor": "neige"
+    },
+    {
+      "id": "pole-nord",
+      "nom": "Pôle Nord",
+      "decor": "neige"
+    },
+    {
+      "id": "grand-sapin",
+      "nom": "Grand sapin",
+      "decor": "neige"
+    },
+    {
+      "id": "train-des-cadeaux",
+      "nom": "Train des cadeaux",
+      "decor": "neige"
+    },
+    {
+      "id": "pain-d-epices",
+      "nom": "Pain d'épices",
+      "decor": "neige"
+    },
+    {
+      "id": "envol-du-traineau",
+      "nom": "Envol du traîneau",
+      "decor": "nuit"
+    },
+    {
+      "id": "ecurie-des-rennes",
+      "nom": "Écurie des rennes",
+      "decor": "interieur"
+    },
+    {
+      "id": "marche-de-noel",
+      "nom": "Marché de Noël",
+      "decor": "neige"
+    },
+    {
+      "id": "allee-de-lumieres",
+      "nom": "Allée de lumières",
+      "decor": "or"
+    },
+    {
+      "id": "traineau-au-village",
+      "nom": "Traîneau au village",
+      "decor": "nuit"
+    },
+    {
+      "id": "patinoire",
+      "nom": "Patinoire",
+      "decor": "neige"
+    },
+    {
+      "id": "coin-du-feu",
+      "nom": "Au coin du feu",
+      "decor": "interieur"
+    },
+    {
+      "id": "cuisine-des-lutins",
+      "nom": "Cuisine des lutins",
+      "decor": "interieur"
+    },
+    {
+      "id": "montagne-de-jouets",
+      "nom": "Montagne de jouets",
+      "decor": "interieur"
+    },
+    {
+      "id": "foret-aux-lanternes",
+      "nom": "Forêt aux lanternes",
+      "decor": "neige"
+    },
+    {
+      "id": "parc-aux-boules",
+      "nom": "Parc aux boules",
+      "decor": "neige"
+    },
+    {
+      "id": "clairiere-des-rennes",
+      "nom": "Clairière des rennes",
+      "decor": "neige"
+    },
+    {
+      "id": "matin-de-noel",
+      "nom": "Matin de Noël",
+      "decor": "interieur"
+    },
+    {
+      "id": "mille-cadeaux",
+      "nom": "Mille cadeaux",
+      "decor": "or"
+    },
+    {
+      "id": "pere-noel-en-route",
+      "nom": "Père Noël en route",
+      "pereNoel": true,
+      "decor": "nuit"
+    },
+    {
+      "id": "chez-le-pere-noel",
+      "nom": "Chez le père Noël",
+      "pereNoel": true,
+      "decor": "interieur"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Essai sous Windows de « Photo de Noël »
+
+Tu es sur un PC Windows, pour essayer ce programme avec la personne présente. Le PC sert une page au téléphone, reçoit les
+photos et les montre en diaporama dans Edge. Ports 8420 (http) et 8421 (https).
+
+**Ici, il n'y a que le programme assemblé.** Pour le corriger, il faut le dépôt : `git clone
+https://github.com/jls42/photo-noel`. Son `CLAUDE.md` dit comment il est fait et comment l'essayer.
+
+## Dans cet ordre
+
+1. **`INSTALLER.cmd`** : la personne accepte la demande d'administrateur. Noter tout message jaune ou rouge. Il dit si ce
+   PC peut créer son propre Wi-Fi, et signale un pare-feu d'antivirus : c'est chez lui qu'il faut alors autoriser
+   « Node.js ».
+2. **L'essai automatique**, dans un PowerShell administrateur, depuis ce dossier :
+   `powershell -ExecutionPolicy Bypass -File programme\essai.ps1 -Kit .`
+   Il installe, contrôle le pare-feu, lance, coupe brutalement, ouvre un tunnel et un Wi-Fi, met à jour, puis désinstalle. Les
+   photos déjà présentes ne sont pas touchées. Il est déjà passé sur une machine Windows de GitHub : ce qui échoue ici
+   vient donc de ce PC, et c'est ce qui nous intéresse.
+3. **Le Wi-Fi créé par ce PC**, deux minutes, un téléphone à la main :
+   `powershell -ExecutionPolicy Bypass -File programme\essai-wifi.ps1`
+   Compte rendu dans `%USERPROFILE%\PhotosNoel\essai-wifi.txt`.
+4. **L'icône « Photos de Noël »** : Edge doit s'ouvrir en plein écran. Puis les trois façons de relier le téléphone, en haut
+   de l'écran. Pour chacune : scanner, prendre, envoyer, retirer, couper et rallumer le réseau.
+5. « Voir le filtre en direct », en passant l'avertissement du certificat (inutile par Internet).
+6. Redémarrer le PC, relancer l'icône : la voie choisie et les photos reviennent.
+
+## À savoir
+
+- Ne touche qu'à ce programme : pas d'autre règle de pare-feu, pas d'autre processus.
+- **Les photos sont privées.** N'en ouvre pas, n'en copie pas, n'en envoie pas. Les compter suffit.
+- Commandes utiles : `Get-Content ~\PhotosNoel\journal.log -Tail 40 -Encoding utf8`,
+  `Get-NetFirewallRule -DisplayName 'Photo de Noel'`, `Get-NetConnectionProfile`, `netsh wlan show drivers`,
+  `Get-NetTCPConnection -LocalPort 8420`.
+- Après chaque étape, un rapport court : ce qui s'est passé, et le message exact s'il y en a un.

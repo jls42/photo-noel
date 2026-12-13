@@ -1,0 +1,14 @@
+// Les phrases d'aide de la retouche.
+
+const REGLER = 'Glisse-le au doigt, pince pour l’agrandir ou le tourner.';
+
+export function conseil(nombre, panne = false) {
+  if (panne) return `Je n’ai pas pu chercher les visages. ${REGLER}`;
+  if (nombre === 0) return 'Pas de visage trouvé. Touche « + Visage », puis place-le au doigt.';
+  if (nombre === 1) return 'Un visage trouvé. Mal placé ? Glisse-le au doigt, pince pour l’agrandir.';
+  return `${nombre} visages trouvés. Touche une personne pour ne changer qu’elle.`;
+}
+
+export const AIDE_AJOUT = REGLER;
+export const AIDE_PERSONNE = 'Choisis un accessoire pour cette personne seulement.';
+export const AIDE_DECORATION = 'Glisse-la au doigt. Deux doigts pour l’agrandir ou la tourner.';

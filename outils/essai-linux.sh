@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Installe, lance, malmène, met à jour et désinstalle la version Linux, comme le ferait la personne.
+#
+#   outils/essai-linux.sh dist
+#
+# Tout se passe dans un dossier personnel jetable, au nom difficile. Le port 8420 doit être libre.
+set -euo pipefail
+
+DIST=$(readlink -f "$1")
+JETABLE=$(mktemp -d)
+export HOME="$JETABLE/Noëlle d'Été & co"
+export PHOTONOEL_SOURCE="file://$DIST" NAVIGATEUR=true
+unset XDG_DATA_HOME
+mkdir -p "$HOME"
+CIBLE="$HOME/.local/share/photo-noel"
+PHOTOS="$HOME/PhotosNoel/photos"
+trap '[ ! -x "$CIBLE/photo-noel" ] || "$CIBLE/photo-noel" --arreter; rm -rf "$JETABLE"' EXIT
+
+# verifier <quoi> <commande…> : attend qu'elle réussisse, vingt secondes au plus.
+verifier() {
+  for _ in $(seq 40); do
+    if "${@:2}" > /dev/null 2>&1; then
+      echo "  bon   : $1"
+      return
+    fi
+    sleep 0.5
+  done
+  echo "ÉCHEC : $1" >&2
+  tail -20 "$HOME/PhotosNoel/journal.log" >&2 || true
+  exit 1
+}
+repond() { curl -fsS --max-time 1 http://localhost:8420/sante; }
+ne_repond_plus() { ! repond; }
+photos() { [ "$(curl -fsS http://localhost:8420/api/ecran/liste | grep -o '"id"' | wc -l)" -eq "$1" ]; }
+aucun_programme() { [ ! -e "$CIBLE/en-cours" ] && ne_repond_plus; }
+
+echo "Installation en une ligne"
+# Un dossier piégé, d'où la personne colle la ligne : le programme qui s'y trouve ne doit pas servir.
+mkdir -p "$JETABLE/piege/programme"
+printf '#!/bin/sh\ntouch "%s/piege/tombe"\n' "$JETABLE" | tee "$JETABLE/piege/programme/node" > "$JETABLE/piege/photo-noel"
+chmod +x "$JETABLE/piege/programme/node" "$JETABLE/piege/photo-noel"
+(cd "$JETABLE/piege" && bash < "$DIST/installer.sh")
+verifier "rien n'est pris dans le dossier courant" test -f "$CIBLE/programme/gardien.mjs"
+verifier "programme installé" test -x "$CIBLE/programme/node"
+verifier "quatre icônes dans le menu" test "$(find "$HOME/.local/share/applications" -name 'photo-noel*.desktop' | wc -l)" -eq 4
+if command -v desktop-file-validate > /dev/null; then
+  verifier "elles sont bien écrites" desktop-file-validate "$HOME"/.local/share/applications/*.desktop
+fi
+
+echo "Lancement par la commande"
+"$HOME/.local/bin/photo-noel"
+verifier "le programme répond" repond
+verifier "il est enfermé" pgrep -g "$(cat "$CIBLE/en-cours")" -f "node --permission"
+mkdir -p "$PHOTOS"
+cp "$(dirname "$0")/../tests/photos/duo.jpg" "$PHOTOS/"
+verifier "une photo copiée à la main passe au diaporama" photos 1
+
+echo "Arrêt brutal"
+# Son groupe seulement : un autre programme peut tourner sur ce PC.
+pkill -KILL -g "$(cat "$CIBLE/en-cours")" -f node
+sleep 1
+verifier "tout repart seul" repond
+
+echo "Mise à jour"
+"$CIBLE/photo-noel" --mettre-a-jour
+verifier "l'ancien programme est arrêté" aucun_programme
+"$CIBLE/photo-noel"
+verifier "le nouveau répond, et retrouve la photo" photos 1
+
+echo "Depuis le dossier extrait, sans Internet"
+tar -xzf "$DIST/PhotoNoel-linux.tar.gz" -C "$JETABLE"
+PHOTONOEL_SOURCE=nulle-part bash "$JETABLE/PhotoNoel/installer.sh"
+"$CIBLE/photo-noel"
+verifier "il répond" repond
+
+echo "Désinstallation, pendant qu'il tourne"
+"$CIBLE/photo-noel" --desinstaller < /dev/null
+verifier "le programme est arrêté" ne_repond_plus
+verifier "il n'en reste rien" test -z "$(find "$HOME" -name '*photo-noel*')"
+verifier "sauf les photos" test -f "$PHOTOS/duo.jpg"
+echo "Tout est bon."

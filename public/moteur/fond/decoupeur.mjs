@@ -1,0 +1,35 @@
+// Charge le modèle qui sépare les personnes du reste de la photo. Il vient du PC : rien ne sort de la salle.
+
+const MOTEUR = '/vendor/mediapipe';
+const MODELE = '/vendor/modeles/personnes.tflite';
+
+let chargement = null;
+
+async function charger() {
+  const { FilesetResolver, ImageSegmenter } = await import(`${MOTEUR}/vision_bundle.mjs`);
+  const fichiers = await FilesetResolver.forVisionTasks(`${MOTEUR}/wasm`);
+  return ImageSegmenter.createFromOptions(fichiers, {
+    baseOptions: { modelAssetPath: MODELE, delegate: 'CPU' },
+    runningMode: 'IMAGE',
+    outputConfidenceMasks: true,
+    outputCategoryMask: false,
+  });
+}
+
+/** Une seule fois pour toute la page. Un échec n'est pas retenu : on pourra réessayer. */
+export function chargerDecoupeur() {
+  chargement ??= charger().catch((erreur) => {
+    chargement = null;
+    throw erreur;
+  });
+  return chargement;
+}
+
+/** Met le modèle en cache pendant que la personne cadre, sans occuper la mémoire. */
+export const prechaufferDecoupeur = () =>
+  chargement
+    ? undefined
+    : fetch(MODELE).then(
+        (reponse) => reponse.arrayBuffer(),
+        () => {},
+      );

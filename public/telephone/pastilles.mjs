@@ -1,0 +1,49 @@
+// Les pastilles posées sur la photo : elles agissent sur ce que le doigt a désigné, une personne ou une décoration.
+
+import { $ } from '/commun/dom.mjs';
+import { peutPartir } from '/moteur/fond/transporter.mjs';
+
+import { AIDE_DECORATION, AIDE_PERSONNE } from './conseils.mjs';
+import { garderDecorations } from './decorations.mjs';
+import { changer, ecouter, etat } from './etat.mjs';
+import { ajouterUnePersonne, enleverLaPersonne } from './personnes.mjs';
+
+const VISIBLES = {
+  ajouter: ({ objetChoisi }) => !objetChoisi,
+  enlever: ({ choisie, objetChoisi }) => choisie || objetChoisi,
+  tous: ({ choisie, poses }) => choisie && poses.length > 1,
+  miroir: ({ objetChoisi }) => objetChoisi,
+  derriere: (tout) => tout.objetChoisi && peutPartir(tout),
+  decor: ({ objetChoisi }) => !objetChoisi,
+};
+
+function afficher() {
+  for (const [id, visible] of Object.entries(VISIBLES)) $(id).hidden = !visible(etat);
+  const { choisie, objetChoisi, poses, decor } = etat;
+  $('decor').setAttribute('aria-pressed', String(decor));
+  $('derriere').textContent = objetChoisi?.derriere ? 'Devant' : 'Derrière';
+  if (choisie && poses.length > 1) $('aide-retouche').textContent = AIDE_PERSONNE;
+  if (objetChoisi) $('aide-retouche').textContent = AIDE_DECORATION;
+}
+
+function enlever() {
+  const { objetChoisi } = etat;
+  if (objetChoisi) garderDecorations((objet) => objet !== objetChoisi);
+  else enleverLaPersonne();
+}
+
+/** @param {'miroir' | 'derriere'} cote */
+function basculer(cote) {
+  etat.objetChoisi[cote] = !etat.objetChoisi[cote];
+  changer({}, 'scene', 'choix');
+}
+
+export function brancherPastilles() {
+  $('ajouter').addEventListener('click', ajouterUnePersonne);
+  $('enlever').addEventListener('click', enlever);
+  $('tous').addEventListener('click', () => changer({ choisie: null }, 'dessin', 'choix'));
+  $('miroir').addEventListener('click', () => basculer('miroir'));
+  $('derriere').addEventListener('click', () => basculer('derriere'));
+  $('decor').addEventListener('click', () => changer({ decor: !etat.decor }, 'scene', 'choix'));
+  ecouter('choix', afficher);
+}

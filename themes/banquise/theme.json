@@ -1,0 +1,124 @@
+{
+  "nom": "Pôle Nord",
+  "ordre": 10,
+  "icone": "pingouin",
+  "fonds": ["pole-nord", "aurore-boreale", "envol-du-traineau"],
+  "images": {
+    "bonnet": {
+      "fichier": "bonnet-pompon.webp",
+      "gauche": [6, 888],
+      "droite": [830, 888]
+    },
+    "cache-oreilles": {
+      "fichier": "cache-oreilles.webp",
+      "gauche": [126, 442],
+      "droite": [773, 442]
+    },
+    "pingouin": {
+      "nom": "Pingouin",
+      "fichier": "pingouin.webp",
+      "regard": "gauche"
+    },
+    "ours": {
+      "nom": "Ours polaire",
+      "fichier": "ours-polaire.webp",
+      "regard": "gauche"
+    },
+    "bonnet-raye": {
+      "fichier": "bonnet-raye.webp",
+      "teinte": 215,
+      "gauche": [7, 873],
+      "droite": [744, 873]
+    },
+    "oreille": {
+      "fichier": "oreille-lutin.webp",
+      "attache": [0, 613],
+      "peau": [218, 170, 144]
+    },
+    "renneau-joyeux": {
+      "nom": "Petit renne",
+      "fichier": "renneau-joyeux.webp",
+      "regard": "gauche"
+    }
+  },
+  "tenues": {
+    "bonnet": {
+      "nom": "Bonnet à pompon",
+      "icone": "bonnet",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet",
+          "largeur": 1.2,
+          "y": -0.28
+        }
+      ]
+    },
+    "cache-oreilles": {
+      "nom": "Cache-oreilles",
+      "icone": "cache-oreilles",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "cache-oreilles",
+          "largeur": 1.16,
+          "y": 0.08
+        }
+      ]
+    },
+    "lutin-du-pole": {
+      "nom": "Lutin du pôle",
+      "icone": "bonnet-raye",
+      "calques": [
+        {
+          "pose": "oreilles",
+          "image": "oreille",
+          "hauteur": 0.6
+        },
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet-raye",
+          "largeur": 1.2,
+          "y": -0.3
+        }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [
+      {
+        "element": "aurore"
+      }
+    ],
+    "devant": [
+      {
+        "element": "glacons"
+      },
+      {
+        "element": "neige-au-sol",
+        "couleurs": ["#ffffff", "#bfdcf2"]
+      },
+      {
+        "element": "personnage",
+        "images": ["pingouin", "ours", "renneau-joyeux"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#1b3f73"
+      },
+      {
+        "element": "flocons"
+      }
+    ]
+  }
+}

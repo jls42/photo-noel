@@ -1,0 +1,33 @@
+/* Le coin des invités : une colonne à droite, hors des photos. */
+.avec-invites {
+  --place-invites: 15vw;
+}
+.invites {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 15vw;
+  padding: 3vh 1.2vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3vh;
+  text-align: center;
+  background: rgb(11 31 42 / 0.75);
+}
+.invites h2 {
+  font-size: 3vw;
+}
+.invites canvas {
+  display: block;
+  width: 100%;
+  padding: 0.7vw;
+  border-radius: 0.8vw;
+  background: #fff;
+  image-rendering: pixelated;
+}
+.invites p {
+  margin: 0.5em 0 0;
+  font-size: 1.15vw;
+  font-weight: 600;
+  text-wrap: balance;
+}

@@ -1,0 +1,19 @@
+// Ce que l'écran sait, et qui prévenir quand il l'apprend.
+//
+// Événements : « liste » (photos ou réglages relus), « retiree » (la photo montrée a disparu),
+// « plan » (ce qui est à l'écran a changé, null si c'est vide),
+// « signe-de-vie » (le téléphone vient de se relier, ou une photo d'arriver), « vue » (QR code, attente,
+// photos).
+
+const bus = new EventTarget();
+
+export const etat = {
+  photos: new Map(), // identifiant -> { id, date, cadre }, de la plus ancienne à la plus récente
+  reglages: {},
+  enAttente: 0,
+  visites: 0, // combien de fois le téléphone s'est relié
+  qrDemande: true, // au départ, on montre le QR code
+};
+
+export const prevenir = (evenement, detail) => bus.dispatchEvent(new CustomEvent(evenement, { detail }));
+export const ecouter = (evenement, action) => bus.addEventListener(evenement, (e) => action(e.detail));

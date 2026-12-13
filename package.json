@@ -1,0 +1,33 @@
+{
+  "name": "photo-noel",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Photos de Noël prises au téléphone, décorées, et projetées en diaporama. Tout reste sur place.",
+  "repository": "github:jls42/photo-noel",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --disable-sigusr1 gardien.mjs",
+    "demo": "node outils/demo.mjs && node serveur.mjs --dossier demonstration",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verifier": "npm run format:check && npm run lint && npm test",
+    "essais": "node tests/essais.mjs",
+    "construire": "./construire.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-security": "4.2.1",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "globals": "17.15.0",
+    "playwright-core": "1.64.1",
+    "prettier": "3.10.2"
+  },
+  "license": "AGPL-3.0-or-later"
+}

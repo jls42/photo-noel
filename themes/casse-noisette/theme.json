@@ -1,0 +1,127 @@
+{
+  "nom": "Jouets géants",
+  "ordre": 13,
+  "icone": "soldat",
+  "fonds": ["montagne-de-jouets", "train-des-cadeaux"],
+  "images": {
+    "chapeau": {
+      "fichier": "chapeau-soldat.webp",
+      "gauche": [1, 896],
+      "droite": [734, 896]
+    },
+    "moustache": {
+      "fichier": "moustache-ciree.webp",
+      "bouche": [450, 188],
+      "gauche": [2, 92],
+      "droite": [897, 94]
+    },
+    "soldat": {
+      "nom": "Soldat de bois",
+      "fichier": "soldat-de-bois.webp",
+      "regard": "gauche"
+    },
+    "oreilles-ours": {
+      "fichier": "oreilles-ours.webp",
+      "gauche": [60, 573],
+      "droite": [820, 573]
+    },
+    "cheval": {
+      "nom": "Cheval à bascule",
+      "fichier": "cheval-a-bascule.webp",
+      "regard": "gauche"
+    },
+    "robot": {
+      "nom": "Robot",
+      "fichier": "robot-jouet.webp",
+      "regard": "gauche"
+    },
+    "lutin-saut": {
+      "nom": "Lutin qui saute",
+      "fichier": "lutin-saut.webp",
+      "regard": "gauche"
+    }
+  },
+  "tenues": {
+    "soldat": {
+      "nom": "Soldat de bois",
+      "icone": "chapeau",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "bouche",
+          "image": "moustache",
+          "largeur": 0.62,
+          "y": -0.05
+        },
+        {
+          "pose": "tete",
+          "image": "chapeau",
+          "largeur": 1.15,
+          "y": -0.3
+        }
+      ]
+    },
+    "moustache": {
+      "nom": "Belle moustache",
+      "icone": "moustache",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "bouche",
+          "image": "moustache",
+          "largeur": 0.62,
+          "y": -0.05
+        }
+      ]
+    },
+    "ourson": {
+      "nom": "Ours en peluche",
+      "icone": "oreilles-ours",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "oreilles-ours",
+          "largeur": 1.04,
+          "y": -0.17
+        }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [
+      {
+        "element": "etoiles"
+      }
+    ],
+    "devant": [
+      {
+        "element": "rideau"
+      },
+      {
+        "element": "neige-au-sol",
+        "couleurs": ["#8c1c2b", "#4f0d18"]
+      },
+      {
+        "element": "personnage",
+        "images": ["soldat", "cheval", "robot", "lutin-saut"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#f3d48a"
+      },
+      {
+        "element": "flocons",
+        "nombre": 45,
+        "couleur": "246, 207, 107"
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+@font-face {
+  font-family: 'Carter One';
+  src: url('/vendor/polices/carter-one-latin.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --nuit: #0b1f2a;
+  --nuit-bas: #123529;
+  --creme: #fbf4e6;
+  --creme-doux: #c9d5d3;
+  --baie: #c01f2e;
+  --or: #f0bd5b;
+  --titre: 400 1em/1.1 'Carter One', 'Trebuchet MS', sans-serif;
+  --fondu: 1.4s ease-in-out;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(var(--nuit), var(--nuit-bas));
+  color: var(--creme);
+  font:
+    500 clamp(1rem, 1.5vw, 1.6rem) / 1.4 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+body.sans-souris {
+  cursor: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#neige {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.vue {
+  position: fixed;
+  inset: 0;
+}
+
+h1 {
+  margin: 0;
+  font: var(--titre);
+  font-size: clamp(3rem, 7.4vw, 9rem);
+  text-wrap: balance;
+}
+h2 {
+  margin: 0;
+  font: var(--titre);
+  font-size: 2.4rem;
+}
+
+kbd {
+  margin-left: 0.4em;
+  padding: 0.05em 0.45em;
+  border: 1px solid rgb(251 244 230 / 0.45);
+  border-radius: 0.3em;
+  font:
+    600 0.78em/1.3 system-ui,
+    'Segoe UI',
+    sans-serif;
+  color: var(--creme-doux);
+}
+
+button {
+  border: 0;
+  border-radius: 0.7em;
+  padding: 0.55em 1em;
+  font: inherit;
+  font-weight: 600;
+  color: var(--creme);
+  background: rgb(251 244 230 / 0.12);
+  cursor: pointer;
+}
+button:hover {
+  background: rgb(251 244 230 / 0.22);
+}
+:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 2px;
+}
+button.plein {
+  background: var(--creme);
+  color: var(--nuit);
+}
+button.plein:hover {
+  background: #fff;
+}
+/* Sans retour possible : en contour, pour ne pas attirer la main. */
+button.danger {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--baie);
+  color: #ffb3b3;
+}
+button.danger:hover {
+  background: var(--baie);
+  color: var(--creme);
+}

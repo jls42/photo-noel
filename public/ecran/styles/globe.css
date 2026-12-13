@@ -1,0 +1,69 @@
+/* La boule à neige */
+.globe {
+  position: absolute;
+  inset: 2vh 0;
+  container-type: size;
+}
+.globe .verre {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 85cqh;
+  height: 85cqh;
+  translate: -50% 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #17384a;
+  box-shadow: 0 0 9cqh rgb(190 225 255 / 0.22);
+}
+.globe .verre > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#globe-photo canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* La neige posée au fond */
+.globe .tapis {
+  inset: auto -6% -9%;
+  width: 112%;
+  height: 21%;
+  border-radius: 50% 50% 0 0 / 70% 60% 0 0;
+  background: linear-gradient(#fff, #c9dcec);
+}
+/* Le verre : un reflet en haut à gauche, un autre à droite, et l'épaisseur du bord. */
+.globe .reflets {
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 30% 17% at 30% 15%, rgb(255 255 255 / 0.62), transparent 100%),
+    radial-gradient(ellipse 5% 22% at 92% 58%, rgb(255 255 255 / 0.34), transparent 100%),
+    radial-gradient(circle, transparent 60%, rgb(150 200 235 / 0.2) 67%, rgb(8 22 34 / 0.5) 71%);
+  box-shadow: inset 0 0 0 0.5cqh rgb(255 255 255 / 0.4);
+}
+.globe .socle {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: grid;
+  place-items: end center;
+  width: 70cqh;
+  height: 21cqh;
+  margin: 0;
+  padding-bottom: 3.2cqh;
+  translate: -50% 0;
+  border-radius: 3cqh 3cqh 2cqh 2cqh / 5cqh 5cqh 2cqh 2cqh;
+  background:
+    linear-gradient(transparent 78%, rgb(0 0 0 / 0.35)),
+    linear-gradient(90deg, #4c0d14, #a81f2c 30%, #c22c3a 48%, #a01b28 72%, #430a11);
+  box-shadow:
+    inset 0 0.9cqh 0 #e3b35a,
+    inset 0 -0.9cqh 0 #b98634,
+    0 2cqh 5cqh rgb(0 0 0 / 0.5);
+  color: #ffe3a0;
+  font: var(--titre);
+  font-size: 7.4cqh;
+}

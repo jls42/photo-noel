@@ -1,0 +1,160 @@
+// Les pannes d'une soirée, côté téléphone : Wi-Fi coupé, PC muet ou qui redémarre, réponse perdue, disque plein…
+// Aucune ne doit perdre une photo, ni en montrer une retirée.
+//
+//   node tests/essai-pannes-telephone.mjs <photo.jpg> <dossier de sortie> [mot du titre]
+
+import assert from 'node:assert/strict';
+
+import { attendreReserveVide, couper, enReserve, retablir, toucherDeuxFois } from './doigt.mjs';
+import { Parcours, attendreResultat, jouer } from './parcours.mjs';
+
+const [photo, sortie, mot] = process.argv.slice(2);
+let parcours;
+let soiree;
+
+const nombre = async () => (await soiree.liste()).photos.length;
+
+const ESSAIS = {
+  'retirée entre deux essais d’envoi, une photo ne revient pas, même si le PC redémarre': async () => {
+    const page = await parcours.telephone();
+    await parcours.photographier(page, photo);
+    // Le PC reçoit la photo, mais sa réponse se perd : le téléphone réessaie pendant sept secondes.
+    await page.route('**/api/t/**/photos', async (route) => {
+      await route.fetch().catch(() => {});
+      await route.abort().catch(() => {});
+    });
+    await page.click('#envoyer');
+    await page.click('#retour');
+    await toucherDeuxFois(page, '#liste-en-attente .petit:last-child');
+    await attendreReserveVide(page);
+    await soiree.arreter();
+    await soiree.demarrer();
+    await page.waitForTimeout(8000);
+    assert.equal(await nombre(), 0);
+  },
+
+  'PC muet et page rechargée, la photo part quand même': async () => {
+    const page = await parcours.telephone();
+    await couper(page);
+    await parcours.photographier(page, photo);
+    await page.click('#envoyer');
+    await page.waitForSelector('#reessayer:not([hidden])', { timeout: 60_000 });
+    assert.equal(await page.isHidden('#garder'), false, 'on peut la mettre à l’abri');
+    await page.reload();
+    await page.waitForSelector('#liste-en-attente li');
+    assert.equal(await nombre(), 0);
+    await retablir(page);
+    await page.waitForSelector('#liste-envoyees li', { timeout: 20_000 });
+    assert.equal(await page.isHidden('#en-attente'), true);
+    assert.deepEqual([await nombre(), await enReserve(page)], [1, 0]);
+  },
+
+  'le PC a reçu la photo mais sa réponse s’est perdue, « Retirer » l’efface quand même': async () => {
+    const page = await parcours.telephone();
+    // La photo arrive au PC, mais le téléphone ne le saura jamais.
+    await page.route('**/api/t/**/photos', async (route) => {
+      await route.fetch();
+      await route.abort();
+    });
+    await page.route('**/api/t/**/envois/**', (route) => route.abort());
+    await parcours.photographier(page, photo);
+    await page.click('#envoyer');
+    await page.waitForSelector('#reessayer:not([hidden])', { timeout: 60_000 });
+    assert.equal(await nombre(), 1, 'un seul exemplaire malgré quatre essais');
+    await toucherDeuxFois(page, '#retirer');
+    await attendreResultat(page, 'Elle sera effacée du PC dès qu’il répondra.');
+    await page.reload();
+    await page.waitForSelector('#retraits:not([hidden])');
+    assert.equal(await nombre(), 1);
+    await page.unroute('**/api/t/**/envois/**');
+    await page.waitForSelector('#retraits', { state: 'hidden', timeout: 20_000 });
+    assert.deepEqual([await nombre(), await enReserve(page)], [0, 0]);
+  },
+
+  'invité exclu pendant une coupure, son retrait se fait quand même': async () => {
+    await soiree.regler('invites', true);
+    await soiree.regler('validation', false);
+    const page = await parcours.telephone({ invite: true });
+    await parcours.photographier(page, photo);
+    await page.click('#envoyer');
+    await attendreResultat(page);
+    await page.route('**/api/t/**', (route) => route.abort());
+    await toucherDeuxFois(page, '#retirer');
+    await attendreResultat(page, 'Elle sera effacée du PC dès qu’il répondra.');
+    await soiree.regler('invites', false);
+    await page.unroute('**/api/t/**');
+    await attendreReserveVide(page);
+    assert.deepEqual([await nombre(), await enReserve(page)], [0, 0]);
+  },
+
+  'après « Tout effacer », une photo en attente disparaît aussi du téléphone': async () => {
+    const page = await parcours.telephone();
+    await couper(page);
+    await parcours.photographier(page, photo);
+    await page.click('#envoyer');
+    await page.waitForSelector('#reessayer:not([hidden])', { timeout: 60_000 });
+    await page.click('#retour');
+    assert.equal(await page.isVisible('#en-attente'), true);
+    await soiree.application.reglages.changerCodes();
+    await page.waitForSelector('#en-attente', { state: 'hidden', timeout: 20_000 });
+    assert.match(await page.textContent('#aide-accueil'), /n’ont pas été envoyées/);
+    await retablir(page);
+    await page.goto((await soiree.application.liaison.adresse()).url);
+    await page.waitForTimeout(1500);
+    assert.equal(await page.isHidden('#en-attente'), true);
+    assert.deepEqual([await nombre(), await enReserve(page)], [0, 0]);
+  },
+
+  'Wi-Fi coupé à l’ouverture, la photo part sans décor, puis les thèmes reviennent': async () => {
+    const LOURDS = /\/(?:themes|vendor)(?:\/|$)/;
+    const avant = (page) => page.route(LOURDS, (route) => route.abort());
+    const page = await parcours.telephone({ avant, attendreThemes: false });
+    await parcours.photographier(page, photo);
+    await page.click('#envoyer');
+    await attendreResultat(page);
+    assert.equal(await nombre(), 1);
+    await page.unroute(LOURDS);
+    await page.waitForSelector('#rangee-themes .choix', { state: 'attached', timeout: 20_000 });
+    await parcours.photographier(page, photo);
+    assert.match(
+      await page.textContent('#aide-retouche'),
+      /visages? trouvés?/,
+      'la détection est revenue aussi',
+    );
+  },
+
+  'un disque plein est annoncé comme tel': async () => {
+    const page = await parcours.telephone();
+    const erreur = 'Le disque est peut-être plein.';
+    await page.route('**/api/t/**/photos', (route) => route.fulfill({ status: 500, json: { erreur } }));
+    await parcours.photographier(page, photo);
+    await page.click('#envoyer');
+    await attendreResultat(page, erreur);
+  },
+
+  'refusée pour de bon, une photo quitte la file, et le téléphone dit pourquoi': async () => {
+    const page = await parcours.telephone();
+    await couper(page);
+    await parcours.photographier(page, photo);
+    await page.click('#envoyer');
+    await page.waitForSelector('#reessayer:not([hidden])', { timeout: 60_000 });
+    await page.click('#retour');
+    const erreur = 'La photo est arrivée incomplète ou illisible.';
+    await page.route('**/api/t/**/photos', (route) => route.fulfill({ status: 400, json: { erreur } }));
+    await page.waitForSelector('#en-attente', { state: 'hidden', timeout: 20_000 });
+    assert.equal(await page.textContent('#aide-accueil'), erreur);
+    await parcours.photographier(page, photo);
+    await page.goBack();
+    assert.doesNotMatch(await page.textContent('#aide-accueil'), /incomplète/, 'un message lu ne reste pas');
+  },
+};
+
+await jouer(ESSAIS, mot, async (essai) => {
+  parcours = await Parcours.ouvrir({ sortie });
+  soiree = parcours.soiree;
+  try {
+    await essai();
+  } finally {
+    await parcours.finir();
+  }
+});

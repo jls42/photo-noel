@@ -1,0 +1,128 @@
+{
+  "nom": "Grand traîneau",
+  "ordre": 2,
+  "icone": "renne",
+  "fonds": ["traineau-dans-la-nuit", "traineau-devant-la-lune", "traineau-au-village", "envol-du-traineau"],
+  "images": {
+    "bois": {
+      "fichier": "bois-lumineux.webp",
+      "gauche": [103, 752],
+      "droite": [787, 752]
+    },
+    "bonnet": {
+      "fichier": "bonnet-raye.webp",
+      "gauche": [7, 873],
+      "droite": [744, 873]
+    },
+    "echarpe": {
+      "fichier": "echarpe-rouge.webp",
+      "gauche": [0, 226],
+      "droite": [883, 234]
+    },
+    "couronne": {
+      "fichier": "couronne-etoiles.webp",
+      "gauche": [16, 733],
+      "droite": [862, 732]
+    },
+    "renne": {
+      "nom": "Renne pilote",
+      "fichier": "renne-pilote.webp",
+      "regard": "gauche"
+    },
+    "cadeau": {
+      "nom": "Cadeau",
+      "fichier": "cadeau-vivant.webp",
+      "regard": "gauche"
+    },
+    "renne-cadeaux": {
+      "nom": "Renne aux cadeaux",
+      "fichier": "renne-cadeaux.webp",
+      "regard": "gauche"
+    },
+    "traineau-cadeaux": {
+      "nom": "Traîneau plein",
+      "fichier": "traineau-cadeaux.webp",
+      "regard": "gauche"
+    }
+  },
+  "tenues": {
+    "renne-de-tete": {
+      "nom": "Renne de tête",
+      "icone": "bois",
+      "calques": [
+        {
+          "pose": "nez-rouge"
+        },
+        {
+          "pose": "tete",
+          "image": "bois",
+          "largeur": 1.04,
+          "y": -0.17
+        }
+      ]
+    },
+    "passager": {
+      "nom": "Passager du traîneau",
+      "icone": "bonnet",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "echarpe",
+          "largeur": 1.05,
+          "y": 0.86
+        },
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet",
+          "largeur": 1.2,
+          "y": -0.3
+        }
+      ]
+    },
+    "etoile": {
+      "nom": "Étoile filante",
+      "icone": "couronne",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "couronne",
+          "largeur": 1.04,
+          "y": -0.13
+        }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [
+      {
+        "element": "etoiles"
+      }
+    ],
+    "devant": [
+      {
+        "element": "neige-au-sol",
+        "couleurs": ["#f3f7fd", "#b9cbe4"]
+      },
+      {
+        "element": "personnage",
+        "images": ["renne", "cadeau", "renne-cadeaux", "traineau-cadeaux"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#1f3b6b"
+      },
+      {
+        "element": "flocons",
+        "nombre": 60,
+        "couleur": "255, 236, 190"
+      }
+    ]
+  }
+}

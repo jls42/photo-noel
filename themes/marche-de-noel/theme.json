@@ -1,0 +1,110 @@
+{
+  "nom": "Marché de Noël",
+  "ordre": 8,
+  "icone": "marchande",
+  "fonds": ["marche-de-noel", "carrousel"],
+  "images": {
+    "couronne": {
+      "fichier": "couronne-houx.webp",
+      "gauche": [85, 628],
+      "droite": [796, 629]
+    },
+    "chapeau": {
+      "fichier": "chapeau-plume.webp",
+      "gauche": [1, 400],
+      "droite": [899, 400]
+    },
+    "echarpe": {
+      "fichier": "echarpe-carreaux.webp",
+      "gauche": [0, 835],
+      "droite": [652, 845]
+    },
+    "marchand": {
+      "nom": "Marchand",
+      "fichier": "marchand-marrons.webp",
+      "regard": "gauche"
+    },
+    "marchande": {
+      "nom": "Marchande",
+      "fichier": "marchande-pains-d-epices.webp",
+      "regard": "gauche"
+    },
+    "lutine-danse": {
+      "nom": "Lutine qui danse",
+      "fichier": "lutine-danse.webp",
+      "regard": "gauche"
+    }
+  },
+  "tenues": {
+    "houx": {
+      "nom": "Couronne de houx",
+      "icone": "couronne",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "couronne",
+          "largeur": 1.06,
+          "y": -0.18
+        }
+      ]
+    },
+    "plume": {
+      "nom": "Chapeau à plume",
+      "icone": "chapeau",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "chapeau",
+          "largeur": 1.5,
+          "y": -0.32
+        }
+      ]
+    },
+    "carreaux": {
+      "nom": "Écharpe à carreaux",
+      "icone": "echarpe",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "echarpe",
+          "largeur": 1.05,
+          "y": 0.86
+        },
+        {
+          "pose": "joues"
+        }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [
+      {
+        "element": "ampoules",
+        "couleurs": ["255, 214, 140"]
+      }
+    ],
+    "devant": [
+      {
+        "element": "neige-au-sol"
+      },
+      {
+        "element": "personnage",
+        "images": ["marchande", "marchand", "lutine-danse"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#a3161f"
+      },
+      {
+        "element": "flocons"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+# Jamais de photo dans git : elles montrent des personnes. La barre du début limite chaque règle à la
+# racine : sans elle, `photos/` écarterait aussi le code de `lib/photos/`.
+/donnees/
+/demonstration/
+/photos/
+/attente/
+
+# Le certificat naît sur chaque PC, à côté des réglages.
+certificat.json
+*.pem
+
+# Version assemblée (contient node.exe), réglages et journaux.
+/dist/
+reglages.json
+*.log
+
+node_modules/

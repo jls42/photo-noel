@@ -1,0 +1,39 @@
+body {
+  user-select: text;
+}
+.diagnostic {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+  display: grid;
+  gap: 1rem;
+}
+.diagnostic ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+.diagnostic li {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.8rem;
+  background: var(--sapin-clair);
+}
+.diagnostic li strong {
+  display: block;
+}
+.diagnostic li span {
+  color: var(--creme-doux);
+  overflow-wrap: anywhere;
+}
+.diagnostic li.mauvais {
+  background: var(--or);
+  color: #2b1a00;
+}
+.diagnostic li.mauvais span {
+  color: inherit;
+}
+a.bouton {
+  text-align: center;
+}

@@ -1,0 +1,210 @@
+.liaison {
+  position: fixed;
+  z-index: 5;
+  inset: env(safe-area-inset-top) 0 auto;
+  margin: 0;
+  padding: 0.35rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--creme-doux);
+  background: var(--sapin);
+}
+.liaison.coupee {
+  background: var(--or);
+  color: #2b1a00;
+  font-weight: 700;
+}
+
+.vue {
+  height: 100dvh;
+  padding: calc(2.4rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Centrés par les marges, pour pouvoir défiler jusqu'en haut si le contenu dépasse. */
+.accueil,
+.envoi {
+  text-align: center;
+  overflow-y: auto;
+  /* La ligne « Relié au PC » reste en haut : rien ne doit s'arrêter dessous. */
+  scroll-padding-top: 2.4rem;
+}
+.envoi > :first-child {
+  margin-top: auto;
+}
+.envoi > :last-child {
+  margin-bottom: auto;
+}
+/*
+ * Les accessoires attendent sur leur corde, qui se répète sur un écran large : ses deux bouts se rejoignent. Le bouton
+ * garde sa place, même quand la liste s'allonge dessous.
+ */
+.accueil {
+  --corde: min(max(100vw, 29rem) * 0.315, 27dvh);
+  padding-top: calc(1.9rem + env(safe-area-inset-top) + var(--corde));
+  background: url('/images/corde.webp') local repeat-x center calc(1.5rem + env(safe-area-inset-top)) / auto
+    var(--corde);
+}
+@media (max-height: 30rem) {
+  .accueil {
+    padding-top: calc(2.4rem + env(safe-area-inset-top));
+    background: none;
+  }
+}
+.accueil .aide {
+  text-wrap: balance;
+}
+.accueil .souci {
+  margin-top: auto;
+}
+.accueil .actions {
+  margin-top: 1rem;
+}
+.souci {
+  margin: 1.5rem 0 0;
+  padding-bottom: 0.5rem;
+}
+.souci a {
+  color: var(--creme-doux);
+  font-size: 0.95rem;
+  text-underline-offset: 0.25em;
+}
+
+.envoyees {
+  margin-top: 1.5rem;
+  text-align: left;
+}
+.envoyees ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+.envoyees li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.envoyees img {
+  width: 4rem;
+  height: 3rem;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+.envoyees time {
+  flex: 1;
+  color: var(--creme-doux);
+}
+.envoyees .petit {
+  flex: 0 0 6.5rem;
+}
+
+/* La photo. Une case de taille certaine : sinon elle déborde et recouvre les boutons. */
+.scene {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+.scene canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 0.75rem;
+  touch-action: none;
+}
+.attente {
+  position: absolute;
+  margin: 0;
+  padding: 0.7rem 1.2rem;
+  border-radius: 2rem;
+  background: rgb(14 42 35 / 0.88);
+  font-weight: 700;
+}
+.pastilles {
+  position: absolute;
+  inset: auto 0 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+.pastilles .pastille {
+  pointer-events: auto;
+}
+
+.direct {
+  padding: 0 1rem calc(0.8rem + env(safe-area-inset-bottom));
+  gap: 0.5rem;
+}
+.direct .scene {
+  margin-inline: -1rem;
+  background: #000;
+}
+.direct .scene canvas {
+  border-radius: 0;
+}
+.pastilles.haut {
+  inset: calc(2.6rem + env(safe-area-inset-top)) 0.8rem auto;
+  justify-content: space-between;
+}
+/* Le compte à rebours du minuteur : chaque chiffre remplace le précédent, sans éclat. */
+.compte {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 11rem;
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 50%;
+  background: rgb(14 42 35 / 0.62);
+  font: var(--titre);
+  font-size: 7rem;
+  pointer-events: none;
+}
+
+.envoi {
+  align-items: stretch;
+}
+.envoi img {
+  flex: 0 1 auto;
+  min-height: 6rem;
+  max-width: 100%;
+  align-self: center;
+  border-radius: 0.75rem;
+  object-fit: contain;
+}
+.resultat {
+  margin: 0.25rem 0;
+  font: var(--titre);
+  font-size: 1.9rem;
+  text-wrap: balance;
+}
+
+.resultat.long {
+  font:
+    600 1.2rem/1.35 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+.valider {
+  background: var(--or);
+  color: #2b1a00;
+  box-shadow: none;
+}
+.validation .aide {
+  text-align: center;
+}
+.validation img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 0.75rem;
+}

@@ -1,0 +1,56 @@
+// Envoie une photo au PC, en insistant si le Wi-Fi coupe.
+
+import { pause } from '/commun/dom.mjs';
+
+import { demander, parInternet } from '../pc.mjs';
+
+const ESSAIS = [0, 1000, 2000, 4000]; // ms d'attente avant chaque essai
+const DELAI = parInternet ? 60_000 : 15_000; // un réseau mobile faible met du temps, mais finit par y arriver
+const MUET = 'Le PC ne répond pas. La photo partira toute seule dès son retour.';
+
+/** Refus du PC : recommencer ne servirait à rien (code périmé, image illisible…). */
+export class Refus extends Error {}
+
+async function essayer({ image, cle, cadre }) {
+  const reponse = await demander('/photos', {
+    method: 'POST',
+    body: image,
+    delai: DELAI,
+    // La même clé à chaque essai : le PC ne gardera qu'une photo, même s'il en reçoit deux.
+    headers: { 'Content-Type': 'image/jpeg', 'X-Envoi': cle, ...(cadre && { 'X-Cadre': cadre }) },
+  });
+  return { statut: reponse.status, corps: await reponse.json() };
+}
+
+/** @returns {object | null} ce que dit le PC, ou null s'il faut réessayer. Lève une erreur s'il faut s'arrêter. */
+function juger({ statut, corps }) {
+  if (statut < 300) return corps;
+  if (statut >= 500) return null;
+  // Fermé aux invités pour l'instant : la photo attend, sans insister. Tout autre refus est définitif.
+  const provisoire = statut === 403 && !corps.perime;
+  throw new (provisoire ? Error : Refus)(corps.erreur);
+}
+
+async function insister(envoi, essais) {
+  let souci = MUET;
+  for (const delai of essais) {
+    await pause(delai);
+    // Le PC oublie les retraits s'il redémarre : un essai de plus remettrait la photo à l'écran.
+    if (envoi.retiree) throw new Refus('Photo retirée.');
+    const reponse = await essayer(envoi).catch(() => null); // coupure : on réessaie
+    const recue = reponse && juger(reponse);
+    if (recue) return recue;
+    souci = reponse?.corps.erreur ?? MUET; // le PC répond, mais son disque est plein par exemple
+  }
+  throw new Error(souci);
+}
+
+/** @returns {Promise<{id: string, enAttente: boolean}>} ce que le PC répond */
+export async function poster(envoi, essais = ESSAIS) {
+  envoi.enRoute = true;
+  try {
+    return await insister(envoi, essais);
+  } finally {
+    envoi.enRoute = false;
+  }
+}

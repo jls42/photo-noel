@@ -1,0 +1,85 @@
+@font-face {
+  font-family: 'Carter One';
+  src: url('/vendor/polices/carter-one-latin.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --sapin: #0e2a23;
+  --sapin-clair: #1c4438;
+  --creme: #fbf4e6;
+  --creme-doux: #cfd8cb;
+  --baie: #c01f2e;
+  --baie-appuye: #9a1522;
+  --or: #f0bd5b;
+  --titre: 400 1em/1.1 'Carter One', 'Trebuchet MS', sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+/* Tirer vers le bas ne recharge pas la page. Les Chrome récents lisent html, les anciens body. */
+html,
+body {
+  overscroll-behavior: none;
+}
+body.sourde .vue {
+  pointer-events: none;
+}
+
+body {
+  background: var(--sapin);
+  color: var(--creme);
+  font:
+    500 1.125rem/1.4 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 3px;
+}
+
+h1 {
+  margin: 0;
+  font: var(--titre);
+  font-size: clamp(2.4rem, 11.4vw, 3.6rem);
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--creme-doux);
+}
+
+.aide {
+  margin: 0;
+  color: var(--creme-doux);
+  min-height: 1.4em;
+}

@@ -1,0 +1,136 @@
+{
+  "nom": "Cuisine des lutins",
+  "ordre": 6,
+  "icone": "lutine",
+  "fonds": ["cuisine-des-lutins", "village-des-lutins"],
+  "images": {
+    "bonnet": {
+      "fichier": "bonnet-raye.webp",
+      "gauche": [7, 873],
+      "droite": [744, 873]
+    },
+    "bonnet-vert": {
+      "fichier": "bonnet-raye.webp",
+      "teinte": 125,
+      "gauche": [7, 873],
+      "droite": [744, 873]
+    },
+    "oreille": {
+      "fichier": "oreille-lutin.webp",
+      "attache": [0, 613],
+      "peau": [218, 170, 144]
+    },
+    "collerette": {
+      "fichier": "collerette-grelots.webp",
+      "gauche": [0, 216],
+      "droite": [898, 210]
+    },
+    "lutine": {
+      "nom": "Lutine pâtissière",
+      "fichier": "lutine-farine.webp",
+      "regard": "gauche"
+    },
+    "lutin": {
+      "nom": "Lutin surprise",
+      "fichier": "lutin-boite.webp",
+      "regard": "gauche"
+    },
+    "lutin-guirlande": {
+      "nom": "Lutin guirlande",
+      "fichier": "lutin-guirlande.webp",
+      "regard": "gauche"
+    }
+  },
+  "tenues": {
+    "farceur": {
+      "nom": "Lutin farceur",
+      "icone": "bonnet",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "collerette",
+          "largeur": 1.2,
+          "y": 0.92
+        },
+        {
+          "pose": "oreilles",
+          "image": "oreille",
+          "hauteur": 0.6
+        },
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet",
+          "largeur": 1.2,
+          "y": -0.3
+        }
+      ]
+    },
+    "nez-rouge": {
+      "nom": "Lutin au nez rouge",
+      "icone": "bonnet-vert",
+      "calques": [
+        {
+          "pose": "oreilles",
+          "image": "oreille",
+          "hauteur": 0.6
+        },
+        {
+          "pose": "nez-rouge"
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet-vert",
+          "largeur": 1.2,
+          "y": -0.3
+        }
+      ]
+    },
+    "collerette": {
+      "nom": "Collerette à grelots",
+      "icone": "collerette",
+      "calques": [
+        {
+          "pose": "cou",
+          "image": "collerette",
+          "largeur": 1.2,
+          "y": 0.92
+        },
+        {
+          "pose": "oreilles",
+          "image": "oreille",
+          "hauteur": 0.6
+        },
+        {
+          "pose": "nez-rouge"
+        }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [
+      {
+        "element": "ampoules"
+      }
+    ],
+    "devant": [
+      {
+        "element": "neige-au-sol"
+      },
+      {
+        "element": "personnage",
+        "images": ["lutine", "lutin", "lutin-guirlande"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#a3161f"
+      },
+      {
+        "element": "flocons"
+      }
+    ]
+  }
+}

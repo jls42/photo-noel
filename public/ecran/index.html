@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Photos de Noël</title>
+    <link rel="icon" href="/images/icone.webp" />
+    <script type="module" src="/commun/secours.mjs"></script>
+    <link rel="stylesheet" href="/ecran/ecran.css" />
+  </head>
+  <body>
+    <canvas id="neige" aria-hidden="true"></canvas>
+
+    <section id="relier" class="vue relier" hidden>
+      <div class="codes">
+        <figure id="carte-wifi" class="carte" hidden>
+          <figcaption>1. Rejoins ce Wi-Fi</figcaption>
+          <canvas id="qr-borne" aria-label="QR code pour rejoindre le Wi-Fi de ce PC"></canvas>
+          <figcaption id="acces-wifi" class="acces"></figcaption>
+        </figure>
+        <figure id="carte-page" class="carte" hidden>
+          <figcaption id="titre-page"></figcaption>
+          <canvas id="qr" aria-label="QR code à scanner avec le téléphone"></canvas>
+        </figure>
+      </div>
+      <div class="consignes">
+        <h1>Photos de Noël</h1>
+        <div id="voies" class="voies" role="group" aria-label="Comment relier les téléphones" hidden></div>
+        <ol id="etapes"></ol>
+        <p class="reserve">
+          Ce code est pour le téléphone qui anime : scanne-le avant d'allumer le projecteur.
+        </p>
+        <p id="note-voie" class="reserve" role="status"></p>
+        <p id="adresse" class="adresse"></p>
+        <p id="autre-carte" class="adresse" hidden>
+          Le téléphone ne trouve pas la page ?
+          <button type="button" id="adresse-suivante">Essayer une autre adresse</button>
+        </p>
+        <p class="partir">
+          <button type="button" id="fermer-qr" class="plein">Passer aux photos</button>
+          <label class="option"
+            ><input type="checkbox" role="switch" id="sans-pere-noel" class="interrupteur" /> Sans père
+            Noël</label
+          >
+        </p>
+      </div>
+    </section>
+
+    <section id="attente" class="vue attente" hidden>
+      <div>
+        <h1>Joyeux Noël</h1>
+        <p>La première photo arrive bientôt.</p>
+      </div>
+      <img src="/images/lutin.webp" alt="" />
+    </section>
+
+    <section id="scenes" class="vue scenes" hidden>
+      <div id="scene-une" class="scene">
+        <figure class="plan"><img alt="" /></figure>
+        <figure class="plan"><img alt="" /></figure>
+        <p id="ruban" class="ruban">Nouvelle photo</p>
+      </div>
+      <div id="scene-mur" class="scene"><div id="mur" class="mur"></div></div>
+      <div id="scene-sapin" class="scene">
+        <div id="sapin" class="sapin">
+          <canvas id="arbre" aria-hidden="true"></canvas>
+          <div id="boules"></div>
+        </div>
+      </div>
+      <div id="scene-globe" class="scene">
+        <div class="globe">
+          <p id="globe-annee" class="socle"></p>
+          <div class="verre">
+            <div id="globe-photo"></div>
+            <div class="tapis"></div>
+            <canvas id="globe-neige" aria-hidden="true"></canvas>
+            <div class="reflets"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="invites" class="invites" hidden>
+      <h2>À toi !</h2>
+      <div id="etape-wifi" hidden>
+        <canvas id="qr-wifi" aria-label="QR code pour rejoindre le Wi-Fi"></canvas>
+        <p>1. Rejoins le Wi-Fi</p>
+      </div>
+      <div>
+        <canvas id="qr-invites" aria-label="QR code pour prendre une photo" hidden></canvas>
+        <p id="etape-photo">Un instant…</p>
+      </div>
+    </aside>
+
+    <section id="adieu" class="vue attente" hidden>
+      <div>
+        <h1>À bientôt !</h1>
+        <p>Le programme est arrêté. Tu peux fermer cette fenêtre.</p>
+      </div>
+      <img src="/images/lutin.webp" alt="" />
+    </section>
+
+    <img id="logo" alt="" hidden />
+
+    <p id="panne" class="annonce" role="status" hidden>
+      Le programme s'est arrêté. Double-clique sur « Photos de Noël », sur le bureau, pour le relancer.
+    </p>
+    <p id="reseau" class="annonce" role="status" hidden>
+      Le réseau a changé : appuie sur Q, puis scanne de nouveau le code avec le téléphone.
+    </p>
+    <p id="annonce" class="annonce" role="status" hidden></p>
+    <p id="pause" class="pause" role="status" hidden>En pause <kbd>Espace</kbd></p>
+
+    <nav id="barre" class="barre">
+      <button type="button" id="b-qr">QR code <kbd>Q</kbd></button>
+      <button type="button" id="b-precedente">Précédente <kbd>←</kbd></button>
+      <button type="button" id="b-pause">Pause <kbd>Espace</kbd></button>
+      <button type="button" id="b-suivante">Suivante <kbd>→</kbd></button>
+      <button type="button" id="b-mur">Mur <kbd>M</kbd></button>
+      <button type="button" id="b-sapin">Sapin <kbd>S</kbd></button>
+      <button type="button" id="b-globe">Boule à neige <kbd>B</kbd></button>
+      <button type="button" id="b-retirer">Retirer la photo <kbd>Suppr</kbd></button>
+      <button type="button" id="b-reglages">Réglages <kbd>R</kbd></button>
+      <button type="button" id="b-plein">Plein écran <kbd>F</kbd></button>
+      <button type="button" id="b-fin">Fin de soirée <kbd>E</kbd></button>
+      <button type="button" id="b-aide">Mode d'emploi <kbd>A</kbd></button>
+    </nav>
+
+    <aside id="legende" class="legende" aria-label="Touches du clavier">
+      <span><kbd>Q</kbd> QR code</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> Photos</span>
+      <span><kbd>Espace</kbd> Pause</span>
+      <span><kbd>M</kbd> Mur</span>
+      <span><kbd>S</kbd> Sapin</span>
+      <span><kbd>B</kbd> Boule à neige</span>
+      <span><kbd>R</kbd> Réglages</span>
+      <span><kbd>E</kbd> Fin</span>
+      <span class="aide"><kbd>A</kbd> Mode d'emploi</span>
+    </aside>
+
+    <dialog id="aide" class="panneau livre" aria-label="Mode d'emploi">
+      <iframe id="livre" title="Mode d'emploi"></iframe>
+      <button type="button" id="fermer-aide" class="plein">Fermer</button>
+    </dialog>
+
+    <dialog id="reglages" class="panneau large">
+      <h2>Réglages</h2>
+      <div id="liste-reglages"></div>
+      <p id="souci-reglages" class="souci" role="alert"></p>
+      <p class="note">
+        Pour bloquer les commandes du PC, maintiens la touche <kbd>V</kbd> quelques secondes.
+      </p>
+      <button type="button" id="fermer-reglages" class="plein">C'est bon</button>
+    </dialog>
+
+    <dialog id="vitrine" class="panneau vitrine" aria-labelledby="titre-vitrine">
+      <h2 id="titre-vitrine">Ce que les téléphones proposent</h2>
+      <p>Touche une image pour la retirer des téléphones. Touche-la encore pour la remettre.</p>
+      <div id="rayons" class="rayons"></div>
+      <p id="souci-vitrine" class="souci" role="alert"></p>
+      <button type="button" id="fermer-vitrine" class="plein">C'est bon</button>
+    </dialog>
+
+    <dialog id="fin" class="panneau">
+      <h2>Fin de soirée</h2>
+      <p id="fin-bilan"></p>
+      <button type="button" id="fin-garder" class="plein">Garder les photos et ouvrir leur dossier</button>
+      <button type="button" id="fin-attente" hidden></button>
+      <button type="button" id="fin-effacer" class="danger">Tout effacer</button>
+      <button type="button" id="fin-quitter">Quitter le programme</button>
+      <button type="button" id="fin-annuler">Revenir aux photos</button>
+    </dialog>
+
+    <script type="module" src="/ecran/ecran.mjs"></script>
+  </body>
+</html>

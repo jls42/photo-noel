@@ -1,0 +1,107 @@
+{
+  "nom": "Pain d'épices",
+  "ordre": 11,
+  "icone": "couple",
+  "fonds": ["pain-d-epices", "carrousel"],
+  "images": {
+    "sucres": {
+      "fichier": "serre-tete-sucres.webp",
+      "gauche": [155, 694],
+      "droite": [718, 694]
+    },
+    "moustache": {
+      "fichier": "moustache-glacage.webp",
+      "bouche": [450, 204],
+      "gauche": [1, 112],
+      "droite": [898, 111]
+    },
+    "toque": {
+      "fichier": "toque-patissier.webp",
+      "gauche": [133, 741],
+      "droite": [761, 741]
+    },
+    "couple": {
+      "nom": "Pain d’épices",
+      "fichier": "pain-d-epices.webp",
+      "regard": "gauche"
+    }
+  },
+  "tenues": {
+    "sucres": {
+      "nom": "Sucres d'orge",
+      "icone": "sucres",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "sucres",
+          "largeur": 0.96,
+          "y": -0.06
+        }
+      ]
+    },
+    "patissier": {
+      "nom": "Chef pâtissier",
+      "icone": "toque",
+      "calques": [
+        {
+          "pose": "bouche",
+          "image": "moustache",
+          "largeur": 0.58,
+          "y": -0.05
+        },
+        {
+          "pose": "tete",
+          "image": "toque",
+          "largeur": 1.15,
+          "y": -0.32
+        }
+      ]
+    },
+    "gourmand": {
+      "nom": "Moustache de glaçage",
+      "icone": "moustache",
+      "calques": [
+        {
+          "pose": "bouche",
+          "image": "moustache",
+          "largeur": 0.58,
+          "y": -0.05
+        },
+        {
+          "pose": "tete",
+          "image": "sucres",
+          "largeur": 0.96,
+          "y": -0.06
+        }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [],
+    "devant": [
+      {
+        "element": "sucre-d-orge"
+      },
+      {
+        "element": "neige-au-sol",
+        "couleurs": ["#fffaf2", "#f3d3b4"]
+      },
+      {
+        "element": "personnage",
+        "images": ["couple"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#8a3b12"
+      },
+      {
+        "element": "flocons",
+        "nombre": 60
+      }
+    ]
+  }
+}

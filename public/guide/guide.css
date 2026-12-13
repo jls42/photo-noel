@@ -1,0 +1,244 @@
+@font-face {
+  font-family: 'Carter One';
+  src: url('/vendor/polices/carter-one-latin.woff2') format('woff2');
+}
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --marge: 13mm;
+  --haut: 9mm;
+}
+body {
+  margin: 0;
+  color: #16302a;
+  font:
+    10.4pt/1.34 'Segoe UI',
+    'Noto Sans',
+    system-ui,
+    sans-serif;
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3mm;
+  padding: var(--haut) var(--marge) 8mm;
+}
+@media print {
+  .page {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    break-after: page;
+  }
+}
+/* La corde traverse toute la feuille, bord à bord. */
+header img {
+  display: block;
+  width: calc(100% + 2 * var(--marge));
+  max-width: none;
+  margin: calc(-1 * var(--haut)) calc(-1 * var(--marge)) 0;
+}
+h1 {
+  margin: 0;
+  font:
+    400 25pt/1.05 'Carter One',
+    sans-serif;
+  color: #a3161f;
+}
+h2 {
+  margin: 0 0 1.4mm;
+  font:
+    400 13.5pt/1.15 'Carter One',
+    sans-serif;
+  color: #a3161f;
+}
+p {
+  margin: 0;
+}
+ol,
+ul {
+  margin: 0;
+  padding-left: 5.5mm;
+}
+li {
+  margin: 0 0 1.3mm;
+}
+li::marker {
+  color: #a3161f;
+  font-weight: 700;
+}
+b {
+  color: #0e2a23;
+}
+.sac {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 0.8mm 8mm;
+  justify-content: space-between;
+  padding: 0;
+  list-style: none;
+}
+.sac li {
+  display: grid;
+  grid-template-columns: 3mm 1fr;
+  gap: 2mm;
+  margin: 0;
+}
+.sac li::before {
+  content: '';
+  height: 3mm;
+  margin-top: 0.9mm;
+  border: 0.35mm solid #16302a;
+  border-radius: 0.5mm;
+}
+
+/* À chaque pas, on sait si c'est sur le PC ou sur le téléphone. */
+.pas {
+  display: grid;
+  gap: 1.5mm;
+  padding: 0;
+  list-style: none;
+  counter-reset: pas;
+}
+.pas li {
+  display: grid;
+  grid-template-columns: 1.6em 5.6em 1fr;
+  gap: 2.4mm;
+  align-items: baseline;
+  margin: 0;
+  counter-increment: pas;
+}
+.pas li::before {
+  content: counter(pas);
+  font:
+    400 15pt/1 'Carter One',
+    sans-serif;
+  color: #a3161f;
+  text-align: right;
+}
+.pas i {
+  padding: 0.4mm 0;
+  border-radius: 1mm;
+  color: #fff;
+  font-size: 0.86em;
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+}
+.pc {
+  background: #1d4d3d;
+}
+.tel {
+  background: #a3161f;
+}
+
+.photo {
+  margin-inline: calc(-1 * var(--marge));
+  padding: 3.6mm var(--marge) 4mm;
+  background: #123529;
+  color: #fbf4e6;
+}
+.photo :is(h2, b) {
+  color: inherit;
+}
+.accord {
+  margin: 1.8mm 0;
+  padding: 1.6mm 3mm;
+  border-radius: 1.4mm;
+  background: #f0bd5b;
+  color: #2b1a00;
+  font-weight: 700;
+}
+.astuce {
+  margin-top: 1.6mm;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td {
+  padding: 1.5mm 2mm 1.5mm 0;
+  border-top: 0.25mm solid #c9c2b0;
+  vertical-align: top;
+}
+td:first-child {
+  width: 33%;
+  font-weight: 600;
+  color: #0e2a23;
+}
+.touches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4mm 5mm;
+  padding: 0;
+  list-style: none;
+}
+.touches li {
+  margin: 0;
+}
+.appel {
+  margin-top: 1mm;
+  padding: 2.2mm 0 1mm;
+  border-top: 0.25mm solid #c9c2b0;
+}
+/* Une ligne à remplir à la main, avant de partir. */
+.appel::after {
+  content: '';
+  display: inline-block;
+  width: 120mm;
+  margin-left: 3mm;
+  border-bottom: 0.3mm dotted #16302a;
+}
+kbd {
+  padding: 0 1.4mm;
+  border: 0.3mm solid #8b9a92;
+  border-radius: 1mm;
+  font:
+    600 9.5pt/1.3 'Segoe UI',
+    'Noto Sans',
+    sans-serif;
+}
+.verso {
+  gap: 2mm;
+}
+.verso td:first-child {
+  width: 24%;
+}
+/* À l'écran, la même page se lit en plus grand, et ses colonnes se rangent l'une sous l'autre au besoin. */
+@media screen {
+  :root {
+    --marge: clamp(1rem, 4vw, 3rem);
+    --haut: 1.6rem;
+  }
+  body {
+    background: #fff;
+    font-size: 1.12rem;
+    line-height: 1.5;
+  }
+  h1 {
+    font-size: 2.7rem;
+  }
+  h2 {
+    font-size: 1.55rem;
+  }
+  .page {
+    gap: 1.6rem;
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+  kbd {
+    font-size: 0.9em;
+  }
+}
+@media screen and (max-width: 46rem) {
+  .sac,
+  .touches {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,153 @@
+// Ce que le doigt attrape sur la photo, et où se posent les décorations.
+
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+import './navigateur.mjs';
+
+const { agrandir, deplacer, viser } = await import('/telephone/cible.mjs');
+const { plusProche } = await import('/telephone/reperes.mjs');
+const { objetTouche, placeAuSol, poserObjet } = await import('/moteur/objets.mjs');
+const { reglageDe, trouverTenue } = await import('/moteur/tenues/trouver.mjs');
+const { remplirLesVisages, toutLeMonde } = await import('/moteur/fond/presence.mjs');
+const { garderLesPersonnes } = await import('/moteur/fond/silhouette.mjs');
+const { deLoin, deplusPres } = await import('/moteur/fond/zones.mjs');
+
+const proche = (obtenu, voulu) => assert.ok(Math.abs(obtenu - voulu) < 1e-6, `${obtenu} au lieu de ${voulu}`);
+
+const BONNET = { calques: [{ pose: 'tete', image: 'bonnet' }, { pose: 'joues' }] };
+const scene = (autres = {}) => ({
+  theme: { tenues: { lutin: BONNET, rien: { calques: [] } } },
+  images: new Map(),
+  ailleurs: new Map(),
+  objets: [],
+  poses: [{ x: 500, y: 400, taille: 100, angle: 0, tenue: 'lutin' }],
+  ...autres,
+});
+const LUTIN = { image: { width: 100, height: 200 }, regard: 'gauche' };
+
+test('le doigt sur le bonnet ne prend que le bonnet, sur le visage toute la tenue', () => {
+  const etat = scene();
+  const [pose] = etat.poses;
+  assert.deepEqual(viser(etat, [500, 330]), { pose, partie: 'haut' });
+  assert.deepEqual(viser(etat, [500, 410]), { pose, partie: null });
+  assert.deepEqual(viser(etat, [500, 500]), { pose, partie: null }, 'pas d’écharpe : rien à prendre en bas');
+  pose.tenue = 'rien';
+  assert.equal(viser(etat, [500, 330]).partie, null);
+  assert.equal(plusProche([], [0, 0]), null);
+});
+
+test('un bonnet suit le doigt, même sur une tête penchée, et sa personne ne bouge pas', () => {
+  const etat = scene();
+  const [pose] = etat.poses;
+  pose.angle = Math.PI / 2;
+  deplacer({ pose, partie: 'haut' }, [600, 400], [600, 450]); // vers le bas de la photo : vers la droite de la tête
+  const { x, y, taille, angle } = reglageDe(pose, 'haut');
+  for (const [obtenu, voulu] of [
+    [x, 0.5],
+    [y, 0],
+    [taille, 1],
+    [angle, 0],
+  ])
+    proche(obtenu, voulu);
+  assert.deepEqual([pose.x, pose.y], [500, 400]);
+  assert.equal(reglageDe(pose, 'bas').x, 0, 'l’écharpe reste où elle est');
+});
+
+test('pincer agrandit un bonnet, sans dépasser le raisonnable', () => {
+  const [pose] = scene().poses;
+  const cible = { pose, partie: 'haut' };
+  const ecarter = [
+    [560, 340],
+    [620, 340],
+  ];
+  agrandir(cible, [500, 340], ecarter, 2000);
+  proche(reglageDe(pose, 'haut').taille, 2);
+  agrandir(cible, [500, 340], ecarter, 2000);
+  assert.equal(reglageDe(pose, 'haut').taille, 3, 'trois fois sa taille, pas plus');
+});
+
+test('une décoration passe avant la personne, et la plus en avant d’abord', () => {
+  const dessous = { ...LUTIN, x: 500, y: 400, taille: 200, angle: 0 };
+  const dessus = { ...dessous, x: 520 };
+  const etat = scene({ objets: [dessous, dessus] });
+  assert.equal(viser(etat, [510, 400]).objet, dessus);
+  assert.equal(objetTouche([dessous], [600, 400]), null, 'à côté');
+  assert.equal(
+    objetTouche([{ ...dessous, angle: Math.PI / 2 }], [590, 400]).x,
+    500,
+    'couchée, elle est plus large',
+  );
+  deplacer({ objet: dessus }, [510, 400], [610, 380]);
+  assert.deepEqual([dessus.x, dessus.y], [620, 380]);
+});
+
+test('une décoration se pose du côté libre, et la suivante ne cache ni elle ni le petit mot', () => {
+  const photo = { width: 1600, height: 1000 };
+  const poses = [{ x: 300, y: 700, taille: 120 }];
+  const premiere = poserObjet(LUTIN, photo, { poses, objets: [] });
+  assert.ok(premiere.x > 800, 'la personne est à gauche');
+  const suivante = poserObjet(LUTIN, photo, { poses, objets: [premiere] });
+  assert.ok(suivante.x < 800);
+  const sol = { largeur: 1600, hauteur: 1000, petit: 1000, marge: 0 };
+  assert.ok(placeAuSol([premiere, suivante], { ...sol, cote: 'droite' }) > 100);
+  assert.equal(placeAuSol([premiere, suivante], { ...sol, cote: 'gauche' }), 0);
+});
+
+test('une tenue prise dans un autre thème vient avec ses images, une tenue inconnue ne casse rien', () => {
+  const ailleurs = new Map([['banquise/bonnet', { calques: [1], images: 'siennes' }]]);
+  assert.deepEqual(trouverTenue('banquise/bonnet', scene({ ailleurs })), { calques: [1], images: 'siennes' });
+  for (const cle of ['inconnue', 'autre/inconnue', 'aucune', undefined, null])
+    assert.deepEqual(trouverTenue(cle, scene()).calques, []);
+});
+
+const CARTE = { largeur: 100, hauteur: 100 };
+const visage = (x, y = 30) => ({ x, y, taille: 10, angle: 0 });
+/** Un masque de 100 pixels de côté, plein là où `dedans` est vrai. */
+const masquer = (dedans) =>
+  Float32Array.from({ length: 10_000 }, (_, i) => (dedans(i % 100, Math.floor(i / 100)) ? 1 : 0));
+
+test('changer de lieu : si une seule personne manque au détourage, la photo garde sa salle', () => {
+  const gauche = masquer((x) => x < 50);
+  assert.equal(toutLeMonde(gauche, CARTE, [visage(20), visage(40)]), true);
+  assert.equal(toutLeMonde(gauche, CARTE, [visage(20), visage(80)]), false, 'l’un des deux disparaîtrait');
+  assert.equal(
+    toutLeMonde(gauche, CARTE, [visage(20, 95)]),
+    true,
+    'torse hors de la photo : rien à lui reprocher',
+  );
+  const tete = masquer((x, y) => Math.hypot(x - 20, y - 31) < 8);
+  assert.equal(toutLeMonde(tete, CARTE, [visage(20)]), false, 'une tête sans corps : une affiche au mur');
+});
+
+test('un visage hésitant redevient plein, et le reste du masque ne bouge pas', () => {
+  const pale = masquer(() => false).fill(0.4);
+  remplirLesVisages(pale, CARTE, [visage(20)]);
+  assert.equal(pale[31 * 100 + 20], 1);
+  assert.ok(Math.abs(pale[60 * 100 + 20] - 0.4) < 1e-6);
+});
+
+test('un îlot trop petit s’efface, sauf si c’est quelqu’un', () => {
+  const carre = (x0) => (x, y) => x >= x0 && x < x0 + 8 && y >= 40 && y < 48;
+  const masque = masquer((x, y) => carre(10)(x, y) || carre(70)(x, y));
+  garderLesPersonnes(masque, 100, new Set([44 * 100 + 14]));
+  assert.deepEqual([masque[44 * 100 + 14], masque[44 * 100 + 74]], [1, 0]);
+});
+
+test('un grand groupe se regarde de près, par carrés qui se chevauchent et couvrent tout le monde', () => {
+  const photo = { largeur: 900, hauteur: 600 };
+  const rang = Array.from({ length: 10 }, (_, i) => ({ x: 100 + i * 75, y: 250, taille: 28 }));
+  assert.equal(deLoin(rang, photo), true);
+  assert.equal(deLoin([{ x: 400, y: 200, taille: 90 }], photo), false);
+  const carres = deplusPres(rang, photo);
+  assert.ok(carres.length >= 2 && carres.length <= 4);
+  for (const { x, y, l, h } of carres) {
+    assert.equal(l, h);
+    assert.ok(x >= 0 && y >= 0 && x + l <= 900.001 && y + h <= 600.001);
+  }
+  for (const { x, y, taille } of rang)
+    assert.ok(
+      carres.some((c) => x - taille > c.x && x + taille < c.x + c.l && y > c.y),
+      `personne à ${x}`,
+    );
+});

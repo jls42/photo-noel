@@ -1,0 +1,133 @@
+{
+  "nom": "Chez le père Noël",
+  "ordre": 16,
+  "icone": "pere-noel",
+  "pereNoel": true,
+  "fonds": ["pere-noel-en-route", "chez-le-pere-noel"],
+  "images": {
+    "bonnet": {
+      "fichier": "bonnet-pere-noel.webp",
+      "gauche": [12, 671],
+      "droite": [750, 671]
+    },
+    "barbe": {
+      "fichier": "barbe-pere-noel.webp",
+      "bouche": [426, 385],
+      "gauche": [156, 5],
+      "droite": [696, 5]
+    },
+    "guirlande": {
+      "fichier": "guirlande.webp"
+    },
+    "lunettes": {
+      "fichier": "lunettes-dorees.webp",
+      "gauche": [0, 177],
+      "droite": [899, 177]
+    },
+    "charlotte": {
+      "fichier": "charlotte-mere-noel.webp",
+      "gauche": [29, 486],
+      "droite": [879, 486]
+    },
+    "pere-noel": {
+      "nom": "Père Noël",
+      "fichier": "pere-noel.webp",
+      "regard": "gauche"
+    },
+    "mere-noel": {
+      "nom": "Mère Noël",
+      "fichier": "mere-noel.webp",
+      "regard": "droite"
+    },
+    "traineau": {
+      "nom": "Traîneau",
+      "fichier": "pere-noel-traineau.webp",
+      "regard": "gauche"
+    },
+    "traineau-cadeaux": {
+      "nom": "Traîneau plein",
+      "fichier": "traineau-cadeaux.webp",
+      "regard": "gauche"
+    }
+  },
+  "tenues": {
+    "pere-noel": {
+      "nom": "Père Noël",
+      "icone": "barbe",
+      "calques": [
+        {
+          "pose": "bouche",
+          "image": "barbe",
+          "largeur": 0.8
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet",
+          "largeur": 1.2,
+          "y": -0.3
+        }
+      ]
+    },
+    "mere-noel": {
+      "nom": "Mère Noël",
+      "icone": "charlotte",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "yeux",
+          "image": "lunettes",
+          "largeur": 0.76,
+          "y": 0.03
+        },
+        {
+          "pose": "tete",
+          "image": "charlotte",
+          "largeur": 1.35,
+          "y": -0.25
+        }
+      ]
+    },
+    "bonnet-rouge": {
+      "nom": "Bonnet",
+      "icone": "bonnet",
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet",
+          "largeur": 1.2,
+          "y": -0.3
+        }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [
+      {
+        "element": "guirlande",
+        "image": "guirlande"
+      }
+    ],
+    "devant": [
+      {
+        "element": "neige-au-sol"
+      },
+      {
+        "element": "personnage",
+        "images": ["pere-noel", "mere-noel", "traineau", "traineau-cadeaux"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#a3161f"
+      },
+      {
+        "element": "flocons"
+      }
+    ]
+  }
+}

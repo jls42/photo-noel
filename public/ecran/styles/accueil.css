@@ -1,0 +1,162 @@
+/* Relier le téléphone, puis attendre la première photo. Ici on lit des consignes : pas de neige par-dessus. */
+body:has(#relier:not([hidden])) #neige {
+  visibility: hidden;
+}
+.relier {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4.5vw;
+  padding: 3vh 5vw 15vh; /* la barre de commandes ne doit pas cacher le bouton du bas */
+}
+.codes {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 1.6vw;
+}
+.carte {
+  margin: 0;
+  padding: 2.4vh;
+  border-radius: 2vh;
+  background: #fff;
+  color: var(--nuit);
+  text-align: center;
+}
+.carte canvas {
+  --cote: min(64vh, 40vw);
+  display: block;
+  margin-inline: auto;
+  width: var(--cote);
+  height: var(--cote);
+  image-rendering: pixelated;
+}
+.relier.deux-codes {
+  gap: 3vw;
+  padding-inline: 3.5vw;
+}
+.deux-codes .carte {
+  padding: 1.4vh;
+}
+.deux-codes .carte canvas {
+  --cote: min(42vh, 20.5vw);
+}
+.carte figcaption {
+  font-weight: 700;
+  font-size: 1.15em;
+}
+.carte figcaption:empty {
+  display: none;
+}
+.carte figcaption:first-child {
+  margin-bottom: 1vh;
+}
+.carte .acces {
+  margin-top: 1vh;
+  font-size: 0.95em;
+  user-select: text;
+}
+/* Pendant qu'une voie s'ouvre, un carton vide garde la place du code. */
+.relier:has(#carte-page[hidden]) .codes::before {
+  content: '';
+  width: calc(min(64vh, 40vw) + 4.8vh);
+  aspect-ratio: 1;
+  border: 0.4vh dashed rgb(251 244 230 / 0.35);
+  border-radius: 2vh;
+}
+.voies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-top: 1.6vh;
+  font-size: 0.92em;
+}
+.voies button[aria-pressed='true'] {
+  background: var(--or);
+  color: #2b1a00;
+}
+/* Sur une ligne : tout doit tenir au-dessus de la barre, même sur un projecteur en 720 lignes. */
+.relier h1 {
+  font-size: min(5.4vw, 13vh);
+  white-space: nowrap;
+}
+.relier ol {
+  margin: 2vh 0;
+  padding: 0 0 0 1.4em;
+  font-size: 1.22em;
+  line-height: 1.3;
+  display: grid;
+  gap: 0.4em;
+}
+.relier li::marker {
+  color: var(--or);
+  font-weight: 700;
+}
+.reserve:empty {
+  display: none;
+}
+.partir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em 1.6em;
+  margin: 0.6em 0 0;
+}
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  cursor: pointer;
+}
+.adresse {
+  margin: 0 0 0.8em;
+  color: var(--creme-doux);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+#logo {
+  position: fixed;
+  inset: 2.5vh 2vw auto auto;
+  max-width: 16vw;
+  max-height: 10vh;
+}
+
+.attente {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5vw;
+  padding: 0 6vw;
+  background: url('/images/corde-large.webp') repeat-x center 0 / auto 32vh;
+}
+.attente div {
+  margin-bottom: 26vh;
+}
+.attente p {
+  margin: 0.4em 0 0;
+  font-size: 1.5em;
+  color: var(--creme-doux);
+}
+.attente img {
+  height: 60vh;
+  margin-bottom: 7vh; /* les touches, en bas à droite */
+}
+.reserve {
+  margin: 0 0 0.7em;
+  color: var(--or);
+  font-size: 0.92em;
+}
+
+/* Un vieux projecteur, en 800 × 600 : l'adresse écrite, utile seulement au dépannage, laisse la place au reste. */
+@media (max-height: 650px) {
+  .relier ol {
+    margin: 1.4vh 0;
+    font-size: 1.05em;
+  }
+  .relier.deux-codes ol {
+    font-size: 0.92em;
+  }
+  .relier:not(:has(#carte-page[hidden])) #adresse {
+    display: none;
+  }
+}

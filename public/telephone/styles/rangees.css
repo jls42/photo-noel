@@ -1,0 +1,157 @@
+/* Les rangées de choix défilent du doigt : le dernier bouton coupé montre qu'il y en a d'autres. */
+.rangee {
+  flex: none;
+  display: flex;
+  gap: 0.4rem;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+
+.choix {
+  flex: 0 0 4.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.15rem;
+  padding: 0.3rem 0.2rem 0.4rem;
+  border-radius: 0.8rem;
+  background: var(--sapin-clair);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.15;
+  scroll-snap-align: center;
+}
+.choix[aria-pressed='true'] {
+  background: var(--creme);
+  color: var(--sapin);
+}
+
+/* Les tenues se distinguent des thèmes : un simple contour. */
+.tenues .choix {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px rgb(207 216 203 / 0.4);
+}
+.tenues .choix[aria-pressed='true'] {
+  background: var(--creme);
+  box-shadow: none;
+}
+
+.icones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  font-size: 1.5rem;
+}
+.icones img {
+  width: 2.4rem;
+  height: 100%;
+  object-fit: contain;
+}
+/* Le premier bouton de chaque rangée tire au sort. Le choix qu'il a fait est marqué en même temps que lui. */
+.choix.hasard {
+  color: var(--or);
+}
+.choix.hasard[aria-pressed='true'] {
+  background: none;
+  color: var(--or);
+  box-shadow: inset 0 0 0 2px var(--or);
+}
+
+/* Un personnage : sa tête et ses épaules. */
+.icones.portrait img {
+  width: 2.3rem;
+  object-fit: cover;
+  object-position: top;
+}
+/* Mélanger : plusieurs tenues, en plus petit et en quinconce. */
+.icones img:not(:only-child) {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0 -0.28rem;
+}
+.icones img:nth-child(2) {
+  translate: 0 -0.3rem;
+}
+.icones img:nth-child(odd):not(:only-child) {
+  translate: 0 0.25rem;
+}
+/* Un personnage en entier. */
+.entier {
+  height: 3.2rem;
+}
+.entier img {
+  width: 3.8rem;
+}
+
+/* Un lieu : sa photo remplit le bouton. */
+#rangee-fonds .choix {
+  flex-basis: 5.9rem;
+  padding: 0.2rem 0.2rem 0.35rem;
+}
+.lieu {
+  width: 5.5rem;
+  height: 4.1rem;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  font: var(--titre);
+  font-size: 2.4rem;
+}
+.hasard .lieu {
+  background: var(--sapin);
+}
+.lieu img,
+.lieu canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Une seule rangée à la fois, sous son onglet. */
+.onglets {
+  flex: none;
+  display: flex;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  border-bottom: 1px solid rgb(207 216 203 / 0.25);
+}
+.onglet {
+  flex: 1 1 auto;
+  min-height: 2.75rem;
+  margin-bottom: -1px;
+  padding: 0 0.3rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--creme-doux);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.onglet[aria-selected='true'] {
+  border-color: var(--or);
+  color: var(--creme);
+}
+
+/* Photo couchée sur un téléphone debout : il reste de la place pour deux lignes. */
+@media (orientation: portrait) and (min-height: 690px) {
+  .couchee .grande {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: auto auto;
+    grid-auto-columns: max-content;
+  }
+  .couchee .grande .choix {
+    width: 4.9rem;
+  }
+  .couchee #rangee-fonds .choix {
+    width: 5.9rem;
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e2a23" />
+    <title>Diagnostic</title>
+    <script type="module" src="/commun/secours.mjs"></script>
+    <link rel="stylesheet" href="/telephone/telephone.css" />
+    <link rel="stylesheet" href="/diagnostic/diagnostic.css" />
+  </head>
+  <body>
+    <main class="diagnostic">
+      <h1>Diagnostic</h1>
+      <p class="aide">Les résultats partent aussi dans le journal du PC.</p>
+      <ul id="controles"></ul>
+      <label for="essai-appareil" class="bouton secondaire">Essayer l'appareil photo</label>
+      <input type="file" id="essai-appareil" accept="image/*" capture="environment" class="cache" />
+      <button type="button" id="essai-direct" class="bouton secondaire" hidden>
+        Essayer la caméra en direct
+      </button>
+      <a id="revenir" class="bouton discret" href="./">Revenir aux photos</a>
+    </main>
+    <script type="module" src="/diagnostic/diagnostic.mjs"></script>
+  </body>
+</html>

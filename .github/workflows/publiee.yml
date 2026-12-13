@@ -1,0 +1,42 @@
+name: Version publiée
+
+# Installe la dernière version publiée avec la ligne du README, comme n'importe qui : sans compte, et sans rien préparer.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  windows:
+    name: La ligne du README, sous Windows
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Installation, puis lancement
+        shell: powershell
+        run: |
+          irm https://github.com/jls42/photo-noel/releases/latest/download/installer.ps1 | iex
+          $installe = Join-Path $env:ProgramFiles 'PhotoNoel'
+          $fiche = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PhotoNoel'
+          foreach ($seconde in 1..120) { if (Test-Path $fiche) { break }; Start-Sleep 1 }
+          "Version installée : $((Get-ItemProperty $fiche).DisplayVersion)"
+          cmd /c "`"$installe\DEMARRER.cmd`""
+          foreach ($seconde in 1..30) {
+            $reponse = curl.exe -s --max-time 1 http://localhost:8420/sante
+            if ($reponse -eq 'photo-noel') { 'Le programme répond.'; exit 0 }
+            Start-Sleep 1
+          }
+          throw 'Le programme publié ne répond pas.'
+
+  linux:
+    name: La ligne du README, sous Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Installation, puis lancement
+        run: |
+          curl -fsSL https://github.com/jls42/photo-noel/releases/latest/download/installer.sh | bash
+          NAVIGATEUR=true ~/.local/bin/photo-noel
+          curl -fsS http://localhost:8420/sante
