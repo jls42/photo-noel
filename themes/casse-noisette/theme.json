@@ -18,6 +18,7 @@
     },
     "soldat": {
       "nom": "Soldat de bois",
+      "humain": true,
       "fichier": "soldat-de-bois.webp",
       "regard": "gauche"
     },
@@ -38,6 +39,7 @@
     },
     "lutin-saut": {
       "nom": "Lutin qui saute",
+      "humain": true,
       "fichier": "lutin-saut.webp",
       "regard": "gauche"
     }

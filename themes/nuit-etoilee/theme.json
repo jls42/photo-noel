@@ -28,11 +28,13 @@
     },
     "allumeuse": {
       "nom": "Fée des étoiles",
+      "humain": true,
       "fichier": "allumeuse-d-etoiles.webp",
       "regard": "gauche"
     },
     "lutine-etoile": {
       "nom": "Lutine à l’étoile",
+      "humain": true,
       "fichier": "lutine-etoile.webp",
       "regard": "gauche"
     }

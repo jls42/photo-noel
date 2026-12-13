@@ -33,16 +33,19 @@
     },
     "lutin-guirlande": {
       "nom": "Lutin guirlande",
+      "humain": true,
       "fichier": "lutin-guirlande.webp",
       "regard": "gauche"
     },
     "lutine-danse": {
       "nom": "Lutine qui danse",
+      "humain": true,
       "fichier": "lutine-danse.webp",
       "regard": "gauche"
     },
     "lutin-cloche": {
       "nom": "Lutin à la cloche",
+      "humain": true,
       "fichier": "lutin-cloche.webp",
       "regard": "gauche"
     }

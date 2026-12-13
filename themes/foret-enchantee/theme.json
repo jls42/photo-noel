@@ -18,7 +18,7 @@
     "oreille": { "fichier": "oreille-lutin.webp", "attache": [0, 613], "peau": [218, 170, 144] },
     "renard": { "nom": "Renard", "fichier": "renard-lanterne.webp", "regard": "gauche" },
     "hibou": { "nom": "Hibou", "fichier": "hibou-courrier.webp", "regard": "gauche" },
-    "duo-lutins": { "nom": "Deux lutins", "fichier": "duo-lutins.webp", "regard": "gauche" },
+    "duo-lutins": { "nom": "Deux lutins", "humain": true, "fichier": "duo-lutins.webp", "regard": "gauche" },
     "renne-majestueux": { "nom": "Grand renne", "fichier": "renne-majestueux.webp", "regard": "gauche" }
   },
   "tenues": {

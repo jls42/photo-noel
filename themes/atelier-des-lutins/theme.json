@@ -13,14 +13,24 @@
   "images": {
     "bonnet": { "fichier": "bonnet-lutin.webp", "gauche": [2, 828], "droite": [856, 828] },
     "oreille": { "fichier": "oreille-lutin.webp", "attache": [0, 613], "peau": [218, 170, 144] },
-    "lutin": { "nom": "Lutin", "fichier": "lutin.webp", "regard": "gauche" },
+    "lutin": { "nom": "Lutin", "humain": true, "fichier": "lutin.webp", "regard": "gauche" },
     "guirlande": { "fichier": "guirlande.webp" },
     "bonnet-bleu": { "fichier": "bonnet-lutin.webp", "teinte": 95, "gauche": [2, 828], "droite": [856, 828] },
     "tresses": { "fichier": "bonnet-tresses.webp", "gauche": [47, 489], "droite": [631, 489] },
-    "lutine": { "nom": "Lutine", "fichier": "lutine.webp", "regard": "gauche" },
-    "lutine-fauteuil": { "nom": "Lutine en fauteuil", "fichier": "lutine-fauteuil.webp", "regard": "gauche" },
-    "lutine-cadeaux": { "nom": "Lutine aux cadeaux", "fichier": "lutine-cadeaux.webp", "regard": "gauche" },
-    "duo-lutins": { "nom": "Deux lutins", "fichier": "duo-lutins.webp", "regard": "gauche" }
+    "lutine": { "nom": "Lutine", "humain": true, "fichier": "lutine.webp", "regard": "gauche" },
+    "lutine-fauteuil": {
+      "nom": "Lutine en fauteuil",
+      "humain": true,
+      "fichier": "lutine-fauteuil.webp",
+      "regard": "gauche"
+    },
+    "lutine-cadeaux": {
+      "nom": "Lutine aux cadeaux",
+      "humain": true,
+      "fichier": "lutine-cadeaux.webp",
+      "regard": "gauche"
+    },
+    "duo-lutins": { "nom": "Deux lutins", "humain": true, "fichier": "duo-lutins.webp", "regard": "gauche" }
   },
   "tenues": {
     "lutin": {

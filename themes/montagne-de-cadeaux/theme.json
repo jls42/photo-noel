@@ -32,16 +32,19 @@
     },
     "lutine-cadeaux": {
       "nom": "Lutine aux cadeaux",
+      "humain": true,
       "fichier": "lutine-cadeaux.webp",
       "regard": "gauche"
     },
     "lutin-saut": {
       "nom": "Lutin qui saute",
+      "humain": true,
       "fichier": "lutin-saut.webp",
       "regard": "gauche"
     },
     "pile-cadeaux": {
       "nom": "Lutine perchée",
+      "humain": true,
       "fichier": "pile-cadeaux.webp",
       "regard": "gauche"
     }

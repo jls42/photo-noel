@@ -9,9 +9,19 @@
     "bonnet-vert": { "fichier": "bonnet-raye.webp", "teinte": 125, "gauche": [7, 873], "droite": [744, 873] },
     "oreille": { "fichier": "oreille-lutin.webp", "attache": [0, 613], "peau": [218, 170, 144] },
     "collerette": { "fichier": "collerette-grelots.webp", "gauche": [0, 216], "droite": [898, 210] },
-    "lutine": { "nom": "Lutine pâtissière", "fichier": "lutine-farine.webp", "regard": "gauche" },
-    "lutin": { "nom": "Lutin surprise", "fichier": "lutin-boite.webp", "regard": "gauche" },
-    "lutin-guirlande": { "nom": "Lutin guirlande", "fichier": "lutin-guirlande.webp", "regard": "gauche" }
+    "lutine": {
+      "nom": "Lutine pâtissière",
+      "humain": true,
+      "fichier": "lutine-farine.webp",
+      "regard": "gauche"
+    },
+    "lutin": { "nom": "Lutin surprise", "humain": true, "fichier": "lutin-boite.webp", "regard": "gauche" },
+    "lutin-guirlande": {
+      "nom": "Lutin guirlande",
+      "humain": true,
+      "fichier": "lutin-guirlande.webp",
+      "regard": "gauche"
+    }
   },
   "tenues": {
     "farceur": {
