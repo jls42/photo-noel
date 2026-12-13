@@ -9,7 +9,7 @@ import { afterEach, beforeEach, test } from 'node:test';
 import { THEMES } from '../lib/application.mjs';
 import { lireFonds } from '../lib/themes/fonds.mjs';
 import { Soiree } from './aides.mjs';
-import { personnagesDe } from '../public/telephone/personnages.mjs';
+import { personnagesDe, tousLesPersonnages } from '../public/telephone/personnages.mjs';
 
 const POIDS_MAX = 420 * 1024;
 let soiree;
@@ -130,6 +130,23 @@ test('« Sans humains ni lutins », en vrai ou en dessin : les animaux, les bons
   );
   await soiree.regler('sansHumains', false);
   await soiree.regler('style', 'vrai');
+});
+
+test('les lutins farceurs, des poupées, sont là en vrai comme en dessin, avec ou sans humains', async () => {
+  const farceurs = ['farceur-vert', 'farceuse-rouge', 'farceur-suspendu', 'farceuse-cadeau', 'deux-farceurs'];
+  for (const style of ['dessin', 'tout', 'vrai'])
+    for (const sansHumains of [true, false]) {
+      await soiree.regler('style', style);
+      await soiree.regler('sansHumains', sansHumains);
+      const { themes } = await telephone('/themes');
+      const cles = tousLesPersonnages(themes).map(({ cle }) => cle);
+      assert.deepEqual(
+        cles.filter((cle) => farceurs.includes(cle)),
+        farceurs,
+        `${style}, sans humains : ${sansHumains}`,
+      );
+      if (sansHumains) assert.deepEqual(cles.slice(0, 5), farceurs, 'les premiers de la rangée');
+    }
 });
 
 test('« Comme en vrai » et « En dessin » ne se mélangent que si on le demande', async () => {

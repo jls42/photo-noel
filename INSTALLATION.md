@@ -126,7 +126,7 @@ parler à Microsoft, comme d'habitude.
 
 Trombine n'est pas signé par un éditeur connu, et un antivirus peut se méfier d'un programme nouveau. Jusqu'à la version 0.3.2, le
 ZIP contenait aussi nos scripts d'essai, qui coupent, relancent et désinstallent le programme : Bitdefender a pris `essai.ps1` pour
-un virus. Il ne servait à rien chez toi, et il n'y est plus depuis la 0.3.4.
+un virus. Il ne servait à rien chez toi : il n'y est plus.
 
 Si le tien signale autre chose, n'autorise rien et ne coupe pas ta protection : note le nom du fichier et celui de la menace, et
 [dis-le-nous](https://github.com/jls42/trombine/issues).
