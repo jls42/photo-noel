@@ -34,17 +34,19 @@ const ESSAIS = {
     assert.equal(vues.size, 4, 'les quatre photos défilent de nouveau');
   },
 
-  'un double-clic n’efface pas la soirée': async () => {
+  'la fin de soirée ne propose pas d’effacer les photos': async () => {
     await soiree.envoyer({ corps: image });
     const page = await parcours.ecran();
     await page.keyboard.press('e');
-    await page.dblclick('#fin-effacer');
-    await page.waitForTimeout(400);
-    assert.equal(await nombre(), 1);
-    await page.waitForTimeout(1500);
-    await page.click('#fin-effacer');
+    const boutons = await page.locator('#fin button:visible').allInnerTexts();
+    assert.deepEqual(boutons, [
+      'Ouvrir le dossier des photos',
+      'Quitter, en gardant les photos',
+      'Revenir aux photos',
+    ]);
+    await page.click('#fin-garder');
     await page.waitForSelector('#fin:not([open])', { state: 'hidden' });
-    assert.equal(await nombre(), 0);
+    assert.equal(await nombre(), 1);
   },
 
   '« Retirer » n’efface que la photo visée, même si une autre arrive': async () => {

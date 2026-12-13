@@ -94,7 +94,7 @@ extrais-le, puis lance `bash Trombine/installer.sh`.
 
 Sous Windows, elle copie le programme dans `C:\Program Files\Trombine`, autorise les téléphones du réseau local à le joindre
 (pare-feu), et pose deux icônes sur le bureau. Sous Linux, tout va dans `~/.local/share/trombine`. Rien ne démarre avec le PC.
-Les photos vont dans le dossier personnel, `Trombine` ; « Fin de soirée » permet de tout effacer.
+Les photos vont dans le dossier personnel, `Trombine` ; « Fin de soirée » ouvre ce dossier.
 
 **Le détail**, avec ce que contient le ZIP et comment tout vérifier : [INSTALLATION.md](INSTALLATION.md).
 

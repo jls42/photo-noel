@@ -16,7 +16,7 @@ première fête est Noël ; les suivantes ne demanderont que des images.
   QR code. Par le tunnel, toutes les demandes viennent de ce PC : ne jamais se fier à la seule adresse.
 - **Le programme est enfermé** (`node --permission`) : il ne lit que ses fichiers et ne lance rien. Ce qu'il ne peut pas
   faire se demande au gardien, par une entrée de plus dans `lib/gardien/services.mjs`, jamais par une commande.
-- **« Retirer » et « Tout effacer » effacent vraiment.** Toute opération qui touche aux deux dossiers de
+- **« Retirer » efface vraiment**, et l'écran ne propose pas de tout effacer : un clic de trop perdrait la soirée. Toute opération qui touche aux deux dossiers de
   photos passe par `lib/photos/album.mjs`.
 - Rien ne part à l'écran, et rien ne s'efface, sur un seul appui malheureux (`vues.mjs`, `confirmation.mjs`).
 - Une panne ne doit jamais faire perdre une photo, ni bloquer l'envoi : la détection des visages est un
@@ -56,7 +56,7 @@ sont en français. Un commentaire dit pourquoi, pas comment.
 et vérifie ensuite chaque photo : ni perdue, ni en double, ni retirée mais présente, ni affichée sans accord. Une partie
 réussie prouve peu contre un hasard rare : après un changement dans `telephone/envoi/` ou `lib/photos/`, jouer huit graines
 dans chaque rôle. Un compte faux ne se relance pas : lire d'abord la trace. Il ne couvre ni le filtre en direct, ni
-« Suppr » et « Tout effacer » sur le PC.
+« Suppr » sur le PC.
 `node tests/essai-autres-moteurs.mjs tests/photos/groupe.jpg /tmp/moteurs` essaie la page du téléphone dans les moteurs
 de Safari et de Firefox, une fois installés (`npx playwright-core install webkit firefox`).
 
@@ -113,7 +113,7 @@ du fichier.
 - **Le dossier `photos` fait foi** : une image copiée à la main passe aussi au diaporama. Le cadrage des
   visages est inscrit dans le nom du fichier, pour le sapin et la boule à neige.
 - **Deux codes secrets**, un par QR code : le téléphone principal, et les invités si le réglage les autorise.
-  « Tout effacer » les change tous les deux.
+  La route `tout-effacer` les change tous les deux ; plus aucun bouton ne l'appelle depuis la 0.3.6.
 - **Le direct** a besoin d'une page sécurisée, sur le port 8421. Le programme fabrique lui-même le certificat
   de chaque PC (`lib/certificat/`), et Chrome affiche un avertissement à passer une fois.
 - **Windows** : `INSTALLER.cmd` (une fois, administrateur) installe le programme dans `Program Files`, où les

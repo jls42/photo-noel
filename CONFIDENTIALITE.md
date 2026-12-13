@@ -7,14 +7,14 @@ faire la personne qui organise.
 
 - **Les photos restent sur le PC et le téléphone.** Aucun compte, aucun serveur à nous, aucune statistique, aucun cookie.
 - **Personne d'autre ne les reçoit**, sauf si tu choisis toi-même « Par Internet » : elles passent alors par Cloudflare.
-- **« Retirer » et « Tout effacer » effacent vraiment.**
+- **« Retirer » efface vraiment.** Pour tout effacer, vide le dossier des photos : le programme ne le fait jamais de lui-même.
 - **C'est toi qui organises, donc toi qui demandes l'accord des gens.** L'auteur du programme ne voit rien et ne reçoit rien.
 
 ## Ce qui est gardé, où, et combien de temps
 
 | Quoi                                  | Où                                      | Jusqu'à quand                                                |
 | ------------------------------------- | --------------------------------------- | ------------------------------------------------------------ |
-| Les photos envoyées à l'écran         | sur le PC, dossier `Trombine/photos`    | « Retirer », ou « Tout effacer » en fin de soirée            |
+| Les photos envoyées à l'écran         | sur le PC, dossier `Trombine/photos`    | « Retirer », ou le jour où tu vides ce dossier               |
 | Celles des invités, avant ton accord  | sur le PC, dossier `Trombine/attente`   | ton accord, ton refus, ou la fin de soirée                   |
 | Une photo qui n'a pas pu partir       | dans la page du téléphone qui l'a prise | son envoi, son retrait, ou la page rouverte après un jour    |
 | Le petit mot, le logo, le Wi-Fi saisi | sur le PC, dossier `Trombine`           | la désinstallation, si tu demandes d'effacer les photos      |
@@ -30,8 +30,7 @@ ligne. Coupe cette sauvegarde avant la fête, et regarde la galerie à la fin.
 - **Les visages sont cherchés dans le téléphone**, seulement pour poser un bonnet au bon endroit. Le programme ne reconnaît personne
   et ne garde rien des visages, sauf leur place dans l'image, pour bien cadrer la photo sur l'écran.
 - **La photo envoyée est redessinée** : ni position GPS, ni modèle du téléphone. Son nom dit seulement le jour et l'heure de l'envoi.
-- **Le grand écran et les photos ne s'ouvrent que sur le PC.** Un téléphone entre avec le code secret du QR code. « Tout effacer »
-  change ce code : les anciens liens ne marchent plus.
+- **Le grand écran et les photos ne s'ouvrent que sur le PC.** Un téléphone entre avec le code secret du QR code.
 - **Les pages n'ont pas le droit d'appeler Internet** : le navigateur le leur interdit. Seules l'installation et la mise à jour
   vont sur GitHub, quand tu les demandes.
 
@@ -49,7 +48,8 @@ famille, il ne s'applique pas ; le droit à l'image, si.
 2. **Demande l'accord de chaque personne**, de préférence par écrit : pour quoi, où la photo sera montrée, combien de temps tu la
    gardes. Pour un mineur ou une personne protégée, demande à son représentant légal.
 3. **Montre l'aperçu avant d'envoyer** : « On l'affiche à l'écran ? » Non, c'est non, et sans se justifier.
-4. **Choisis quand effacer**, et fais-le. Le plus simple : « Tout effacer » en fin de soirée.
+4. **Choisis quand effacer**, et fais-le : touche E, « Ouvrir le dossier des photos », supprime-les, puis vide la corbeille. Sans cela,
+   elles repasseront à l'écran à la fête suivante.
 5. **Ne publie rien ensuite sans un accord pour cela** : être montré à l'écran pendant la fête n'autorise ni Facebook, ni le journal.
 6. **Quelqu'un change d'avis ?** « Retirer cette photo » sur le téléphone, ou la touche `Suppr` sur le PC.
 
