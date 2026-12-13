@@ -101,9 +101,10 @@ application. Les photos restent, sauf si on demande de les effacer.
 ## Ce qu'on peut faire
 
 - **Changer de lieu** : atelier des lutins, aurore boréale, mur de cadeaux, traîneau devant la lune… Le téléphone détache les
-  gens du mur de la salle, fauteuil compris, et les y emmène.
+  gens du mur de la salle, fauteuil compris, et les y emmène. **Ou sans fond** : la photo reste entière, avec ses bonnets, quand la
+  salle est déjà décorée. Cela se choisit avant la photo comme après.
 - **Porter un bonnet, des bois de renne ou une couronne**, et inviter des lutins, des rennes ou un renard. Tout se déplace au
-  doigt. Un accessoire peut aller à tout le monde, ou à une seule personne.
+  doigt, se réduit et s'agrandit. Un accessoire peut aller à tout le monde, ou à une seule personne.
 - **Deux familles d'images, au choix** : _comme en vrai_, avec 29 lieux, 23 accessoires et 22 personnages qui ressemblent à de vraies
   photos, ou _en dessin_, avec 20 lieux, 49 accessoires et 40 personnages. Ou les deux ensemble.
 - **« Surprise »** tire tout au sort, à chaque photo.
