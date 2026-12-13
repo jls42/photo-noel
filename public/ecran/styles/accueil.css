@@ -139,6 +139,9 @@ body:has(#relier:not([hidden])) #neige {
 }
 .attente img {
   height: 60vh;
+  max-width: 48vw;
+  object-fit: contain;
+  object-position: bottom;
   margin-bottom: 7vh; /* les touches, en bas à droite */
 }
 .reserve {

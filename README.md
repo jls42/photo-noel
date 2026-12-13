@@ -46,12 +46,14 @@ Les personnes de ces images n'existent pas : elles ont été inventées par une 
 
 Deux minutes, une seule fois par PC. Il faut Internet, et pouvoir répondre « Oui » quand Windows demande une autorisation.
 
-1. Clic droit sur le bouton **Démarrer**, puis **Terminal** (« Windows PowerShell » sur Windows 10).
+1. Ouvre le menu **Démarrer**, tape `powershell`, puis clique sur **Windows PowerShell**. C'est pareil sur Windows 10 et 11.
 2. Copie cette ligne avec le bouton à sa droite, colle-la dans la fenêtre d'un clic droit, puis **Entrée** :
 
    ```powershell
    irm https://github.com/jls42/trombine/releases/latest/download/installer.ps1 | iex
    ```
+
+   « irm n'est pas reconnu » ? C'est l'autre fenêtre noire, l'invite de commandes : la bonne affiche `PS` au début de la ligne.
 
 3. Windows demande une autorisation : **Oui**.
 4. Quand la fenêtre dit « C'est prêt », ouvre l'icône **Trombine**, sur le bureau.
@@ -66,7 +68,7 @@ s'ouvre aussi dans le programme, avec la touche A.
 
 ### À la main, avec le ZIP
 
-Sans passer par le Terminal. C'est aussi la façon de faire sans Internet, avec une clé USB.
+Sans passer par PowerShell. C'est aussi la façon de faire sans Internet, avec une clé USB.
 
 1. Télécharge [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), environ 110 Mo.
 2. Clic droit sur le ZIP, **Propriétés**, coche **Débloquer** en bas de la fenêtre, puis **OK**. Sans cela, Windows 11 peut
@@ -132,7 +134,8 @@ d'emploi complet s'ouvre avec la touche A.
 | Par Internet      | un Wi-Fi qui isole les appareils, ou chacun en 4G | Internet sur le PC                        |
 
 La troisième passe par un tunnel [Cloudflare](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), sans
-compte : les photos transitent alors par un tiers. Elle est coupée au départ, et se ferme avec le programme.
+compte : les photos transitent alors par un tiers, qui pourrait techniquement les voir
+([ce qu'en dit Cloudflare](CONFIDENTIALITE.md)). Elle est coupée au départ, et se ferme avec le programme : à garder pour le dépannage.
 
 La première ouverture de la page pèse une trentaine de Mo par téléphone, 45 avec les deux familles d'images, et c'est le PC qui
 les envoie : en Wi-Fi, quelques secondes, pendant qu'on cadre la première photo. Par Internet, elle se contente de 25 Mo ; sur une

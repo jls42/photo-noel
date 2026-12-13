@@ -1,12 +1,12 @@
 # Ce que l'installation fait sur ton PC
 
-Coller une ligne dans un Terminal, puis répondre « Oui » à Windows, demande de la confiance. Voici tout ce qui se passe, et
+Coller une ligne dans PowerShell, puis répondre « Oui » à Windows, demande de la confiance. Voici tout ce qui se passe, et
 comment le vérifier.
 
 ## En bref
 
 - **Trombine pose un dossier, deux icônes, un menu et une règle de pare-feu.** C'est tout.
-- **Rien ne démarre avec le PC.** « Quitter le programme » arrête tout.
+- **Rien ne démarre avec le PC.** « Quitter », touche E, arrête tout.
 - **Pas de compte, pas de statistiques.** Les photos restent sur le PC et le téléphone, sauf si tu choisis « Par Internet ».
 - **Tout s'enlève** depuis les Paramètres de Windows, comme une autre application.
 
@@ -90,7 +90,7 @@ Ces scripts sont lancés avec l'option `-ExecutionPolicy Bypass`. Elle ne vaut q
 - **Edge** montre le grand écran, dans son profil à part.
 - **`cloudflared.exe`** ne tourne que si tu choisis « Par Internet », et **`powershell.exe`** que si tu choisis « Le Wi-Fi de ce PC ».
 
-« Quitter le programme », touche E, arrête tout cela.
+« Quitter », touche E, arrête tout cela.
 
 **Quand Trombine va-t-il sur Internet ?** À l'installation et à la mise à jour, sur GitHub, quand tu les demandes. Avec « Par
 Internet », chez Cloudflare. Sinon, jamais : il ne cherche même pas de mise à jour tout seul. Edge, lui, reste Edge : il peut
