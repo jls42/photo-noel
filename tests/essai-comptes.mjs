@@ -44,7 +44,10 @@ async function lireLePC() {
   const photos = [];
   for (const dossier of ['photos', 'attente']) {
     for (const nom of await fs.readdir(path.join(soiree.dossier, dossier))) {
-      const numero = await atelier.reconnaitre(await fs.readFile(path.join(soiree.dossier, dossier, nom)));
+      const image = await fs.readFile(path.join(soiree.dossier, dossier, nom));
+      const numero = await atelier.reconnaitre(image);
+      // Gardée à côté de la trace : sans elle, impossible de dire si la photo est abîmée ou seulement mal lue.
+      if (numero === null) await fs.writeFile(path.join(parcours.sortie, `meconnaissable-${nom}`), image);
       photos.push({ numero, aLEcran: dossier === 'photos' });
       soir.noter(`sur le PC, ${dossier} : photo ${numero}`);
     }
