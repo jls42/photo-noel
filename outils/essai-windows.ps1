@@ -106,20 +106,23 @@ Verifier 'règle de pare-feu active, réseau local seulement' {
     $regle.Enabled -eq 'True' -and $regle.Action -eq 'Allow' -and $adresse -eq 'LocalSubnet' -and $ports -contains '8420'
 }
 # Ce que promet INSTALLATION.md : rien d'autre ne change sur ce PC.
-function Traces {
-    $la = "*$installe*"
-    Get-CimInstance Win32_Service | Where-Object { $_.PathName -like $la } | ForEach-Object { "service $($_.Name)" }
-    Get-ScheduledTask | Where-Object { "$($_.Actions.Execute) $($_.Actions.Arguments)" -like $la } | ForEach-Object { "tâche $($_.TaskName)" }
+function AuDemarrage {
     foreach ($racine in 'HKLM:\SOFTWARE', 'HKCU:\SOFTWARE', 'HKLM:\SOFTWARE\WOW6432Node') {
         foreach ($cle in 'Run', 'RunOnce') {
             $lignes = Get-Item "$racine\Microsoft\Windows\CurrentVersion\$cle" -ErrorAction SilentlyContinue
-            foreach ($nom in $lignes.Property) { if ($lignes.GetValue($nom) -like $la) { "démarrage $nom" } }
+            $lignes.Property | Where-Object { $_ } | ForEach-Object { "démarrage $_ : $($lignes.GetValue($_))" }
         }
     }
-    foreach ($ou in 'Machine', 'User') {
-        $variables = [Environment]::GetEnvironmentVariables($ou)
-        foreach ($nom in $variables.Keys) { if ($variables[$nom] -like $la) { "variable $nom" } }
-    }
+}
+function Traces {
+    @(
+        Get-CimInstance Win32_Service | ForEach-Object { "service $($_.Name) : $($_.PathName)" }
+        Get-ScheduledTask | ForEach-Object { "tâche $($_.TaskName) : $($_.Actions.Execute) $($_.Actions.Arguments)" }
+        AuDemarrage
+        foreach ($ou in 'Machine', 'User') {
+            [Environment]::GetEnvironmentVariables($ou).GetEnumerator() | ForEach-Object { "variable $($_.Key) : $($_.Value)" }
+        }
+    ) -like "*$installe*"
 }
 Verifier 'ni service, ni tâche planifiée, ni démarrage automatique' {
     $traces = @(Traces)
@@ -260,7 +263,7 @@ if ($MachineJetable) {
     Copy-Item "$Kit\*" "$publie\Trombine" -Recurse -Force
     tar.exe -a -c -f "$publie\Trombine.zip" -C $publie Trombine
     $env:TROMBINE_SOURCE = 'file:///' + $publie.Replace('\', '/')
-    Get-Content -Raw (Join-Path $PSScriptRoot '..\windows\installer.ps1') | Invoke-Expression
+    & ([scriptblock]::Create((Get-Content -Raw (Join-Path $PSScriptRoot '..\windows\installer.ps1'))))
     Remove-Item Env:\TROMBINE_SOURCE
     $telecharge = Join-Path $env:USERPROFILE 'Downloads\Trombine'
     Verifier 'elle télécharge, extrait et installe' {
