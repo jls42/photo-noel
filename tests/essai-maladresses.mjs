@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import { setTimeout as attendre } from 'node:timers/promises';
 
+import { Atelier } from './couleurs.mjs';
 import { attendreReserveVide, couper, enReserve, retablir, toucherDeuxFois } from './doigt.mjs';
 import { Parcours, attendreResultat, jouer } from './parcours.mjs';
 
@@ -165,6 +166,29 @@ const ESSAIS = {
     );
     const visages = await page.evaluate(async () => (await import('/telephone/etat.mjs')).etat.poses.length);
     assert.equal(visages, 1);
+  },
+
+  'personne n’est trouvé : la photo garde sa salle, et le téléphone dit pourquoi': async () => {
+    const page = await parcours.telephone();
+    const { image } = await (await Atelier.ouvrir(parcours.navigateur)).photo();
+    const aide = (mots) =>
+      page.waitForFunction(
+        (attendus) => document.querySelector('#aide-retouche').textContent.includes(attendus),
+        mots,
+        { timeout: 30_000 },
+      );
+    const choisirUnLieu = (nom) => page.locator('#rangee-fonds .choix', { hasText: nom }).click();
+    await parcours.photographier(page, { name: 'vide.jpg', mimeType: 'image/jpeg', buffer: image });
+    await page.click('#onglet-fonds');
+    await choisirUnLieu('Pôle Nord');
+    await aide('Personne n’a été trouvé');
+    await page.click('#ajouter');
+    await aide('la photo garde sa salle');
+    await page.click('#onglet-fonds');
+    await choisirUnLieu('Grand sapin');
+    await aide('la photo garde sa salle');
+    const vide = await page.evaluate(async () => (await import('/telephone/etat.mjs')).etat.gens);
+    assert.equal(vide, null, 'il ne resterait que le décor');
   },
 };
 

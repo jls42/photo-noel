@@ -1,7 +1,9 @@
 // « Surprise » : un autre lieu, d'autres tenues et une autre mascotte, à chaque photo. Ce qui a été choisi reste.
 
+import { $ } from '../commun/dom.mjs';
 import { nouvelleGraine } from '../commun/hasard.mjs';
 
+import { AIDE_PERSONNE_VU, AIDE_SALLE } from './conseils.mjs';
 import { inviterLaMascotte } from './decorations.mjs';
 import { changer, etat } from './etat.mjs';
 import { rhabiller } from './habillage.mjs';
@@ -26,10 +28,16 @@ export async function demanderSurprise() {
   inviterLaMascotte();
 }
 
-/** @param {object | null} fond null : on garde la salle. Il reste pour les photos suivantes */
-export function choisirFond(fond) {
+/**
+ * Choisi du doigt, il reste pour les photos suivantes. Si celle-ci n'a pas pu y aller, le téléphone dit pourquoi.
+ * @param {object | null} fond null : on garde la salle
+ */
+export async function choisirFond(fond) {
   etat.surprise = false;
-  return changerDeFond(fond);
+  await changerDeFond(fond);
+  const { source, gens, poses } = etat;
+  const restee = fond && fond === etat.fond && source && !gens && $('attente').hidden; // la recherche est finie
+  if (restee) $('aide-retouche').textContent = poses.length > 0 ? AIDE_SALLE : AIDE_PERSONNE_VU;
 }
 
 /** En direct, on choisit tout un thème. Le lieu de la photo s'y accorde. */

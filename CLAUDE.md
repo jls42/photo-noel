@@ -24,8 +24,8 @@ première fête est Noël ; les suivantes ne demanderont que des images.
 - Aucun clignotement ni flash à l'écran (épilepsie), aucun son.
 - **« Sans père Noël » n'en laisse aucune trace**, ni sur les téléphones ni sur le PC : quelqu'un peut en avoir très peur.
   Les thèmes et les fonds où il apparaît sont marqués `pereNoel` ; tout le reste, mode d'emploi compris, n'en montre jamais.
-- Personne ne disparaît d'une photo : si le détourage oublie un seul visage, elle garde sa vraie salle. Et un personnage posé tout
-  seul ne monte jamais sur un visage.
+- Personne ne disparaît d'une photo : si le détourage ne voit personne, ou oublie un seul visage, elle garde sa vraie salle. Et un
+  personnage posé tout seul ne monte jamais sur un visage.
 - **Deux familles d'images**, `vrai` et `dessin` : chaque thème et chaque fond dit la sienne (`style`), et chaque thème a un fond de
   son style.
 - `@mediapipe/tasks-vision` est figé en 1.2.3.

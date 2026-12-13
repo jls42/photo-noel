@@ -2,6 +2,8 @@
 
 const HAUT = (hauteur, petit) => Math.min(hauteur * 0.36, petit * 0.52);
 const MENTON = 0.95; // sous les yeux, en largeurs de visage
+const AU_BORD = 0.025; // du petit côté, entre ses pieds et le bas de la photo
+const AU_MOINS = 0.5; // de sa hauteur ordinaire : plus petit, on ne le reconnaîtrait plus
 
 /** Nombre de visages que le personnage gênerait de ce côté. */
 function gene(aGauche, { largeur, hauteur, petit, poses }) {
@@ -19,8 +21,8 @@ export const coteDuPersonnage = (scene) =>
   scene.poses.length > 0 && gene(true, scene) < gene(false, scene) ? 'gauche' : 'droite';
 
 /**
- * Sa hauteur. `grandeur` le montre plus grand que les autres, car une reine n'a pas la taille d'un lutin, mais il ne
- * monte jamais jusqu'à un visage.
+ * Sa hauteur. `grandeur` le montre plus grand que les autres, car une reine n'a pas la taille d'un lutin. Mais il
+ * s'arrête sous le menton des gens, quitte à rapetisser.
  */
 function hauteurDe({ image, grandeur = 1 }, { largeur, hauteur, petit, poses, cote }) {
   const ordinaire = HAUT(hauteur, petit);
@@ -28,8 +30,8 @@ function hauteurDe({ image, grandeur = 1 }, { largeur, hauteur, petit, poses, co
   const dessus = poses.filter(
     ({ x, taille }) => (cote === 'gauche' ? x : largeur - x) < emprise + taille / 2,
   );
-  const libre = Math.min(...dessus.map(({ y, taille }) => hauteur - y - taille * MENTON));
-  return Math.max(ordinaire, Math.min(ordinaire * grandeur, libre));
+  const libre = Math.min(...dessus.map(({ y, taille }) => hauteur - petit * AU_BORD - y - taille * MENTON));
+  return Math.max(ordinaire * AU_MOINS, Math.min(ordinaire * grandeur, libre));
 }
 
 /** Sa place dans le coin, tourné vers les gens : il ne regarde jamais dehors. */
@@ -42,5 +44,5 @@ export function placer(modele, scene) {
   const h = (l * image.height) / image.width;
   const marge = petit * 0.02;
   const x = cote === 'gauche' ? marge : largeur - marge - l;
-  return { x, y: hauteur - h - petit * 0.025, l, h, retourner: regard === cote };
+  return { x, y: hauteur - h - petit * AU_BORD, l, h, retourner: regard === cote };
 }

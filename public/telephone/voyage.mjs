@@ -6,12 +6,11 @@ import { $, imagePeinte, pause } from '../commun/dom.mjs';
 import { decouper } from '../moteur/fond/decouper.mjs';
 import { imageDuFond } from '../moteur/fond/lieux.mjs';
 
+import { AIDE_SALLE } from './conseils.mjs';
 import { changer, etat } from './etat.mjs';
 import { signaler } from './pc.mjs';
 
 const PATIENCE = 6000; // ms : au-delà, la photo part sans son lieu
-const RATE =
-  'Je n’ai pas pu détacher tout le monde du mur : la photo garde sa salle. Reprends-la d’un peu plus près ?';
 
 let enRoute = Promise.resolve();
 let essai = {}; // la photo déjà découpée, et le nombre de visages d'alors
@@ -36,7 +35,7 @@ async function decoller() {
   signaler(`lieu ${silhouettes ? 'posé' : 'refusé'} en ${Math.round(performance.now() - debut)} ms`);
   $('attente').hidden = true;
   if (silhouettes) changer({ gens: silhouettes }, 'depart');
-  else $('aide-retouche').textContent = RATE;
+  else $('aide-retouche').textContent = AIDE_SALLE;
 }
 
 /** Une fois les visages connus. @returns {Promise<void>} toujours tenue, même sans lieu */

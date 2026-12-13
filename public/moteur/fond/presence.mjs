@@ -17,11 +17,13 @@ function vu(masque, taille, visage, ellipse) {
 }
 
 /**
- * Chaque visage trouvé est bien sur quelqu'un : lui et son torse sont dans le masque. Sinon on renonce à changer de lieu,
- * plutôt que de laisser un bonnet flotter tout seul.
- * @param {{x: number, y: number, taille: number, angle?: number}[]} visages en pixels du masque
+ * Il y a quelqu'un, et chaque visage trouvé est bien sur lui : le visage et le torse sont dans le masque. Sinon on renonce
+ * à changer de lieu, plutôt que de laisser un bonnet flotter dans un décor vide.
+ * @param {{x: number, y: number, taille: number, angle?: number}[]} visages en pixels du masque ; aucun si la personne
+ *   les a tous placés à la main
  */
 export const toutLeMonde = (masque, taille, visages) =>
+  masque.some((confiance) => confiance > ASSEZ_VU) &&
   visages.every((visage) =>
     [VISAGE, TORSE].every((ellipse) => vu(masque, taille, visage, ellipse) > ASSEZ_VU),
   );
