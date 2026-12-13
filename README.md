@@ -103,9 +103,9 @@ d'emploi complet s'ouvre avec la touche A.
 La troisième passe par un tunnel [Cloudflare](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), sans
 compte : les photos transitent alors par un tiers. Elle est coupée au départ, et se ferme avec le programme.
 
-La première ouverture de la page pèse 37 Mo par téléphone, et c'est le PC qui les envoie : en Wi-Fi, quelques secondes, pendant
-qu'on cadre la première photo. Par Internet, elle se contente de 28 Mo ; sur une connexion faible, mieux vaut faire scanner les
-invités les uns après les autres.
+La première ouverture de la page pèse une trentaine de Mo par téléphone, 45 avec les deux familles d'images, et c'est le PC qui
+les envoie : en Wi-Fi, quelques secondes, pendant qu'on cadre la première photo. Par Internet, elle se contente de 25 Mo ; sur une
+connexion faible, mieux vaut faire scanner les invités les uns après les autres.
 
 ## Vie privée et sécurité
 
