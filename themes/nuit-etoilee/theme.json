@@ -1,8 +1,15 @@
 {
   "nom": "Nuit étoilée",
-  "ordre": 14,
+  "ordre": 23,
+  "style": "dessin",
   "icone": "allumeuse",
-  "fonds": ["traineau-devant-la-lune", "aurore-boreale", "allee-de-lumieres"],
+  "fonds": [
+    "nuit-feerique",
+    "tunnel-de-lumieres",
+    "traineau-devant-la-lune",
+    "aurore-boreale",
+    "allee-de-lumieres"
+  ],
   "images": {
     "couronne": {
       "fichier": "couronne-etoiles.webp",

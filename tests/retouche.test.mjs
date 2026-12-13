@@ -151,3 +151,21 @@ test('un grand groupe se regarde de près, par carrés qui se chevauchent et cou
       `personne à ${x}`,
     );
 });
+
+test('un grand personnage reste grand s’il a la place, et ne monte jamais sur un visage', () => {
+  const photo = { width: 1200, height: 1600 };
+  const REINE = { ...LUTIN, grandeur: 1.6 };
+  const haut = ({ y, taille }) => y - taille / 2;
+  const loin = [{ x: 400, y: 300, taille: 200, angle: 0 }];
+  const ordinaire = poserObjet(LUTIN, photo, { poses: loin, objets: [] });
+  proche(poserObjet(REINE, photo, { poses: loin, objets: [] }).taille, ordinaire.taille * 1.6);
+  const dessous = [...loin, { x: 1000, y: 600, taille: 200, angle: 0 }];
+  for (const poses of [dessous, dessous.map((pose) => ({ ...pose, x: 1200 - pose.x }))]) {
+    const reine = poserObjet(REINE, photo, { poses, objets: [] });
+    assert.ok(reine.taille > ordinaire.taille, 'plus grande quand même');
+    for (const { x, y, taille } of poses) {
+      const aCote = Math.abs(x - reine.x) > reine.taille / 4 + taille / 2;
+      assert.ok(aCote || haut(reine) > y + taille * 0.8, `le visage en ${x}, ${y} est caché`);
+    }
+  }
+});

@@ -66,6 +66,11 @@ def cotes(plein):
     }
 
 
+def col(plein):
+    """Écharpe dont les pans pendent : les extrémités de sa partie haute, celle qui entoure le cou."""
+    return cotes(plein[: round(plein.shape[0] * 0.4)])
+
+
 def boules(plein):
     """Cache-oreilles : le centre de chaque boule, l'endroit le plus loin de tout bord."""
     points = {}
@@ -114,6 +119,7 @@ ACCROCHES = {
     'bord-ouvert': bord_ouvert,
     'bouts': bouts,
     'cotes': cotes,
+    'col': col,
     'boules': boules,
     'barbe': barbe,
     'moustache': moustache,

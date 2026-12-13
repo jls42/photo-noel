@@ -1,0 +1,56 @@
+{
+  "nom": "Le traîneau",
+  "ordre": 3,
+  "style": "vrai",
+  "icone": "traineau-vrai",
+  "fonds": [
+    "traineau-dans-la-nuit",
+    "traineau-devant-la-lune",
+    "traineau-au-village",
+    "envol-du-traineau",
+    "mille-cadeaux",
+    "mur-de-cadeaux"
+  ],
+  "images": {
+    "cache-oreilles-vrais": {
+      "fichier": "cache-oreilles-vrais.webp",
+      "gauche": [140, 403],
+      "droite": [758, 408]
+    },
+    "serre-tete-noeud": { "fichier": "serre-tete-noeud.webp", "gauche": [142, 526], "droite": [756, 525] },
+    "traineau-vrai": { "nom": "Traîneau de cadeaux", "fichier": "traineau-vrai.webp", "regard": "gauche" },
+    "cadeaux-vrais": {
+      "nom": "Pile de cadeaux",
+      "fichier": "cadeaux-vrais.webp",
+      "regard": "gauche",
+      "grandeur": 1.2
+    }
+  },
+  "tenues": {
+    "cache-oreilles": {
+      "nom": "Cache-oreilles blanc",
+      "icone": "cache-oreilles-vrais",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "cache-oreilles-vrais", "largeur": 1.24, "y": 0.1 }
+      ]
+    },
+    "noeud": {
+      "nom": "Grand nœud rouge",
+      "icone": "serre-tete-noeud",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "serre-tete-noeud", "largeur": 1.08, "y": -0.1 }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [{ "element": "ampoules" }],
+    "devant": [
+      { "element": "neige-au-sol" },
+      { "element": "personnage", "images": ["traineau-vrai", "cadeaux-vrais"] },
+      { "element": "message", "texte": "Joyeux Noël", "couleur": "#a3161f" },
+      { "element": "flocons", "nombre": 70, "couleur": "246, 207, 107" }
+    ]
+  }
+}

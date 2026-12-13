@@ -1,8 +1,16 @@
 {
   "nom": "Village de neige",
-  "ordre": 7,
+  "ordre": 16,
+  "style": "dessin",
   "icone": "bonhomme",
-  "fonds": ["pole-nord", "patinoire", "parc-aux-boules"],
+  "fonds": [
+    "village-en-couleurs",
+    "dans-la-boule-a-neige",
+    "patinoire-en-fete",
+    "pole-nord",
+    "patinoire",
+    "parc-aux-boules"
+  ],
   "images": {
     "haut-de-forme": {
       "fichier": "haut-de-forme.webp",

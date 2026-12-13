@@ -1,0 +1,63 @@
+{
+  "nom": "Autour du sapin",
+  "ordre": 6,
+  "style": "vrai",
+  "icone": "sapin-vrai",
+  "fonds": ["grand-sapin", "matin-de-noel", "coin-du-feu", "pain-d-epices"],
+  "images": {
+    "serre-tete-sapins": { "fichier": "serre-tete-sapins.webp", "gauche": [112, 800], "droite": [790, 799] },
+    "couronne-houx-vraie": {
+      "fichier": "couronne-houx-vraie.webp",
+      "gauche": [102, 520],
+      "droite": [806, 520]
+    },
+    "echarpe-ecossaise": { "fichier": "echarpe-ecossaise.webp", "gauche": [134, 100], "droite": [612, 100] },
+    "guirlande": { "fichier": "guirlande.webp" },
+    "sapin-vrai": {
+      "nom": "Sapin décoré",
+      "fichier": "sapin-vrai.webp",
+      "regard": "gauche",
+      "grandeur": 1.4
+    },
+    "ours-vrai": { "nom": "Ours en peluche", "fichier": "ours-vrai.webp", "regard": "gauche" },
+    "pain-epices-vrai": {
+      "nom": "Bonhomme de pain d'épices",
+      "fichier": "pain-epices-vrai.webp",
+      "regard": "gauche"
+    }
+  },
+  "tenues": {
+    "sapins": {
+      "nom": "Petits sapins",
+      "icone": "serre-tete-sapins",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "serre-tete-sapins", "largeur": 1.08, "y": -0.1 }
+      ]
+    },
+    "houx": {
+      "nom": "Serre-tête de houx",
+      "icone": "couronne-houx-vraie",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "couronne-houx-vraie", "largeur": 1.1, "y": -0.07 }
+      ]
+    },
+    "ecossaise": {
+      "nom": "Écharpe écossaise",
+      "icone": "echarpe-ecossaise",
+      "calques": [
+        { "pose": "cou", "image": "echarpe-ecossaise", "largeur": 1.16, "y": 0.83 },
+        { "pose": "joues" }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [{ "element": "guirlande", "image": "guirlande" }],
+    "devant": [
+      { "element": "personnage", "images": ["sapin-vrai", "ours-vrai", "pain-epices-vrai"] },
+      { "element": "message", "texte": "Joyeux Noël", "couleur": "#a3161f" },
+      { "element": "flocons", "nombre": 70, "couleur": "246, 207, 107" }
+    ]
+  }
+}

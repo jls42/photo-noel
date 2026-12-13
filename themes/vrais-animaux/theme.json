@@ -1,0 +1,57 @@
+{
+  "nom": "Animaux de l'hiver",
+  "ordre": 5,
+  "style": "vrai",
+  "icone": "renard-vrai",
+  "fonds": ["foret-aux-lanternes", "pole-nord", "aurore-boreale"],
+  "images": {
+    "bonnet-ours-polaire": {
+      "fichier": "bonnet-ours-polaire.webp",
+      "gauche": [54, 851],
+      "droite": [843, 851]
+    },
+    "chapka-vraie": { "fichier": "chapka-vraie.webp", "gauche": [47, 576], "droite": [849, 576] },
+    "bonnet-pompon-laine": {
+      "fichier": "bonnet-pompon-laine.webp",
+      "gauche": [24, 884],
+      "droite": [678, 884]
+    },
+    "chien-vrai": { "nom": "Chien des neiges", "fichier": "chien-vrai.webp", "regard": "gauche" },
+    "renard-vrai": { "nom": "Renard roux", "fichier": "renard-vrai.webp", "regard": "gauche" }
+  },
+  "tenues": {
+    "ours": {
+      "nom": "Bonnet ours",
+      "icone": "bonnet-ours-polaire",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "bonnet-ours-polaire", "largeur": 1.28, "y": -0.2 }
+      ]
+    },
+    "chapka": {
+      "nom": "Chapka",
+      "icone": "chapka-vraie",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "chapka-vraie", "largeur": 1.28, "y": -0.2 }
+      ]
+    },
+    "pompon": {
+      "nom": "Bonnet blanc",
+      "icone": "bonnet-pompon-laine",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "bonnet-pompon-laine", "largeur": 1.26, "y": -0.2 }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [],
+    "devant": [
+      { "element": "neige-au-sol" },
+      { "element": "personnage", "images": ["chien-vrai", "renard-vrai"] },
+      { "element": "message", "texte": "Joyeux Noël", "couleur": "#a3161f" },
+      { "element": "flocons" }
+    ]
+  }
+}

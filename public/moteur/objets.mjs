@@ -2,7 +2,7 @@
 // autocollant. Une décoration : { image, x, y, taille, angle, miroir, derriere }, son centre et sa hauteur en pixels
 // de la photo ; `derriere` la fait passer derrière les gens.
 
-import { coteDuPersonnage, placer } from './decors/personnage.mjs';
+import { coteDuPersonnage, placer } from './decors/place.mjs';
 
 const AU_SOL = 0.14; // du petit côté : au-dessus, une décoration ne gêne plus le petit mot
 

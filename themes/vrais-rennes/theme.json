@@ -1,0 +1,55 @@
+{
+  "nom": "Les rennes",
+  "ordre": 2,
+  "style": "vrai",
+  "icone": "renne-vrai",
+  "fonds": ["rennes-au-soleil", "clairiere-des-rennes", "ecurie-des-rennes"],
+  "images": {
+    "bois-renne-vrais": { "fichier": "bois-renne-vrais.webp", "gauche": [222, 545], "droite": [678, 546] },
+    "echarpe-torsades": { "fichier": "echarpe-torsades.webp", "gauche": [1, 259], "droite": [817, 261] },
+    "guirlande": { "fichier": "guirlande.webp" },
+    "renne-vrai": {
+      "nom": "Renne au harnais",
+      "fichier": "renne-vrai.webp",
+      "regard": "gauche",
+      "grandeur": 1.35
+    },
+    "renne-petit": { "nom": "Renne à l'écharpe", "fichier": "renne-petit.webp", "regard": "gauche" }
+  },
+  "tenues": {
+    "renne": {
+      "nom": "Bois de renne",
+      "icone": "bois-renne-vrais",
+      "calques": [
+        { "pose": "nez-rouge" },
+        { "pose": "tete", "image": "bois-renne-vrais", "largeur": 1.08, "y": -0.1 }
+      ]
+    },
+    "renne-frileux": {
+      "nom": "Renne en écharpe",
+      "icone": "bois-renne-vrais",
+      "calques": [
+        { "pose": "cou", "image": "echarpe-torsades", "largeur": 1.3, "y": 0.95 },
+        { "pose": "nez-rouge" },
+        { "pose": "tete", "image": "bois-renne-vrais", "largeur": 1.08, "y": -0.1 }
+      ]
+    },
+    "echarpe": {
+      "nom": "Grosse écharpe rouge",
+      "icone": "echarpe-torsades",
+      "calques": [
+        { "pose": "cou", "image": "echarpe-torsades", "largeur": 1.3, "y": 0.95 },
+        { "pose": "joues" }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [{ "element": "guirlande", "image": "guirlande" }],
+    "devant": [
+      { "element": "neige-au-sol" },
+      { "element": "personnage", "images": ["renne-vrai", "renne-petit"] },
+      { "element": "message", "texte": "Joyeux Noël", "couleur": "#a3161f" },
+      { "element": "flocons" }
+    ]
+  }
+}

@@ -1,8 +1,9 @@
 {
   "nom": "Jouets géants",
-  "ordre": 13,
+  "ordre": 22,
+  "style": "dessin",
   "icone": "soldat",
-  "fonds": ["montagne-de-jouets", "train-des-cadeaux"],
+  "fonds": ["atelier-en-couleurs", "petit-train", "montagne-de-jouets", "train-des-cadeaux"],
   "images": {
     "chapeau": {
       "fichier": "chapeau-soldat.webp",

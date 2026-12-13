@@ -1,14 +1,22 @@
 {
   "bonnet-lutin": { "themes": ["atelier-des-lutins", "foret-enchantee"], "accroche": "bord" },
   "oreille-lutin": {
-    "themes": ["atelier-des-lutins", "lutins-farceurs", "foret-enchantee", "banquise"],
+    "themes": ["atelier-des-lutins", "lutins-farceurs", "foret-enchantee", "banquise", "vrais-lutins"],
     "accroche": "oreille",
     "coupe": [248, 0, 0, 0],
     "peau": { "clarte": 6, "rouge": 0.68, "jaune": 0.8 }
   },
   "lutin": { "themes": ["atelier-des-lutins"], "accroche": "aucune" },
   "guirlande": {
-    "themes": ["atelier-des-lutins", "chez-les-noel", "foret-des-rennes"],
+    "themes": [
+      "atelier-des-lutins",
+      "chez-les-noel",
+      "foret-des-rennes",
+      "vrais-lutins",
+      "vrais-rennes",
+      "vrai-sapin",
+      "vrai-pere-noel"
+    ],
     "accroche": "aucune",
     "cote": 1600,
     "coupe": [0, 280, 0, 0]
@@ -106,5 +114,79 @@
   "renneau-joyeux": { "themes": ["foret-des-rennes", "banquise"], "accroche": "aucune" },
   "renne-cadeaux": { "themes": ["foret-des-rennes", "grand-traineau"], "accroche": "aucune" },
   "traineau-cadeaux": { "themes": ["grand-traineau", "chez-les-noel"], "accroche": "aucune" },
-  "pile-cadeaux": { "themes": ["montagne-de-cadeaux", "coin-du-feu"], "accroche": "aucune" }
+  "pile-cadeaux": { "themes": ["montagne-de-cadeaux", "coin-du-feu"], "accroche": "aucune" },
+  "bonnet-lutin-velours": { "themes": ["vrais-lutins"], "accroche": "bord" },
+  "bonnet-raye-laine": { "themes": ["vrais-lutins"], "accroche": "bord" },
+  "noeud-velours": { "themes": ["vrais-lutins"], "accroche": "cotes" },
+  "lutin-salue": { "themes": ["vrais-lutins"], "accroche": "aucune" },
+  "lutine-offre": { "themes": ["vrais-lutins"], "accroche": "aucune" },
+  "lutine-roulante": { "themes": ["vrais-lutins"], "accroche": "aucune" },
+  "lutin-lanterne": { "themes": ["vrais-lutins"], "accroche": "aucune" },
+  "lutine-chut": { "themes": ["vrais-lutins"], "accroche": "aucune" },
+  "bois-renne-vrais": {
+    "themes": ["vrais-rennes"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 382],
+    "estompe": [0, 0.1]
+  },
+  "echarpe-torsades": { "themes": ["vrais-rennes"], "accroche": "col" },
+  "renne-vrai": { "themes": ["vrais-rennes"], "accroche": "aucune" },
+  "renne-petit": { "themes": ["vrais-rennes"], "accroche": "aucune" },
+  "cache-oreilles-vrais": { "themes": ["vrai-traineau"], "accroche": "boules", "etire": [120, 620, 0.55] },
+  "serre-tete-noeud": {
+    "themes": ["vrai-traineau"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 406],
+    "estompe": [0, 0.1]
+  },
+  "traineau-vrai": { "themes": ["vrai-traineau"], "accroche": "aucune" },
+  "cadeaux-vrais": { "themes": ["vrai-traineau"], "accroche": "aucune" },
+  "diademe-cristal": { "themes": ["vraie-reine"], "accroche": "bouts", "estompe": [0, 0.08] },
+  "couronne-lumiere": {
+    "themes": ["vraie-reine"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 286],
+    "estompe": [0, 0.14]
+  },
+  "reine-neiges": { "themes": ["vraie-reine"], "accroche": "aucune" },
+  "chouette-vraie": { "themes": ["vraie-reine"], "accroche": "aucune" },
+  "bonnet-ours-polaire": { "themes": ["vrais-animaux"], "accroche": "bord" },
+  "chapka-vraie": { "themes": ["vrais-animaux"], "accroche": "bord" },
+  "bonnet-pompon-laine": { "themes": ["vrais-animaux"], "accroche": "bord" },
+  "chien-vrai": { "themes": ["vrais-animaux"], "accroche": "aucune" },
+  "renard-vrai": { "themes": ["vrais-animaux"], "accroche": "aucune" },
+  "serre-tete-sapins": {
+    "themes": ["vrai-sapin"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 420],
+    "estompe": [0, 0.1]
+  },
+  "couronne-houx-vraie": {
+    "themes": ["vrai-sapin"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 320],
+    "estompe": [0, 0.14]
+  },
+  "echarpe-ecossaise": {
+    "themes": ["vrai-sapin"],
+    "accroche": "col",
+    "points": { "gauche": [134, 100], "droite": [612, 100] },
+    "coupe": [0, 250, 0, 0],
+    "estompe": [0.06, 0]
+  },
+  "sapin-vrai": { "themes": ["vrai-sapin"], "accroche": "aucune" },
+  "ours-vrai": { "themes": ["vrai-sapin"], "accroche": "aucune" },
+  "pain-epices-vrai": { "themes": ["vrai-sapin"], "accroche": "aucune" },
+  "haut-de-forme-vrai": { "themes": ["vrai-bonhomme"], "accroche": "cotes" },
+  "bonnet-jacquard-laine": { "themes": ["vrai-bonhomme"], "accroche": "bord" },
+  "bonhomme-vrai": { "themes": ["vrai-bonhomme"], "accroche": "aucune" },
+  "pingouin-vrai": { "themes": ["vrai-bonhomme"], "accroche": "aucune" },
+  "lunettes-or": { "themes": ["vraie-fete"], "accroche": "cotes" },
+  "beret-etoiles": { "themes": ["vraie-fete"], "accroche": "bord" },
+  "fee-noel": { "themes": ["vraie-fete"], "accroche": "aucune" },
+  "lutins-dansent": { "themes": ["vraie-fete"], "accroche": "aucune" },
+  "barbe-vraie": { "themes": ["vrai-pere-noel"], "accroche": "barbe" },
+  "bonnet-pere-noel-vrai": { "themes": ["vrai-pere-noel"], "accroche": "bord" },
+  "pere-noel-vrai": { "themes": ["vrai-pere-noel"], "accroche": "aucune" },
+  "mere-noel-vraie": { "themes": ["vrai-pere-noel"], "accroche": "aucune" }
 }

@@ -1,8 +1,9 @@
 {
   "nom": "Coin du feu",
-  "ordre": 12,
+  "ordre": 21,
+  "style": "dessin",
   "icone": "chat",
-  "fonds": ["coin-du-feu", "matin-de-noel"],
+  "fonds": ["salon-en-fete", "salon-lumineux", "coin-du-feu", "matin-de-noel"],
   "images": {
     "bonnet": {
       "fichier": "bonnet-de-nuit.webp",

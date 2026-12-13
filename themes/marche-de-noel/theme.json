@@ -1,8 +1,9 @@
 {
   "nom": "Marché de Noël",
-  "ordre": 8,
+  "ordre": 17,
+  "style": "dessin",
   "icone": "marchande",
-  "fonds": ["marche-de-noel", "carrousel"],
+  "fonds": ["fete-foraine", "marche-de-noel", "carrousel"],
   "images": {
     "couronne": {
       "fichier": "couronne-houx.webp",

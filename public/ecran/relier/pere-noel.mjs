@@ -2,8 +2,8 @@
 
 import { $ } from '/commun/dom.mjs';
 
-import { ecouter, etat, prevenir } from '../etat.mjs';
-import { agir } from '../pc.mjs';
+import { ecouter, etat } from '../etat.mjs';
+import { regler } from '../regler.mjs';
 
 let enCours = false; // la liste, relue chaque seconde, ne doit pas faire revenir la case en arrière
 
@@ -13,13 +13,8 @@ function montrer() {
 
 async function changer() {
   enCours = true;
-  const corps = { cle: 'sansPereNoel', valeur: $('sans-pere-noel').checked };
-  const valeurs = await agir('reglages', { corps }).catch(() => ({ erreur: true }));
+  await regler('sansPereNoel', $('sans-pere-noel').checked);
   enCours = false;
-  if (!valeurs.erreur) {
-    etat.reglages = valeurs;
-    prevenir('reglages');
-  }
   montrer(); // en panne, la case redit ce qui vaut vraiment
 }
 

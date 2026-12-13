@@ -11,7 +11,8 @@ import { givre } from './givre.mjs';
 import { guirlande } from './haut.mjs';
 import { ampoules, etoiles } from './lumieres.mjs';
 import { flocons, neigeAuSol } from './neige.mjs';
-import { coteDuPersonnage, personnage } from './personnage.mjs';
+import { personnage } from './personnage.mjs';
+import { coteDuPersonnage } from './place.mjs';
 import { message } from './signature.mjs';
 
 /** Les éléments, tels que `theme.json` les nomme. En ajouter un ici le rend disponible à tous les thèmes. */

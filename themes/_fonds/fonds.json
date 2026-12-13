@@ -69,148 +69,297 @@
     {
       "id": "traineau-dans-la-nuit",
       "nom": "Traîneau dans la nuit",
+      "style": "vrai",
       "decor": "nuit"
     },
     {
       "id": "traineau-devant-la-lune",
       "nom": "Traîneau devant la lune",
+      "style": "vrai",
       "decor": "nuit"
     },
     {
       "id": "rennes-au-soleil",
       "nom": "Rennes au soleil",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "mur-de-cadeaux",
       "nom": "Mur de cadeaux",
+      "style": "vrai",
       "decor": "or"
     },
     {
       "id": "village-des-lutins",
       "nom": "Village des lutins",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "aurore-boreale",
       "nom": "Aurore boréale",
+      "style": "vrai",
       "decor": "nuit"
     },
     {
       "id": "reine-des-neiges",
       "nom": "Reine des neiges",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "atelier-des-lutins",
       "nom": "Atelier des lutins",
+      "style": "vrai",
       "decor": "interieur"
     },
     {
       "id": "carrousel",
       "nom": "Carrousel",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "pole-nord",
       "nom": "Pôle Nord",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "grand-sapin",
       "nom": "Grand sapin",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "train-des-cadeaux",
       "nom": "Train des cadeaux",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "pain-d-epices",
       "nom": "Pain d'épices",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "envol-du-traineau",
       "nom": "Envol du traîneau",
+      "style": "vrai",
       "decor": "nuit"
     },
     {
       "id": "ecurie-des-rennes",
       "nom": "Écurie des rennes",
+      "style": "vrai",
       "decor": "interieur"
     },
     {
       "id": "marche-de-noel",
       "nom": "Marché de Noël",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "allee-de-lumieres",
       "nom": "Allée de lumières",
+      "style": "vrai",
       "decor": "or"
     },
     {
       "id": "traineau-au-village",
       "nom": "Traîneau au village",
+      "style": "vrai",
       "decor": "nuit"
     },
     {
       "id": "patinoire",
       "nom": "Patinoire",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "coin-du-feu",
       "nom": "Au coin du feu",
+      "style": "vrai",
       "decor": "interieur"
     },
     {
       "id": "cuisine-des-lutins",
       "nom": "Cuisine des lutins",
+      "style": "vrai",
       "decor": "interieur"
     },
     {
       "id": "montagne-de-jouets",
       "nom": "Montagne de jouets",
+      "style": "vrai",
       "decor": "interieur"
     },
     {
       "id": "foret-aux-lanternes",
       "nom": "Forêt aux lanternes",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "parc-aux-boules",
       "nom": "Parc aux boules",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "clairiere-des-rennes",
       "nom": "Clairière des rennes",
+      "style": "vrai",
       "decor": "neige"
     },
     {
       "id": "matin-de-noel",
       "nom": "Matin de Noël",
+      "style": "vrai",
       "decor": "interieur"
     },
     {
       "id": "mille-cadeaux",
       "nom": "Mille cadeaux",
+      "style": "vrai",
       "decor": "or"
     },
     {
       "id": "pere-noel-en-route",
       "nom": "Père Noël en route",
+      "style": "vrai",
       "pereNoel": true,
       "decor": "nuit"
     },
     {
       "id": "chez-le-pere-noel",
       "nom": "Chez le père Noël",
+      "style": "vrai",
       "pereNoel": true,
+      "decor": "interieur"
+    },
+    {
+      "id": "traineau-dans-le-ciel",
+      "nom": "Traîneau dans le ciel",
+      "style": "dessin",
+      "decor": "neige"
+    },
+    {
+      "id": "maisons-champignons",
+      "nom": "Maisons champignons",
+      "style": "dessin",
+      "decor": "neige"
+    },
+    {
+      "id": "rennes-en-fete",
+      "nom": "Rennes en fête",
+      "style": "dessin",
+      "decor": "neige"
+    },
+    {
+      "id": "cadeaux-geants",
+      "nom": "Cadeaux géants",
+      "style": "dessin",
+      "decor": "or"
+    },
+    {
+      "id": "nuit-feerique",
+      "nom": "Nuit féerique",
+      "style": "dessin",
+      "decor": "nuit"
+    },
+    {
+      "id": "palais-de-cristal",
+      "nom": "Palais de cristal",
+      "style": "dessin",
+      "decor": "neige"
+    },
+    {
+      "id": "atelier-en-couleurs",
+      "nom": "Atelier en couleurs",
+      "style": "dessin",
+      "decor": "interieur"
+    },
+    {
+      "id": "fete-foraine",
+      "nom": "Fête foraine",
+      "style": "dessin",
+      "decor": "neige"
+    },
+    {
+      "id": "village-en-couleurs",
+      "nom": "Village en couleurs",
+      "style": "dessin",
+      "decor": "neige"
+    },
+    {
+      "id": "sapin-magique",
+      "nom": "Sapin magique",
+      "style": "dessin",
+      "decor": "neige"
+    },
+    {
+      "id": "petit-train",
+      "nom": "Petit train",
+      "style": "dessin",
+      "decor": "neige"
+    },
+    {
+      "id": "village-bonbon",
+      "nom": "Village bonbon",
+      "style": "dessin",
+      "decor": "neige"
+    },
+    {
+      "id": "depart-du-traineau",
+      "nom": "Départ du traîneau",
+      "style": "dessin",
+      "decor": "nuit"
+    },
+    {
+      "id": "boules-geantes",
+      "nom": "Boules géantes",
+      "style": "dessin",
+      "decor": "or"
+    },
+    {
+      "id": "dans-la-boule-a-neige",
+      "nom": "Dans la boule à neige",
+      "style": "dessin",
+      "decor": "neige"
+    },
+    {
+      "id": "tunnel-de-lumieres",
+      "nom": "Tunnel de lumières",
+      "style": "dessin",
+      "decor": "or"
+    },
+    {
+      "id": "patinoire-en-fete",
+      "nom": "Patinoire en fête",
+      "style": "dessin",
+      "decor": "neige"
+    },
+    {
+      "id": "salon-en-fete",
+      "nom": "Salon en fête",
+      "style": "dessin",
+      "decor": "interieur"
+    },
+    {
+      "id": "salon-lumineux",
+      "nom": "Salon lumineux",
+      "style": "dessin",
+      "decor": "interieur"
+    },
+    {
+      "id": "pays-des-bonbons",
+      "nom": "Pays des bonbons",
+      "style": "dessin",
       "decor": "interieur"
     }
   ]

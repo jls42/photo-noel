@@ -1,7 +1,7 @@
 // La signature de la soirée, en bas, à l'opposé du personnage : un petit mot, et un logo si on en a choisi un.
 
 import { composerMot, ecrire, police } from './mot.mjs';
-import { coteDuPersonnage } from './personnage.mjs';
+import { coteDuPersonnage } from './place.mjs';
 
 // En fractions du petit côté de l'image, pour garder les mêmes proportions à toute taille.
 const MARGE = 0.04;

@@ -126,6 +126,18 @@ def etirer(pixels, haut, bas, facteur):
     return np.concatenate([pixels[:haut], bande, pixels[bas:]])
 
 
+def estomper(pixels, haut, bas):
+    """Réglage « estompe » : l'image s'efface en haut et en bas, sur ces parts de sa hauteur. Le bout d'un serre-tête
+    disparaît ainsi dans les cheveux, et l'arrière d'une écharpe derrière le cou."""
+    hauteur = pixels.shape[0]
+    lignes = np.arange(hauteur) + 0.5
+    montee = np.clip(lignes / max(haut * hauteur, 1e-6), 0, 1)
+    descente = np.clip((hauteur - lignes) / max(bas * hauteur, 1e-6), 0, 1)
+    part = np.minimum(montee, descente)
+    pixels[..., 3] *= (part * part * (3 - 2 * part))[:, None]
+    return pixels
+
+
 def reduire(pixels, cote):
     hauteur, largeur = pixels.shape[:2]
     echelle = min(1, cote / max(hauteur, largeur))
@@ -156,7 +168,9 @@ def finir(nom, reglages, themes):
         pixels = recolorer(pixels, **reglages['recolore'])
     if 'etire' in reglages:
         pixels = etirer(pixels, *reglages['etire'])
-    pixels = reduire(rogner(pixels, reglages.get('coupe', (0, 0, 0, 0))), reglages.get('cote', COTE))
+    pixels = rogner(pixels, reglages.get('coupe', (0, 0, 0, 0)))
+    pixels = estomper(pixels, *reglages.get('estompe', (0, 0)))
+    pixels = reduire(pixels, reglages.get('cote', COTE))
     qualite, webp = compresser(couleur_des_bords(pixels, 0.12), nom)
     for theme in reglages['themes']:
         (themes / theme / f'{nom}.webp').write_bytes(webp)
