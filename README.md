@@ -46,7 +46,7 @@ Les personnes de ces images n'existent pas : elles ont été inventées par une 
 
 Deux minutes, une seule fois par PC. Il faut Internet, et pouvoir répondre « Oui » quand Windows demande une autorisation.
 
-1. Clic droit sur le bouton **Démarrer**, puis **Terminal**.
+1. Clic droit sur le bouton **Démarrer**, puis **Terminal** (« Windows PowerShell » sur Windows 10).
 2. Copie cette ligne avec le bouton à sa droite, colle-la dans la fenêtre d'un clic droit, puis **Entrée** :
 
    ```powershell
