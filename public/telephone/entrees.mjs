@@ -15,15 +15,6 @@ function recevoir(entree) {
   entree.value = ''; // sinon reprendre la même photo ne déclencherait rien
 }
 
-/** Une étiquette sert de bouton : elle doit aussi répondre au clavier. */
-function activerAuClavier(etiquette) {
-  etiquette.addEventListener('keydown', (evenement) => {
-    if (evenement.key !== 'Enter' && evenement.key !== ' ') return;
-    evenement.preventDefault();
-    etiquette.click();
-  });
-}
-
 /** Android ferme parfois la page pendant que l'appareil photo est ouvert, faute de mémoire. */
 function expliquerPhotoPerdue() {
   if (!sessionStorage.getItem(ATTENDUE)) return;
@@ -39,6 +30,7 @@ export function brancherEntrees() {
     entree.addEventListener('change', () => recevoir(entree));
     entree.disabled = false;
   }
-  document.querySelectorAll('label[role="button"]').forEach(activerAuClavier);
+  for (const bouton of document.querySelectorAll('[data-ouvre]'))
+    bouton.addEventListener('click', () => $(bouton.dataset.ouvre).click());
   expliquerPhotoPerdue();
 }

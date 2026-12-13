@@ -16,27 +16,38 @@
 
     function Fr($texte) { [regex]::Unescape($texte) }
 
+    # Comme dans dire.ps1, qui n'est pas encore sur ce PC.
+    function Dire([string]$texte = '', [string]$couleur = '') {
+        $message = New-Object Management.Automation.HostInformationMessage
+        $message.Message = $texte
+        if ($couleur) {
+            $message.ForegroundColor = $couleur
+            $message.BackgroundColor = try { $Host.UI.RawUI.BackgroundColor } catch { 'Black' }
+        }
+        Write-Information $message -InformationAction Continue
+    }
+
     try {
-        Write-Host ''
-        Write-Host (Fr 'Trombine') -ForegroundColor Green
-        Write-Host (Fr '1/3  T\u00e9l\u00e9chargement, 100 Mo...')
+        Dire
+        Dire (Fr 'Trombine') 'Green'
+        Dire (Fr '1/3  T\u00e9l\u00e9chargement, 100 Mo...')
         # curl.exe est livre avec Windows : il montre ou il en est, et reessaie si le reseau hesite.
         curl.exe --fail --location --retry 3 --progress-bar --output $zip "$source/Trombine.zip"
         if ($LASTEXITCODE -ne 0) { throw (Fr 'le t\u00e9l\u00e9chargement n''a pas abouti. V\u00e9rifie que ce PC a Internet, puis recommence.') }
 
-        Write-Host (Fr '2/3  Extraction dans T\u00e9l\u00e9chargements...')
+        Dire (Fr '2/3  Extraction dans T\u00e9l\u00e9chargements...')
         # Une ancienne version, extraite au meme endroit, ne doit pas se melanger a la nouvelle.
         $kit = Join-Path $la 'Trombine'
         if (Test-Path (Join-Path $kit 'programme\node.exe')) { Remove-Item $kit -Recurse -Force }
         Expand-Archive $zip $la -Force
         Remove-Item $zip
 
-        Write-Host (Fr '3/3  Windows demande une autorisation : r\u00e9ponds \u00ab Oui \u00bb.')
+        Dire (Fr '3/3  Windows demande une autorisation : r\u00e9ponds \u00ab Oui \u00bb.')
         Start-Process (Join-Path $kit 'INSTALLER.cmd')
-        Write-Host ''
-        Write-Host (Fr 'Quand l''autre fen\u00eatre dit \u00ab C''est pr\u00eat \u00bb, double-clique sur \u00ab Trombine \u00bb, sur le bureau.') -ForegroundColor Green
+        Dire
+        Dire (Fr 'Quand l''autre fen\u00eatre dit \u00ab C''est pr\u00eat \u00bb, double-clique sur \u00ab Trombine \u00bb, sur le bureau.') 'Green'
     } catch {
-        Write-Host ''
-        Write-Host ((Fr 'L''installation a \u00e9chou\u00e9 : ') + $_.Exception.Message) -ForegroundColor Red
+        Dire
+        Dire ((Fr 'L''installation a \u00e9chou\u00e9 : ') + $_.Exception.Message) 'Red'
     }
 }

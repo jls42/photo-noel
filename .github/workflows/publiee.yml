@@ -1,12 +1,14 @@
 name: Version publiée
 
-# Installe la dernière version publiée avec la ligne du README, comme n'importe qui : sans compte, et sans rien préparer.
+# Installe la dernière version publiée comme le dit le README, comme n'importe qui : sans compte, et sans rien préparer.
+# Relancé à la main, il faut choisir l'étiquette de cette version, et non la branche principale.
 on:
   release:
     types: [published]
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   windows:
@@ -35,8 +37,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Récupération du code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
       - name: Installation, puis lancement
         run: |
-          curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
+          curl --proto '=https' -fsSLO https://github.com/jls42/trombine/releases/latest/download/installer.sh
+          cmp installer.sh linux/installer.sh # celui qui est en ligne est bien celui d'ici
+          bash < installer.sh
           NAVIGATEUR=true ~/.local/bin/trombine
           curl -fsS http://localhost:8420/sante

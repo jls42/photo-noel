@@ -8,6 +8,8 @@
 param([Parameter(Mandatory)][string]$Kit, [string]$Captures = $env:TEMP, [switch]$MachineJetable)
 
 $ErrorActionPreference = 'Stop'
+# Dans le dossier du programme une fois assemblé, dans windows/ tant qu'il est dans le dépôt.
+. ("$PSScriptRoot\dire.ps1", "$PSScriptRoot\..\windows\dire.ps1" | Where-Object { Test-Path $_ } | Select-Object -First 1)
 if ($MachineJetable) { $env:USERPROFILE = New-Item -ItemType Directory -Force (Join-Path $env:TEMP "Noëlle d'Été & co") }
 $Kit = (Resolve-Path $Kit).ProviderPath
 $installe = Join-Path $env:ProgramFiles 'Trombine'
@@ -19,13 +21,13 @@ $bureau = Join-Path $env:PUBLIC 'Desktop'
 function Verifier([string]$Quoi, [scriptblock]$Controle) {
     # Le bloc contrôlé voit les variables d'ici : un nom banal remplacerait l'une des siennes.
     foreach ($tentativeDeVerifier in 1..40) {
-        try { if (& $Controle) { Write-Host "  bon   : $Quoi"; return } } catch { $derniere = $_ }
+        try { if (& $Controle) { Dire "  bon   : $Quoi"; return } } catch { $derniere = $_ }
         Start-Sleep -Seconds 1
     }
     # Qui tourne, lancé par qui, depuis quand : c'est souvent là qu'est la réponse.
     Get-CimInstance Win32_Process -Filter "name='node.exe' or name='cloudflared.exe' or name='cmd.exe'" |
         Sort-Object CreationDate | ForEach-Object {
-            Write-Host ('    {0:HH:mm:ss} {1} (lancé par {2}) {3}' -f $_.CreationDate, $_.ProcessId, $_.ParentProcessId, $_.CommandLine)
+            Dire ('    {0:HH:mm:ss} {1} (lancé par {2}) {3}' -f $_.CreationDate, $_.ProcessId, $_.ParentProcessId, $_.CommandLine)
         }
     throw "ÉCHEC : $Quoi $derniere"
 }
@@ -33,7 +35,7 @@ function Verifier([string]$Quoi, [scriptblock]$Controle) {
 # Comme un double-clic. INSTALLER.cmd finit par attendre une touche : l'entrée vide en tient lieu.
 function Installer {
     $sortie = cmd /c "`"$(Join-Path $Kit 'INSTALLER.cmd')`" <nul"
-    $sortie | Write-Host
+    $sortie | ForEach-Object { Dire $_ }
     if (-not ($sortie -match "C'est pr")) { throw 'L''installation a échoué.' }
 }
 
@@ -60,7 +62,7 @@ function Adresse { Invoke-RestMethod 'http://localhost:8420/api/ecran/adresse' }
 
 Remove-Item (Join-Path $env:TEMP 'droits'), (Join-Path $env:TEMP 'cle-usb') -Recurse -Force -ErrorAction SilentlyContinue
 
-Write-Host 'Demande de droits'
+Dire 'Demande de droits'
 # Cette machine est déjà administrateur : dans la copie essayée, le premier passage fait comme si elle ne l'était pas.
 foreach ($nom in 'Trombine (1)', "Fête de l'asso & co") {
     $copie = Join-Path $env:TEMP "droits\$nom"
@@ -73,7 +75,7 @@ foreach ($nom in 'Trombine (1)', "Fête de l'asso & co") {
     Verifier "elle aboutit depuis « $nom »" { Test-Path "$copie\programme\passe" }
 }
 
-Write-Host 'Installation, depuis la racine d''une clé USB'
+Dire 'Installation, depuis la racine d''une clé USB'
 $cle = Join-Path $env:TEMP 'cle-usb'
 Copy-Item $Kit $cle -Recurse
 New-Item -ItemType File (Join-Path $cle 'photo de vacances.jpg') | Out-Null
@@ -104,7 +106,7 @@ Verifier 'règle de pare-feu active, réseau local seulement' {
     $regle.Enabled -eq 'True' -and $regle.Action -eq 'Allow' -and $adresse -eq 'LocalSubnet' -and $ports -contains '8420'
 }
 
-Write-Host "Lancement par l'icône"
+Dire "Lancement par l'icône"
 cmd /c "`"$installe\DEMARRER.cmd`""
 Verifier 'le programme répond sur ce PC' { Repond 'localhost' }
 Verifier 'il est enfermé' { (LeProgramme).CommandLine -like '*--permission*' }
@@ -124,7 +126,7 @@ $capture = Join-Path $Captures 'ecran-windows.png'
 & $edge --headless=new --user-data-dir="$env:TEMP\edge-essai" --window-size=1280,720 --virtual-time-budget=4000 --screenshot="$capture" http://localhost:8420/ecran | Out-Null
 Verifier "la page s'affiche dans Edge" { (Get-Item $capture).Length -gt 20kb }
 
-Write-Host 'Photo copiée à la main'
+Dire 'Photo copiée à la main'
 $avant = Compter
 Copy-Item (Join-Path $Kit 'programme\node.exe') "$donnees\photos\pas-une-image.jpg"
 Add-Type -AssemblyName System.Drawing
@@ -134,7 +136,7 @@ Verifier 'elle passe au diaporama, le faux fichier non' {
     (Compter) -eq ($avant + 1)
 }
 
-Write-Host 'Arrêt brutal'
+Dire 'Arrêt brutal'
 foreach ($quoi in 'le programme', 'le gardien et le programme') {
     $avantArret = (LeProgramme).ProcessId
     if ($quoi -eq 'le programme') { Stop-Process -Id $avantArret -Force } else { NotreNode | Stop-Process -Force }
@@ -143,13 +145,13 @@ foreach ($quoi in 'le programme', 'le gardien et le programme') {
 
 function Tunnels { @(Get-Process cloudflared -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$installe*" }) }
 
-Write-Host 'Passage par Internet'
+Dire 'Passage par Internet'
 $null = Relier 'internet'
 # Cloudflare refuse parfois une machine qui en ouvre trop, et celles de GitHub partagent leurs adresses : le programme
 # réessaie alors pendant deux minutes. S'il n'y arrive pas, ce n'est pas lui qui est en cause.
 $fin = (Get-Date).AddSeconds(200)
 while ((Adresse).etat -ne 'ouverte' -and (Get-Date) -lt $fin) { Start-Sleep -Seconds 2 }
-if ((Adresse).voie -ne 'internet') { Write-Host "  non essayé : $((Adresse).message)" -ForegroundColor Yellow }
+if ((Adresse).voie -ne 'internet') { Dire "  non essayé : $((Adresse).message)" 'Yellow' }
 else {
     $url = (Adresse).url
     $dehors = ([uri]$url).GetLeftPart('Authority')
@@ -166,24 +168,24 @@ else {
     Verifier 'et tout repart seul' { (LeProgramme) -and (Repond 'localhost') }
 }
 
-Write-Host 'Wi-Fi de ce PC'
+Dire 'Wi-Fi de ce PC'
 $null = Relier 'borne'
 Verifier 'le tunnel s''est fermé' { -not (Tunnels) }
 Verifier 'une réponse claire' { (Adresse).etat -eq 'ouverte' }
 $borne = Adresse
-if ($borne.voie -eq 'borne') { Write-Host "  OUVERT sur $($borne.url), Wi-Fi « $($borne.wifi.nom) »" -ForegroundColor Green }
-else { Write-Host "  impossible ici : $($borne.message)" -ForegroundColor Yellow }
+if ($borne.voie -eq 'borne') { Dire "  OUVERT sur $($borne.url), Wi-Fi « $($borne.wifi.nom) »" 'Green' }
+else { Dire "  impossible ici : $($borne.message)" 'Yellow' }
 $null = Relier 'commun'
 if ($MachineJetable) {
     & (Join-Path $installe 'programme\essai-wifi.ps1') -Patience 2
     Verifier 'le diagnostic du Wi-Fi va au bout' { @((Get-Content "$donnees\essai-wifi.txt" -Encoding utf8) -match 'réponse : |impossible : ').Count -eq 2 }
 }
 
-Write-Host "Second double-clic sur l'icône"
+Dire "Second double-clic sur l'icône"
 cmd /c "`"$installe\DEMARRER.cmd`""
 Verifier 'un seul programme tourne' { @(NotreNode).Count -eq 2 -and @(LeProgramme).Count -eq 1 -and (Repond 'localhost') }
 
-Write-Host 'Mise à jour'
+Dire 'Mise à jour'
 Installer
 Verifier 'la photo est toujours là' { Test-Path "$donnees\photos\essai à la main.jpg" }
 Verifier "l'ancien programme est bien arrêté" { -not (NotreNode) }
@@ -193,16 +195,16 @@ Verifier 'et retrouve la photo' { (Compter) -eq ($avant + 1) }
 
 if ($MachineJetable) { & (Join-Path $PSScriptRoot 'essai-pare-feu.ps1') }
 
-Write-Host 'Quitter depuis l''écran'
+Dire 'Quitter depuis l''écran'
 $null = Invoke-RestMethod 'http://localhost:8420/api/ecran/quitter' -Method Post -Headers @{ 'X-Trombine' = 'ecran' }
 Start-Sleep -Seconds 6
 Verifier 'le programme est arrêté et ne repart pas' { -not (NotreNode) -and -not (Tunnels) }
 
-Write-Host 'Désinstallation'
+Dire 'Désinstallation'
 cmd /c "`"$installe\DEMARRER.cmd`""
 Verifier 'le programme tourne encore quand on le désinstalle' { Repond 'localhost' }
 $sortie = cmd /c "`"$installe\DESINSTALLER.cmd`" -SansQuestion <nul"
-$sortie | Write-Host
+$sortie | ForEach-Object { Dire $_ }
 Verifier 'il n''en reste rien' {
     $restes = @(
         $installe
@@ -226,4 +228,4 @@ if ($MachineJetable) {
 
 Remove-Item "$donnees\photos\essai à la main.jpg", "$donnees\photos\pas-une-image.jpg" -ErrorAction SilentlyContinue
 subst $lecteur /D
-Write-Host 'Tout est bon.' -ForegroundColor Green
+Dire 'Tout est bon.' 'Green'

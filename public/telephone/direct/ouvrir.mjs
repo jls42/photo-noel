@@ -16,10 +16,9 @@ function ouvrir() {
 }
 
 /** « Refaire » rouvre ce qui a servi à prendre la photo. */
-function refaire(evenement) {
-  if (!etat.priseEnDirect) return;
-  evenement.preventDefault();
-  void demarrerDirect();
+function refaire() {
+  if (etat.priseEnDirect) void demarrerDirect();
+  else $('appareil').click();
 }
 
 export function brancherDirect() {

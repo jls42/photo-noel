@@ -4,7 +4,6 @@ import { creer } from '../../commun/dom.mjs';
 
 function ouiNon(_, valeur, changer) {
   const champ = creer('input', { type: 'checkbox', checked: valeur, className: 'interrupteur' });
-  champ.setAttribute('role', 'switch');
   champ.addEventListener('change', () => changer(champ.checked));
   return champ;
 }

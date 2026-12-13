@@ -67,7 +67,7 @@ async function recevoirDesInvites({ soiree, atelier, comptes, tirage }) {
 const GESTES = {
   photographier: {
     chances: 20,
-    cible: 'label[for="appareil"]',
+    cible: '[data-ouvre="appareil"]',
     async agir(soir, page, cible) {
       const { numero, image } = await soir.atelier.photo();
       const [appareil] = await Promise.all([

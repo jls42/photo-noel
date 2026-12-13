@@ -105,7 +105,7 @@ def rogner(pixels, coupe):
     """Réglage « coupe » : pixels retirés de l'original à gauche, en haut, à droite et en bas."""
     gauche, haut, droite, bas = coupe
     pixels = pixels[haut : pixels.shape[0] - bas, gauche : pixels.shape[1] - droite]
-    lignes, colonnes = np.where(pixels[..., 3] > 0.04)
+    lignes, colonnes = np.nonzero(pixels[..., 3] > 0.04)
     return pixels[lignes.min() : lignes.max() + 1, colonnes.min() : colonnes.max() + 1]
 
 

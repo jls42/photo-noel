@@ -10,6 +10,8 @@
 param([int]$Patience = 120)
 
 $ErrorActionPreference = 'Stop'
+# Dans le dossier du programme une fois assemblé, dans windows/ tant qu'il est dans le dépôt.
+. ("$PSScriptRoot\dire.ps1", "$PSScriptRoot\..\windows\dire.ps1" | Where-Object { Test-Path $_ } | Select-Object -First 1)
 $nom = 'Photos essai'
 $cle = -join (1..10 | ForEach-Object { 'abcdefghjkmnpqrstuvwxyz23456789'[(Get-Random -Maximum 31)] })
 $dossier = Join-Path $env:USERPROFILE 'Trombine'
@@ -18,7 +20,7 @@ New-Item -ItemType Directory -Force $dossier | Out-Null
 Set-Content $rapport "Essai du $(Get-Date -Format 'dd/MM/yyyy HH:mm')" -Encoding utf8
 
 function Noter([string]$Texte, [string]$Couleur = 'Gray') {
-    Write-Host $Texte -ForegroundColor $Couleur
+    Dire $Texte $Couleur
     Add-Content $rapport $Texte -Encoding utf8
 }
 
@@ -28,10 +30,10 @@ function Relies {
         Where-Object { $_.IPAddress -like '192.168.137.*' -and $_.IPAddress -notmatch '\.(1|255)$' -and $_.State -ne 'Unreachable' })
 }
 
-function Attendre-Telephone([string]$Reseau, [string]$MotDePasse) {
-    Write-Host ''
-    Write-Host "  Relie un téléphone au Wi-Fi « $Reseau », mot de passe : $MotDePasse" -ForegroundColor Cyan
-    Write-Host "  S'il demande d'y rester sans Internet (regarder aussi ses notifications), répondre « Oui » ou « Continuer ». Entrée pour passer à la suite."
+function AttendreTelephone([string]$Reseau, [string]$MotDePasse) {
+    Dire
+    Dire "  Relie un téléphone au Wi-Fi « $Reseau », mot de passe : $MotDePasse" 'Cyan'
+    Dire "  S'il demande d'y rester sans Internet (regarder aussi ses notifications), répondre « Oui » ou « Continuer ». Entrée pour passer à la suite."
     foreach ($seconde in 1..$Patience) {
         if (Relies) { return "un téléphone relié en $seconde s, adresse $((Relies)[0].IPAddress)" }
         if ([Environment]::UserInteractive -and -not [Console]::IsInputRedirected -and [Console]::KeyAvailable) {
@@ -51,7 +53,7 @@ $directe = @(Get-NetAdapter -IncludeHidden -ErrorAction SilentlyContinue | Where
 Noter "Cartes Wi-Fi Direct : $($directe.Count)"
 
 # Si un téléphone se relie mais n'ouvre pas la page, c'est souvent là que ça se voit.
-function Noter-Adresses {
+function NoterAdresses {
     $adresses = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue | Where-Object { $_.InterfaceAlias -in $directe.Name }
     Noter "   adresse de ce PC sur son Wi-Fi : $(if ($adresses) { $adresses.IPAddress -join ', ' } else { 'aucune' })"
 }
@@ -70,9 +72,9 @@ $lecture = $borne.StandardOutput.ReadLineAsync()
 $nouvelle = if ($lecture.Wait(30000)) { $lecture.Result } else { 'aucune réponse en 30 s' }
 Noter "   réponse : $nouvelle" $(if ($nouvelle -like 'ouverte*') { 'Green' } else { 'Yellow' })
 if ($nouvelle -like 'ouverte*') {
-    Noter-Adresses
-    Noter "   $(Attendre-Telephone $nom $cle)"
-    Noter-Adresses
+    NoterAdresses
+    Noter "   $(AttendreTelephone $nom $cle)"
+    NoterAdresses
 }
 $suite = if ($lecture.IsCompleted) { $borne.StandardOutput.ReadToEndAsync() }
 $borne.StandardInput.Close()
@@ -97,12 +99,12 @@ try {
     Noter "   réponse : $etat, $($partage.MaxClientCount) appareils au plus" $(if ("$etat" -eq 'Success') { 'Green' } else { 'Yellow' })
     if ("$etat" -eq 'Success') {
         $acces = $partage.GetCurrentAccessPointConfiguration()
-        Noter "   $(Attendre-Telephone $acces.Ssid $acces.Passphrase)"
+        Noter "   $(AttendreTelephone $acces.Ssid $acces.Passphrase)"
         [void]$attendre.MakeGenericMethod($resultat).Invoke($null, @($partage.StopTetheringAsync())).Wait(10000)
     }
 } catch {
     Noter "   impossible : $($_.Exception.Message)" 'Yellow'
 }
 
-Write-Host ''
-Write-Host "Compte rendu : $rapport" -ForegroundColor Green
+Dire
+Dire "Compte rendu : $rapport" 'Green'

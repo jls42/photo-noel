@@ -6,6 +6,8 @@
 # Pour l'intégration continue : demande Docker et un programme déjà lancé. Change le pare-feu de la machine.
 
 $ErrorActionPreference = 'Stop'
+# Dans le dossier du programme une fois assemblé, dans windows/ tant qu'il est dans le dépôt.
+. ("$PSScriptRoot\dire.ps1", "$PSScriptRoot\..\windows\dire.ps1" | Where-Object { Test-Path $_ } | Select-Object -First 1)
 $regle = 'Trombine'
 # Un conteneur Windows doit avoir la même version que la machine.
 $version = if ([Environment]::OSVersion.Version.Build -ge 26100) { 'ltsc2025' } else { 'ltsc2022' }
@@ -21,7 +23,7 @@ foreach ($attente in 1..45) {
 docker pull --quiet $image
 $pc = docker network inspect nat --format '{{(index .IPAM.Config 0).Gateway}}'
 if (-not $pc) { throw 'Docker ne répond pas : le pare-feu n''a pas été essayé.' }
-Write-Host "Adresse du PC vue du conteneur : $pc"
+Dire "Adresse du PC vue du conteneur : $pc"
 Set-NetFirewallProfile -All -Enabled True -DefaultInboundAction Block
 
 # Ce qu'obtient un autre appareil : la réponse du programme, ou le code d'échec de curl.
@@ -33,7 +35,7 @@ function Demander([int]$Port) {
 
 function Verifier([string]$Quoi, [bool]$Resultat) {
     if (-not $Resultat) { throw "ÉCHEC : $Quoi" }
-    Write-Host "  bon   : $Quoi"
+    Dire "  bon   : $Quoi"
 }
 
 try {
@@ -45,4 +47,4 @@ try {
 }
 Verifier 'avec la règle, le téléphone joint la page' ((Demander 8420) -eq 'trombine')
 Verifier 'et la page sécurisée du filtre en direct' ((Demander 8421) -eq 'trombine')
-Write-Host 'Le pare-feu laisse passer le téléphone.' -ForegroundColor Green
+Dire 'Le pare-feu laisse passer le téléphone.' 'Green'

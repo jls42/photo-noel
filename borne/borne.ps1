@@ -33,15 +33,16 @@ function Compiler([string]$Sortie) {
 }
 
 function Charger {
+    if (-not (Test-Path $prete)) { return Compiler }
     # Accepté à l'installation, ce fichier peut être refusé ce soir : la protection s'active parfois toute seule.
-    if (Test-Path $prete) { try { return [Reflection.Assembly]::LoadFrom($prete) } catch { } }
-    Compiler
+    try { [Reflection.Assembly]::LoadFrom($prete) } catch { Compiler }
 }
 
 if ($Preparer) {
     # Dans un fichier, sinon en mémoire. Rien en retour, sans erreur : Windows a refusé de charger le fichier.
     foreach ($sortie in $prete, '') {
-        try { if (Compiler $sortie) { exit 0 } } catch { }
+        $bonne = try { [bool](Compiler $sortie) } catch { $false }
+        if ($bonne) { exit 0 }
         Remove-Item $prete -ErrorAction SilentlyContinue
     }
     exit 1

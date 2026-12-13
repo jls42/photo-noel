@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="/ecran/ecran.css" />
   </head>
   <body>
-    <canvas id="neige" aria-hidden="true"></canvas>
+    <div aria-hidden="true"><canvas id="neige"></canvas></div>
 
     <section id="relier" class="vue relier" hidden>
       <div class="codes">
@@ -25,12 +25,12 @@
       </div>
       <div class="consignes">
         <h1>Photos de Noël</h1>
-        <div id="voies" class="voies" role="group" aria-label="Comment relier les téléphones" hidden></div>
+        <fieldset id="voies" class="voies" aria-label="Comment relier les téléphones" hidden></fieldset>
         <ol id="etapes"></ol>
         <p class="reserve">
           Ce code est pour le téléphone qui anime : scanne-le avant d'allumer le projecteur.
         </p>
-        <p id="note-voie" class="reserve" role="status"></p>
+        <output id="note-voie" class="reserve"></output>
         <p id="adresse" class="adresse"></p>
         <p id="autre-carte" class="adresse" hidden>
           Le téléphone ne trouve pas la page ?
@@ -39,8 +39,7 @@
         <p class="partir">
           <button type="button" id="fermer-qr" class="plein">Passer aux photos</button>
           <label class="option"
-            ><input type="checkbox" role="switch" id="sans-pere-noel" class="interrupteur" /> Sans père
-            Noël</label
+            ><input type="checkbox" id="sans-pere-noel" class="interrupteur" /> Sans père Noël</label
           >
         </p>
       </div>
@@ -63,7 +62,7 @@
       <div id="scene-mur" class="scene"><div id="mur" class="mur"></div></div>
       <div id="scene-sapin" class="scene">
         <div id="sapin" class="sapin">
-          <canvas id="arbre" aria-hidden="true"></canvas>
+          <div aria-hidden="true"><canvas id="arbre"></canvas></div>
           <div id="boules"></div>
         </div>
       </div>
@@ -73,14 +72,14 @@
           <div class="verre">
             <div id="globe-photo"></div>
             <div class="tapis"></div>
-            <canvas id="globe-neige" aria-hidden="true"></canvas>
+            <div aria-hidden="true"><canvas id="globe-neige"></canvas></div>
             <div class="reflets"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <aside id="invites" class="invites" hidden>
+    <aside id="invites" class="invites" aria-label="Le code des invités" hidden>
       <h2>À toi !</h2>
       <div id="etape-wifi" hidden>
         <canvas id="qr-wifi" aria-label="QR code pour rejoindre le Wi-Fi"></canvas>
@@ -102,14 +101,14 @@
 
     <img id="logo" alt="" hidden />
 
-    <p id="panne" class="annonce" role="status" hidden>
+    <output id="panne" class="annonce" hidden>
       Le programme s'est arrêté. Double-clique sur « Trombine », sur le bureau, pour le relancer.
-    </p>
-    <p id="reseau" class="annonce" role="status" hidden>
+    </output>
+    <output id="reseau" class="annonce" hidden>
       Le réseau a changé : appuie sur Q, puis scanne de nouveau le code avec le téléphone.
-    </p>
-    <p id="annonce" class="annonce" role="status" hidden></p>
-    <p id="pause" class="pause" role="status" hidden>En pause <kbd>Espace</kbd></p>
+    </output>
+    <output id="annonce" class="annonce" hidden></output>
+    <output id="pause" class="pause" hidden>En pause <kbd>Espace</kbd></output>
 
     <nav id="barre" class="barre">
       <button type="button" id="b-qr">QR code <kbd>Q</kbd></button>

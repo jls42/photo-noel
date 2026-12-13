@@ -16,7 +16,8 @@ function clarteHaute(photo) {
     const [rouge, vert, bleu] = data.subarray(i * 4, i * 4 + 3);
     return (0.3 * rouge + 0.59 * vert + 0.11 * bleu) / 255;
   });
-  return clartes.sort((a, b) => a - b)[Math.floor(clartes.length * 0.9)];
+  clartes.sort((a, b) => a - b);
+  return clartes[Math.floor(clartes.length * 0.9)];
 }
 
 /** @returns {HTMLCanvasElement} la même photo si elle est assez claire, sinon une copie éclaircie */

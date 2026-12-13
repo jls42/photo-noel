@@ -7,13 +7,15 @@
 param([Parameter(Mandatory)][string]$Kit)
 
 $ErrorActionPreference = 'Stop'
+# Dans le dossier du programme une fois assemblé, dans windows/ tant qu'il est dans le dépôt.
+. ("$PSScriptRoot\dire.ps1", "$PSScriptRoot\..\windows\dire.ps1" | Where-Object { Test-Path $_ } | Select-Object -First 1)
 $programme = Join-Path $env:ProgramFiles 'Trombine\programme'
 $dll = Join-Path $programme 'borne\borne.dll'
 $rapport = Join-Path $env:USERPROFILE 'Trombine\essai-wifi.txt'
 
 function Verifier([string]$Quoi, [bool]$Resultat) {
     if (-not $Resultat) { throw "ÉCHEC : $Quoi" }
-    Write-Host "  bon   : $Quoi"
+    Dire "  bon   : $Quoi"
 }
 
 function Installer { cmd /c "`"$(Join-Path $Kit 'INSTALLER.cmd')`" <nul" | Out-Null }
@@ -60,4 +62,4 @@ foreach ($outil in 'node.exe', 'cloudflared.exe') {
 }
 cmd /c "`"$(Join-Path $env:ProgramFiles 'Trombine\DESINSTALLER.cmd')`" -SansQuestion <nul" | Out-Null
 Verifier 'la désinstallation va au bout' (-not (Test-Path (Join-Path $env:ProgramFiles 'Trombine')))
-Write-Host 'Tout marche avec Smart App Control.' -ForegroundColor Green
+Dire 'Tout marche avec Smart App Control.' 'Green'
