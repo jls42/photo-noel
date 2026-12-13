@@ -128,15 +128,18 @@ async function essayerLesDecorations(page) {
 
 /** « En dessin », coché sur le PC en pleine photo : les rangées changent de famille, et rien d'avant ne reste. */
 async function changerDeFamille(page) {
+  await page.route('**/themes', (route) => route.abort(), { times: 1 }); // perdue en route, la liste est redemandée
   await parcours.soiree.regler('style', 'dessin');
   await choix(page, 'decorations', 'Pain d’épices')
     .or(choix(page, 'decorations', /^Petit renne$/))
     .first()
-    .waitFor({ timeout: 20_000 });
-  const { theme, fond, objets } = await photoEnCours(page);
+    .waitFor({ timeout: 30_000 });
   assert.equal(await choix(page, 'decorations', 'Renne au harnais').count(), 0);
-  assert.ok(!theme.startsWith('vrai'), theme);
-  assert.deepEqual([fond, objets], [null, []], 'le lieu et le renne d’avant sont partis');
+  // Le lieu et le renne d'avant s'en vont, dès que le premier thème de la nouvelle famille est chargé.
+  await parcours.attendre(page, async () => {
+    const { etat } = await import('/telephone/etat.mjs');
+    return etat.theme.style === 'dessin' && !etat.fond && etat.objets.length === 0;
+  });
   await page.click('#onglet-fonds');
   await choix(page, 'fonds', 'Sapin magique').click();
   await parcours.voyager(page);

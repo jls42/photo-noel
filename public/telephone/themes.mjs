@@ -50,9 +50,10 @@ export function brancherThemes() {
   };
   let offre; // l'empreinte de ce que le PC propose
   ecouter('liaison', () => {
-    const change = offre !== undefined && offre !== etat.pc.offre;
+    const avant = offre;
     ({ offre } = etat.pc);
-    if (change) chargerLaListe().catch(() => (offre = undefined));
+    // Perdue en route, la liste est redemandée à la prochaine réponse du PC : un thème décoché ne doit pas rester.
+    if (avant !== undefined && avant !== offre) chargerLaListe().catch(() => (offre = avant));
   });
   ecouter('pc-revenu', poursuivre);
   void poursuivre();
