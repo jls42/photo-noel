@@ -3,9 +3,10 @@
 exclude_paths:
   # Livrées telles quelles, elles ne sont pas de nous ; leur licence est à côté d'elles.
   - 'public/vendor/**'
-  # Des consignes pour les assistants de code, et non du code.
+  # Des textes pour des lecteurs, qu'Agentlinter prend pour des consignes à un assistant.
   - 'CLAUDE.md'
   - 'windows/CLAUDE.md'
+  - 'SECURITY.md'
 engines:
   # La CI contrôle aussi ces fichiers, avec un ESLint plus récent et une norme plus stricte : voir eslint.config.js.
   eslint-8:
