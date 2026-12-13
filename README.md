@@ -59,16 +59,18 @@ Deux minutes, une seule fois par PC. Il faut Internet, et pouvoir répondre « O
 Le [mode d'emploi](GUIDE.pdf) tient sur une page recto verso. Il
 s'ouvre aussi dans le programme, avec la touche A.
 
-<details>
-<summary>Sans le Terminal, ou sans Internet</summary>
+### À la main, avec le ZIP
 
-1. Prends [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), ou le dossier `Trombine`
-   sur une clé USB.
-2. Pour le ZIP : clic droit, « Propriétés », coche **« Débloquer »**, OK. Puis « Extraire tout ». Sans cela, Windows 11 peut
-   refuser de l'ouvrir : « Contrôle intelligent des applications a bloqué un fichier potentiellement dangereux ».
-3. Double-clic sur `INSTALLER`, puis « Oui ».
+Sans passer par le Terminal. C'est aussi la façon de faire sans Internet, avec une clé USB.
 
-</details>
+1. Télécharge [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), environ 110 Mo.
+2. Clic droit sur le ZIP, **Propriétés**, coche **Débloquer** en bas de la fenêtre, puis **OK**. Sans cela, Windows 11 peut
+   bloquer la suite : « Contrôle intelligent des applications a bloqué un fichier potentiellement dangereux ».
+3. Clic droit encore, puis **Extraire tout**.
+4. Ouvre le dossier `Trombine`, puis celui du même nom qu'il contient. Double-clic sur **INSTALLER**, puis **Oui**.
+5. Quand la fenêtre dit « C'est prêt », ouvre l'icône **Trombine**, sur le bureau.
+
+Pour un PC sans Internet, copie le dossier où se trouve **INSTALLER** sur une clé USB, et double-clique dessus sur l'autre PC.
 
 ### Sous Linux
 
@@ -77,6 +79,9 @@ Une ligne, sans droits particuliers, pour un PC 64 bits. La même ligne met à j
 ```bash
 curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
 ```
+
+À la main : télécharge [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz),
+extrais-le, puis lance `bash Trombine/installer.sh`.
 
 « Trombine » est alors dans le menu des applications. Si un pare-feu est actif, l'installation dit quoi lui demander.
 
