@@ -4,7 +4,7 @@ import { $ } from '../commun/dom.mjs';
 import { prendre } from '../commun/prendre.mjs';
 import { peutPartir } from '../moteur/fond/transporter.mjs';
 
-import { AIDE_DECORATION, AIDE_PERSONNE } from './conseils.mjs';
+import { AIDE_DECORATION, AIDE_PERSONNE, AIDE_TOUS } from './conseils.mjs';
 import { garderDecorations } from './decorations.mjs';
 import { changer, ecouter, etat } from './etat.mjs';
 import { ajouterUnePersonne, enleverLaPersonne } from './personnes.mjs';
@@ -42,7 +42,10 @@ function basculer(cote) {
 export function brancherPastilles() {
   $('ajouter').addEventListener('click', ajouterUnePersonne);
   $('enlever').addEventListener('click', enlever);
-  $('tous').addEventListener('click', () => changer({ choisie: null }, 'dessin', 'choix'));
+  $('tous').addEventListener('click', () => {
+    changer({ choisie: null }, 'dessin', 'choix');
+    $('aide-retouche').textContent = AIDE_TOUS;
+  });
   $('miroir').addEventListener('click', () => basculer('miroir'));
   $('derriere').addEventListener('click', () => basculer('derriere'));
   $('decor').addEventListener('click', () => changer({ decor: !etat.decor }, 'scene', 'choix'));
