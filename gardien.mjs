@@ -15,8 +15,11 @@ import { environnement, lireLancement } from './lib/lancement.mjs';
 
 const ICI = import.meta.dirname;
 const { dossier, port } = await lireLancement(ICI);
-const FINI = 3; // voir serveur.mjs : on l'a quitté, ou il tourne déjà
+const FINI = 3; // voir serveur.mjs : on l'a quitté. Dit aussi aux lanceurs de ne pas nous relancer
+const PRIS = 4; // voir serveur.mjs : son port est pris
 const REPOS = 2000; // avant de relancer un programme qui vient de planter
+const PATIENCE = [400, 400, 800]; // entre deux demandes du port
+let refus = 0;
 let programme = null;
 let relance;
 let arret = false;
@@ -32,6 +35,18 @@ function partir(code) {
   process.exit(code ?? 1);
 }
 
+/**
+ * Dans combien de temps relancer le programme qui vient de s'arrêter ? undefined : jamais.
+ *
+ * Un port pris ne veut pas toujours dire qu'il tourne déjà. Quitté à l'instant, il le rend un peu tard ; et quand deux
+ * lancements le demandent à la même microseconde, Linux le refuse parfois aux deux.
+ */
+function repos(code) {
+  if (arret || code === FINI) return undefined;
+  refus = code === PRIS ? refus + 1 : 0;
+  return refus > 0 ? PATIENCE.at(refus - 1) : REPOS;
+}
+
 /** Relancé d'ici, et non par lancer.cmd : le tunnel garde son adresse, et les téléphones reviennent tout seuls. */
 function lancer() {
   programme = fork(path.join(ICI, 'serveur.mjs'), {
@@ -41,8 +56,9 @@ function lancer() {
   programme.on('error', () => null); // une nouvelle partie à l'instant où il mourait
   programme.on('message', (demande) => !arret && services.traiter(demande));
   programme.on('exit', (code) => {
-    if (arret || code === FINI) partir(code);
-    else relance = setTimeout(lancer, REPOS);
+    const delai = repos(code);
+    if (delai === undefined) partir(code === PRIS ? FINI : code);
+    else relance = setTimeout(lancer, delai);
   });
 }
 lancer();
