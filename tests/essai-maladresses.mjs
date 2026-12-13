@@ -177,6 +177,21 @@ const ESSAIS = {
     assert.doesNotMatch(await accueil(relancee), /mémoire/, 'lu : il ne revient pas');
   },
 
+  'appareil photo annulé : l’écran d’attente s’efface tout seul, même si Android ne le dit pas': async () => {
+    const page = await parcours.telephone();
+    const ouvrir = () => Promise.all([page.waitForEvent('filechooser'), page.click('#accueil .geant')]);
+    await ouvrir();
+    assert.equal(await page.isVisible('#patience'), true);
+    await parcours.capturer(page, 'patience');
+    await page.evaluate(() => dispatchEvent(new Event('focus'))); // de retour sur la page
+    await page.waitForSelector('#patience', { state: 'hidden', timeout: 5000 });
+    await page.evaluate(async () => (await import('/telephone/patience.mjs')).patienter());
+    await page.click('#rien-ne-vient');
+    assert.equal(await page.isHidden('#patience'), true);
+    await parcours.photographier(page, photo);
+    assert.equal(await page.isVisible('#retouche'), true);
+  },
+
   'détection en panne : un visage déjà placé à la main suffit': async () => {
     const avant = (page) =>
       page.route('**/vendor/mediapipe/**', async (route) => {

@@ -6,18 +6,30 @@
 
 import { $ } from '../commun/dom.mjs';
 
+const RETOUR = 2500; // ms : de retour sur la page, une photo validée arrive bien plus tôt
+
+let delai;
+
 export const patienter = () => {
   $('patience').hidden = false;
 };
 
 export const finirDePatienter = () => {
+  clearTimeout(delai);
   $('patience').hidden = true;
 };
 
-export function brancherPatience() {
+/** @param {() => void} finir ce qu'il faut faire quand la photo a été abandonnée : Android ne le dit pas toujours */
+export function brancherPatience(finir) {
   $('rien-ne-vient').addEventListener('click', (evenement) => {
     evenement.preventDefault();
-    finirDePatienter();
+    finir();
   });
-  addEventListener('popstate', finirDePatienter);
+  const surveiller = () => {
+    clearTimeout(delai); // reparti dans l'appareil photo : on attend de nouveau
+    if (!document.hidden && document.hasFocus() && !$('patience').hidden) delai = setTimeout(finir, RETOUR);
+  };
+  document.addEventListener('visibilitychange', surveiller);
+  for (const quoi of ['focus', 'blur']) addEventListener(quoi, surveiller);
+  addEventListener('popstate', finir);
 }

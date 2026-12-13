@@ -49,6 +49,6 @@ export function brancherEntrees() {
   }
   for (const bouton of document.querySelectorAll('[data-ouvre]'))
     bouton.addEventListener('click', () => $(bouton.dataset.ouvre).click());
-  brancherPatience();
+  brancherPatience(finir);
   void expliquerPhotoPerdue();
 }
