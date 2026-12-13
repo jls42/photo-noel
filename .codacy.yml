@@ -1,0 +1,5 @@
+---
+# Codacy lit ce fichier à chaque analyse : https://docs.codacy.com/repositories-configure/codacy-configuration-file/
+# Les bibliothèques livrées telles quelles ne sont pas de nous ; leur licence est à côté d'elles.
+exclude_paths:
+  - 'public/vendor/**'
