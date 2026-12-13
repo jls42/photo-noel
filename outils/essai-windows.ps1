@@ -110,7 +110,9 @@ Dire "Lancement par l'icône"
 cmd /c "`"$installe\DEMARRER.cmd`""
 Verifier 'le programme répond sur ce PC' { Repond 'localhost' }
 Verifier 'il est enfermé' { (LeProgramme).CommandLine -like '*--permission*' }
-$ip = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | Select-Object -First 1).IPv4Address.IPAddress
+# Pas Get-NetIPConfiguration : elle plante sur un PC dont deux cartes portent le même numéro.
+$route = Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Sort-Object RouteMetric | Select-Object -First 1
+$ip = (Get-NetIPAddress -InterfaceIndex $route.ifIndex -AddressFamily IPv4 | Select-Object -First 1).IPAddress
 Verifier "le programme répond à l'adresse du réseau ($ip)" { Repond $ip }
 Verifier 'la page sécurisée répond, avec le certificat de ce PC' {
     (curl.exe -sk --max-time 3 https://localhost:8421/sante) -eq 'trombine' -and (Test-Path "$donnees\certificat.json")
