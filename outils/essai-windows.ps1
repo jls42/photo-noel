@@ -129,6 +129,13 @@ Verifier 'ni service, ni tâche planifiée, ni démarrage automatique' {
     if ($traces) { throw "il a posé : $($traces -join ', ')" }
     $true
 }
+if ($MachineJetable) {
+    $auDemarrage = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce'
+    $null = New-Item $auDemarrage -ErrorAction SilentlyContinue
+    Set-ItemProperty $auDemarrage 'essai' "$installe\DEMARRER.cmd"
+    Verifier 'une trace posée exprès se voit (le contrôle est donc réel)' { @(Traces).Count -eq 1 }
+    Remove-ItemProperty $auDemarrage 'essai'
+}
 
 Dire "Lancement par l'icône"
 cmd /c "`"$installe\DEMARRER.cmd`""
