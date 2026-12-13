@@ -60,6 +60,11 @@ mkdir -p "$PHOTOS"
 cp "$(dirname "$0")/../tests/photos/duo.jpg" "$PHOTOS/"
 verifier "une photo copiée à la main passe au diaporama" photos 1
 
+echo "Second double-clic sur l'icône, avant que le programme réponde"
+premier=$(cat "$CIBLE/en-cours")
+TROMBINE_DOSSIER="$HOME/Trombine" "$CIBLE/lancer.sh" < /dev/null > /dev/null 2>&1 || true
+verifier "le premier tourne toujours, et on saura l'arrêter" grep -qx "$premier" "$CIBLE/en-cours"
+
 echo "Arrêt brutal"
 # Son groupe seulement : un autre programme peut tourner sur ce PC.
 pkill -KILL -g "$(cat "$CIBLE/en-cours")" -f node
