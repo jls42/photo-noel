@@ -6,6 +6,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+import { enSuite } from '../public/commun/suite.mjs';
 import { Parcours, attendreResultat } from '../tests/parcours.mjs';
 
 const RACINE = path.join(import.meta.dirname, '..');
@@ -28,10 +29,10 @@ async function habiller(page, fichier, theme) {
 try {
   const page = await parcours.telephone();
   const { themes } = parcours.soiree.application.catalogue;
-  for await (const [rang, { nom }] of themes.entries()) {
-    for await (const fichier of fichiers) await habiller(page, fichier, rang);
+  await enSuite(themes, async ({ nom }, rang) => {
+    await enSuite(fichiers, (fichier) => habiller(page, fichier, rang));
     console.log(`${nom} (${rang + 1} sur ${themes.length})`);
-  }
+  });
   await fs.rm(path.join(DEMONSTRATION, 'photos'), { recursive: true, force: true });
   await fs.cp(path.join(parcours.soiree.dossier, 'photos'), path.join(DEMONSTRATION, 'photos'), {
     recursive: true,

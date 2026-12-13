@@ -1,6 +1,7 @@
 // Dès que le PC répond de nouveau : efface ce qui doit l'être, puis envoie les photos en attente.
 
 import { $ } from '../../commun/dom.mjs';
+import { enSuite } from '../../commun/suite.mjs';
 
 import { ecouter } from '../etat.mjs';
 import { envois } from './listes.mjs';
@@ -16,8 +17,7 @@ let enCours = false;
 
 async function refaireRetraits() {
   await synchroniser(); // un retrait a pu être demandé dans un autre onglet
-  for await (const cle of Array.from(envois.retraits))
-    if (await confirmerRetrait(cle)) envois.retraits.delete(cle);
+  await enSuite(envois.retraits, async (cle) => (await confirmerRetrait(cle)) && envois.retraits.delete(cle));
   afficher();
 }
 
@@ -38,7 +38,7 @@ async function rattraper() {
   try {
     // D'abord les retraits : une photo retirée dans un autre onglet ne doit pas repartir de celui-ci.
     await refaireRetraits();
-    for await (const envoi of Array.from(envois.enAttente.values())) await renvoyer(envoi);
+    await enSuite(envois.enAttente.values(), renvoyer);
   } catch {
     // Encore coupé : on attend le prochain signe du PC.
   } finally {

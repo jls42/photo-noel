@@ -5,6 +5,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+import { enSuite } from '../public/commun/suite.mjs';
 import { Parcours, attendreResultat } from '../tests/parcours.mjs';
 
 const RACINE = path.join(import.meta.dirname, '..');
@@ -25,13 +26,14 @@ async function remplir() {
   const page = await parcours.telephone();
   const fichiers = (await fs.readdir(PHOTOS)).filter((nom) => nom.endsWith('.jpg')).sort();
   const rangs = soiree.application.catalogue.themes.keys();
-  for await (const [rang, fichier] of [...rangs].flatMap((un) => fichiers.map((nom) => [un, nom]))) {
+  const photos = [...rangs].flatMap((rang) => fichiers.map((fichier) => ({ rang, fichier })));
+  await enSuite(photos, async ({ rang, fichier }) => {
     await parcours.photographier(page, path.join(PHOTOS, fichier));
     await parcours.voyager(page);
     await parcours.porterLeTheme(page, rang);
     await page.click('#envoyer');
     await attendreResultat(page);
-  }
+  });
   await parcours.photographier(page, path.join(PHOTOS, 'groupe.jpg'));
   await parcours.voyager(page);
   await enregistrer(page, 'telephone', 'docs');
@@ -41,15 +43,11 @@ async function photographierLEcran() {
   await soiree.regler('affichage', 'une');
   const page = await parcours.ecran({ width: 1280, height: 720 });
   await page.waitForTimeout(1500);
-  for await (const [touche, nom] of [
-    ['m', 'mur'],
-    ['s', 'sapin'],
-    ['b', 'boule-a-neige'],
-  ]) {
+  await enSuite(Object.entries({ m: 'mur', s: 'sapin', b: 'boule-a-neige' }), async ([touche, nom]) => {
     await page.keyboard.press(touche);
     await page.waitForTimeout(4500);
     await enregistrer(page, nom);
-  }
+  });
 }
 
 try {

@@ -145,7 +145,7 @@ public static class Borne
             Dire("refus", issue);
             return;
         }
-        appareil.ConnectionStatusChanged += (parti, rien) => Oublier(parti);
+        appareil.ConnectionStatusChanged += (parti, _) => Oublier(parti);
         lock (Verrou)
         {
             Appareils[appareil.DeviceId] = appareil;

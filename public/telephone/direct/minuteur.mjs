@@ -14,19 +14,22 @@ export function arreterCompte() {
   $('compte').hidden = true;
 }
 
+/** Faux si un autre compte a commencé, ou si celui-ci a été arrêté. */
+async function compter([reste, ...suite], mien) {
+  if (reste === undefined) return true;
+  $('compte').textContent = String(reste);
+  $('compte').hidden = false;
+  await pause(1000);
+  return mien === compte && compter(suite, mien);
+}
+
 /** @returns {Promise<boolean>} faux si le compte à rebours a été interrompu */
 export async function attendreZero() {
   if (!actif) return true;
   arreterCompte();
-  const mien = compte;
-  for await (const reste of SECONDES) {
-    $('compte').textContent = String(reste);
-    $('compte').hidden = false;
-    await pause(1000);
-    if (mien !== compte) return false;
-  }
-  arreterCompte();
-  return true;
+  const auBout = await compter(SECONDES, compte);
+  if (auBout) arreterCompte();
+  return auBout;
 }
 
 export function brancherMinuteur() {
