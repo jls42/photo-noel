@@ -1,7 +1,7 @@
 // Le chapeau de « Surprise » : d'où sortent le thème et le lieu de la photo suivante.
 
-import { hasard, melanger, nouvelleGraine } from '/commun/hasard.mjs';
-import { themePret } from '/moteur/themes.mjs';
+import { auHasard, hasard, melanger, nouvelleGraine } from '../commun/hasard.mjs';
+import { themePret } from '../moteur/themes.mjs';
 
 import { etat } from './etat.mjs';
 
@@ -22,5 +22,5 @@ export function piocherUnTheme() {
 export function piocherUnFond() {
   const autres = etat.fonds.filter(({ id }) => id !== etat.fond?.id);
   const accordes = autres.filter(({ id }) => etat.theme.fonds?.includes(id));
-  return melanger(accordes.length > 0 ? accordes : autres, Math.random)[0] ?? etat.fond;
+  return melanger(accordes.length > 0 ? accordes : autres, auHasard)[0] ?? etat.fond;
 }

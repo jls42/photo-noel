@@ -10,8 +10,8 @@ Set-Location $env:TEMP # un dossier ouvert ne s'efface pas
 $donnees = Join-Path $env:USERPROFILE 'Trombine'
 $profilEdge = Join-Path $env:LOCALAPPDATA 'Trombine'
 
-function Enlever-DuPC {
-    Arreter-LeProgramme
+function EnleverDuPC {
+    ArreterLeProgramme
     Get-NetFirewallRule -DisplayName $regle -ErrorAction SilentlyContinue | Remove-NetFirewallRule
     foreach ($nom in 'Trombine', 'Photos de Trombine') {
         Remove-Item (Join-Path $bureau "$nom.lnk"), (Join-Path $bureau "$nom.cmd") -Force -ErrorAction SilentlyContinue
@@ -20,15 +20,15 @@ function Enlever-DuPC {
     if (Test-Path $cible) { Remove-Item $cible -Recurse -Force }
 }
 
-function Demander-LesPhotos {
+function DemanderLesPhotos {
     $nombre = @(Get-ChildItem (Join-Path $donnees 'photos') -File -ErrorAction SilentlyContinue).Count
     if ($nombre -eq 0 -or $SansQuestion) { return $false }
-    Write-Host "  Les photos de tes soirées ($nombre) sont dans $donnees."
+    Dire "  Les photos de tes soirées ($nombre) sont dans $donnees."
     $reponse = Read-Host '  Pour les effacer aussi, écris EFFACER. Pour les garder, appuie seulement sur Entrée'
     $reponse.Trim() -ceq 'EFFACER'
 }
 
-function Enlever-DuCompte([bool]$avecLesPhotos) {
+function EnleverDuCompte([bool]$avecLesPhotos) {
     Get-CimInstance Win32_Process -Filter "name='msedge.exe'" |
         Where-Object { $_.CommandLine -like "*$profilEdge*" } |
         ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
@@ -40,27 +40,27 @@ function Enlever-DuCompte([bool]$avecLesPhotos) {
 try {
     $droits = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
     $administrateur = $droits.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-    if ($PartieDuPC) { Enlever-DuPC; exit 0 }
+    if ($PartieDuPC) { EnleverDuPC; exit 0 }
 
-    Write-Host ''
-    Write-Host 'Désinstallation de Trombine' -ForegroundColor Green
-    $avecLesPhotos = Demander-LesPhotos
-    if ($administrateur) { Enlever-DuPC }
+    Dire
+    Dire 'Désinstallation de Trombine' 'Green'
+    $avecLesPhotos = DemanderLesPhotos
+    if ($administrateur) { EnleverDuPC }
     else {
-        Write-Host '  Windows demande l''autorisation de continuer : clique sur Oui.'
+        Dire '  Windows demande l''autorisation de continuer : clique sur Oui.'
         $moi = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -PartieDuPC' -f $PSCommandPath
         Start-Process powershell.exe -ArgumentList $moi -Verb RunAs -Wait
     }
     if (Test-Path $cible) { throw 'le programme est encore là. Ferme le diaporama, puis recommence.' }
-    Enlever-DuCompte $avecLesPhotos
+    EnleverDuCompte $avecLesPhotos
     Etape 'programme, pare-feu et icônes : enlevés'
     if ($avecLesPhotos) { Etape 'photos et réglages : effacés' }
     elseif (Test-Path $donnees) { Etape "photos et réglages : gardés dans $donnees" }
-    Write-Host ''
-    Write-Host 'C''est fait. Il ne reste rien du programme sur ce PC.' -ForegroundColor Green
+    Dire
+    Dire 'C''est fait. Il ne reste rien du programme sur ce PC.' 'Green'
 } catch {
-    Write-Host ''
-    Write-Host "La désinstallation n'a pas abouti : $($_.Exception.Message)" -ForegroundColor Red
+    Dire
+    Dire "La désinstallation n'a pas abouti : $($_.Exception.Message)" 'Red'
     if ($PartieDuPC) { Start-Sleep -Seconds 8 } # cette fenêtre se ferme seule
     exit 1
 }

@@ -1,6 +1,6 @@
 // La lumière du lieu sur les gens, et leur ombre derrière eux.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../../commun/dom.mjs';
 
 const OMBRE = { force: 0.34, decalage: 0.012, flou: 40 };
 

@@ -1,7 +1,7 @@
 // Tourne la roue des couleurs d'une image, comme « hue-rotate » en CSS. Le filtre équivalent des toiles
 // n'existe pas dans Safari, donc sur iPhone : le calcul est fait ici.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../commun/dom.mjs';
 
 /** Les trois lignes de la matrice définie par la norme Filter Effects. La clarté ne change presque pas. */
 function matrice(degres) {

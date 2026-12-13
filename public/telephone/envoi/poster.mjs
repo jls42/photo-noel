@@ -1,6 +1,6 @@
 // Envoie une photo au PC, en insistant si le Wi-Fi coupe.
 
-import { pause } from '/commun/dom.mjs';
+import { pause } from '../../commun/dom.mjs';
 
 import { demander, parInternet } from '../pc.mjs';
 
@@ -31,18 +31,16 @@ function juger({ statut, corps }) {
   throw new (provisoire ? Error : Refus)(corps.erreur);
 }
 
-async function insister(envoi, essais) {
-  let souci = MUET;
-  for (const delai of essais) {
-    await pause(delai);
-    // Le PC oublie les retraits s'il redémarre : un essai de plus remettrait la photo à l'écran.
-    if (envoi.retiree) throw new Refus('Photo retirée.');
-    const reponse = await essayer(envoi).catch(() => null); // coupure : on réessaie
-    const recue = reponse && juger(reponse);
-    if (recue) return recue;
-    souci = reponse?.corps.erreur ?? MUET; // le PC répond, mais son disque est plein par exemple
-  }
-  throw new Error(souci);
+/** Un essai après chaque délai, jusqu'à ce que l'un d'eux aboutisse. `souci` : ce qui a coincé au dernier. */
+async function insister(envoi, [delai, ...suite], souci = MUET) {
+  if (delai === undefined) throw new Error(souci);
+  await pause(delai);
+  // Le PC oublie les retraits s'il redémarre : un essai de plus remettrait la photo à l'écran.
+  if (envoi.retiree) throw new Refus('Photo retirée.');
+  const reponse = await essayer(envoi).catch(() => null); // coupure : on réessaie
+  const recue = reponse && juger(reponse);
+  // Le PC répond parfois pour dire non, quand son disque est plein par exemple.
+  return recue || insister(envoi, suite, reponse?.corps.erreur ?? MUET);
 }
 
 /** @returns {Promise<{id: string, enAttente: boolean}>} ce que le PC répond */

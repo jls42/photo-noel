@@ -1,139 +1,55 @@
 {
   "nom": "Clairière des rennes",
-  "ordre": 3,
+  "ordre": 12,
+  "style": "dessin",
   "icone": "renne",
-  "fonds": ["rennes-au-soleil", "clairiere-des-rennes", "ecurie-des-rennes"],
+  "fonds": ["rennes-en-fete", "rennes-au-soleil", "clairiere-des-rennes", "ecurie-des-rennes"],
   "images": {
-    "bois": {
-      "fichier": "bois-renne.webp",
-      "gauche": [108, 721],
-      "droite": [780, 721]
-    },
-    "guirlande": {
-      "fichier": "guirlande.webp"
-    },
-    "echarpe": {
-      "fichier": "echarpe-grelots.webp",
-      "gauche": [0, 226],
-      "droite": [883, 234]
-    },
-    "renne": {
-      "nom": "Renne",
-      "fichier": "renne.webp",
-      "regard": "gauche"
-    },
-    "bois-lumineux": {
-      "fichier": "bois-lumineux.webp",
-      "gauche": [103, 752],
-      "droite": [787, 752]
-    },
-    "renne-majestueux": {
-      "nom": "Grand renne",
-      "fichier": "renne-majestueux.webp",
-      "regard": "gauche"
-    },
-    "renneau-joyeux": {
-      "nom": "Petit renne",
-      "fichier": "renneau-joyeux.webp",
-      "regard": "gauche"
-    },
-    "renne-cadeaux": {
-      "nom": "Renne aux cadeaux",
-      "fichier": "renne-cadeaux.webp",
-      "regard": "gauche"
-    }
+    "bois": { "fichier": "bois-renne.webp", "gauche": [108, 721], "droite": [780, 721] },
+    "guirlande": { "fichier": "guirlande.webp" },
+    "echarpe": { "fichier": "echarpe-grelots.webp", "gauche": [0, 226], "droite": [883, 234] },
+    "renne": { "nom": "Renne", "fichier": "renne.webp", "regard": "gauche" },
+    "bois-lumineux": { "fichier": "bois-lumineux.webp", "gauche": [103, 752], "droite": [787, 752] },
+    "renne-majestueux": { "nom": "Grand renne", "fichier": "renne-majestueux.webp", "regard": "gauche" },
+    "renneau-joyeux": { "nom": "Petit renne", "fichier": "renneau-joyeux.webp", "regard": "gauche" },
+    "renne-cadeaux": { "nom": "Renne aux cadeaux", "fichier": "renne-cadeaux.webp", "regard": "gauche" }
   },
   "tenues": {
     "renne": {
       "nom": "Renne",
       "icone": "bois",
-      "calques": [
-        {
-          "pose": "nez-rouge"
-        },
-        {
-          "pose": "tete",
-          "image": "bois",
-          "largeur": 1.04,
-          "y": -0.17
-        }
-      ]
+      "calques": [{ "pose": "nez-rouge" }, { "pose": "tete", "image": "bois", "largeur": 1.04, "y": -0.17 }]
     },
     "renne-frileux": {
       "nom": "Renne frileux",
       "icone": "renne",
       "calques": [
-        {
-          "pose": "cou",
-          "image": "echarpe",
-          "largeur": 1.05,
-          "y": 0.86
-        },
-        {
-          "pose": "nez-rouge"
-        },
-        {
-          "pose": "tete",
-          "image": "bois",
-          "largeur": 1.04,
-          "y": -0.17
-        }
+        { "pose": "cou", "image": "echarpe", "largeur": 1.05, "y": 0.86 },
+        { "pose": "nez-rouge" },
+        { "pose": "tete", "image": "bois", "largeur": 1.04, "y": -0.17 }
       ]
     },
     "echarpe": {
       "nom": "Écharpe à grelots",
       "icone": "echarpe",
-      "calques": [
-        {
-          "pose": "cou",
-          "image": "echarpe",
-          "largeur": 1.05,
-          "y": 0.86
-        },
-        {
-          "pose": "joues"
-        }
-      ]
+      "calques": [{ "pose": "cou", "image": "echarpe", "largeur": 1.05, "y": 0.86 }, { "pose": "joues" }]
     },
     "renne-lumineux": {
       "nom": "Renne illuminé",
       "icone": "bois-lumineux",
       "calques": [
-        {
-          "pose": "nez-rouge"
-        },
-        {
-          "pose": "tete",
-          "image": "bois-lumineux",
-          "largeur": 1.04,
-          "y": -0.17
-        }
+        { "pose": "nez-rouge" },
+        { "pose": "tete", "image": "bois-lumineux", "largeur": 1.04, "y": -0.17 }
       ]
     }
   },
   "decor": {
-    "derriere": [
-      {
-        "element": "guirlande",
-        "image": "guirlande"
-      }
-    ],
+    "derriere": [{ "element": "guirlande", "image": "guirlande" }],
     "devant": [
-      {
-        "element": "neige-au-sol"
-      },
-      {
-        "element": "personnage",
-        "images": ["renne", "renne-majestueux", "renneau-joyeux", "renne-cadeaux"]
-      },
-      {
-        "element": "message",
-        "texte": "Joyeux Noël",
-        "couleur": "#7a3b1d"
-      },
-      {
-        "element": "flocons"
-      }
+      { "element": "neige-au-sol" },
+      { "element": "personnage", "images": ["renne", "renne-majestueux", "renneau-joyeux", "renne-cadeaux"] },
+      { "element": "message", "texte": "Joyeux Noël", "couleur": "#7a3b1d" },
+      { "element": "flocons" }
     ]
   }
 }

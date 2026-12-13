@@ -1,7 +1,7 @@
 // La signature de la soirée, en bas, à l'opposé du personnage : un petit mot, et un logo si on en a choisi un.
 
 import { composerMot, ecrire, police } from './mot.mjs';
-import { coteDuPersonnage } from './personnage.mjs';
+import { coteDuPersonnage } from './place.mjs';
 
 // En fractions du petit côté de l'image, pour garder les mêmes proportions à toute taille.
 const MARGE = 0.04;
@@ -34,9 +34,8 @@ export function message(ctx, { texte, couleur = '#a3161f' }, scene) {
   const debut = l > 0 ? l + petit * MARGE * 1.2 : petit * MARGE;
   const place = largeur - debut - (scene.placeDuPersonnage ?? 0);
   const { lignes, corps } = composerMot(ctx, marque?.message ?? texte, { place, taille: petit * MOT });
-  Object.assign(ctx, { font: police(corps), textBaseline: 'alphabetic' });
-  ctx.textAlign = cote === 'gauche' ? 'right' : 'left';
-  const x = cote === 'gauche' ? largeur - debut : debut;
+  const [textAlign, x] = cote === 'gauche' ? ['right', largeur - debut] : ['left', debut];
+  Object.assign(ctx, { font: police(corps), textBaseline: 'alphabetic', textAlign });
   for (const [rang, ligne] of lignes.toReversed().entries()) {
     ecrire(ctx, ligne, [x, hauteur - petit * 0.03 - rang * corps * 1.08], { couleur, corps });
   }

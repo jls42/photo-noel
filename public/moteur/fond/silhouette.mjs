@@ -29,7 +29,7 @@ export function garderLesPersonnes(masque, largeur, visages) {
     if (!plein[depart] || vus[depart]) continue;
     vus[depart] = 1;
     const pile = [depart];
-    for (let rang = 0; rang < pile.length; rang++) etendre(pile[rang], { plein, vus, pile, largeur });
+    for (const place of pile) etendre(place, { plein, vus, pile, largeur }); // elle s'allonge en chemin
     const petit = pile.length < masque.length * PART_MINIMALE;
     if (petit && !pile.some((i) => visages.has(i))) for (const i of pile) masque[i] = 0;
   }
@@ -46,7 +46,7 @@ export function trancher(masque, { largeur, hauteur, epaules }) {
   const bas = remplir(hauteur, (y) => adoucir(epaules, epaules + 0.25, y / hauteur));
   const decouper = ([min, max], [minEnBas, maxEnBas]) =>
     remplir(masque.length, (i) => {
-      const part = bas[(i / largeur) | 0];
+      const part = bas[Math.trunc(i / largeur)];
       return adoucir(min + (minEnBas - min) * part, max + (maxEnBas - max) * part, masque[i]);
     });
   return { contour: decouper([0.45, 0.85], [0.12, 0.48]), coeur: decouper([0.8, 0.99], [0.12, 0.48]) };

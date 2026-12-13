@@ -1,0 +1,82 @@
+{
+  "nom": "Les lutins",
+  "ordre": 1,
+  "style": "vrai",
+  "icone": "lutine-offre",
+  "fonds": ["atelier-des-lutins", "village-des-lutins", "cuisine-des-lutins", "montagne-de-jouets"],
+  "images": {
+    "oreille": { "fichier": "oreille-lutin.webp", "attache": [0, 613], "peau": [218, 170, 144] },
+    "bonnet-lutin-velours": {
+      "fichier": "bonnet-lutin-velours.webp",
+      "gauche": [29, 872],
+      "droite": [846, 872]
+    },
+    "bonnet-raye-laine": { "fichier": "bonnet-raye-laine.webp", "gauche": [14, 881], "droite": [539, 881] },
+    "noeud-velours": { "fichier": "noeud-velours.webp", "gauche": [0, 249], "droite": [885, 250] },
+    "guirlande": { "fichier": "guirlande.webp" },
+    "lutin-salue": {
+      "nom": "Lutin qui salue",
+      "fichier": "lutin-salue.webp",
+      "regard": "gauche",
+      "grandeur": 1.15
+    },
+    "lutine-offre": {
+      "nom": "Lutine et son cadeau",
+      "fichier": "lutine-offre.webp",
+      "regard": "gauche",
+      "grandeur": 1.15
+    },
+    "lutine-roulante": { "nom": "Lutine en fête", "fichier": "lutine-roulante.webp", "regard": "gauche" },
+    "lutin-lanterne": {
+      "nom": "Lutin à la lanterne",
+      "fichier": "lutin-lanterne.webp",
+      "regard": "gauche",
+      "grandeur": 1.15
+    },
+    "lutine-chut": {
+      "nom": "Lutine au secret",
+      "fichier": "lutine-chut.webp",
+      "regard": "gauche",
+      "grandeur": 1.15
+    }
+  },
+  "tenues": {
+    "lutin": {
+      "nom": "Lutin de velours",
+      "icone": "bonnet-lutin-velours",
+      "calques": [
+        { "pose": "oreilles", "image": "oreille", "hauteur": 0.6 },
+        { "pose": "joues" },
+        { "pose": "tete", "image": "bonnet-lutin-velours", "largeur": 1.24, "y": -0.24 }
+      ]
+    },
+    "raye": {
+      "nom": "Bonnet rayé",
+      "icone": "bonnet-raye-laine",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "bonnet-raye-laine", "largeur": 1.24, "y": -0.2 }
+      ]
+    },
+    "noeud": {
+      "nom": "Nœud de velours",
+      "icone": "noeud-velours",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "cou", "image": "noeud-velours", "largeur": 0.66, "y": 0.95 }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [{ "element": "guirlande", "image": "guirlande" }],
+    "devant": [
+      { "element": "neige-au-sol" },
+      {
+        "element": "personnage",
+        "images": ["lutin-salue", "lutine-offre", "lutine-roulante", "lutin-lanterne", "lutine-chut"]
+      },
+      { "element": "message", "texte": "Joyeux Noël", "couleur": "#a3161f" },
+      { "element": "flocons" }
+    ]
+  }
+}

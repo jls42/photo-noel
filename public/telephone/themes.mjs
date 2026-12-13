@@ -1,6 +1,6 @@
 // Les thèmes proposés par le PC, et celui qui est porté.
 
-import { imagesDuTheme } from '/moteur/themes.mjs';
+import { imagesDuTheme } from '../moteur/themes.mjs';
 
 import { prendreDeLAvance, toutEstPret } from './avance.mjs';
 import { changer, ecouter, etat } from './etat.mjs';
@@ -9,7 +9,7 @@ import { retirerLeReste } from './offre.mjs';
 import { demander, signaler } from './pc.mjs';
 
 /** La police du message : sans elle, le premier dessin utiliserait une police de secours. */
-const chargerPolice = () => document.fonts.load('80px "Carter One"', 'Joyeux Noël').catch(() => {});
+const chargerPolice = () => document.fonts.load('80px "Carter One"', 'Joyeux Noël').catch(() => null);
 
 export async function changerTheme(theme) {
   for (const pose of etat.poses) pose.choisie = false; // une tenue n'existe que dans son thème
@@ -42,18 +42,19 @@ export function brancherThemes() {
     try {
       if (etat.themes.length === 0) await chargerLaListe();
       await prendreDeLAvance();
-    } catch (erreur) {
-      signaler(`thèmes non chargés : ${erreur}`);
+    } catch (error) {
+      signaler(`thèmes non chargés : ${error}`);
     } finally {
       enCours = false;
     }
   };
   let offre; // l'empreinte de ce que le PC propose
   ecouter('liaison', () => {
-    const change = offre !== undefined && offre !== etat.pc.offre;
+    const avant = offre;
     ({ offre } = etat.pc);
-    if (change) chargerLaListe().catch(() => (offre = undefined));
+    // Perdue en route, la liste est redemandée à la prochaine réponse du PC : un thème décoché ne doit pas rester.
+    if (avant !== undefined && avant !== offre) chargerLaListe().catch(() => (offre = avant));
   });
   ecouter('pc-revenu', poursuivre);
-  poursuivre();
+  void poursuivre();
 }

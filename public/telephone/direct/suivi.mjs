@@ -1,7 +1,9 @@
 // Suit les visages d'une image à l'autre : chacun garde sa tenue, et les bonnets ne tremblent pas.
 
-import { chercher, memeVisage, transposer } from '/moteur/visages/candidats.mjs';
-import { confirmer, poseDe } from '/moteur/visages/confirmer.mjs';
+import { prendre } from '../../commun/prendre.mjs';
+
+import { chercher, memeVisage, transposer } from '../../moteur/visages/candidats.mjs';
+import { confirmer, poseDe } from '../../moteur/visages/confirmer.mjs';
 
 const OUBLI = 350; // ms pendant lesquelles on garde un visage que le modèle vient de perdre
 const REFUS = 700; // ms avant de relire un endroit où il n'y avait pas de visage
@@ -14,7 +16,7 @@ function lisser(avant, pose, maintenant) {
   const virage = Math.atan2(Math.sin(pose.angle - avant.angle), Math.cos(pose.angle - avant.angle));
   const points = Object.entries(pose.points).map(([nom, point]) => [
     nom,
-    point.map((valeur, i) => melanger(avant.points[nom][i], valeur, part)),
+    point.map((valeur, i) => melanger(prendre(avant.points, nom).at(i), valeur, part)),
   ]);
   return {
     ...avant,
@@ -24,7 +26,7 @@ function lisser(avant, pose, maintenant) {
     angle: avant.angle + virage * part,
     points: Object.fromEntries(points),
     // La teinte suit lentement : sinon elle clignoterait avec la lumière.
-    peau: avant.peau && pose.peau ? avant.peau.map((v, i) => melanger(v, pose.peau[i], 0.08)) : pose.peau,
+    peau: avant.peau && pose.peau ? avant.peau.map((v, i) => melanger(v, pose.peau.at(i), 0.08)) : pose.peau,
     vu: maintenant,
   };
 }

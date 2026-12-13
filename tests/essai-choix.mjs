@@ -55,10 +55,10 @@ async function essayerLaSurprise() {
 /** Une tenue pour tous, une autre pour une seule personne, puis le mélange. */
 async function essayerLesAccessoires(page) {
   await page.click('#onglet-accessoires');
-  await choix(page, 'accessoires', 'Haut-de-forme').click();
+  await choix(page, 'accessoires', 'Chapeau de fête').click();
   await page.waitForTimeout(400);
   let { tenues } = await photoEnCours(page);
-  assert.ok(tenues.every(({ tenue }) => tenue === 'bonhomme-de-neige/haut-de-forme'));
+  assert.ok(tenues.every(({ tenue }) => tenue === 'vrai-bonhomme/haut-de-forme'));
   const cadre = await page.locator('#toile').boundingBox();
   const { x, y } = await page.evaluate(async () => {
     const { etat } = await import('/telephone/etat.mjs');
@@ -68,14 +68,11 @@ async function essayerLesAccessoires(page) {
   const visage = [cadre.x + x * cadre.width, cadre.y + y * cadre.height];
   await bouger(page, [[visage]]);
   assert.equal(await page.isHidden('#rangee-accessoires'), false);
-  await choix(page, 'accessoires', 'Toque')
-    .or(choix(page, 'accessoires', 'Chef pâtissier'))
-    .first()
-    .click();
+  await choix(page, 'accessoires', 'Chapka').click();
   await page.waitForTimeout(400);
   ({ tenues } = await photoEnCours(page));
   assert.equal(
-    tenues.filter(({ tenue }) => tenue === 'pain-d-epices/patissier').length,
+    tenues.filter(({ tenue }) => tenue === 'vrais-animaux/chapka').length,
     1,
     'une seule personne',
   );
@@ -92,7 +89,7 @@ async function essayerLesDecorations(page) {
   await page.click('#onglet-decorations');
   await choix(page, 'decorations', 'Aucune').click();
   assert.deepEqual((await photoEnCours(page)).objets, []);
-  await choix(page, 'decorations', /^Petit renne$/).click();
+  await choix(page, 'decorations', 'Renard roux').click();
   await page.waitForTimeout(300);
   const [pose] = (await photoEnCours(page)).objets;
   const { x, y } = await page.evaluate(async () => {
@@ -121,7 +118,7 @@ async function essayerLesDecorations(page) {
   await choix(page, 'fonds', 'Grand sapin').click();
   await parcours.voyager(page);
   await page.click('#onglet-decorations');
-  await choix(page, 'decorations', 'Grand renne').click();
+  await choix(page, 'decorations', 'Renne au harnais').click();
   await page.waitForTimeout(300);
   await page.click('#derriere');
   await page.waitForTimeout(300);
@@ -129,11 +126,32 @@ async function essayerLesDecorations(page) {
   await parcours.capturer(page, '5-derriere');
 }
 
+/** « En dessin », coché sur le PC en pleine photo : les rangées changent de famille, et rien d'avant ne reste. */
+async function changerDeFamille(page) {
+  await page.route('**/themes', (route) => route.abort(), { times: 1 }); // perdue en route, la liste est redemandée
+  await parcours.soiree.regler('style', 'dessin');
+  await choix(page, 'decorations', 'Pain d’épices')
+    .or(choix(page, 'decorations', /^Petit renne$/))
+    .first()
+    .waitFor({ timeout: 30_000 });
+  assert.equal(await choix(page, 'decorations', 'Renne au harnais').count(), 0);
+  // Le lieu et le renne d'avant s'en vont, dès que le premier thème de la nouvelle famille est chargé.
+  await parcours.attendre(page, async () => {
+    const { etat } = await import('/telephone/etat.mjs');
+    return etat.theme.style === 'dessin' && !etat.fond && etat.objets.length === 0;
+  });
+  await page.click('#onglet-fonds');
+  await choix(page, 'fonds', 'Sapin magique').click();
+  await parcours.voyager(page);
+  await parcours.capturer(page, '6-en-dessin');
+}
+
 try {
   const page = await essayerLaSurprise();
   await essayerLesAccessoires(page);
   await essayerLesDecorations(page);
+  await changerDeFamille(page);
 } finally {
   await parcours.finir();
 }
-console.log('bon : surprise, lieux, accessoires et décorations');
+console.log('bon : surprise, lieux, accessoires, décorations, et d’une famille d’images à l’autre');

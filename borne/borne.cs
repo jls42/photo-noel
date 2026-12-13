@@ -6,6 +6,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Threading;
@@ -17,7 +18,8 @@ using Windows.Security.Credentials;
 public static class Borne
 {
     const int PatienceAdresse = 12; // demi-secondes : Windows met un instant à donner son adresse à la carte
-    const string AdresseHabituelle = "192.168.137.1"; // celle qu'il donne à un PC qui partage
+    // Celle qu'il donne à un PC qui partage.
+    static readonly string AdresseHabituelle = new IPAddress(new byte[] { 192, 168, 137, 1 }).ToString();
 
     static readonly object Verrou = new object();
     static readonly Dictionary<string, WiFiDirectDevice> Appareils = new Dictionary<string, WiFiDirectDevice>();
@@ -41,14 +43,24 @@ public static class Borne
 
     public static void Fermer()
     {
+        if (accueil != null)
+        {
+            accueil.ConnectionRequested -= Accueillir;
+        }
         if (emetteur != null)
         {
             emetteur.StatusChanged -= Suivre; // un arrêt voulu n'est pas une coupure
-            if (emetteur.Status == WiFiDirectAdvertisementPublisherStatus.Started) emetteur.Stop();
+            if (emetteur.Status == WiFiDirectAdvertisementPublisherStatus.Started)
+            {
+                emetteur.Stop();
+            }
         }
         lock (Verrou)
         {
-            foreach (WiFiDirectDevice appareil in Appareils.Values) appareil.Dispose();
+            foreach (WiFiDirectDevice appareil in Appareils.Values)
+            {
+                appareil.Dispose();
+            }
             Appareils.Clear();
         }
     }
@@ -64,9 +76,18 @@ public static class Borne
 
     static void Suivre(WiFiDirectAdvertisementPublisher origine, WiFiDirectAdvertisementPublisherStatusChangedEventArgs nouvelle)
     {
-        if (nouvelle.Status == WiFiDirectAdvertisementPublisherStatus.Started) AnnoncerAdresse();
-        if (nouvelle.Status == WiFiDirectAdvertisementPublisherStatus.Aborted) Dire("echec", nouvelle.Error);
-        if (nouvelle.Status == WiFiDirectAdvertisementPublisherStatus.Stopped) Dire("echec", "Coupee");
+        if (nouvelle.Status == WiFiDirectAdvertisementPublisherStatus.Started)
+        {
+            AnnoncerAdresse();
+        }
+        if (nouvelle.Status == WiFiDirectAdvertisementPublisherStatus.Aborted)
+        {
+            Dire("echec", nouvelle.Error);
+        }
+        if (nouvelle.Status == WiFiDirectAdvertisementPublisherStatus.Stopped)
+        {
+            Dire("echec", "Coupee");
+        }
     }
 
     /// <summary>
@@ -82,7 +103,10 @@ public static class Borne
             adresse = AdresseDeLaBorne();
         }
         adresse = adresse ?? annoncee ?? AdresseHabituelle;
-        if (adresse == annoncee) return;
+        if (adresse == annoncee)
+        {
+            return;
+        }
         annoncee = adresse;
         Dire("ouverte", adresse);
     }
@@ -121,16 +145,25 @@ public static class Borne
             Dire("refus", issue);
             return;
         }
-        appareil.ConnectionStatusChanged += Oublier;
-        lock (Verrou) Appareils[appareil.DeviceId] = appareil;
+        appareil.ConnectionStatusChanged += (parti, _) => Oublier(parti);
+        lock (Verrou)
+        {
+            Appareils[appareil.DeviceId] = appareil;
+        }
         Dire("arrivee", Appareils.Count);
         AnnoncerAdresse();
     }
 
-    static void Oublier(WiFiDirectDevice appareil, object rien)
+    static void Oublier(WiFiDirectDevice appareil)
     {
-        if (appareil.ConnectionStatus != WiFiDirectConnectionStatus.Disconnected) return;
-        lock (Verrou) Appareils.Remove(appareil.DeviceId);
+        if (appareil.ConnectionStatus != WiFiDirectConnectionStatus.Disconnected)
+        {
+            return;
+        }
+        lock (Verrou)
+        {
+            Appareils.Remove(appareil.DeviceId);
+        }
         Dire("depart", Appareils.Count);
     }
 }

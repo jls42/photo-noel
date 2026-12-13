@@ -1,6 +1,6 @@
 // Une seule vue à l'écran à la fois. « Retour » ramène à l'accueil, sans quitter la page.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { prevenir } from './etat.mjs';
 

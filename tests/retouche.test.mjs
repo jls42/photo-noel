@@ -3,15 +3,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import './navigateur.mjs';
-
-const { agrandir, deplacer, viser } = await import('/telephone/cible.mjs');
-const { plusProche } = await import('/telephone/reperes.mjs');
-const { objetTouche, placeAuSol, poserObjet } = await import('/moteur/objets.mjs');
-const { reglageDe, trouverTenue } = await import('/moteur/tenues/trouver.mjs');
-const { remplirLesVisages, toutLeMonde } = await import('/moteur/fond/presence.mjs');
-const { garderLesPersonnes } = await import('/moteur/fond/silhouette.mjs');
-const { deLoin, deplusPres } = await import('/moteur/fond/zones.mjs');
+import { agrandir, deplacer, viser } from '../public/telephone/cible.mjs';
+import { plusProche } from '../public/telephone/reperes.mjs';
+import { objetTouche, placeAuSol, poserObjet } from '../public/moteur/objets.mjs';
+import { reglageDe, trouverTenue } from '../public/moteur/tenues/trouver.mjs';
+import { remplirLesVisages, toutLeMonde } from '../public/moteur/fond/presence.mjs';
+import { garderLesPersonnes } from '../public/moteur/fond/silhouette.mjs';
+import { deLoin, deplusPres } from '../public/moteur/fond/zones.mjs';
 
 const proche = (obtenu, voulu) => assert.ok(Math.abs(obtenu - voulu) < 1e-6, `${obtenu} au lieu de ${voulu}`);
 
@@ -120,6 +118,21 @@ test('changer de lieu : si une seule personne manque au détourage, la photo gar
   assert.equal(toutLeMonde(tete, CARTE, [visage(20)]), false, 'une tête sans corps : une affiche au mur');
 });
 
+test('changer de lieu : sans visage trouvé non plus, la photo ne se vide pas de ses gens', () => {
+  const personne = masquer(() => false);
+  assert.equal(toutLeMonde(personne, CARTE, []), false, 'il ne resterait que le décor');
+  assert.equal(toutLeMonde(personne.fill(0.2), CARTE, []), false, 'une ombre n’est pas quelqu’un');
+  assert.equal(
+    toutLeMonde(
+      masquer((x) => x < 50),
+      CARTE,
+      [],
+    ),
+    true,
+    'de dos : pas de visage, mais on le voit',
+  );
+});
+
 test('un visage hésitant redevient plein, et le reste du masque ne bouge pas', () => {
   const pale = masquer(() => false).fill(0.4);
   remplirLesVisages(pale, CARTE, [visage(20)]);
@@ -150,4 +163,32 @@ test('un grand groupe se regarde de près, par carrés qui se chevauchent et cou
       carres.some((c) => x - taille > c.x && x + taille < c.x + c.l && y > c.y),
       `personne à ${x}`,
     );
+});
+
+test('un grand personnage reste grand s’il a la place, et ne monte jamais sur un visage', () => {
+  const photo = { width: 1200, height: 1600 };
+  const REINE = { ...LUTIN, grandeur: 1.6 };
+  const haut = ({ y, taille }) => y - taille / 2;
+  const loin = [{ x: 400, y: 300, taille: 200, angle: 0 }];
+  const ordinaire = poserObjet(LUTIN, photo, { poses: loin, objets: [] });
+  proche(poserObjet(REINE, photo, { poses: loin, objets: [] }).taille, ordinaire.taille * 1.6);
+  const dessous = [...loin, { x: 1000, y: 600, taille: 200, angle: 0 }];
+  for (const poses of [dessous, dessous.map((pose) => ({ ...pose, x: 1200 - pose.x }))]) {
+    const reine = poserObjet(REINE, photo, { poses, objets: [] });
+    assert.ok(reine.taille > ordinaire.taille, 'plus grande quand même');
+    for (const { x, y, taille } of poses) {
+      const aCote = Math.abs(x - reine.x) > reine.taille / 4 + taille / 2;
+      assert.ok(aCote || haut(reine) > y + taille * 0.8, `le visage en ${x}, ${y} est caché`);
+    }
+  }
+});
+
+test('des gens assis jusqu’aux deux bords : le personnage rapetisse plutôt que de cacher quelqu’un', () => {
+  const photo = { width: 1920, height: 1440 };
+  const assis = [100, 500, 960, 1420, 1820].map((x) => ({ x, y: 900, taille: 130, angle: 0 }));
+  for (const modele of [LUTIN, { ...LUTIN, grandeur: 1.45 }]) {
+    const { y, taille } = poserObjet(modele, photo, { poses: assis, objets: [] });
+    assert.ok(y - taille / 2 >= 900 + 130 * 0.95, 'sous le menton');
+    assert.ok(taille > 200, 'mais on le reconnaît encore');
+  }
 });

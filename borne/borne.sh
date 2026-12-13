@@ -7,7 +7,7 @@ PREFIXE="trombine-borne"
 PROFIL="$PREFIXE-$$"
 TABLE=8420
 CARTE=$(nmcli -t -f DEVICE,TYPE device | awk -F: '$2 == "wifi" { print $1; exit }')
-[ -n "$CARTE" ] || { echo "echec SansWifi"; exit 1; }
+[[ -n "$CARTE" ]] || { echo "echec SansWifi"; exit 1; }
 
 # Un profil porte le numéro du script qui l'a créé : celui d'un autre, encore en marche, ne doit pas être coupé.
 while read -r ancien; do
@@ -44,6 +44,6 @@ echo "ouverte $(nmcli -g IP4.ADDRESS device show "$CARTE" | head -1 | cut -d/ -f
 while true; do
   code=0
   read -r -t 3 _ || code=$?
-  [ "$code" -le 128 ] && [ "$code" -ne 0 ] && break
+  [[ "$code" -le 128 ]] && [[ "$code" -ne 0 ]] && break
   nmcli -t -f NAME connection show --active | grep -qx "$PROFIL" || { echo "echec Coupee"; exit 1; }
 done

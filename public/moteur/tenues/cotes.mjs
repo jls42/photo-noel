@@ -1,6 +1,6 @@
 // Ce qui va par paire, de chaque côté de la tête, et ce qui se porte au cou.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../../commun/dom.mjs';
 
 import { accrocherParDeuxPoints, accrocherParUnPoint } from './accroches.mjs';
 import { borner, decalageTete, derriereLeVisage } from './geometrie.mjs';
@@ -17,7 +17,7 @@ const cotesVisibles = ({ oreilleG, oreilleD }) =>
 /** Ramène une image couleur peau à la teinte de la personne. `origine` : sa couleur moyenne. */
 function teinter({ image, peau: origine }, peau) {
   if (!origine || !peau) return image;
-  const teinte = peau.map((valeur, i) => Math.round(borner(valeur / origine[i], 0.2, 1) * 25) * 10);
+  const teinte = peau.map((valeur, i) => Math.round(borner(valeur / origine.at(i), 0.2, 1) * 25) * 10);
   if (!teintees.has(image)) teintees.set(image, new Map());
   const connues = teintees.get(image);
   const cle = teinte.join();

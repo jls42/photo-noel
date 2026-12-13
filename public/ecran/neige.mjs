@@ -1,6 +1,7 @@
 // La neige lente derrière les photos. Immobile si la personne a demandé moins d'animations.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
+import { auHasard } from '../commun/hasard.mjs';
 
 const NOMBRE = 60;
 const MODELE = 48; // côté du flocon modèle, en pixels
@@ -9,11 +10,11 @@ const toile = $('neige');
 const ctx = toile.getContext('2d');
 const immobile = matchMedia('(prefers-reduced-motion: reduce)');
 const flocons = Array.from({ length: NOMBRE }, () => ({
-  x: Math.random(),
-  y: Math.random(),
-  taille: 5 + Math.random() ** 2 * 17,
-  vitesse: 0.008 + Math.random() * 0.016, // hauteurs d'écran par seconde
-  phase: Math.random() * 7,
+  x: auHasard(),
+  y: auHasard(),
+  taille: 5 + auHasard() ** 2 * 17,
+  vitesse: 0.008 + auHasard() * 0.016, // hauteurs d'écran par seconde
+  phase: auHasard() * 7,
 }));
 let instant = performance.now();
 

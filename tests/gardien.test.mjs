@@ -2,6 +2,7 @@
 
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
+import { randomInt } from 'node:crypto';
 import { once } from 'node:events';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -15,6 +16,7 @@ import { droitsDuProgramme } from '../lib/gardien/droits.mjs';
 import { Services } from '../lib/gardien/services.mjs';
 import { lecteurDeTunnel, recetteDuTunnel } from '../lib/gardien/tunnel.mjs';
 import { Voie } from '../lib/gardien/voie.mjs';
+import { environnement } from '../lib/lancement.mjs';
 import { ECRAN } from './aides.mjs';
 
 const lancer = promisify(execFile);
@@ -204,6 +206,16 @@ test('une demande hors de la liste, ou un nom de Wi-Fi suspect, ne lance rien', 
   );
 });
 
+/** Sous 32 000 : plus haut, Linux prête ces numéros aux connexions ordinaires, et l'un d'eux serait parfois pris. */
+const portLibre = () => 20_000 + randomInt(12_000);
+
+const lancerGardien = (ou, port, env = {}) =>
+  spawn(process.execPath, ['gardien.mjs'], {
+    cwd: RACINE,
+    stdio: 'ignore',
+    env: { ...environnement({ dossier: ou, port }), ...env },
+  });
+
 /** Le programme ne dit rien dans sa fenêtre sous Windows : on lui demande directement s'il est là. */
 async function attendreReponse(adresse) {
   for (let essai = 0; essai < 100; essai++) {
@@ -216,9 +228,8 @@ async function attendreReponse(adresse) {
 
 test('arrêté pendant qu’il allait relancer le programme, le gardien ne relance rien', async (essai) => {
   if (process.platform === 'win32') return essai.skip('les signaux n’y existent pas');
-  const port = 20_000 + Math.floor(Math.random() * 20_000);
-  const parametres = ['gardien.mjs', '--dossier', path.join(dossier, 'arret'), '--port', String(port)];
-  const gardien = spawn(process.execPath, parametres, { cwd: RACINE, stdio: 'ignore' });
+  const port = portLibre();
+  const gardien = lancerGardien(path.join(dossier, 'arret'), port);
   const fin = once(gardien, 'exit');
   await attendreReponse(`http://localhost:${port}`);
   const { stdout: programme } = await lancer('pgrep', ['-P', String(gardien.pid)]);
@@ -233,9 +244,8 @@ test('arrêté pendant qu’il allait relancer le programme, le gardien ne relan
 test('icône cliquée deux fois au tout premier lancement : le code gardé est celui qui est affiché', async () => {
   for (let tour = 0; tour < 4; tour++) {
     const neuf = await fs.mkdtemp(path.join(dossier, 'premier-'));
-    const port = 20_000 + Math.floor(Math.random() * 20_000);
-    const parametres = ['gardien.mjs', '--dossier', neuf, '--port', String(port)];
-    const lances = [1, 2].map(() => spawn(process.execPath, parametres, { cwd: RACINE, stdio: 'ignore' }));
+    const port = portLibre();
+    const lances = [1, 2].map(() => lancerGardien(neuf, port));
     const [code] = await Promise.race(lances.map((gardien) => once(gardien, 'exit')));
     assert.equal(code, 3, 'celui de trop s’en va sans rien dire');
     await attendreReponse(`http://localhost:${port}`);
@@ -249,15 +259,28 @@ test('icône cliquée deux fois au tout premier lancement : le code gardé est c
   }
 });
 
+test('au lancement, la voie choisie la dernière fois se rouvre toute seule', async () => {
+  const soiree = path.join(dossier, 'reprise');
+  await fs.mkdir(soiree);
+  await fs.writeFile(path.join(soiree, 'voie.json'), '{ "voie": "borne" }');
+  const port = portLibre();
+  // Sans PATH, l'outil du Wi-Fi est introuvable : le gardien essaie, échoue aussitôt, et ce PC garde son réseau.
+  const gardien = lancerGardien(soiree, port, { PATH: soiree });
+  const fin = once(gardien, 'exit');
+  try {
+    await attendreReponse(`http://localhost:${port}`);
+    await attendre(1000);
+    assert.match(await fs.readFile(path.join(soiree, 'journal.log'), 'utf8'), /borne : echec ENOENT/);
+  } finally {
+    gardien.kill();
+    await fin;
+  }
+});
+
 test('lancé par son gardien, le programme répond, puis s’arrête quand on le quitte', async () => {
-  const port = 20_000 + Math.floor(Math.random() * 20_000);
+  const port = portLibre();
   const adresse = `http://localhost:${port}`;
-  const options = { cwd: RACINE, stdio: 'ignore' };
-  const gardien = spawn(
-    process.execPath,
-    ['gardien.mjs', '--dossier', dossier, '--port', String(port)],
-    options,
-  );
+  const gardien = lancerGardien(dossier, port);
   const fin = once(gardien, 'exit');
   try {
     await attendreReponse(adresse);

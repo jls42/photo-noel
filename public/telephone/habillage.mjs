@@ -1,8 +1,9 @@
 // Qui porte quoi sur la photo en cours : thème, tenue commune, tenue d'une seule personne.
 
-import { hasard, melanger, nouvelleGraine } from '/commun/hasard.mjs';
-import { distribuer, habillerTous } from '/moteur/tenues/habiller.mjs';
-import { imagesDuTheme, themePret } from '/moteur/themes.mjs';
+import { hasard, melanger, nouvelleGraine } from '../commun/hasard.mjs';
+import { prendre } from '../commun/prendre.mjs';
+import { distribuer, habillerTous } from '../moteur/tenues/habiller.mjs';
+import { imagesDuTheme, themePret } from '../moteur/themes.mjs';
 
 import { changer, etat } from './etat.mjs';
 import { signaler } from './pc.mjs';
@@ -20,7 +21,7 @@ async function allerChercher(cle) {
   const [id, nom] = cle.split('/');
   const theme = etat.themes.find((autre) => autre.id === id);
   const images = await imagesDuTheme(theme, signaler);
-  etat.ailleurs.set(cle, { calques: theme.tenues[nom].calques, images });
+  etat.ailleurs.set(cle, { calques: prendre(theme.tenues, nom).calques, images });
 }
 
 /**

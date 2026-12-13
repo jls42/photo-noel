@@ -2,7 +2,7 @@
 // visages (notés jusqu'à 0,53 à la première) y disparaissent tous, et les vrais remontent
 // au-dessus de 0,6, même ceux notés 0,32 dans un grand groupe.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../../commun/dom.mjs';
 
 import { chercher, transposer } from './candidats.mjs';
 import { couleurPeau } from './peau.mjs';

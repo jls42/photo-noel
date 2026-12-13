@@ -1,6 +1,6 @@
 // Les tenues en direct. Chaque personne garde la sienne tant qu'elle reste à l'image.
 
-import { hasard, melanger } from '/commun/hasard.mjs';
+import { hasard, melanger } from '../../commun/hasard.mjs';
 
 import { etat } from '../etat.mjs';
 

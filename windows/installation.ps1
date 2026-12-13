@@ -49,14 +49,14 @@ function Declarer {
 }
 
 try {
-    Write-Host ''
-    Write-Host "Installation de Trombine $version" -ForegroundColor Green
+    Dire
+    Dire "Installation de Trombine $version" 'Green'
 
     if ($source.TrimEnd('\') -ne $cible) {
-        Arreter-LeProgramme
+        ArreterLeProgramme
         Copier $PSScriptRoot $programme /MIR /XF arret
         # Nos fichiers et rien d'autre : posé à la racine d'une clé USB, le kit a toute la clé autour de lui.
-        Copier $source $cible INSTALLER.cmd DEMARRER.cmd DOSSIER.cmd METTRE-A-JOUR.cmd DESINSTALLER.cmd GUIDE.pdf CLAUDE.md
+        Copier $source $cible INSTALLER.cmd DEMARRER.cmd DOSSIER.cmd METTRE-A-JOUR.cmd DESINSTALLER.cmd GUIDE.pdf AFFICHETTE.pdf CLAUDE.md
         Remove-Item (Join-Path $cible 'PREPARER.cmd') -ErrorAction SilentlyContinue # son nom avant la 0.3
         Remove-Item $arret -Force -ErrorAction SilentlyContinue
         Get-ChildItem $cible -Recurse -File | Unblock-File -ErrorAction SilentlyContinue
@@ -74,8 +74,8 @@ try {
     Etape 'pare-feu : le téléphone pourra joindre ce PC'
     # Norton, McAfee et d'autres ont leur propre pare-feu, qui ignore la règle de Windows.
     foreach ($autre in Get-CimInstance -Namespace root/SecurityCenter2 -ClassName FirewallProduct -ErrorAction SilentlyContinue) {
-        Write-Host "  ! $($autre.displayName) a son propre pare-feu : autorises-y « Node.js »," -ForegroundColor Yellow
-        Write-Host "    sinon le téléphone n'ouvrira pas la page." -ForegroundColor Yellow
+        Dire "  ! $($autre.displayName) a son propre pare-feu : autorises-y « Node.js »," 'Yellow'
+        Dire "    sinon le téléphone n'ouvrira pas la page." 'Yellow'
     }
 
     # Le Wi-Fi que ce PC peut créer lui-même, pour une salle sans réseau. Toutes les cartes ne savent pas le faire.
@@ -86,8 +86,8 @@ try {
         Where-Object { $_.InterfaceDescription -like '*Wi-Fi Direct*' }
     if ($directe -and $prete) { Etape 'Wi-Fi de ce PC : possible' }
     else {
-        Write-Host '  ! Ce PC ne pourra sans doute pas créer son propre Wi-Fi.' -ForegroundColor Yellow
-        Write-Host '    Le partage de connexion du téléphone fera l''affaire.' -ForegroundColor Yellow
+        Dire '  ! Ce PC ne pourra sans doute pas créer son propre Wi-Fi.' 'Yellow'
+        Dire '    Le partage de connexion du téléphone fera l''affaire.' 'Yellow'
     }
     if ($prete -and -not (Test-Path (Join-Path $borne 'borne.dll'))) {
         Etape 'Windows a pu annoncer un fichier bloqué : sans conséquence, le programme s''en passe'
@@ -106,12 +106,12 @@ try {
     $controle = (Get-MpComputerStatus -ErrorAction SilentlyContinue).SmartAppControlState
     if ($controle) { Etape "Smart App Control : $controle" }
 
-    Write-Host ''
-    Write-Host "C'est prêt. Double-clique sur « Trombine », sur le bureau." -ForegroundColor Green
+    Dire
+    Dire "C'est prêt. Double-clique sur « Trombine », sur le bureau." 'Green'
 } catch {
     Remove-Item $arret -Force -ErrorAction SilentlyContinue
-    Write-Host ''
-    Write-Host "L'installation a échoué : $($_.Exception.Message)" -ForegroundColor Red
-    Write-Host $_.ScriptStackTrace
+    Dire
+    Dire "L'installation a échoué : $($_.Exception.Message)" 'Red'
+    Dire $_.ScriptStackTrace
     exit 1
 }

@@ -1,6 +1,6 @@
 // Sur le téléphone principal : accepter ou refuser les photos des invités, une par une.
 
-import { $, pause } from '/commun/dom.mjs';
+import { $, pause } from '../../commun/dom.mjs';
 
 import { verifierLiaison } from '../liaison.mjs';
 import { demander } from '../pc.mjs';
@@ -58,7 +58,7 @@ async function decider(method) {
 export function brancherValidation() {
   brancherAnnonce(() => {
     montrer('validation');
-    proposerSuivante();
+    void proposerSuivante();
   });
   $('accepter').addEventListener('click', () => decider('POST'));
   $('refuser').addEventListener('click', () => decider('DELETE'));

@@ -4,11 +4,13 @@
 import { estPerimee } from '../pc.mjs';
 import { oublierSoiree, retrouver, soiree } from './reserve.mjs';
 
+async function verifier(autre) {
+  const reponse = await fetch(`/api${autre}etat`, { cache: 'no-store' }).catch(() => null);
+  return (await estPerimee(reponse)) && oublierSoiree(autre);
+}
+
 export async function faireLeMenage() {
   const traces = (await retrouver({ partout: true })) ?? [];
   const autres = new Set(traces.map((trace) => trace.soiree).filter((adresse) => adresse !== soiree));
-  for (const autre of autres) {
-    const reponse = await fetch(`/api${autre}etat`, { cache: 'no-store' }).catch(() => null);
-    if (await estPerimee(reponse)) await oublierSoiree(autre);
-  }
+  await Promise.all([...autres].map(verifier));
 }

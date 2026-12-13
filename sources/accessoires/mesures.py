@@ -27,11 +27,11 @@ def moities(plein):
 def bord(plein):
     """Bonnet, chapeau : les deux bouts de la ligne basse, là où elle touche les tempes."""
     hauteur, largeur = plein.shape
-    colonnes = np.where(plein.any(0))[0]
+    colonnes = np.nonzero(plein.any(0))[0]
     bas = np.full(largeur, -1)
     bas[colonnes] = hauteur - 1 - np.argmax(plein[::-1, colonnes], axis=0)
     ligne = np.median(bas[bas > hauteur * 0.9])  # écarte un grelot ou un pompon, qui finissent plus haut
-    longueur = np.where(bas >= ligne - 0.012 * largeur)[0]  # au-delà, l'arrondi de l'angle quitte la ligne
+    longueur = np.nonzero(bas >= ligne - 0.012 * largeur)[0]  # au-delà, l'arrondi de l'angle quitte la ligne
     y = min(bas[longueur[0]], bas[longueur[-1]])
     return {'gauche': point(longueur[0], y), 'droite': point(longueur[-1], y)}
 
@@ -41,7 +41,7 @@ def bord_ouvert(plein):
     hauteur, largeur = plein.shape
     centre = plein[:, largeur // 3 : 2 * largeur // 3]
     y = np.median(hauteur - 1 - np.argmax(centre[::-1], axis=0))
-    longueur = np.where(plein[round(y - 0.04 * hauteur)])[0]  # juste au-dessus, sur toute la largeur du bord
+    longueur = np.nonzero(plein[round(y - 0.04 * hauteur)])[0]  # juste au-dessus, sur toute la largeur du bord
     return {'gauche': point(longueur[0], y), 'droite': point(longueur[-1], y)}
 
 
@@ -49,21 +49,26 @@ def bouts(plein):
     """Serre-tête : ses deux bouts, au milieu de son épaisseur."""
     points = {}
     for nom, moitie, decalage in moities(plein):
-        y = np.where(moitie.any(1))[0][-1]
-        x = np.where(moitie[y - 14 : y - 4].any(0))[0]
+        y = np.nonzero(moitie.any(1))[0][-1]
+        x = np.nonzero(moitie[y - 14 : y - 4].any(0))[0]
         points[nom] = point((x[0] + x[-1]) / 2 + decalage, y)
     return points
 
 
 def cotes(plein):
     """Lunettes, masque, nœud papillon : les extrémités gauche et droite, au milieu de leur hauteur."""
-    colonnes = np.where(plein.any(0))[0]
+    colonnes = np.nonzero(plein.any(0))[0]
     frange = max(2, len(colonnes) // 60)
-    milieu = lambda bande: np.where(plein[:, bande].any(1))[0][[0, -1]].mean()
+    milieu = lambda bande: np.nonzero(plein[:, bande].any(1))[0][[0, -1]].mean()
     return {
         'gauche': point(colonnes[0], milieu(colonnes[:frange])),
         'droite': point(colonnes[-1], milieu(colonnes[-frange:])),
     }
+
+
+def col(plein):
+    """Écharpe dont les pans pendent : les extrémités de sa partie haute, celle qui entoure le cou."""
+    return cotes(plein[: round(plein.shape[0] * 0.4)])
 
 
 def boules(plein):
@@ -82,11 +87,11 @@ def barbe(plein):
     tailles = np.bincount(vides.ravel(), minlength=nombre + 1)
     tailles[np.concatenate([vides[0], vides[-1], vides[:, 0], vides[:, -1]])] = 0  # le dehors
     tailles[0] = 0  # la barbe elle-même
-    y, x = np.where(vides == tailles.argmax())
+    y, x = np.nonzero(vides == tailles.argmax())
     points = {'bouche': point(x.mean(), y.mean())}
     for nom, moitie, decalage in moities(plein):
-        y = np.where(moitie.any(1))[0][0]
-        points[nom] = point(np.where(moitie[y : y + 3].any(0))[0].mean() + decalage, y + 1)
+        y = np.nonzero(moitie.any(1))[0][0]
+        points[nom] = point(np.nonzero(moitie[y : y + 3].any(0))[0].mean() + decalage, y + 1)
     return points
 
 
@@ -94,19 +99,19 @@ def moustache(plein):
     """Le dessous, au milieu, juste au-dessus de la bouche ; et ses deux pointes."""
     largeur = plein.shape[1]
     centre = plein[:, round(largeur * 0.47) : round(largeur * 0.53)]
-    return {'bouche': point(largeur / 2, np.where(centre.any(1))[0][-1]), **cotes(plein)}
+    return {'bouche': point(largeur / 2, np.nonzero(centre.any(1))[0][-1]), **cotes(plein)}
 
 
 def oreille(plein):
     """Le milieu du bord gauche, par lequel elle tient à la tête."""
-    y = np.where(plein[:, 0])[0]
+    y = np.nonzero(plein[:, 0])[0]
     return {'attache': point(0, (y[0] + y[-1]) / 2)}
 
 
 def crochet(plein):
     """Boucle d'oreille : le haut du crochet."""
-    haut = np.where(plein.any(1))[0][0]
-    return {'attache': point(np.where(plein[haut : haut + 4].any(0))[0].mean(), haut)}
+    haut = np.nonzero(plein.any(1))[0][0]
+    return {'attache': point(np.nonzero(plein[haut : haut + 4].any(0))[0].mean(), haut)}
 
 
 ACCROCHES = {
@@ -114,6 +119,7 @@ ACCROCHES = {
     'bord-ouvert': bord_ouvert,
     'bouts': bouts,
     'cotes': cotes,
+    'col': col,
     'boules': boules,
     'barbe': barbe,
     'moustache': moustache,

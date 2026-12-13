@@ -1,7 +1,7 @@
 // Réglage au doigt : un doigt désigne une décoration, une personne, son bonnet ou son écharpe, et le déplace. Deux
 // doigts l'agrandissent et le tournent.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { agrandir, deplacer, viser } from './cible.mjs';
 import { changer, etat, prevenir } from './etat.mjs';

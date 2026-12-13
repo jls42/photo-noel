@@ -1,5 +1,7 @@
 ﻿# Ce que l'installation et la désinstallation ont en commun : où tout se trouve, et comment arrêter le programme.
 
+. (Join-Path $PSScriptRoot 'dire.ps1')
+
 $cible = Join-Path $env:ProgramFiles 'Trombine'
 $programme = Join-Path $cible 'programme'
 $node = Join-Path $programme 'node.exe'
@@ -11,10 +13,10 @@ $regle = 'Trombine'
 # Ce que Windows montre dans « Applications installées ».
 $fiche = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
 
-function Etape($texte) { Write-Host "  - $texte" }
+function Etape($texte) { Dire "  - $texte" }
 
 # Ne vise que nos programmes : un autre node.exe ouvert sur ce PC n'est pas touché.
-function Arreter-LeProgramme {
+function ArreterLeProgramme {
     if (-not (Test-Path $programme)) { return }
     New-Item -ItemType File -Path $arret -Force | Out-Null # lancer.cmd ne le relance pas
     Get-Process node, cloudflared -ErrorAction SilentlyContinue |

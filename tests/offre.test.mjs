@@ -63,6 +63,7 @@ test('un fond abîmé est écarté et signalé, et sans liste la soirée se fait
 
 test('« Sans père Noël » : il n’en reste aucune trace, ni sur les téléphones ni dans le panneau du PC', async () => {
   const PERE_NOEL = /p[eè]re[- ]no[eë]l|m[eè]re[- ]no[eë]l/i;
+  await soiree.regler('style', 'tout');
   const avant = await telephone('/themes');
   assert.match(JSON.stringify(avant), PERE_NOEL, 'montré par défaut');
   const { offre } = await telephone('/etat');
@@ -84,7 +85,33 @@ test('« Sans père Noël » : il n’en reste aucune trace, ni sur les téléph
   assert.doesNotMatch(JSON.stringify(await vitrine()), PERE_NOEL);
 });
 
+test('« Comme en vrai » et « En dessin » ne se mélangent que si on le demande', async () => {
+  const styles = ({ themes, fonds }) => new Set([...themes, ...fonds].map(({ style }) => style));
+  const compte = ({ themes, fonds }) => themes.length + fonds.length;
+  const vrai = await telephone('/themes');
+  const { offre } = await telephone('/etat');
+  assert.deepEqual(styles(vrai), new Set(['vrai']), 'comme en vrai, au départ');
+  await soiree.regler('style', 'dessin');
+  assert.notEqual((await telephone('/etat')).offre, offre, 'les téléphones déjà reliés le savent');
+  const dessin = await telephone('/themes');
+  assert.deepEqual(styles(dessin), new Set(['dessin']));
+  await soiree.regler('style', 'tout');
+  const tout = await telephone('/themes');
+  assert.deepEqual(styles(tout), new Set(['vrai', 'dessin']));
+  assert.equal(compte(tout), compte(vrai) + compte(dessin));
+  assert.equal((await soiree.regler('style', 'peinture')).status, 400);
+});
+
+test('chaque thème a un fond de son style : « Surprise » les accorde toujours', async () => {
+  const { themes, fonds } = soiree.application.catalogue;
+  for (const theme of themes) {
+    const siens = fonds.filter(({ id, style }) => theme.fonds.includes(id) && style === theme.style);
+    assert.ok(siens.length > 0, `${theme.id} n'a aucun fond « ${theme.style} »`);
+  }
+});
+
 test('sur les téléphones, deux choix différents n’ont jamais le même nom', async () => {
+  await soiree.regler('style', 'tout');
   for (const elements of Object.values(await vitrine())) {
     const noms = elements.map(({ nom }) => nom);
     assert.deepEqual(

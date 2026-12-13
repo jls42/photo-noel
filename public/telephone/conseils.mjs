@@ -10,5 +10,9 @@ export function conseil(nombre, panne = false) {
 }
 
 export const AIDE_AJOUT = REGLER;
+export const AIDE_SALLE =
+  'Je n’ai pas pu détacher tout le monde du mur : la photo garde sa salle. Reprends-la d’un peu plus près ?';
+export const AIDE_PERSONNE_VU = 'Personne n’a été trouvé : touche « + Visage » pour changer de lieu.';
 export const AIDE_PERSONNE = 'Choisis un accessoire pour cette personne seulement.';
 export const AIDE_DECORATION = 'Glisse-la au doigt. Deux doigts pour l’agrandir ou la tourner.';
+export const AIDE_TOUS = 'Pour tout le monde. Touche une personne pour ne changer qu’elle.';

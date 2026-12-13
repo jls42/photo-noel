@@ -1,7 +1,7 @@
 // La rangée des fonds : où emmène-t-on les gens ?
 
-import { creer, creerToile } from '/commun/dom.mjs';
-import { vignetteDuFond } from '/moteur/fond/lieux.mjs';
+import { creer, creerToile } from '../../commun/dom.mjs';
+import { vignetteDuFond } from '../../moteur/fond/lieux.mjs';
 
 import { etat } from '../etat.mjs';
 import { choisirFond, demanderSurprise } from '../surprise.mjs';
@@ -22,25 +22,30 @@ function photoPrise() {
 }
 
 const surprise = () => ({
-  ...{ cle: 'surprise', nom: 'Surprise', hasard: true, genre: 'lieu', actif: etat.surprise },
+  cle: 'surprise',
+  nom: 'Surprise',
+  hasard: true,
+  genre: 'lieu',
+  actif: etat.surprise,
   icones: () => ['?'],
   action: demanderSurprise,
 });
 
 const salle = () => ({
-  ...{
-    cle: etat.source ? `salle-${etat.numero}` : 'salle',
-    nom: 'Ma salle',
-    genre: 'lieu',
-    actif: !etat.fond,
-  },
+  cle: etat.source ? `salle-${etat.numero}` : 'salle',
+  nom: 'Ma salle',
+  genre: 'lieu',
+  actif: !etat.fond,
   icones: () => [photoPrise()],
   action: () => choisirFond(null),
 });
 
 export function choixDesFonds() {
   const lieux = etat.fonds.map((fond) => ({
-    ...{ cle: fond.id, nom: fond.nom, genre: 'lieu', actif: fond === etat.fond },
+    cle: fond.id,
+    nom: fond.nom,
+    genre: 'lieu',
+    actif: fond === etat.fond,
     icones: () => [paysage(fond)],
     action: () => choisirFond(fond),
   }));

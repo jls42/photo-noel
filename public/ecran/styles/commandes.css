@@ -193,7 +193,11 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--creme);
-  transition: translate 0.2s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .interrupteur::before {
+    transition: translate 0.2s;
+  }
 }
 .interrupteur:checked {
   background: #2f9e63;

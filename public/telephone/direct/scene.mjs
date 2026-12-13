@@ -1,9 +1,9 @@
 // Ce qu'on voit en direct : l'image de la caméra, le décor et les tenues.
 
-import { $, creerToile } from '/commun/dom.mjs';
-import { dessinerDecor } from '/moteur/decors/decor.mjs';
-import { signer } from '/moteur/decors/signature.mjs';
-import { dessinerTenues } from '/moteur/tenues/habiller.mjs';
+import { $, creerToile } from '../../commun/dom.mjs';
+import { dessinerDecor } from '../../moteur/decors/decor.mjs';
+import { signer } from '../../moteur/decors/signature.mjs';
+import { dessinerTenues } from '../../moteur/tenues/habiller.mjs';
 
 import { etat } from '../etat.mjs';
 

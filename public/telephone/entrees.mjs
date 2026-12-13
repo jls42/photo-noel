@@ -1,6 +1,6 @@
 // Les deux façons d'apporter une photo : l'appareil du téléphone, ou sa galerie.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { signaler } from './pc.mjs';
 import { ouvrirPhoto } from './photo.mjs';
@@ -11,17 +11,8 @@ const ATTENDUE = 'photo-attendue';
 function recevoir(entree) {
   sessionStorage.removeItem(ATTENDUE);
   const [fichier] = entree.files;
-  if (fichier) ouvrirPhoto(fichier);
+  if (fichier) void ouvrirPhoto(fichier);
   entree.value = ''; // sinon reprendre la même photo ne déclencherait rien
-}
-
-/** Une étiquette sert de bouton : elle doit aussi répondre au clavier. */
-function activerAuClavier(etiquette) {
-  etiquette.addEventListener('keydown', (evenement) => {
-    if (evenement.key !== 'Enter' && evenement.key !== ' ') return;
-    evenement.preventDefault();
-    etiquette.click();
-  });
 }
 
 /** Android ferme parfois la page pendant que l'appareil photo est ouvert, faute de mémoire. */
@@ -39,6 +30,7 @@ export function brancherEntrees() {
     entree.addEventListener('change', () => recevoir(entree));
     entree.disabled = false;
   }
-  document.querySelectorAll('label[role="button"]').forEach(activerAuClavier);
+  for (const bouton of document.querySelectorAll('[data-ouvre]'))
+    bouton.addEventListener('click', () => $(bouton.dataset.ouvre).click());
   expliquerPhotoPerdue();
 }

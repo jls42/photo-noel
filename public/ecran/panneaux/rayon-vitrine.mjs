@@ -1,6 +1,6 @@
 // Un rayon de la vitrine : son titre, « tout garder, tout retirer », et une image à toucher par élément.
 
-import { creer } from '/commun/dom.mjs';
+import { creer } from '../../commun/dom.mjs';
 
 function creerCase({ cle, nom, image, teinte }, changer) {
   const dessin = creer('img', { src: image, alt: '', loading: 'lazy' });

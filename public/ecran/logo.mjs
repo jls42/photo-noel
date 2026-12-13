@@ -1,6 +1,6 @@
 // Le logo de la soirée, en haut de l'écran tant qu'aucune photo n'est montrée. Ensuite, il est sur les photos.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { ecouter, etat } from './etat.mjs';
 

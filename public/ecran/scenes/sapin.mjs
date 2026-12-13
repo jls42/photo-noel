@@ -1,7 +1,7 @@
 // Le sapin des photos : chaque boule est une photo de la soirée. Il se remplit au fil des heures.
 
-import { $, creer } from '/commun/dom.mjs';
-import { parPaquets } from '/commun/paquets.mjs';
+import { $, creer } from '../../commun/dom.mjs';
+import { parPaquets } from '../../commun/paquets.mjs';
 
 import { etat } from '../etat.mjs';
 import { medaillon } from '../medaillon.mjs';
@@ -37,7 +37,9 @@ export async function montrer() {
   const recentes = [...etat.photos.values()].slice(-BOULES_MAX);
   const places = placer(recentes.length);
   const hauteur = sapin.clientHeight;
-  const boules = await parPaquets(recentes, (photo, rang) => boule(photo, places[rang], { rang, hauteur }));
+  const boules = await parPaquets(recentes, (photo, rang) =>
+    boule(photo, places.at(rang), { rang, hauteur }),
+  );
   $('boules').replaceChildren(...presentes(boules));
 }
 

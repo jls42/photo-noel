@@ -1,7 +1,7 @@
 // Les deux listes de l'accueil : les photos en attente du PC, et celles qu'il a reçues.
 
-import { $, creer } from '/commun/dom.mjs';
-import { compter } from '/commun/texte.mjs';
+import { $, creer } from '../../commun/dom.mjs';
+import { compter } from '../../commun/texte.mjs';
 
 import { peutGarder } from '../permissions.mjs';
 import { boutonRetirer } from './bouton-retirer.mjs';

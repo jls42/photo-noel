@@ -25,27 +25,28 @@ sans gêner les autres.
 
 ## theme.json
 
-| Rubrique   | Contenu                                                                                           |
-| ---------- | ------------------------------------------------------------------------------------------------- |
-| `nom`      | le nom affiché sur le téléphone                                                                   |
-| `ordre`    | sa place dans la liste, un nombre différent pour chaque thème                                     |
-| `icone`    | facultatif : l'image du personnage qui représente le thème dans la liste                          |
-| `fonds`    | les fonds qui lui vont, par leur identifiant : « Surprise » y puise                               |
-| `pereNoel` | `true` si le père Noël y apparaît, même par son bonnet : « Sans père Noël » retire alors ce thème |
-| `images`   | chaque image, avec ses **points d'accroche** en pixels ; un personnage a aussi un `nom`           |
-| `tenues`   | ce qu'une personne peut porter : un nom, une `icone`, et des `calques` du fond vers l'avant       |
-| `decor`    | les éléments `derriere` et `devant` les personnes                                                 |
+| Rubrique   | Contenu                                                                                              |
+| ---------- | ---------------------------------------------------------------------------------------------------- |
+| `nom`      | le nom affiché sur le téléphone                                                                      |
+| `ordre`    | sa place dans la liste, un nombre différent pour chaque thème                                        |
+| `style`    | `vrai` ou `dessin` : on choisit sur le PC ce que les téléphones proposent. Absent : toujours proposé |
+| `icone`    | facultatif : l'image du personnage qui représente le thème dans la liste                             |
+| `fonds`    | les fonds qui lui vont, par leur identifiant : « Surprise » y puise                                  |
+| `pereNoel` | `true` si le père Noël y apparaît, même par son bonnet : « Sans père Noël » retire alors ce thème    |
+| `images`   | chaque image, avec ses **points d'accroche** en pixels ; un personnage a aussi un `nom`              |
+| `tenues`   | ce qu'une personne peut porter : un nom, une `icone`, et des `calques` du fond vers l'avant          |
+| `decor`    | les éléments `derriere` et `devant` les personnes                                                    |
 
 ## Les fonds
 
 Une image dans `_fonds/`, et une ligne dans `fonds.json` :
 
 ```json
-{ "id": "pole-nord", "nom": "Pôle Nord", "decor": "neige" }
+{ "id": "pole-nord", "nom": "Pôle Nord", "style": "vrai", "decor": "neige" }
 ```
 
-`decor` nomme ce qui se pose devant les gens (neige au sol, petit mot, flocons), décrit en haut du même fichier. `pereNoel` a
-le même sens que pour un thème.
+`decor` nomme ce qui se pose devant les gens (neige au sol, petit mot, flocons), décrit en haut du même fichier. `pereNoel` et
+`style` ont le même sens que pour un thème. Chaque thème a au moins un fond de son style.
 
 Un bon fond ressemble à une vraie photo, prise à hauteur des yeux, avec un sol simple et dégagé dans le tiers du bas : les
 gens y sont posés debout ou assis. L'essentiel est en haut et sur les côtés, car ils cachent le milieu.
@@ -88,7 +89,8 @@ la roue des couleurs) pour la seconde.
 | `message`      | un petit mot en bas, à l'opposé du personnage                           | `texte`, `couleur`               |
 | `flocons`      | flocons, paillettes, étincelles                                         | `nombre`, `couleur`              |
 
-Un personnage indique de quel côté il regarde (`"regard": "gauche"`), pour toujours se tourner vers les gens.
+Un personnage indique de quel côté il regarde (`"regard": "gauche"`), pour toujours se tourner vers les gens. Avec
+`"grandeur": 1.5`, il arrive plus grand : une reine n'a pas la taille d'un lutin.
 
 ## Quelques principes
 

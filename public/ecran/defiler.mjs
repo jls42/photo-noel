@@ -8,7 +8,7 @@ import { demanderQR } from './vues.mjs';
 function passerA(plan) {
   if (etat.photos.size === 0) return;
   demanderQR(false);
-  jouer(plan);
+  void jouer(plan);
 }
 
 export function aller(pas) {

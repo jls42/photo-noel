@@ -1,8 +1,8 @@
 // De la photo prise à la photo prête à retoucher : réduction, puis recherche des visages.
 
-import { $, creerToile, imagePeinte, pause } from '/commun/dom.mjs';
-import { poseManuelle } from '/moteur/visages/pose.mjs';
-import { trouverVisages } from '/moteur/visages/trouver.mjs';
+import { $, creerToile, imagePeinte, pause } from '../commun/dom.mjs';
+import { poseManuelle } from '../moteur/visages/pose.mjs';
+import { trouverVisages } from '../moteur/visages/trouver.mjs';
 
 import { etat } from './etat.mjs';
 import { installer, oublierPhoto, recevoirVisages } from './retouche.mjs';
@@ -46,8 +46,8 @@ async function chercher(source) {
     const duree = Math.round(performance.now() - debut);
     signaler(`photo ${source.width}×${source.height}, ${poses.length} visage(s) en ${duree} ms`);
     return { poses, panne: false };
-  } catch (erreur) {
-    signaler(`détection en panne : ${erreur?.message ?? erreur}`);
+  } catch (error) {
+    signaler(`détection en panne : ${error?.message ?? error}`);
     return { poses: [poseManuelle(source)], panne: true };
   }
 }
@@ -68,8 +68,8 @@ export async function ouvrirPhoto(fichier) {
     await surprendre();
     if (numero !== etat.numero) return; // une autre photo a été ouverte entre-temps
     installer(source);
-  } catch (erreur) {
-    signaler(`photo illisible (${fichier.type || 'type inconnu'}, ${fichier.size} octets) : ${erreur}`);
+  } catch (error) {
+    signaler(`photo illisible (${fichier.type || 'type inconnu'}, ${fichier.size} octets) : ${error}`);
     accueillir("Cette image n'est pas lisible. Reprends la photo.");
     return;
   }
@@ -81,5 +81,5 @@ export async function ouvrirPhoto(fichier) {
   if (numero !== etat.numero) return;
   $('attente').hidden = true;
   recevoirVisages(trouvaille);
-  partir();
+  void partir();
 }

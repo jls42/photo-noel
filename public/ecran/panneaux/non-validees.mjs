@@ -1,9 +1,9 @@
 // Les photos d'invités que personne n'a validées. « Garder les photos » ne les garde pas à l'écran, et leur
 // dossier est à part : il faut proposer de les effacer.
 
-import { Confirmation } from '/commun/confirmation.mjs';
-import { $ } from '/commun/dom.mjs';
-import { accorder } from '/commun/texte.mjs';
+import { Confirmation } from '../../commun/confirmation.mjs';
+import { $ } from '../../commun/dom.mjs';
+import { accorder } from '../../commun/texte.mjs';
 
 import { etat } from '../etat.mjs';
 import { relire } from '../liste.mjs';
@@ -21,7 +21,7 @@ async function effacer() {
   const suite = confirmation.appuyer();
   if (suite === 'demander') $('fin-attente').textContent = 'Appuie encore pour les effacer';
   if (suite !== 'agir') return;
-  await agir('effacer-attente').catch(() => {});
+  await agir('effacer-attente').catch(() => null);
   await relire();
   montrerAttente();
 }

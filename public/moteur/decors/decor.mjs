@@ -1,6 +1,7 @@
 // Dessine le décor décrit par le thème, élément par élément.
 
-import { hasard } from '/commun/hasard.mjs';
+import { hasard } from '../../commun/hasard.mjs';
+import { prendre } from '../../commun/prendre.mjs';
 
 import { peutPartir } from '../fond/transporter.mjs';
 import { placeAuSol } from '../objets.mjs';
@@ -11,7 +12,8 @@ import { givre } from './givre.mjs';
 import { guirlande } from './haut.mjs';
 import { ampoules, etoiles } from './lumieres.mjs';
 import { flocons, neigeAuSol } from './neige.mjs';
-import { coteDuPersonnage, personnage } from './personnage.mjs';
+import { personnage } from './personnage.mjs';
+import { coteDuPersonnage } from './place.mjs';
 import { message } from './signature.mjs';
 
 /** Les éléments, tels que `theme.json` les nomme. En ajouter un ici le rend disponible à tous les thèmes. */
@@ -49,7 +51,7 @@ export function dessinerDecor(ctx, plan, origine) {
   };
   scene.cote = coteDuPersonnage(scene);
   if (objets) scene.placeDuPersonnage = placeAuSol(objets, { ...scene, marge });
-  for (const element of decorDe(origine)[plan] ?? []) {
+  for (const element of prendre(decorDe(origine), plan) ?? []) {
     dessinerSansGravite(ctx, element.element, () => ELEMENTS[element.element](ctx, element, scene));
   }
 }

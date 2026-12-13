@@ -10,17 +10,18 @@ set -euo pipefail
 # Son argument : ce fichier, s'il est sur le disque. Reçu par « curl | bash », il n'en a pas, et rien de ce qui traîne
 # dans le dossier courant ne doit être pris pour le programme.
 principal() {
+  local moi=$1
   local publiee="${TROMBINE_SOURCE:-https://github.com/jls42/trombine/releases/latest/download}"
   local partage="${XDG_DATA_HOME:-$HOME/.local/share}"
   local cible="$partage/trombine" ici="" kit
-  [ ! -f "$1" ] || ici=$(dirname "$(readlink -f "$1")")
+  [[ ! -f "$moi" ]] || ici=$(dirname "$(readlink -f "$moi")")
 
-  [ "$(uname -s) $(uname -m)" = "Linux x86_64" ] || {
+  [[ "$(uname -s) $(uname -m)" = "Linux x86_64" ]] || {
     echo "Cette installation est pour Linux, sur un PC 64 bits. Ailleurs : Node.js 24, puis « npm start » dans le dépôt." >&2
     exit 1
   }
   echo "Trombine"
-  if [ -n "$ici" ] && [ -x "$ici/programme/node" ] && [ "$ici" != "$cible" ]; then
+  if [[ -n "$ici" ]] && [[ -x "$ici/programme/node" ]] && [[ "$ici" != "$cible" ]]; then
     kit="$ici" # déjà extrait : rien à télécharger
   else
     TEMPORAIRE=$(mktemp -d)
@@ -32,7 +33,7 @@ principal() {
   fi
 
   echo "2/3  Installation dans $cible…"
-  [ ! -x "$cible/trombine" ] || "$cible/trombine" --arreter
+  [[ ! -x "$cible/trombine" ]] || "$cible/trombine" --arreter
   mkdir -p "$cible"
   rm -rf "$cible/programme"
   cp -r "$kit/." "$cible/"
@@ -56,10 +57,11 @@ principal() {
 
 # icone <fichier> <nom> <dans un terminal : true ou false> [option]
 icone() {
+  local fichier=$1 nom=$2 terminal=$3 option=${4:-}
   local partage="${XDG_DATA_HOME:-$HOME/.local/share}"
-  printf '%s\n' "[Desktop Entry]" "Type=Application" "Name=$2" "Exec=\"$partage/trombine/trombine\" ${4:-}" \
-    "Icon=$partage/icons/trombine.png" "Terminal=$3" "Categories=Graphics;Photography;" \
-    > "$partage/applications/$1.desktop"
+  printf '%s\n' "[Desktop Entry]" "Type=Application" "Name=$nom" "Exec=\"$partage/trombine/trombine\" $option" \
+    "Icon=$partage/icons/trombine.png" "Terminal=$terminal" "Categories=Graphics;Photography;" \
+    > "$partage/applications/$fichier.desktop"
 }
 
 # Le réseau de la carte qui mène vers la box, comme 192.168.1.0/24.

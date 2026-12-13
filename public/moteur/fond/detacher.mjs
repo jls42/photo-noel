@@ -1,6 +1,6 @@
 // Détache les gens du mur : sur leur bord, sa couleur se mêle à la leur, et ferait un liseré clair devant un ciel de nuit.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../../commun/dom.mjs';
 
 const ETALEMENT = 10; // la couleur des gens déborde d'autant de pixels vers l'extérieur
 const PASSES = 6; // assez pour que ce débord devienne opaque

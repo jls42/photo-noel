@@ -1,7 +1,7 @@
 // Place à ajouter au-dessus de la photo : une tête près du bord aurait son bonnet coupé, ou les
 // cheveux cachés par la guirlande.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../commun/dom.mjs';
 
 import { decorDe } from './decors/decor.mjs';
 import { partDuHaut } from './decors/haut.mjs';

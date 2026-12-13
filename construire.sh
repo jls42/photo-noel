@@ -18,21 +18,24 @@ LINUX="dist/linux/Trombine"
 
 # telecharger <adresse> <fichier du cache> <empreinte sha256>
 telecharger() {
-  [ -f "$CACHE/$2" ] && return
-  echo "Téléchargement de $2…"
-  mkdir -p "$(dirname "$CACHE/$2")"
-  curl -fsSL -o "$CACHE/$2.tmp" "$1"
-  echo "$3  $CACHE/$2.tmp" | sha256sum -c --quiet || { echo "Empreinte incorrecte : $1" >&2; exit 1; }
-  mv "$CACHE/$2.tmp" "$CACHE/$2"
+  local adresse=$1 nom=$2 empreinte=$3
+  local fichier="$CACHE/$nom"
+  [[ -f "$fichier" ]] && return
+  echo "Téléchargement de $nom…"
+  mkdir -p "$(dirname "$fichier")"
+  curl --proto '=https' -fsSL -o "$fichier.tmp" "$adresse"
+  echo "$empreinte  $fichier.tmp" | sha256sum -c --quiet || { echo "Empreinte incorrecte : $adresse" >&2; exit 1; }
+  mv "$fichier.tmp" "$fichier"
 }
 
 # Ce que les deux systèmes ont en commun.
 copier_le_programme() {
-  mkdir -p "$1/borne"
-  cp gardien.mjs serveur.mjs "$1/"
-  cp -r lib public themes "$1/"
-  cp windows/LICENCE-Node.txt windows/LICENCE-cloudflared.txt "$1/"
-  echo "$VERSION" > "$1/version.txt"
+  local vers=$1
+  mkdir -p "$vers/borne"
+  cp gardien.mjs serveur.mjs "$vers/"
+  cp -r lib public themes "$vers/"
+  cp windows/LICENCE-Node.txt windows/LICENCE-cloudflared.txt "$vers/"
+  echo "$VERSION" > "$vers/version.txt"
 }
 
 telecharger "https://nodejs.org/dist/$NODE/win-x64/node.exe" "$NODE/node.exe" \
@@ -48,7 +51,10 @@ telecharger "$CLOUDFLARED-linux-amd64" "cloudflared-$TUNNEL-linux" \
 rm -rf dist
 
 # --- Windows : des fins de ligne CRLF
-en_crlf() { sed 's/$/\r/' "$1" > "$2"; }
+en_crlf() {
+  local de=$1 vers=$2
+  sed 's/$/\r/' "$de" > "$vers"
+}
 PROGRAMME="$WINDOWS/programme"
 copier_le_programme "$PROGRAMME"
 cp "$CACHE/$NODE/node.exe" "$PROGRAMME/"
@@ -58,13 +64,13 @@ convert themes/atelier-des-lutins/bonnet-lutin.webp -background none -gravity ce
 for fichier in INSTALLER DEMARRER DOSSIER METTRE-A-JOUR DESINSTALLER; do
   en_crlf "windows/$fichier.cmd" "$WINDOWS/$fichier.cmd"
 done
-for fichier in lancer.cmd commun.ps1 installation.ps1 desinstallation.ps1 mise-a-jour.ps1; do
+for fichier in lancer.cmd dire.ps1 commun.ps1 installation.ps1 desinstallation.ps1 mise-a-jour.ps1; do
   en_crlf "windows/$fichier" "$PROGRAMME/$fichier"
 done
 en_crlf outils/essai-windows.ps1 "$PROGRAMME/essai.ps1"
 en_crlf outils/essai-wifi.ps1 "$PROGRAMME/essai-wifi.ps1"
 for fichier in borne.ps1 borne.cs; do en_crlf "borne/$fichier" "$PROGRAMME/borne/$fichier"; done
-cp windows/CLAUDE.md GUIDE.pdf "$WINDOWS/"
+cp windows/CLAUDE.md GUIDE.pdf AFFICHETTE.pdf "$WINDOWS/"
 (cd dist && zip -qr Trombine.zip Trombine)
 
 # --- Linux
@@ -76,12 +82,12 @@ cp borne/borne.sh "$PROGRAMME/borne/"
 convert themes/atelier-des-lutins/bonnet-lutin.webp -background none -gravity center -extent 900x900 \
   -resize 256x256 "$PROGRAMME/icone.png"
 install -m 755 linux/trombine linux/lancer.sh linux/desinstaller.sh linux/installer.sh "$LINUX/"
-cp GUIDE.pdf "$LINUX/"
+cp GUIDE.pdf AFFICHETTE.pdf "$LINUX/"
 tar -czf dist/Trombine-linux.tar.gz -C dist/linux Trombine
 rm -r dist/linux
 
 # --- À publier à côté des deux
 en_crlf windows/installer.ps1 dist/installer.ps1
-cp linux/installer.sh GUIDE.pdf dist/
+cp linux/installer.sh GUIDE.pdf AFFICHETTE.pdf dist/
 echo "$VERSION" > dist/version.txt
 du -sh "$WINDOWS" dist/Trombine.zip dist/Trombine-linux.tar.gz

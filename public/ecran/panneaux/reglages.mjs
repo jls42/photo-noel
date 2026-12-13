@@ -1,43 +1,50 @@
 // Le panneau des réglages. Il se construit tout seul à partir de la description donnée par le PC.
 
-import { $, creer } from '/commun/dom.mjs';
+import { $, creer } from '../../commun/dom.mjs';
+import { prendre } from '../../commun/prendre.mjs';
 
-import { etat, prevenir } from '../etat.mjs';
-import { agir, lire } from '../pc.mjs';
+import { ecouter, etat } from '../etat.mjs';
+import { lire } from '../pc.mjs';
+import { regler, retenir } from '../regler.mjs';
 import { champLogo } from './champ-logo.mjs';
+import { champVitrine } from './champ-vitrine.mjs';
 import { creerChamp } from './champs.mjs';
-import { champVitrine } from './vitrine.mjs';
-
-const MUET = 'Le programme ne répond pas. Réessaie dans un instant.';
+import { brancherVitrine } from './vitrine.mjs';
 
 /** Ceux qui s'enregistrent eux-mêmes. */
-const A_PART = { logo: champLogo, ecartes: champVitrine };
+const A_PART = new Map([
+  ['logo', champLogo],
+  ['ecartes', champVitrine],
+]);
 
-function appliquer(valeurs) {
-  $('souci-reglages').textContent = valeurs.erreur ?? '';
-  if (valeurs.erreur) return;
-  etat.reglages = valeurs;
-  actualiserDependances();
-  prevenir('reglages');
-}
+const signaler = (souci) => ($('souci-reglages').textContent = souci);
 
-/** Un réglage qui dépend d'un autre ne s'affiche que si celui-ci est actif. */
-function actualiserDependances() {
-  for (const ligne of document.querySelectorAll('[data-si]')) {
-    ligne.hidden = !etat.reglages[ligne.dataset.si];
+/** Un réglage se change aussi de l'accueil ou de la vitrine : cases et listes disent toujours ce qui vaut. */
+function actualiser() {
+  for (const [cle, valeur] of Object.entries(etat.reglages)) {
+    const champ = $(`reglage-${cle}`);
+    if (champ?.type === 'checkbox') champ.checked = valeur;
+    if (champ?.type === 'select-one') champ.value = valeur;
   }
+  // Un réglage qui dépend d'un autre ne s'affiche que si celui-ci est actif.
+  for (const ligne of document.querySelectorAll('[data-si]')) ligne.hidden = !etat.reglages[ligne.dataset.si];
 }
 
-function ligne([cle, description], valeurs) {
-  const modifier = async (valeur) => {
-    const reponse = await agir('reglages', { corps: { cle, valeur } }).catch(() => ({ erreur: MUET }));
-    appliquer(reponse);
-    if (reponse.erreur && 'value' in champ) champ.value = etat.reglages[cle]; // ce qui vaut vraiment
+function ligne([cle, description], valeur) {
+  const id = `reglage-${cle}`;
+  const modifier = async (voulue) => {
+    const souci = await regler(cle, voulue);
+    signaler(souci);
+    if (!souci) return;
+    if (champ.type === 'text') champ.value = prendre(etat.reglages, cle);
+    actualiser(); // en panne, le champ redit ce qui vaut vraiment
   };
   const champ =
-    A_PART[description.type]?.(valeurs[cle], appliquer) ?? creerChamp(description, valeurs[cle], modifier);
-  champ.id = `reglage-${cle}`;
-  const titre = creer('label', { htmlFor: champ.id, textContent: description.titre });
+    A_PART.get(description.type)?.(valeur, (recues) => signaler(retenir(recues))) ??
+    creerChamp(description, valeur, modifier);
+  champ.id = id;
+  const titre = creer('label', { textContent: description.titre });
+  titre.setAttribute('for', id);
   const texte = creer('div', {}, titre);
   if (description.aide) texte.append(creer('p', { textContent: description.aide }));
   const rangee = creer('div', { className: 'reglage' }, texte, champ);
@@ -50,12 +57,15 @@ export async function ouvrirReglages() {
   if (!reponse) return;
   const { schema, valeurs } = reponse;
   etat.reglages = valeurs;
-  $('liste-reglages').replaceChildren(...Object.entries(schema).map((reglage) => ligne(reglage, valeurs)));
-  actualiserDependances();
+  $('liste-reglages').replaceChildren(
+    ...Object.entries(schema).map((reglage) => ligne(reglage, prendre(valeurs, reglage[0]))),
+  );
+  actualiser();
   $('reglages').showModal();
 }
 
 export function brancherReglages() {
   $('fermer-reglages').addEventListener('click', () => $('reglages').close());
-  $('fermer-vitrine').addEventListener('click', () => $('vitrine').close());
+  ecouter('reglages', actualiser);
+  brancherVitrine();
 }

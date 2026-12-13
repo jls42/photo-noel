@@ -1,22 +1,20 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import './navigateur.mjs';
-
-const { Confirmation } = await import('/commun/confirmation.mjs');
-const { Programme } = await import('/ecran/programme.mjs');
-const { placer } = await import('/ecran/scenes/boules.mjs');
-const { grille } = await import('/ecran/scenes/grille.mjs');
-const { portion } = await import('/ecran/vignettes.mjs');
-const { carre } = await import('/ecran/medaillon.mjs');
-const { texteWifi } = await import('/ecran/qr.mjs');
-const { hasard, melanger } = await import('/commun/hasard.mjs');
-const { parPaquets } = await import('/commun/paquets.mjs');
-const { distribuer } = await import('/moteur/tenues/habiller.mjs');
-const { tournerCouleurs } = await import('/moteur/teinte.mjs');
-const { margeUtile } = await import('/moteur/marge.mjs');
-const { glisser, pincer } = await import('/telephone/transformation.mjs');
-const { fusionner } = await import('/telephone/envoi/fusion.mjs');
+import { Confirmation } from '../public/commun/confirmation.mjs';
+import { Programme } from '../public/ecran/programme.mjs';
+import { placer } from '../public/ecran/scenes/boules.mjs';
+import { grille } from '../public/ecran/scenes/grille.mjs';
+import { portion } from '../public/ecran/vignettes.mjs';
+import { carre } from '../public/ecran/medaillon.mjs';
+import { texteWifi } from '../public/ecran/qr.mjs';
+import { hasard, melanger } from '../public/commun/hasard.mjs';
+import { parPaquets } from '../public/commun/paquets.mjs';
+import { distribuer } from '../public/moteur/tenues/habiller.mjs';
+import { tournerCouleurs } from '../public/moteur/teinte.mjs';
+import { margeUtile } from '../public/moteur/marge.mjs';
+import { glisser, pincer } from '../public/telephone/transformation.mjs';
+import { fusionner } from '../public/telephone/envoi/fusion.mjs';
 
 const ids = (n) => Array.from({ length: n }, (_, i) => `p${i + 1}`);
 const derouler = (programme, affichage, fois) => {

@@ -14,25 +14,30 @@ unset XDG_DATA_HOME
 mkdir -p "$HOME"
 CIBLE="$HOME/.local/share/trombine"
 PHOTOS="$HOME/Trombine/photos"
-trap '[ ! -x "$CIBLE/trombine" ] || "$CIBLE/trombine" --arreter; rm -rf "$JETABLE"' EXIT
+trap '[[ ! -x "$CIBLE/trombine" ]] || "$CIBLE/trombine" --arreter; rm -rf "$JETABLE"' EXIT
 
 # verifier <quoi> <commande…> : attend qu'elle réussisse, vingt secondes au plus.
 verifier() {
+  local quoi=$1
+  shift
   for _ in $(seq 40); do
-    if "${@:2}" > /dev/null 2>&1; then
-      echo "  bon   : $1"
+    if "$@" > /dev/null 2>&1; then
+      echo "  bon   : $quoi"
       return
     fi
     sleep 0.5
   done
-  echo "ÉCHEC : $1" >&2
+  echo "ÉCHEC : $quoi" >&2
   tail -20 "$HOME/Trombine/journal.log" >&2 || true
   exit 1
 }
 repond() { curl -fsS --max-time 1 http://localhost:8420/sante; }
 ne_repond_plus() { ! repond; }
-photos() { [ "$(curl -fsS http://localhost:8420/api/ecran/liste | grep -o '"id"' | wc -l)" -eq "$1" ]; }
-aucun_programme() { [ ! -e "$CIBLE/en-cours" ] && ne_repond_plus; }
+photos() {
+  local attendues=$1
+  [[ "$(curl -fsS http://localhost:8420/api/ecran/liste | grep -o '"id"' | wc -l)" -eq "$attendues" ]]
+}
+aucun_programme() { [[ ! -e "$CIBLE/en-cours" ]] && ne_repond_plus; }
 
 echo "Installation en une ligne"
 # Un dossier piégé, d'où la personne colle la ligne : le programme qui s'y trouve ne doit pas servir.

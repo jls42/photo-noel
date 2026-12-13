@@ -7,8 +7,8 @@ export function dessinerSansGravite(ctx, nom, dessiner) {
   ctx.save();
   try {
     dessiner();
-  } catch (erreur) {
-    if (!signales.has(nom)) reportError(new Error(`« ${nom} » n'a pas pu être dessiné : ${erreur.message}`));
+  } catch (error) {
+    if (!signales.has(nom)) reportError(new Error(`« ${nom} » n'a pas pu être dessiné : ${error.message}`));
     signales.add(nom);
   } finally {
     ctx.restore();

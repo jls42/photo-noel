@@ -1,7 +1,7 @@
 // Une photo dans un rond. Tout le groupe doit y tenir : s'il est plus large que haut, on voit plus grand
 // que la photo, et le haut et le bas se prolongent en flou.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../commun/dom.mjs';
 
 import { ouvrirPhoto } from './photo.mjs';
 

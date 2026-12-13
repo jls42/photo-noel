@@ -1,6 +1,6 @@
 // Ce que le modèle voit : pour chaque pixel, s'il appartient à une personne.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../../commun/dom.mjs';
 
 const COTE_MODELE = 512; // il travaille en 256, et rend une carte à la taille qu'on lui donne
 

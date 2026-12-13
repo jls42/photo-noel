@@ -8,6 +8,8 @@ import path from 'node:path';
 
 import { chromium } from 'playwright-core';
 
+import { enSuite } from '../public/commun/suite.mjs';
+
 const RACINE = path.join(import.meta.dirname, '..');
 const QUALITE = 0.82;
 
@@ -73,7 +75,7 @@ async function dessiner({ largeur, hauteur, creux, pose }) {
 
 const navigateur = await chromium.launch({ channel: 'chrome' });
 const page = await navigateur.newPage();
-for (const dessin of DESSINS) {
+await enSuite(DESSINS, async (dessin) => {
   await page.setViewportSize({ width: dessin.largeur, height: dessin.hauteur });
   await page.setContent(`<style>body{margin:0}svg{display:block}</style>${await dessiner(dessin)}`);
   await page.waitForFunction(() => [...document.images].every((image) => image.complete));
@@ -94,5 +96,5 @@ for (const dessin of DESSINS) {
     path.join(RACINE, 'public', 'images', `${dessin.nom}.webp`),
     Buffer.from(webp, 'base64'),
   );
-}
+});
 await navigateur.close();

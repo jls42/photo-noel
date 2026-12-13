@@ -1,6 +1,6 @@
 // Dessine un QR code net à toute taille.
 
-import { qrcode } from '/vendor/qrcode/qrcode.mjs';
+import { qrcode } from '../vendor/qrcode/qrcode.mjs';
 
 const PAS = 12; // pixels par carré
 
@@ -24,6 +24,6 @@ export function dessinerQR(toile, texte) {
 
 /** Le code que les téléphones comprennent pour se connecter à un Wi-Fi sans rien taper. */
 export function texteWifi(nom, cle) {
-  const proteger = (texte) => texte.replace(/[\\;,":]/g, '\\$&');
+  const proteger = (texte) => texte.replace(/[\\;,":]/g, String.raw`\$&`);
   return cle ? `WIFI:T:WPA;S:${proteger(nom)};P:${proteger(cle)};;` : `WIFI:T:nopass;S:${proteger(nom)};;`;
 }

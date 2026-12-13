@@ -1,8 +1,9 @@
 {
   "nom": "Montagne de cadeaux",
-  "ordre": 4,
+  "ordre": 13,
+  "style": "dessin",
   "icone": "cadeau",
-  "fonds": ["mur-de-cadeaux", "mille-cadeaux", "train-des-cadeaux"],
+  "fonds": ["cadeaux-geants", "petit-train", "mur-de-cadeaux", "mille-cadeaux", "train-des-cadeaux"],
   "images": {
     "noeud": {
       "fichier": "noeud-geant.webp",

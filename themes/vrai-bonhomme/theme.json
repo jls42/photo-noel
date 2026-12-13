@@ -1,0 +1,49 @@
+{
+  "nom": "Bonhomme de neige",
+  "ordre": 7,
+  "style": "vrai",
+  "icone": "bonhomme-vrai",
+  "fonds": ["pole-nord", "patinoire", "parc-aux-boules"],
+  "images": {
+    "haut-de-forme-vrai": { "fichier": "haut-de-forme-vrai.webp", "gauche": [1, 480], "droite": [899, 472] },
+    "bonnet-jacquard-laine": {
+      "fichier": "bonnet-jacquard-laine.webp",
+      "gauche": [72, 881],
+      "droite": [746, 881]
+    },
+    "bonhomme-vrai": {
+      "nom": "Bonhomme au chapeau noir",
+      "fichier": "bonhomme-vrai.webp",
+      "regard": "gauche",
+      "grandeur": 1.15
+    },
+    "pingouin-vrai": { "nom": "Pingouin au bonnet", "fichier": "pingouin-vrai.webp", "regard": "gauche" }
+  },
+  "tenues": {
+    "haut-de-forme": {
+      "nom": "Chapeau de fête",
+      "icone": "haut-de-forme-vrai",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "haut-de-forme-vrai", "largeur": 1.5, "y": -0.34 }
+      ]
+    },
+    "jacquard": {
+      "nom": "Bonnet de montagne",
+      "icone": "bonnet-jacquard-laine",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "bonnet-jacquard-laine", "largeur": 1.26, "y": -0.2 }
+      ]
+    }
+  },
+  "decor": {
+    "derriere": [],
+    "devant": [
+      { "element": "neige-au-sol" },
+      { "element": "personnage", "images": ["bonhomme-vrai", "pingouin-vrai"] },
+      { "element": "message", "texte": "Joyeux Noël", "couleur": "#a3161f" },
+      { "element": "flocons" }
+    ]
+  }
+}

@@ -40,6 +40,15 @@ body.sans-souris {
   cursor: none;
 }
 
+output {
+  display: block;
+}
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
 [hidden] {
   display: none !important;
 }

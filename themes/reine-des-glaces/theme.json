@@ -1,8 +1,9 @@
 {
   "nom": "Reine des neiges",
-  "ordre": 5,
+  "ordre": 14,
+  "style": "dessin",
   "icone": "reine",
-  "fonds": ["reine-des-neiges", "aurore-boreale"],
+  "fonds": ["palais-de-cristal", "reine-des-neiges", "aurore-boreale"],
   "images": {
     "couronne": {
       "fichier": "couronne-glace.webp",

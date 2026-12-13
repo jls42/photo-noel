@@ -13,16 +13,20 @@ async function chargerLogo(version) {
   return image;
 }
 
+/** @returns {Promise<boolean>} faux si un autre logo a été annoncé entre-temps */
+async function changerDeLogo(logo) {
+  logoVoulu = logo;
+  const image = await chargerLogo(logo).catch(() => signaler('logo non chargé'));
+  if (logoVoulu !== logo) return false;
+  if (logo && !image) logoVoulu = null; // à redemander au prochain signe du PC
+  changer({ marque: { ...etat.marque, logo: image ?? null } });
+  return true;
+}
+
 async function actualiser() {
   const { message, logo } = etat.pc.marque ?? {};
   if (message === etat.marque.message && logo === logoVoulu) return;
-  if (logo !== logoVoulu) {
-    logoVoulu = logo;
-    const image = await chargerLogo(logo).catch(() => signaler('logo non chargé'));
-    if (logoVoulu !== logo) return;
-    if (logo && !image) logoVoulu = null; // à redemander au prochain signe du PC
-    changer({ marque: { ...etat.marque, logo: image ?? null } });
-  }
+  if (logo !== logoVoulu && !(await changerDeLogo(logo))) return;
   changer({ marque: { ...etat.marque, message } }, 'scene');
 }
 

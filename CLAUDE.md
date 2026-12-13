@@ -24,7 +24,10 @@ première fête est Noël ; les suivantes ne demanderont que des images.
 - Aucun clignotement ni flash à l'écran (épilepsie), aucun son.
 - **« Sans père Noël » n'en laisse aucune trace**, ni sur les téléphones ni sur le PC : quelqu'un peut en avoir très peur.
   Les thèmes et les fonds où il apparaît sont marqués `pereNoel` ; tout le reste, mode d'emploi compris, n'en montre jamais.
-- Personne ne disparaît d'une photo : si le détourage oublie un seul visage, elle garde sa vraie salle.
+- Personne ne disparaît d'une photo : si le détourage ne voit personne, ou oublie un seul visage, elle garde sa vraie salle. Et un
+  personnage posé tout seul ne monte jamais sur un visage.
+- **Deux familles d'images**, `vrai` et `dessin` : chaque thème et chaque fond dit la sienne (`style`), et chaque thème a un fond de
+  son style.
 - `@mediapipe/tasks-vision` est figé en 1.2.3.
 
 ## Norme du code
@@ -32,7 +35,7 @@ première fête est Noël ; les suivantes ne demanderont que des images.
 Vérifiée par ESLint (`eslint.config.js`), sans exception :
 
 - 25 lignes par fonction, 5 fonctions par fichier, 150 lignes par fichier, 8 méthodes par classe ;
-- 4 paramètres, 3 niveaux d'imbrication, complexité de 10.
+- 4 paramètres, 3 niveaux d'imbrication, complexité de 8.
 
 Un fichier trop long ou trop riche se découpe par sujet ; il ne se serre pas. Les noms et les commentaires
 sont en français. Un commentaire dit pourquoi, pas comment.
@@ -46,7 +49,7 @@ sont en français. Un commentaire dit pourquoi, pas comment.
 | `npm run verifier`         | format, norme et tests : à lancer avant chaque commit                          |
 | `npm run essais`           | tous les parcours dans un vrai Chrome (`tests/essai-*.mjs`), environ 8 minutes |
 | `npm run construire`       | assemble les versions Windows et Linux dans `dist/`                            |
-| `node guide/fabriquer.mjs` | refait `GUIDE.pdf`                                                             |
+| `node guide/fabriquer.mjs` | refait `GUIDE.pdf` et `AFFICHETTE.pdf`                                         |
 
 `node tests/essai-duree.mjs tests/photos 30 /tmp/duree` fait tourner l'écran une demi-heure, comme une soirée.
 `node tests/essai-comptes.mjs /tmp/comptes 80 4242 invite` joue une soirée au hasard (gestes, coupures, PC qui redémarre)
@@ -69,7 +72,8 @@ borne/                 le Wi-Fi que crée ce PC : un script par système, même 
 lib/
   gardien/             ce que le gardien sait faire, et les droits qu'il laisse au programme
   voies/               par où passent les téléphones : même Wi-Fi, Wi-Fi du PC, Internet
-  aiguillage.mjs       à qui va chaque demande, et qui y a droit
+  aiguillage.mjs       à qui va chaque demande ; telephone.mjs vérifie qui y a droit
+  lancement.mjs        où ranger la soirée, et sur quel port : variables TROMBINE_…
   routes/              une fonction par demande : écran, réglages, téléphone, validation
   photos/              dossier (la vérité), inventaire, réception, corbeille, album
   reglages/schema.mjs  tous les réglages de la soirée : une entrée de plus suffit

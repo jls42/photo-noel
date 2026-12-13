@@ -1,7 +1,7 @@
 // Bloque les commandes du PC quand il reste à portée de tout le monde. Ce n'est pas une serrure :
 // juste de quoi éviter qu'un coude sur le clavier n'efface une photo.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { annoncer } from './annonce.mjs';
 

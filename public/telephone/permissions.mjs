@@ -1,6 +1,6 @@
 // Adapte la page à ce que le PC permet à ce téléphone.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { ecouter, etat } from './etat.mjs';
 

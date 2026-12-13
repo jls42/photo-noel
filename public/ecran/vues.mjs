@@ -1,6 +1,6 @@
 // Trois vues : relier le téléphone, attendre la première photo, montrer les photos.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { ecouter, etat, prevenir } from './etat.mjs';
 

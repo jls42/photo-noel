@@ -1,8 +1,8 @@
 // La photo prise en direct : une image nette de la caméra, et les visages de cette image précise.
 
-import { creerToile } from '/commun/dom.mjs';
-import { memeVisage } from '/moteur/visages/candidats.mjs';
-import { detecter } from '/moteur/visages/trouver.mjs';
+import { creerToile } from '../../commun/dom.mjs';
+import { memeVisage } from '../../moteur/visages/candidats.mjs';
+import { detecter } from '../../moteur/visages/trouver.mjs';
 
 import { copierImage } from './camera.mjs';
 

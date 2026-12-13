@@ -18,7 +18,7 @@ import { brancherVerrou } from './verrou.mjs';
 import { brancherVues } from './vues.mjs';
 
 faireNeiger();
-garderAllume();
+void garderAllume();
 brancherVues();
 brancherRegie();
 brancherCommandes();

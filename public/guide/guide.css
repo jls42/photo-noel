@@ -1,6 +1,7 @@
 @font-face {
   font-family: 'Carter One';
   src: url('/vendor/polices/carter-one-latin.woff2') format('woff2');
+  font-display: swap;
 }
 @page {
   size: A4;
@@ -162,14 +163,16 @@ table {
   width: 100%;
   border-collapse: collapse;
 }
+th,
 td {
   padding: 1.5mm 2mm 1.5mm 0;
   border-top: 0.25mm solid #c9c2b0;
   vertical-align: top;
 }
-td:first-child {
+th {
   width: 33%;
   font-weight: 600;
+  text-align: left;
   color: #0e2a23;
 }
 .touches {
@@ -207,7 +210,7 @@ kbd {
 .verso {
   gap: 2mm;
 }
-.verso td:first-child {
+.verso th {
   width: 24%;
 }
 /* À l'écran, la même page se lit en plus grand, et ses colonnes se rangent l'une sous l'autre au besoin. */

@@ -1,13 +1,15 @@
 // Les onglets de la retouche : un seul choix à la fois, pour laisser la place à la photo.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
+import { prendre } from '../../commun/prendre.mjs';
 
+import { AIDE_TOUS } from '../conseils.mjs';
 import { changer, ecouter, etat } from '../etat.mjs';
 import { montrerLActif } from './rangees.mjs';
 
 const ONGLETS = {
   fonds: 'Choisis un lieu : les gens s’y retrouvent.',
-  accessoires: 'Pour tout le monde. Touche une personne pour ne changer qu’elle.',
+  accessoires: AIDE_TOUS,
   decorations: 'Touche un dessin pour l’ajouter, puis glisse-le où tu veux.',
 };
 const noms = Object.keys(ONGLETS);
@@ -20,7 +22,7 @@ function ouvrir(nom, { parler = true } = {}) {
     $(`rangee-${autre}`).hidden = !choisi;
   }
   montrerLActif($(`rangee-${nom}`));
-  if (parler) $('aide-retouche').textContent = ONGLETS[nom];
+  if (parler) $('aide-retouche').textContent = prendre(ONGLETS, nom);
 }
 
 /** Au clavier, les flèches passent d'un onglet à l'autre. */

@@ -1,12 +1,13 @@
 // Un bouton des rangées de choix : un dessin et un nom.
 
-import { creer } from '/commun/dom.mjs';
+import { creer } from '../../commun/dom.mjs';
+import { prendre } from '../../commun/prendre.mjs';
 
 const PETITES = 'petit'; // le dossier des vignettes, dans celui de chaque thème
 
 /** L'image d'un accessoire ou d'un personnage, en petit et dans sa couleur. */
 export function icone(theme, image) {
-  const { fichier, teinte } = theme.images[image];
+  const { fichier, teinte } = prendre(theme.images, image);
   const dossier = `/themes/${theme.id}`;
   const dessin = creer('img', { alt: '', loading: 'lazy' });
   // Un thème ajouté à la main n'a pas forcément ses vignettes.
@@ -45,7 +46,8 @@ export function remplir(rangee, choix) {
     rangee.dataset.liste = liste;
     rangee.replaceChildren(...choix.map(bouton));
   }
+  const boutons = [...rangee.children];
   for (const [rang, { actif }] of choix.entries()) {
-    rangee.children[rang].setAttribute('aria-pressed', String(Boolean(actif)));
+    boutons.at(rang).setAttribute('aria-pressed', String(Boolean(actif)));
   }
 }

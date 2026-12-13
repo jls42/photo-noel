@@ -15,9 +15,9 @@ async function charger(id) {
 /** @returns {Promise<HTMLImageElement>} un échec n'est pas retenu : on pourra réessayer */
 export function imageDuFond({ id }) {
   if (!chargements.has(id)) {
-    const chargement = charger(id).catch((erreur) => {
+    const chargement = charger(id).catch((error) => {
       chargements.delete(id);
-      throw erreur;
+      throw error;
     });
     chargements.set(id, chargement);
   }

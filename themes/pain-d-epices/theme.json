@@ -1,8 +1,9 @@
 {
   "nom": "Pain d'épices",
-  "ordre": 11,
+  "ordre": 20,
+  "style": "dessin",
   "icone": "couple",
-  "fonds": ["pain-d-epices", "carrousel"],
+  "fonds": ["village-bonbon", "pays-des-bonbons", "pain-d-epices", "carrousel"],
   "images": {
     "sucres": {
       "fichier": "serre-tete-sucres.webp",

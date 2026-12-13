@@ -1,6 +1,6 @@
 // Une photo en grand, en fondu avec la précédente.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 const plans = [...document.querySelectorAll('.plan')];
 

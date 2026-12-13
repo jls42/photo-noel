@@ -5,7 +5,7 @@
 // Un retrait demandé l'emporte toujours, même s'il vient d'un autre onglet : seul le PC peut l'effacer d'ici,
 // en le confirmant. C'est un filet de sécurité : s'il ne marche pas, on le signale et l'envoi continue.
 
-import { aboutir, creerRayon } from '/commun/rayon.mjs';
+import { aboutir, creerRayon } from '../../commun/rayon.mjs';
 
 import { signaler } from '../pc.mjs';
 
@@ -17,7 +17,7 @@ export const soiree = location.pathname;
 const rayon = creerRayon({ base: 'trombine', rayon: 'envois', cle: 'cle' });
 
 const essayer = (action) =>
-  rayon(action).catch((erreur) => signaler(`réserve du téléphone : ${erreur?.message ?? erreur}`));
+  rayon(action).catch((error) => signaler(`réserve du téléphone : ${error?.message ?? error}`));
 
 /**
  * Range ou efface la trace d'une photo, sauf si son retrait a été demandé entre-temps.
@@ -43,7 +43,8 @@ export const noterRetrait = (cle, attendu) =>
 export const oublierSoiree = (adresse) =>
   essayer(async (r) => {
     const traces = await aboutir(r.getAll());
-    for (const trace of traces.filter(({ soiree: s }) => s === adresse)) await aboutir(r.delete(trace.cle));
+    const siennes = traces.filter((trace) => trace.soiree === adresse);
+    await Promise.all(siennes.map(({ cle }) => aboutir(r.delete(cle))));
   });
 
 /** @returns {Promise<object[] | null>} de la plus ancienne à la plus récente ; null si rien ne peut être gardé */
@@ -51,7 +52,7 @@ export async function retrouver({ partout = false } = {}) {
   const tout = await essayer((r) => aboutir(r.getAll()));
   if (!tout) return null;
   const vieille = ({ aRetirer, heure }) => !aRetirer && Date.now() - heure > UN_JOUR;
-  for (const { cle } of tout.filter(vieille)) noterPhoto(cle, null);
+  for (const { cle } of tout.filter(vieille)) void noterPhoto(cle, null);
   return tout
     .filter((trace) => !vieille(trace) && (partout || trace.soiree === soiree))
     .sort((a, b) => a.heure - b.heure);

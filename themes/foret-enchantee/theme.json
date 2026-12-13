@@ -1,144 +1,62 @@
 {
   "nom": "Forêt enchantée",
-  "ordre": 9,
+  "ordre": 18,
+  "style": "dessin",
   "icone": "renard",
-  "fonds": ["foret-aux-lanternes", "village-des-lutins", "allee-de-lumieres"],
+  "fonds": [
+    "maisons-champignons",
+    "tunnel-de-lumieres",
+    "foret-aux-lanternes",
+    "village-des-lutins",
+    "allee-de-lumieres"
+  ],
   "images": {
-    "couronne": {
-      "fichier": "couronne-houx.webp",
-      "gauche": [85, 628],
-      "droite": [796, 629]
-    },
-    "echarpe": {
-      "fichier": "echarpe-grelots.webp",
-      "gauche": [0, 226],
-      "droite": [883, 234]
-    },
-    "bois": {
-      "fichier": "bois-lumineux.webp",
-      "gauche": [103, 752],
-      "droite": [787, 752]
-    },
-    "bonnet": {
-      "fichier": "bonnet-lutin.webp",
-      "gauche": [2, 828],
-      "droite": [856, 828]
-    },
-    "oreille": {
-      "fichier": "oreille-lutin.webp",
-      "attache": [0, 613],
-      "peau": [218, 170, 144]
-    },
-    "renard": {
-      "nom": "Renard",
-      "fichier": "renard-lanterne.webp",
-      "regard": "gauche"
-    },
-    "hibou": {
-      "nom": "Hibou",
-      "fichier": "hibou-courrier.webp",
-      "regard": "gauche"
-    },
-    "duo-lutins": {
-      "nom": "Deux lutins",
-      "fichier": "duo-lutins.webp",
-      "regard": "gauche"
-    },
-    "renne-majestueux": {
-      "nom": "Grand renne",
-      "fichier": "renne-majestueux.webp",
-      "regard": "gauche"
-    }
+    "couronne": { "fichier": "couronne-houx.webp", "gauche": [85, 628], "droite": [796, 629] },
+    "echarpe": { "fichier": "echarpe-grelots.webp", "gauche": [0, 226], "droite": [883, 234] },
+    "bois": { "fichier": "bois-lumineux.webp", "gauche": [103, 752], "droite": [787, 752] },
+    "bonnet": { "fichier": "bonnet-lutin.webp", "gauche": [2, 828], "droite": [856, 828] },
+    "oreille": { "fichier": "oreille-lutin.webp", "attache": [0, 613], "peau": [218, 170, 144] },
+    "renard": { "nom": "Renard", "fichier": "renard-lanterne.webp", "regard": "gauche" },
+    "hibou": { "nom": "Hibou", "fichier": "hibou-courrier.webp", "regard": "gauche" },
+    "duo-lutins": { "nom": "Deux lutins", "fichier": "duo-lutins.webp", "regard": "gauche" },
+    "renne-majestueux": { "nom": "Grand renne", "fichier": "renne-majestueux.webp", "regard": "gauche" }
   },
   "tenues": {
     "gardien": {
       "nom": "Gardien de la forêt",
       "icone": "couronne",
       "calques": [
-        {
-          "pose": "cou",
-          "image": "echarpe",
-          "largeur": 1.05,
-          "y": 0.86
-        },
-        {
-          "pose": "joues"
-        },
-        {
-          "pose": "tete",
-          "image": "couronne",
-          "largeur": 1.06,
-          "y": -0.18
-        }
+        { "pose": "cou", "image": "echarpe", "largeur": 1.05, "y": 0.86 },
+        { "pose": "joues" },
+        { "pose": "tete", "image": "couronne", "largeur": 1.06, "y": -0.18 }
       ]
     },
     "renne": {
       "nom": "Renne en fête",
       "icone": "bois",
       "calques": [
-        {
-          "pose": "cou",
-          "image": "echarpe",
-          "largeur": 1.05,
-          "y": 0.86
-        },
-        {
-          "pose": "nez-rouge"
-        },
-        {
-          "pose": "tete",
-          "image": "bois",
-          "largeur": 1.04,
-          "y": -0.17
-        }
+        { "pose": "cou", "image": "echarpe", "largeur": 1.05, "y": 0.86 },
+        { "pose": "nez-rouge" },
+        { "pose": "tete", "image": "bois", "largeur": 1.04, "y": -0.17 }
       ]
     },
     "lutin": {
       "nom": "Lutin des bois",
       "icone": "bonnet",
       "calques": [
-        {
-          "pose": "oreilles",
-          "image": "oreille",
-          "hauteur": 0.6
-        },
-        {
-          "pose": "joues"
-        },
-        {
-          "pose": "tete",
-          "image": "bonnet",
-          "largeur": 1.2,
-          "y": -0.3
-        }
+        { "pose": "oreilles", "image": "oreille", "hauteur": 0.6 },
+        { "pose": "joues" },
+        { "pose": "tete", "image": "bonnet", "largeur": 1.2, "y": -0.3 }
       ]
     }
   },
   "decor": {
-    "derriere": [
-      {
-        "element": "etoiles"
-      }
-    ],
+    "derriere": [{ "element": "etoiles" }],
     "devant": [
-      {
-        "element": "neige-au-sol",
-        "couleurs": ["#f2f6fb", "#b7c7de"]
-      },
-      {
-        "element": "personnage",
-        "images": ["renard", "hibou", "duo-lutins", "renne-majestueux"]
-      },
-      {
-        "element": "message",
-        "texte": "Joyeux Noël",
-        "couleur": "#1c4438"
-      },
-      {
-        "element": "flocons",
-        "nombre": 50,
-        "couleur": "255, 226, 150"
-      }
+      { "element": "neige-au-sol", "couleurs": ["#f2f6fb", "#b7c7de"] },
+      { "element": "personnage", "images": ["renard", "hibou", "duo-lutins", "renne-majestueux"] },
+      { "element": "message", "texte": "Joyeux Noël", "couleur": "#1c4438" },
+      { "element": "flocons", "nombre": 50, "couleur": "255, 226, 150" }
     ]
   }
 }

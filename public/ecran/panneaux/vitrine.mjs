@@ -1,13 +1,18 @@
 // La vitrine : tout ce que les téléphones peuvent proposer. On touche une image pour la retirer, ou la remettre.
 
-import { $, creer } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 import { etat, prevenir } from '../etat.mjs';
 import { agir, lire } from '../pc.mjs';
+import { MUET } from '../regler.mjs';
+import { brancherFiltres, montrerFiltres } from './filtres.mjs';
 import { creerRayon, marquer } from './rayon-vitrine.mjs';
 
-const RAYONS = { fonds: 'Les fonds', accessoires: 'Les accessoires', decorations: 'Les décorations' };
-const MUET = 'Le programme ne répond pas. Réessaie dans un instant.';
+const RAYONS = new Map([
+  ['fonds', 'Les fonds'],
+  ['accessoires', 'Les accessoires'],
+  ['decorations', 'Les décorations'],
+]);
 
 let envoi = Promise.resolve(); // l'un après l'autre : le dernier choix est toujours celui qui reste
 
@@ -33,25 +38,23 @@ function changer(cles, proposees) {
   garder([...ecartes]);
 }
 
-export async function ouvrirVitrine() {
+async function remplir(souci = '') {
   const offre = await lire('vitrine').catch(() => null);
+  $('souci-vitrine').textContent = offre ? souci : MUET;
   if (!offre) return;
-  const rayons = Object.entries(RAYONS).map(([nom, titre]) => creerRayon(nom, titre, offre[nom], changer));
+  const rayons = Object.entries(offre).map(([nom, un]) => creerRayon(nom, RAYONS.get(nom), un, changer));
   $('rayons').replaceChildren(...rayons);
   for (const rayon of rayons) marquer(rayon, new Set(etat.reglages.ecartes));
-  $('vitrine').showModal();
   $('rayons').scrollTop = 0;
 }
 
-/** Le bouton du panneau des réglages, et ce qu'il dit du choix en cours. */
-export function champVitrine() {
-  const bouton = creer('button', { type: 'button' });
-  const dire = () => {
-    const nombre = etat.reglages.ecartes.length;
-    bouton.textContent = nombre === 0 ? 'Tout est proposé : choisir' : `${nombre} retirés : choisir`;
-  };
-  bouton.addEventListener('click', ouvrirVitrine);
-  $('vitrine').addEventListener('close', dire);
-  dire();
-  return bouton;
+export async function ouvrirVitrine() {
+  montrerFiltres();
+  await remplir();
+  $('vitrine').showModal();
+}
+
+export function brancherVitrine() {
+  $('fermer-vitrine').addEventListener('click', () => $('vitrine').close());
+  brancherFiltres(remplir);
 }

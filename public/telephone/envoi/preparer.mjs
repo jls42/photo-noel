@@ -18,7 +18,7 @@ function cadrage() {
     [x - taille, y + marge - taille * 1.3],
     [x + taille, y + marge + taille],
   ]);
-  const [xs, ys] = [0, 1].map((i) => bords.map((bord) => bord[i]));
+  const [xs, ys] = [0, 1].map((i) => bords.map((bord) => bord.at(i)));
   const milieu = (valeurs) => (Math.min(...valeurs) + Math.max(...valeurs)) / 2;
   const demi = (valeurs) => (Math.max(...valeurs) - Math.min(...valeurs)) / 2;
   const rayon = Math.max(demi(xs), demi(ys)) / Math.min(source.width, hauteur);

@@ -1,6 +1,6 @@
 // La vue de départ : comment relier le téléphone principal, et son QR code.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 import { ecouter, etat } from '../etat.mjs';
 import { agir, lire } from '../pc.mjs';

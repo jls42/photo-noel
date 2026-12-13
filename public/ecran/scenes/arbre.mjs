@@ -1,6 +1,6 @@
 // Dessine le sapin lui-même : des milliers d'aiguilles, de petites lumières et une étoile.
 
-import { hasard } from '/commun/hasard.mjs';
+import { hasard } from '../../commun/hasard.mjs';
 
 const ETAGES = 8;
 const AIGUILLES = 420; // par étage et par rang : les étages du bas, plus larges, en ont davantage

@@ -1,5 +1,7 @@
 // Les éléments de décor du haut de la photo, derrière les personnes.
 
+import { prendre } from '../../commun/prendre.mjs';
+
 /** Part de la hauteur de la photo que prend chaque élément, quand il est en haut. */
 const PARTS = { guirlande: 0.13, ampoules: 0.13, glacons: 0.12, aurore: 0.2, 'sucre-d-orge': 0.04 };
 
@@ -22,4 +24,4 @@ export function guirlande(ctx, { image }, { largeur, hauteur, images }) {
 
 /** @returns {number} part de la hauteur finale où les têtes, ou leurs bonnets, ne doivent pas monter */
 export const partDuHaut = (decor, plan) =>
-  Math.max(0, ...(decor[plan] ?? []).map(({ element }) => PARTS[element] ?? 0));
+  Math.max(0, ...(prendre(decor, plan) ?? []).map(({ element }) => prendre(PARTS, element) ?? 0));

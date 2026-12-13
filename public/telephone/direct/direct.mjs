@@ -1,7 +1,7 @@
 // Le mode direct : la caméra et les tenues en même temps, comme un filtre Snapchat.
 
-import { $ } from '/commun/dom.mjs';
-import { nouvelleGraine } from '/commun/hasard.mjs';
+import { $ } from '../../commun/dom.mjs';
+import { nouvelleGraine } from '../../commun/hasard.mjs';
 
 import { conseil } from '../conseils.mjs';
 import { changer, etat } from '../etat.mjs';
@@ -31,13 +31,13 @@ export function fermerDirect() {
   seance?.camera.fermer();
   clearTimeout(seance?.veille);
   seance = null;
-  if (!minuteurActif()) laisserDormir();
+  if (!minuteurActif()) void laisserDormir();
 }
 
 /** Repousse la mise en veille à chaque geste : celle de l'écran, et celle de la caméra. */
 export function resterEveille() {
   const delai = minuteurActif() ? VEILLE_PHOTOMATON : VEILLE;
-  if (seance || minuteurActif()) resterAllume(delai);
+  if (seance || minuteurActif()) void resterAllume(delai);
   if (!seance) return;
   clearTimeout(seance.veille);
   seance.veille = setTimeout(() => accueillir(ENDORMIE), delai);
@@ -50,7 +50,7 @@ export async function demarrerDirect({ retourner = false } = {}) {
   if (retourner) arriere = !arriere;
   changer({ graine: nouvelleGraine() });
   montrer('direct');
-  if (!retourner) surprendre();
+  if (!retourner) void surprendre();
   $('retourner').disabled = true;
   try {
     const camera = await ouvrirCamera(arriere, voulue);
@@ -58,9 +58,9 @@ export async function demarrerDirect({ retourner = false } = {}) {
     seance = { camera, boucle: new Boucle(camera.video, arriere), arriere, veille: null };
     $('retourner').disabled = false;
     resterEveille();
-  } catch (erreur) {
-    signaler(`caméra refusée : ${erreur.name} ${erreur.message}`);
-    if (voulue()) accueillir(expliquerRefus(erreur));
+  } catch (error) {
+    signaler(`caméra refusée : ${error.name} ${error.message}`);
+    if (voulue()) accueillir(expliquerRefus(error));
   }
 }
 
@@ -76,5 +76,5 @@ export async function declencher() {
   $('attente').hidden = true;
   $('aide-retouche').textContent = conseil(poses.length);
   montrer('retouche');
-  partir();
+  void partir();
 }

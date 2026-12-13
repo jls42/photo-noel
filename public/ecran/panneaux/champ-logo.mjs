@@ -1,6 +1,6 @@
 // Le réglage du logo : on choisit une image sur le PC, on la voit comme elle sera, on peut la retirer.
 
-import { creer } from '/commun/dom.mjs';
+import { creer } from '../../commun/dom.mjs';
 
 import { envoyerLogo, retirerLogo } from '../pc.mjs';
 import { mettreEnCartouche } from './cartouche.mjs';

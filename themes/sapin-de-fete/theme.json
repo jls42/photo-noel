@@ -1,8 +1,16 @@
 {
   "nom": "Grand sapin",
-  "ordre": 15,
+  "ordre": 24,
+  "style": "dessin",
   "icone": "sapin",
-  "fonds": ["grand-sapin", "matin-de-noel", "parc-aux-boules"],
+  "fonds": [
+    "sapin-magique",
+    "boules-geantes",
+    "salon-lumineux",
+    "grand-sapin",
+    "matin-de-noel",
+    "parc-aux-boules"
+  ],
   "images": {
     "chapeau": {
       "fichier": "chapeau-sapin.webp",

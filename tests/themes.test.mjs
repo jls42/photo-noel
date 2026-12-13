@@ -4,8 +4,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 
-import './navigateur.mjs';
-
 import { THEMES } from '../lib/application.mjs';
 import { EXIGENCES } from '../lib/themes/accroches.mjs';
 import { ELEMENTS_CONNUS } from '../lib/themes/decor.mjs';
@@ -15,8 +13,8 @@ const POIDS_MAX = 260 * 1024;
 const POIDS_MAX_PETITE = 16 * 1024; // sinon lancer sources/vignettes.py
 
 // Les listes viennent du moteur lui-même : un nom mal écrit dans un thème ne peut pas passer.
-const { POSES } = await import('/moteur/tenues/habiller.mjs');
-const { ELEMENTS } = await import('/moteur/decors/decor.mjs');
+import { POSES } from '../public/moteur/tenues/habiller.mjs';
+import { ELEMENTS } from '../public/moteur/decors/decor.mjs';
 const examines = await examinerThemes(THEMES);
 
 test('le contrôle des thèmes connaît tout ce que le moteur sait dessiner', () => {
@@ -40,6 +38,11 @@ for (const { id, theme, defauts } of examines) {
     const elements = [...(theme.decor.derriere ?? []), ...(theme.decor.devant ?? [])];
     for (const { element } of elements)
       assert.ok(Object.hasOwn(ELEMENTS, element), `décor inconnu : ${element}`);
+    const personnages = elements.flatMap(({ element, images }) => (element === 'personnage' ? images : []));
+    for (const cle of personnages) assert.ok(theme.images[cle].nom, `${cle} n'a pas de nom`);
+  });
+
+  test(`thème « ${id} » : assez léger pour le Wi-Fi`, async () => {
     const pese = async (fichier, maximum) => {
       const { size } = await fs.stat(path.join(THEMES, id, fichier));
       assert.ok(size <= maximum, `${fichier} : ${Math.round(size / 1024)} Ko, trop lourd pour le Wi-Fi`);
@@ -48,8 +51,6 @@ for (const { id, theme, defauts } of examines) {
       await pese(fichier, POIDS_MAX);
       await pese(path.join('petit', fichier), POIDS_MAX_PETITE);
     }
-    const personnages = elements.flatMap(({ element, images }) => (element === 'personnage' ? images : []));
-    for (const cle of personnages) assert.ok(theme.images[cle].nom, `${cle} n'a pas de nom`);
   });
 }
 

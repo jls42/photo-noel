@@ -1,6 +1,6 @@
 // Les QR codes de l'accueil : le Wi-Fi d'abord, quand c'est ce PC qui le crée, puis la page du téléphone.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 import { dessinerQR, texteWifi } from '../qr.mjs';
 

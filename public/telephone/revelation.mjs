@@ -1,5 +1,7 @@
 // La révélation : un halo d'étincelles part des gens et s'élargit. Derrière lui, la salle est devenue un autre lieu.
 
+import { auHasard } from '../commun/hasard.mjs';
+
 const DUREE = 1300; // ms
 const ETINCELLES = 90;
 const calme = matchMedia('(prefers-reduced-motion: reduce)');
@@ -8,9 +10,9 @@ const ralentir = (t) => 1 - (1 - t) ** 3;
 
 const semer = () =>
   Array.from({ length: ETINCELLES }, () => ({
-    angle: Math.random() * Math.PI * 2,
-    ecart: Math.random() ** 2 * 0.16 - 0.03, // en avant ou en retard sur le halo
-    taille: 0.002 + Math.random() ** 3 * 0.009,
+    angle: auHasard() * Math.PI * 2,
+    ecart: auHasard() ** 2 * 0.16 - 0.03, // en avant ou en retard sur le halo
+    taille: 0.002 + auHasard() ** 3 * 0.009,
   }));
 
 /** Une étincelle à quatre branches, plus vive au milieu. */

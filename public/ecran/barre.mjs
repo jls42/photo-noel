@@ -1,6 +1,6 @@
 // La barre de commandes : elle apparaît quand la souris bouge, puis s'efface.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { estVerrouille } from './verrou.mjs';
 

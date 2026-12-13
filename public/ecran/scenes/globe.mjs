@@ -1,6 +1,6 @@
 // La boule à neige : une photo sous verre. La neige tourbillonne, puis retombe.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 import { etat } from '../etat.mjs';
 import { medaillon } from '../medaillon.mjs';

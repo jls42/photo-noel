@@ -7,8 +7,15 @@ const ESSAIS_MAX = 6;
 const PATIENCE = 30_000; // au-delà, elle ne finira pas de se charger toute seule
 const CLE = 'trombine-rechargements';
 const STYLE = {
-  ...{ position: 'fixed', zIndex: 99, inset: 'auto 0 0', margin: 0, padding: '1em' },
-  ...{ background: '#f0bd5b', color: '#2b1a00', font: '600 1rem system-ui, sans-serif', textAlign: 'center' },
+  position: 'fixed',
+  zIndex: 99,
+  inset: 'auto 0 0',
+  margin: 0,
+  padding: '1em',
+  background: '#f0bd5b',
+  color: '#2b1a00',
+  font: '600 1rem system-ui, sans-serif',
+  textAlign: 'center',
 };
 
 let prete = false;
@@ -21,6 +28,8 @@ const lePCRepond = () =>
     ({ ok }) => ok,
     () => false,
   );
+
+const attendreLePC = async () => (await lePCRepond()) || pause(1500).then(attendreLePC);
 
 /** Écrit sans compter sur la feuille de style, qui manque peut-être aussi. */
 function prevenir(texte) {
@@ -42,7 +51,7 @@ async function recharger() {
   }
   prevenir('La page se recharge…');
   await pause(essai * 700);
-  while (!(await lePCRepond())) await pause(1500);
+  await attendreLePC();
   sessionStorage.setItem(CLE, String(essai));
   location.reload();
 }

@@ -1,5 +1,26 @@
 ---
 # Codacy lit ce fichier à chaque analyse : https://docs.codacy.com/repositories-configure/codacy-configuration-file/
-# Les bibliothèques livrées telles quelles ne sont pas de nous ; leur licence est à côté d'elles.
 exclude_paths:
+  # Livrées telles quelles, elles ne sont pas de nous ; leur licence est à côté d'elles.
   - 'public/vendor/**'
+  # Des textes pour des lecteurs, qu'Agentlinter prend pour des consignes à un assistant.
+  - 'CLAUDE.md'
+  - 'windows/CLAUDE.md'
+  - 'SECURITY.md'
+engines:
+  # La CI contrôle aussi ces fichiers, avec un ESLint plus récent et une norme plus stricte : voir eslint.config.js.
+  eslint-8:
+    exclude_paths:
+      # Du calcul sur des pixels : chaque « masque[i] » y passe pour une attaque.
+      - 'public/moteur/fond/**'
+      - 'public/moteur/teinte.mjs'
+      # Des outils de développement, qui lisent et écrivent nos propres images.
+      - 'outils/**'
+  opengrep:
+    exclude_paths:
+      # La règle des adresses choisies par l'utilisateur vise un serveur. Ces pages, elles, ne peuvent appeler que ce PC :
+      # leur politique de sécurité (connect-src 'self', dans lib/http/entetes.mjs) interdit tout le reste.
+      - 'public/ecran/pc.mjs'
+      - 'public/telephone/pc.mjs'
+      # Les essais appellent le programme qu'ils viennent de lancer.
+      - 'tests/aides.mjs'

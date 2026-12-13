@@ -1,6 +1,6 @@
 // Vérifie régulièrement que le PC répond, et l'affiche en haut de la page.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { changer, prevenir } from './etat.mjs';
 import { demander, parInternet } from './pc.mjs';

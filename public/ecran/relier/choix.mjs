@@ -1,7 +1,7 @@
 // Les boutons qui choisissent la voie. Sans gardien, il n'y en a qu'une : rien à choisir.
 
-import { Confirmation } from '/commun/confirmation.mjs';
-import { $, creer } from '/commun/dom.mjs';
+import { Confirmation } from '../../commun/confirmation.mjs';
+import { $, creer } from '../../commun/dom.mjs';
 
 import { etat } from '../etat.mjs';
 import { VOIES } from './voies.mjs';
@@ -21,7 +21,7 @@ function accorde(voie) {
 }
 
 function bouton(voie, choisir) {
-  const element = creer('button', { type: 'button', textContent: VOIES[voie].bouton });
+  const element = creer('button', { type: 'button', textContent: VOIES.get(voie).bouton });
   element.dataset.voie = voie;
   element.addEventListener('click', () => choisir(accorde(voie) ? voie : null));
   return element;

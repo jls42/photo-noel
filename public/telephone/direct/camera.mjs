@@ -1,6 +1,6 @@
 // La caméra du téléphone. N'existe que sur la page sécurisée : Chrome l'exige.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 const BLOQUEE = "L'appareil photo est bloqué pour cette page. Utilise « Prendre la photo ».";
 const EN_PANNE = "La caméra ne s'ouvre pas en direct. Utilise « Prendre la photo ».";
@@ -32,7 +32,7 @@ export async function ouvrirCamera(arriere, voulue) {
   }
   video.srcObject = flux;
   // Sans attendre : la boucle patiente jusqu'à la première image, et on peut refermer à tout moment.
-  video.play().catch(() => {});
+  video.play().catch(() => null);
   return { video, fermer };
 }
 

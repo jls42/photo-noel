@@ -1,8 +1,16 @@
 {
   "nom": "Grand traîneau",
-  "ordre": 2,
+  "ordre": 11,
+  "style": "dessin",
   "icone": "renne",
-  "fonds": ["traineau-dans-la-nuit", "traineau-devant-la-lune", "traineau-au-village", "envol-du-traineau"],
+  "fonds": [
+    "traineau-dans-le-ciel",
+    "depart-du-traineau",
+    "traineau-dans-la-nuit",
+    "traineau-devant-la-lune",
+    "traineau-au-village",
+    "envol-du-traineau"
+  ],
   "images": {
     "bois": {
       "fichier": "bois-lumineux.webp",

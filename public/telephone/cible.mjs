@@ -1,7 +1,7 @@
 // Ce que le doigt attrape : une décoration, une personne avec sa tenue, ou seulement son bonnet ou son écharpe.
 
-import { objetTouche } from '/moteur/objets.mjs';
-import { PARTIES, PIVOTS, reglageDe, trouverTenue } from '/moteur/tenues/trouver.mjs';
+import { objetTouche } from '../moteur/objets.mjs';
+import { PARTIES, PIVOTS, reglageDe, trouverTenue } from '../moteur/tenues/trouver.mjs';
 
 import { plusProche, vuDe } from './reperes.mjs';
 import { glisser, pincer } from './transformation.mjs';
@@ -29,7 +29,7 @@ export function viser(etat, point) {
 
 /** Une partie bouge dans le repère de la personne : penchée ou loin, elle suit quand même le doigt. */
 function reglerPartie({ pose, partie }, points, geste) {
-  const [px, py] = PIVOTS[partie];
+  const [px, py] = PIVOTS.get(partie);
   const { x, y, taille, angle } = reglageDe(pose, partie);
   const centre = { x: px + x, y: py + y, taille, angle };
   geste(

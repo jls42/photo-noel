@@ -1,6 +1,6 @@
 // Les commandes du PC. Chacune a son bouton dans la barre, et sa touche.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { brancherClavier } from './clavier.mjs';
 import { aller, mettreSousVerre, montrer } from './defiler.mjs';
@@ -14,7 +14,7 @@ import { brancherRetrait, retirer } from './retrait.mjs';
 function basculerPleinEcran() {
   const plein = document.fullscreenElement;
   const demande = plein ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-  demande.catch(() => {});
+  demande.catch(() => null);
 }
 
 /** Bouton, touche, action. Une commande de plus tient en une ligne. */

@@ -1,8 +1,8 @@
 // Retirer la photo affichée. Deux appuis, sur la même photo : on n'en efface pas une en s'appuyant sur le
 // clavier, ni une autre parce que l'écran vient de changer.
 
-import { Confirmation } from '/commun/confirmation.mjs';
-import { $ } from '/commun/dom.mjs';
+import { Confirmation } from '../commun/confirmation.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { annoncer } from './annonce.mjs';
 import { montrerBarre } from './barre.mjs';
@@ -50,7 +50,7 @@ export async function retirer() {
   if (suite === 'demander') demander(id);
   if (suite !== 'agir') return;
   annuler();
-  await agir(`photos/${id}`, { method: 'DELETE' }).catch(() => {});
+  await agir(`photos/${id}`, { method: 'DELETE' }).catch(() => null);
   await relire();
 }
 

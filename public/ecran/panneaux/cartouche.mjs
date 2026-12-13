@@ -1,7 +1,7 @@
 // Pose un logo sur un petit cartouche, pour qu'il reste lisible partout : sur une photo claire ou sombre, et à l'écran.
 // L'image redessinée remplace celle d'origine : un fichier de 20 Mo ou un SVG devient un simple petit PNG.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../../commun/dom.mjs';
 
 const COTE_MAX = 700;
 const BORD = 0.13; // en part du plus petit côté du logo
@@ -15,8 +15,9 @@ function estClair(toile) {
   const { data } = pinceau(toile).getImageData(0, 0, toile.width, toile.height);
   let [opaque, lumiere] = [0, 0];
   for (let i = 0; i < data.length; i += 4) {
-    opaque += data[i + 3];
-    lumiere += data[i + 3] * (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]);
+    const [rouge, vert, bleu, alpha] = data.subarray(i, i + 4);
+    opaque += alpha;
+    lumiere += alpha * (0.2126 * rouge + 0.7152 * vert + 0.0722 * bleu);
   }
   const couverture = opaque / (data.length / 4) / 255;
   return couverture < 0.9 && lumiere / Math.max(1, opaque) > 200;

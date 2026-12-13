@@ -46,7 +46,7 @@ Les personnes de ces images n'existent pas : elles ont été inventées par une 
 
 Deux minutes, une seule fois par PC. Il faut Internet, et pouvoir répondre « Oui » quand Windows demande une autorisation.
 
-1. Clic droit sur le bouton **Démarrer**, puis **Terminal**.
+1. Clic droit sur le bouton **Démarrer**, puis **Terminal** (« Windows PowerShell » sur Windows 10).
 2. Copie cette ligne avec le bouton à sa droite, colle-la dans la fenêtre d'un clic droit, puis **Entrée** :
 
    ```powershell
@@ -91,12 +91,15 @@ application. Les photos restent, sauf si on demande de les effacer.
 
 ## Ce qu'on peut faire
 
-- **Vingt-neuf lieux** qui ressemblent à de vraies photos : atelier des lutins, aurore boréale, mur de cadeaux, traîneau
-  devant la lune… Le téléphone détache les gens du mur de la salle, fauteuil compris, et les y emmène.
-- **Quarante-neuf accessoires et quarante décorations** : bonnets, bois de renne, couronnes de glace, lutins, rennes,
-  cadeaux. Tout se déplace au doigt. Un accessoire peut aller à tout le monde, ou à une seule personne.
+- **Changer de lieu** : atelier des lutins, aurore boréale, mur de cadeaux, traîneau devant la lune… Le téléphone détache les
+  gens du mur de la salle, fauteuil compris, et les y emmène.
+- **Porter un bonnet, des bois de renne ou une couronne**, et inviter des lutins, des rennes ou un renard. Tout se déplace au
+  doigt. Un accessoire peut aller à tout le monde, ou à une seule personne.
+- **Deux familles d'images, au choix** : _comme en vrai_, avec 29 lieux, 23 accessoires et 22 personnages qui ressemblent à de vraies
+  photos, ou _en dessin_, avec 20 lieux, 49 accessoires et 40 personnages. Ou les deux ensemble.
 - **« Surprise »** tire tout au sort, à chaque photo.
-- **On choisit sur le PC** ce que les téléphones proposent. Une case retire toute trace du père Noël, si quelqu'un en a peur.
+- **On choisit sur le PC** ce que les téléphones proposent, case par case. Une seule retire toute trace du père Noël, si quelqu'un
+  en a peur.
 - **Un photomaton** : le téléphone sur un support, le filtre en direct et un minuteur de trois secondes.
 - **Quatre façons de montrer les photos** : une par une, en mur, en sapin dont les boules sont les photos, ou
   dans une boule à neige. Ou un peu de tout.
@@ -118,16 +121,21 @@ d'emploi complet s'ouvre avec la touche A.
 La troisième passe par un tunnel [Cloudflare](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), sans
 compte : les photos transitent alors par un tiers. Elle est coupée au départ, et se ferme avec le programme.
 
-La première ouverture de la page pèse 37 Mo par téléphone, et c'est le PC qui les envoie : en Wi-Fi, quelques secondes, pendant
-qu'on cadre la première photo. Par Internet, elle se contente de 28 Mo ; sur une connexion faible, mieux vaut faire scanner les
-invités les uns après les autres.
+La première ouverture de la page pèse une trentaine de Mo par téléphone, 45 avec les deux familles d'images, et c'est le PC qui
+les envoie : en Wi-Fi, quelques secondes, pendant qu'on cadre la première photo. Par Internet, elle se contente de 25 Mo ; sur une
+connexion faible, mieux vaut faire scanner les invités les uns après les autres.
 
-## Sécurité
+## Vie privée et sécurité
+
+Les photos restent sur le PC et le téléphone, et « Retirer » les efface vraiment. [CONFIDENTIALITE.md](CONFIDENTIALITE.md) dit où va
+chaque chose, et ce que doit faire la personne qui organise. Une [affichette à imprimer](AFFICHETTE.pdf) prévient les gens.
 
 - Le grand écran et les photos ne s'ouvrent que sur le PC. Un téléphone entre avec le code secret de son QR code.
 - Le programme qui parle au réseau est enfermé par Node : il ne lit que ses propres fichiers, n'écrit que dans le dossier
   de la soirée, et ne peut lancer aucun programme.
 - Le tunnel ne montre que ce programme, jamais le reste du PC.
+
+Pour signaler une faille : [SECURITY.md](SECURITY.md).
 
 ## Créer un thème, ajouter un fond
 

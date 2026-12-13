@@ -1,6 +1,6 @@
 // La rangée des accessoires : toute la garde-robe, celle du thème porté d'abord.
 
-import { SANS_TENUE } from '/moteur/tenues/habiller.mjs';
+import { SANS_TENUE } from '../../moteur/tenues/habiller.mjs';
 
 import { etat } from '../etat.mjs';
 import { porter, remelanger } from '../habillage.mjs';
@@ -15,7 +15,8 @@ function portee() {
 
 const tenuesDe = (theme) =>
   Object.entries(theme.tenues).map(([nom, tenue]) => ({
-    ...{ cle: `${theme.id}/${nom}`, nom: tenue.nom },
+    cle: `${theme.id}/${nom}`,
+    nom: tenue.nom,
     icones: () => [icone(theme, tenue.icone)],
     action: () => porter(`${theme.id}/${nom}`),
   }));
@@ -24,7 +25,9 @@ export function choixDesAccessoires() {
   const { themes, theme, choisie } = etat;
   const ranges = [theme, ...themes.filter((autre) => autre !== theme)];
   const melanger = {
-    ...{ cle: 'melanger', nom: 'Mélanger', hasard: true },
+    cle: 'melanger',
+    nom: 'Mélanger',
+    hasard: true,
     icones: () => ranges.slice(0, 3).map((un) => icone(un, Object.values(un.tenues)[0]?.icone ?? un.icone)),
     action: remelanger,
   };
