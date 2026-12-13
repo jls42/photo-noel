@@ -168,6 +168,7 @@ else {
         ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
     Verifier 'le gardien mort, son tunnel ne lui survit pas' { -not (Get-Process -Id $ancien -ErrorAction SilentlyContinue) }
     Verifier 'et tout repart seul' { (LeProgramme) -and (Repond 'localhost') }
+    Verifier 'par Internet encore : la dernière voie choisie se rouvre' { (Adresse).voie -eq 'internet' }
 }
 
 Dire 'Wi-Fi de ce PC'
