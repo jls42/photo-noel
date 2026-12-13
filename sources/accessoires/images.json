@@ -123,6 +123,11 @@
   "lutine-roulante": { "themes": ["vrais-lutins"], "accroche": "aucune" },
   "lutin-lanterne": { "themes": ["vrais-lutins"], "accroche": "aucune" },
   "lutine-chut": { "themes": ["vrais-lutins"], "accroche": "aucune" },
+  "farceur-vert": { "themes": ["vrais-lutins"], "accroche": "aucune" },
+  "farceuse-rouge": { "themes": ["vrais-lutins"], "accroche": "aucune" },
+  "farceur-suspendu": { "themes": ["vrais-lutins"], "accroche": "aucune" },
+  "farceuse-cadeau": { "themes": ["vrais-lutins"], "accroche": "aucune" },
+  "deux-farceurs": { "themes": ["vrais-lutins"], "accroche": "aucune" },
   "bois-renne-vrais": {
     "themes": ["vrais-rennes"],
     "accroche": "bouts",

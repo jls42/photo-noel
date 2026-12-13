@@ -105,7 +105,7 @@ application. Les photos restent, sauf si on demande de les effacer.
   salle est déjà décorée. Cela se choisit avant la photo comme après.
 - **Porter un bonnet, des bois de renne ou une couronne**, et inviter des lutins, des rennes ou un renard. Tout se déplace au
   doigt, se réduit et s'agrandit. Un accessoire peut aller à tout le monde, ou à une seule personne, et un bonnet se porte avec une écharpe.
-- **Deux familles d'images, au choix** : _comme en vrai_, avec 29 lieux, 23 accessoires et 22 personnages qui ressemblent à de vraies
+- **Deux familles d'images, au choix** : _comme en vrai_, avec 29 lieux, 23 accessoires et 27 personnages qui ressemblent à de vraies
   photos, ou _en dessin_, avec 20 lieux, 49 accessoires et 40 personnages. Ou les deux ensemble.
 - **« Surprise »** tire tout au sort, à chaque photo.
 - **On choisit sur le PC** ce que les téléphones proposent, case par case. Une seule retire toute trace du père Noël, si quelqu'un
