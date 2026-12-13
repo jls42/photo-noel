@@ -1,7 +1,7 @@
 // Va chercher la prochaine photo d'invité à regarder.
 
-import { $ } from '/commun/dom.mjs';
-import { compter } from '/commun/texte.mjs';
+import { $ } from '../../commun/dom.mjs';
+import { compter } from '../../commun/texte.mjs';
 
 import { demander } from '../pc.mjs';
 

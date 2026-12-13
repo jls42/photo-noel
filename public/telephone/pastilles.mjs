@@ -1,7 +1,7 @@
 // Les pastilles posées sur la photo : elles agissent sur ce que le doigt a désigné, une personne ou une décoration.
 
-import { $ } from '/commun/dom.mjs';
-import { peutPartir } from '/moteur/fond/transporter.mjs';
+import { $ } from '../commun/dom.mjs';
+import { peutPartir } from '../moteur/fond/transporter.mjs';
 
 import { AIDE_DECORATION, AIDE_PERSONNE } from './conseils.mjs';
 import { garderDecorations } from './decorations.mjs';

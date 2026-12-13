@@ -1,7 +1,7 @@
 // Les boutons qui choisissent la voie. Sans gardien, il n'y en a qu'une : rien à choisir.
 
-import { Confirmation } from '/commun/confirmation.mjs';
-import { $, creer } from '/commun/dom.mjs';
+import { Confirmation } from '../../commun/confirmation.mjs';
+import { $, creer } from '../../commun/dom.mjs';
 
 import { etat } from '../etat.mjs';
 import { VOIES } from './voies.mjs';

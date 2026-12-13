@@ -1,6 +1,6 @@
 // La boucle du direct : une image de la caméra, les visages, le dessin, et on recommence.
 
-import { chargerDetecteur } from '/moteur/visages/detecteur.mjs';
+import { chargerDetecteur } from '../../moteur/visages/detecteur.mjs';
 
 import { etat } from '../etat.mjs';
 import { signaler } from '../pc.mjs';
@@ -30,7 +30,7 @@ export class Boucle {
       (detecteur) => {
         this.detecteur = detecteur;
       },
-      (erreur) => signaler(`détection en panne (direct) : ${erreur?.message ?? erreur}`),
+      (error) => signaler(`détection en panne (direct) : ${error?.message ?? error}`),
     );
     requestAnimationFrame(() => this.#tourner());
   }

@@ -1,6 +1,6 @@
 // Arrête le programme du PC, puis ferme la fenêtre.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 import { arreterLeSuivi } from '../liste.mjs';
 import { agir } from '../pc.mjs';

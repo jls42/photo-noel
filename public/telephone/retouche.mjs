@@ -1,7 +1,7 @@
 // La photo en cours de retouche : elle arrive, reçoit ses visages, puis laisse la place à la suivante.
 
-import { $ } from '/commun/dom.mjs';
-import { nouvelleGraine } from '/commun/hasard.mjs';
+import { $ } from '../commun/dom.mjs';
+import { nouvelleGraine } from '../commun/hasard.mjs';
 
 import { conseil } from './conseils.mjs';
 import { changer, etat } from './etat.mjs';

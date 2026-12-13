@@ -1,7 +1,8 @@
 // Contrôle tout ce dont la page des photos a besoin, et l'écrit dans le journal du PC.
 
-import { chargerDetecteur } from '/moteur/visages/detecteur.mjs';
-import { detecter } from '/moteur/visages/trouver.mjs';
+import { parPaquets } from '../commun/paquets.mjs';
+import { chargerDetecteur } from '../moteur/visages/detecteur.mjs';
+import { detecter } from '../moteur/visages/trouver.mjs';
 
 const API = `/api${location.pathname.replace(/\/diagnostic\/?$/, '')}`;
 const $ = (id) => document.getElementById(id);
@@ -18,15 +19,15 @@ function afficher(titre, detail, bon = true) {
   texte.textContent = detail;
   ligne.append(nom, texte);
   $('controles').append(ligne);
-  noter(`${bon ? 'bon' : 'MAUVAIS'} · ${titre} · ${detail}`);
+  void noter(`${bon ? 'bon' : 'MAUVAIS'} · ${titre} · ${detail}`);
 }
 
 async function controler(titre, action) {
   try {
     const { detail, bon } = await action();
     afficher(titre, detail, bon);
-  } catch (erreur) {
-    afficher(titre, `${erreur.name} : ${erreur.message}`, false);
+  } catch (error) {
+    afficher(titre, `${error.name} : ${error.message}`, false);
   }
 }
 
@@ -37,11 +38,11 @@ const chrono = async (action) => {
 };
 
 await controler('Liaison avec le PC', async () => {
-  const temps = [];
-  for (let i = 0; i < 5; i++)
-    temps.push((await chrono(() => fetch(`${API}/etat`, { cache: 'no-store' })))[0]);
+  const mesurer = async () => (await chrono(() => fetch(`${API}/etat`, { cache: 'no-store' })))[0];
+  const temps = await parPaquets([1, 2, 3, 4, 5], mesurer, 1);
   temps.sort((a, b) => a - b);
-  return { detail: `réponse en ${temps[2]} ms (au pire ${temps[4]} ms)`, bon: temps[2] < 500 };
+  const [, , ordinaire, , pire] = temps;
+  return { detail: `réponse en ${ordinaire} ms (au pire ${pire} ms)`, bon: ordinaire < 500 };
 });
 
 await controler('Vitesse du Wi-Fi', async () => {

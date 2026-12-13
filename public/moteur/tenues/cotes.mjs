@@ -1,6 +1,6 @@
 // Ce qui va par paire, de chaque côté de la tête, et ce qui se porte au cou.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../../commun/dom.mjs';
 
 import { accrocherParDeuxPoints, accrocherParUnPoint } from './accroches.mjs';
 import { borner, decalageTete, derriereLeVisage } from './geometrie.mjs';

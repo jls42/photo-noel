@@ -67,7 +67,7 @@ async function jouer() {
   comptes.verifier(await lireLePC(), { accordExige: role === 'invite' && validation });
 }
 
-await jouer().catch((erreur) => comptes.signaler(erreur.stack));
+await jouer().catch((error) => comptes.signaler(error.stack));
 const fautes = [...comptes.fautes, ...new Set(parcours.erreurs)];
 if (fautes.length > 0) {
   const trace = path.join(parcours.sortie, `comptes-${role}-${graine}.txt`);

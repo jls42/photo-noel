@@ -1,6 +1,6 @@
 // Les thèmes proposés par le PC, et celui qui est porté.
 
-import { imagesDuTheme } from '/moteur/themes.mjs';
+import { imagesDuTheme } from '../moteur/themes.mjs';
 
 import { prendreDeLAvance, toutEstPret } from './avance.mjs';
 import { changer, ecouter, etat } from './etat.mjs';
@@ -42,8 +42,8 @@ export function brancherThemes() {
     try {
       if (etat.themes.length === 0) await chargerLaListe();
       await prendreDeLAvance();
-    } catch (erreur) {
-      signaler(`thèmes non chargés : ${erreur}`);
+    } catch (error) {
+      signaler(`thèmes non chargés : ${error}`);
     } finally {
       enCours = false;
     }
@@ -55,5 +55,5 @@ export function brancherThemes() {
     if (change) chargerLaListe().catch(() => (offre = undefined));
   });
   ecouter('pc-revenu', poursuivre);
-  poursuivre();
+  void poursuivre();
 }

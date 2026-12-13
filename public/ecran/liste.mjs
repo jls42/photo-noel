@@ -1,6 +1,6 @@
 // Relit chaque seconde ce que le PC a reçu.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { etat, prevenir } from './etat.mjs';
 import { lire } from './pc.mjs';

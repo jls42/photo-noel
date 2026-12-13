@@ -1,6 +1,6 @@
 // La vue d'envoi : de « Envoyer à l'écran » à « C'est à l'écran ! ».
 
-import { $, imagePeinte } from '/commun/dom.mjs';
+import { $, imagePeinte } from '../../commun/dom.mjs';
 
 import { cameraPossible } from '../direct/camera.mjs';
 import { ecouter, etat } from '../etat.mjs';
@@ -43,12 +43,12 @@ async function envoyer(envoi) {
   }
   try {
     noterReponse(envoi, await poster(envoi));
-  } catch (erreur) {
-    const definitif = erreur instanceof Refus;
+  } catch (error) {
+    const definitif = error instanceof Refus;
     if (definitif) noterReponse(envoi, null);
     if (envoi !== courant) return; // la vue montre déjà une autre photo
-    afficher(erreur.message, definitif ? APRES : ['reessayer', ...APRES, 'garder', 'retirer']);
-    verifierLiaison();
+    afficher(error.message, definitif ? APRES : ['reessayer', ...APRES, 'garder', 'retirer']);
+    void verifierLiaison();
   }
 }
 
@@ -65,8 +65,8 @@ async function preparerEtEnvoyer() {
   await arriver();
   try {
     courant = await preparerEnvoi();
-  } catch (erreur) {
-    signaler(`export impossible : ${erreur}`);
+  } catch (error) {
+    signaler(`export impossible : ${error}`);
     etat.enRetouche = true;
     montrer('retouche');
     $('aide-retouche').textContent = "La photo n'a pas pu être préparée. Réessaie.";

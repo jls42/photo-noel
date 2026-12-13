@@ -1,6 +1,6 @@
 // Les personnes seules, sur fond transparent.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../../commun/dom.mjs';
 
 import { affiner } from './affiner.mjs';
 import { regarder } from './confiance.mjs';

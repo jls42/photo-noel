@@ -1,7 +1,7 @@
 // Pose un logo sur un petit cartouche, pour qu'il reste lisible partout : sur une photo claire ou sombre, et à l'écran.
 // L'image redessinée remplace celle d'origine : un fichier de 20 Mo ou un SVG devient un simple petit PNG.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../../commun/dom.mjs';
 
 const COTE_MAX = 700;
 const BORD = 0.13; // en part du plus petit côté du logo

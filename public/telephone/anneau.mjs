@@ -1,7 +1,7 @@
 // L'anneau qui montre, un instant, ce que le doigt a désigné. Absent de la photo envoyée.
 
-import { largeurDe } from '/moteur/objets.mjs';
-import { PIVOTS, reglageDe } from '/moteur/tenues/trouver.mjs';
+import { largeurDe } from '../moteur/objets.mjs';
+import { PIVOTS, reglageDe } from '../moteur/tenues/trouver.mjs';
 
 export const DUREE = 1400; // ms
 

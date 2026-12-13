@@ -1,6 +1,6 @@
 // Les filtres de la vitrine : comme en vrai, en dessin, père Noël. Décocher retire d'un coup toute une famille.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 import { etat } from '../etat.mjs';
 import { regler } from '../regler.mjs';

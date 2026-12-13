@@ -1,6 +1,6 @@
 // Première lecture : elle ratisse large, et trouve aussi des mains ou des plis de vêtement.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../../commun/dom.mjs';
 
 /** Plus de la moitié : un visage à cheval sur deux quarts est entier dans l'un d'eux. */
 const PART_DU_QUART = 0.58;

@@ -1,6 +1,6 @@
 // Le mode d'emploi complet, par-dessus le grand écran. C'est la même page que GUIDE.pdf.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 const GUIDE = '/guide/index.html';
 

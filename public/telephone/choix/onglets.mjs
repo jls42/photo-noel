@@ -1,6 +1,6 @@
 // Les onglets de la retouche : un seul choix à la fois, pour laisser la place à la photo.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 import { changer, ecouter, etat } from '../etat.mjs';
 import { montrerLActif } from './rangees.mjs';

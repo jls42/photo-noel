@@ -20,9 +20,9 @@ async function charger() {
 
 /** Une seule fois pour toute la page. Un échec n'est pas retenu : on pourra réessayer. */
 export function chargerDetecteur() {
-  chargement ??= charger().catch((erreur) => {
+  chargement ??= charger().catch((error) => {
     chargement = null;
-    throw erreur;
+    throw error;
   });
   return chargement;
 }

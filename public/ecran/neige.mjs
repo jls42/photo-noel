@@ -1,6 +1,6 @@
 // La neige lente derrière les photos. Immobile si la personne a demandé moins d'animations.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 const NOMBRE = 60;
 const MODELE = 48; // côté du flocon modèle, en pixels

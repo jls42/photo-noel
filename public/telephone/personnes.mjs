@@ -1,7 +1,7 @@
 // Les personnes de la photo : en ajouter une que la recherche a oubliée, en enlever une de trop.
 
-import { $ } from '/commun/dom.mjs';
-import { poseManuelle } from '/moteur/visages/pose.mjs';
+import { $ } from '../commun/dom.mjs';
+import { poseManuelle } from '../moteur/visages/pose.mjs';
 
 import { AIDE_AJOUT } from './conseils.mjs';
 import { changer, etat } from './etat.mjs';
@@ -17,11 +17,11 @@ export function ajouterUnePersonne() {
   changer({ choisie: pose, objetChoisi: null }, 'scene', 'choix');
   montrerAnneau();
   $('aide-retouche').textContent = AIDE_AJOUT;
-  partir(); // personne n'avait été vu : maintenant, si
+  void partir(); // personne n'avait été vu : maintenant, si
 }
 
 export function enleverLaPersonne() {
   const poses = etat.poses.filter((pose) => pose !== etat.choisie);
   changer({ poses, choisie: null }, 'scene', 'choix');
-  partir(); // un faux visage, sur une affiche, empêchait peut-être de changer de lieu
+  void partir(); // un faux visage, sur une affiche, empêchait peut-être de changer de lieu
 }

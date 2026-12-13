@@ -1,6 +1,6 @@
 // Les deux façons d'apporter une photo : l'appareil du téléphone, ou sa galerie.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { signaler } from './pc.mjs';
 import { ouvrirPhoto } from './photo.mjs';
@@ -11,7 +11,7 @@ const ATTENDUE = 'photo-attendue';
 function recevoir(entree) {
   sessionStorage.removeItem(ATTENDUE);
   const [fichier] = entree.files;
-  if (fichier) ouvrirPhoto(fichier);
+  if (fichier) void ouvrirPhoto(fichier);
   entree.value = ''; // sinon reprendre la même photo ne déclencherait rien
 }
 

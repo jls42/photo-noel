@@ -1,6 +1,6 @@
 // Enchaîne les scènes : quand changer, et quoi montrer.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { ecouter, etat, prevenir } from './etat.mjs';
 import { Programme } from './programme.mjs';
@@ -50,7 +50,7 @@ function tic() {
   if (maintenant < regie.figeeJusqua) return;
   const presse = regie.programme.nouvelles > 0 && maintenant > regie.depuis + MINIMUM;
   if (presse || maintenant > regie.echeance) {
-    jouer(regie.programme.suivant(etat.reglages.affichage, regie.plan?.id));
+    void jouer(regie.programme.suivant(etat.reglages.affichage, regie.plan?.id));
   }
 }
 

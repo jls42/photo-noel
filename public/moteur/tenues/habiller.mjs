@@ -1,7 +1,7 @@
 // Qui porte quoi. Un thème habille tout le monde, chacun différemment ; une tenue choisie
 // pour une personne ne bouge plus.
 
-import { hasard, melanger } from '/commun/hasard.mjs';
+import { hasard, melanger } from '../../commun/hasard.mjs';
 
 import { dessinerSansGravite } from '../sans-gravite.mjs';
 import { bouche, joues, nez, nezRouge } from './visage.mjs';

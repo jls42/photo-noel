@@ -1,6 +1,6 @@
 // Dessine un QR code net à toute taille.
 
-import { qrcode } from '/vendor/qrcode/qrcode.mjs';
+import { qrcode } from '../vendor/qrcode/qrcode.mjs';
 
 const PAS = 12; // pixels par carré
 

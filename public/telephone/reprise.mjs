@@ -1,6 +1,6 @@
 // Quitter la retouche par « Retour » ne perd pas la photo : l'accueil propose de la reprendre.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { changer, ecouter, etat } from './etat.mjs';
 import { montrer } from './vues.mjs';

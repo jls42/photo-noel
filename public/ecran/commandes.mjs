@@ -1,6 +1,6 @@
 // Les commandes du PC. Chacune a son bouton dans la barre, et sa touche.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { brancherClavier } from './clavier.mjs';
 import { aller, mettreSousVerre, montrer } from './defiler.mjs';

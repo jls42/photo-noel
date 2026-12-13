@@ -29,12 +29,12 @@ brancherPastilles();
 brancherGestes();
 brancherEntrees();
 brancherEnvoi();
-brancherRattrapage();
+void brancherRattrapage();
 brancherDirect();
 brancherPermissions();
 brancherMarque();
 brancherValidation();
 brancherThemes();
-surveillerLiaison();
+void surveillerLiaison();
 
 dispatchEvent(new Event('page-prete')); // voir commun/secours.mjs

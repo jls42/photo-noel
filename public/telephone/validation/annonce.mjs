@@ -1,7 +1,7 @@
 // Le bouton « photos d'invités à valider ». Il est à l'accueil et aussi après chaque envoi : la personne
 // qui enchaîne les photos ne repasse pas par l'accueil.
 
-import { compter } from '/commun/texte.mjs';
+import { compter } from '../../commun/texte.mjs';
 
 import { ecouter, etat } from '../etat.mjs';
 

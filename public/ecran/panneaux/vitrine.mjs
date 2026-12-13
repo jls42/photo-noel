@@ -1,6 +1,6 @@
 // La vitrine : tout ce que les téléphones peuvent proposer. On touche une image pour la retirer, ou la remettre.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 import { etat, prevenir } from '../etat.mjs';
 import { agir, lire } from '../pc.mjs';

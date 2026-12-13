@@ -1,6 +1,6 @@
 // Dès que le PC répond de nouveau : efface ce qui doit l'être, puis envoie les photos en attente.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 import { ecouter } from '../etat.mjs';
 import { envois } from './listes.mjs';
@@ -16,16 +16,17 @@ let enCours = false;
 
 async function refaireRetraits() {
   await synchroniser(); // un retrait a pu être demandé dans un autre onglet
-  for (const cle of [...envois.retraits]) if (await confirmerRetrait(cle)) envois.retraits.delete(cle);
+  for await (const cle of Array.from(envois.retraits))
+    if (await confirmerRetrait(cle)) envois.retraits.delete(cle);
   afficher();
 }
 
 /** Refusée pour de bon, une photo quitte la file, et on dit pourquoi. Sans réponse, elle y reste. */
 async function renvoyer(envoi) {
   if (envoi.enRoute) return; // la vue d'envoi s'en occupe déjà : sur un Wi-Fi lent, deux envois se gênent
-  const reponse = await poster(envoi, [0]).catch((erreur) => {
-    if (!(erreur instanceof Refus)) throw erreur;
-    if (!envoi.retiree) $('aide-accueil').textContent = erreur.message;
+  const reponse = await poster(envoi, [0]).catch((error) => {
+    if (!(error instanceof Refus)) throw error;
+    if (!envoi.retiree) $('aide-accueil').textContent = error.message;
     return null;
   });
   noterReponse(envoi, reponse);
@@ -37,7 +38,7 @@ async function rattraper() {
   try {
     // D'abord les retraits : une photo retirée dans un autre onglet ne doit pas repartir de celui-ci.
     await refaireRetraits();
-    for (const envoi of [...envois.enAttente.values()]) await renvoyer(envoi);
+    for await (const envoi of Array.from(envois.enAttente.values())) await renvoyer(envoi);
   } catch {
     // Encore coupé : on attend le prochain signe du PC.
   } finally {
@@ -49,7 +50,7 @@ async function rattraper() {
 function finirLaSoiree() {
   if (envois.enAttente.size > 0) $('aide-accueil').textContent = ABANDON;
   for (const liste of Object.values(envois)) liste.clear();
-  oublierSoiree(soiree);
+  void oublierSoiree(soiree);
   afficher();
 }
 
@@ -57,6 +58,6 @@ export function brancherRattrapage() {
   ecouter('pc-revenu', rattraper);
   ecouter('acces-ferme', refaireRetraits);
   ecouter('lien-perime', finirLaSoiree);
-  faireLeMenage();
+  void faireLeMenage();
   return synchroniser();
 }

@@ -1,6 +1,6 @@
 // Envoie une photo au PC, en insistant si le Wi-Fi coupe.
 
-import { pause } from '/commun/dom.mjs';
+import { pause } from '../../commun/dom.mjs';
 
 import { demander, parInternet } from '../pc.mjs';
 
@@ -33,7 +33,7 @@ function juger({ statut, corps }) {
 
 async function insister(envoi, essais) {
   let souci = MUET;
-  for (const delai of essais) {
+  for await (const delai of essais) {
     await pause(delai);
     // Le PC oublie les retraits s'il redémarre : un essai de plus remettrait la photo à l'écran.
     if (envoi.retiree) throw new Refus('Photo retirée.');

@@ -19,9 +19,9 @@ async function retenir() {
   // Rendu par nous, ou par Android quand on quitte la page : on le reprend s'il est encore utile.
   verrou.addEventListener('release', () => {
     demande = null;
-    retenir();
+    void retenir();
   });
-  if (!voulu()) verrou.release();
+  if (!voulu()) void verrou.release();
 }
 
 export async function laisserDormir() {

@@ -1,6 +1,6 @@
 // Ce que les téléphones proposent, dans le panneau des réglages : un bouton, qui ouvre la vitrine.
 
-import { $, creer } from '/commun/dom.mjs';
+import { $, creer } from '../../commun/dom.mjs';
 
 import { etat } from '../etat.mjs';
 import { ouvrirVitrine } from './vitrine.mjs';

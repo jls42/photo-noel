@@ -1,6 +1,6 @@
 // Ce qu'il faut faire pour relier le téléphone, et où en est la voie choisie.
 
-import { $, creer } from '/commun/dom.mjs';
+import { $, creer } from '../../commun/dom.mjs';
 
 import { avertissement } from './choix.mjs';
 import { VOIES } from './voies.mjs';

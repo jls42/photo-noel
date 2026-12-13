@@ -1,6 +1,6 @@
 // Un bouton des rangées de choix : un dessin et un nom.
 
-import { creer } from '/commun/dom.mjs';
+import { creer } from '../../commun/dom.mjs';
 
 const PETITES = 'petit'; // le dossier des vignettes, dans celui de chaque thème
 

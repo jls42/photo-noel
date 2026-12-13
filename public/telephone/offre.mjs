@@ -1,6 +1,6 @@
 // Ce que le PC propose peut changer en pleine soirée : le père Noël coupé, un lieu ou un lutin décoché.
 
-import { SANS_TENUE } from '/moteur/tenues/habiller.mjs';
+import { SANS_TENUE } from '../moteur/tenues/habiller.mjs';
 
 import { changer, etat } from './etat.mjs';
 import { rhabiller } from './habillage.mjs';

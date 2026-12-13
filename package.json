@@ -10,7 +10,7 @@
   },
   "scripts": {
     "start": "node --disable-sigusr1 gardien.mjs",
-    "demo": "node outils/demo.mjs && node serveur.mjs --dossier demonstration",
+    "demo": "node outils/demo.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "lint": "eslint .",
     "format": "prettier --write .",

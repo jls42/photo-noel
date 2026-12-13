@@ -1,6 +1,6 @@
 // « Surprise » : un autre lieu, d'autres tenues et une autre mascotte, à chaque photo. Ce qui a été choisi reste.
 
-import { nouvelleGraine } from '/commun/hasard.mjs';
+import { nouvelleGraine } from '../commun/hasard.mjs';
 
 import { inviterLaMascotte } from './decorations.mjs';
 import { changer, etat } from './etat.mjs';
@@ -13,7 +13,8 @@ import { changerDeFond } from './voyage.mjs';
 export async function surprendre() {
   const theme = etat.themeChoisi || etat.tenueCommune ? null : piocherUnTheme();
   if (theme) await changerTheme(theme);
-  if (etat.surprise) changerDeFond(piocherUnFond()); // sans l'attendre : la photo s'affiche d'abord
+  if (!etat.surprise) return;
+  void changerDeFond(piocherUnFond()); // sans l'attendre : la photo s'affiche d'abord
 }
 
 /** Tout revient au hasard, y compris ce qui avait été choisi. */

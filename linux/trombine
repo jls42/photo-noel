@@ -36,7 +36,7 @@ repond() { curl -fsS --max-time 1 http://localhost:8420/sante > /dev/null 2>&1; 
 
 if ! repond; then
   # Dans son propre groupe : fermer le terminal ne l'arrête pas.
-  setsid "$ICI/lancer.sh" "$DONNEES" < /dev/null > /dev/null 2>&1 &
+  TROMBINE_DOSSIER="$DONNEES" setsid "$ICI/lancer.sh" < /dev/null > /dev/null 2>&1 &
 fi
 for _ in $(seq 60); do
   repond && break

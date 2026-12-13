@@ -1,7 +1,7 @@
 // Le chapeau de « Surprise » : d'où sortent le thème et le lieu de la photo suivante.
 
-import { hasard, melanger, nouvelleGraine } from '/commun/hasard.mjs';
-import { themePret } from '/moteur/themes.mjs';
+import { hasard, melanger, nouvelleGraine } from '../commun/hasard.mjs';
+import { themePret } from '../moteur/themes.mjs';
 
 import { etat } from './etat.mjs';
 

@@ -1,7 +1,7 @@
 // Le coin des invités : un code pour prendre une photo avec son propre téléphone, et un autre,
 // facultatif, pour rejoindre le Wi-Fi.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { ecouter, etat } from './etat.mjs';
 import { lire } from './pc.mjs';

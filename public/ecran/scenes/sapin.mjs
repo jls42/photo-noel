@@ -1,7 +1,7 @@
 // Le sapin des photos : chaque boule est une photo de la soirée. Il se remplit au fil des heures.
 
-import { $, creer } from '/commun/dom.mjs';
-import { parPaquets } from '/commun/paquets.mjs';
+import { $, creer } from '../../commun/dom.mjs';
+import { parPaquets } from '../../commun/paquets.mjs';
 
 import { etat } from '../etat.mjs';
 import { medaillon } from '../medaillon.mjs';

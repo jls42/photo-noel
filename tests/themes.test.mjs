@@ -4,8 +4,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 
-import './navigateur.mjs';
-
 import { THEMES } from '../lib/application.mjs';
 import { EXIGENCES } from '../lib/themes/accroches.mjs';
 import { ELEMENTS_CONNUS } from '../lib/themes/decor.mjs';
@@ -15,8 +13,8 @@ const POIDS_MAX = 260 * 1024;
 const POIDS_MAX_PETITE = 16 * 1024; // sinon lancer sources/vignettes.py
 
 // Les listes viennent du moteur lui-même : un nom mal écrit dans un thème ne peut pas passer.
-const { POSES } = await import('/moteur/tenues/habiller.mjs');
-const { ELEMENTS } = await import('/moteur/decors/decor.mjs');
+import { POSES } from '../public/moteur/tenues/habiller.mjs';
+import { ELEMENTS } from '../public/moteur/decors/decor.mjs';
 const examines = await examinerThemes(THEMES);
 
 test('le contrôle des thèmes connaît tout ce que le moteur sait dessiner', () => {

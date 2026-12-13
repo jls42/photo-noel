@@ -1,6 +1,6 @@
 // Les scènes, et le passage en fondu de l'une à l'autre.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 import * as globe from './globe.mjs';
 import * as mur from './mur.mjs';

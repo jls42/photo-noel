@@ -4,8 +4,9 @@
  * @param {(element: any, rang: number) => Promise<any>} action
  */
 export async function parPaquets(liste, action, taille = 4) {
+  const debuts = Array.from({ length: Math.ceil(liste.length / taille) }, (_, rang) => rang * taille);
   const resultats = [];
-  for (let debut = 0; debut < liste.length; debut += taille) {
+  for await (const debut of debuts) {
     const paquet = liste.slice(debut, debut + taille);
     resultats.push(...(await Promise.all(paquet.map((element, i) => action(element, debut + i)))));
   }

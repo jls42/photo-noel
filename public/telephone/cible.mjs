@@ -1,7 +1,7 @@
 // Ce que le doigt attrape : une décoration, une personne avec sa tenue, ou seulement son bonnet ou son écharpe.
 
-import { objetTouche } from '/moteur/objets.mjs';
-import { PARTIES, PIVOTS, reglageDe, trouverTenue } from '/moteur/tenues/trouver.mjs';
+import { objetTouche } from '../moteur/objets.mjs';
+import { PARTIES, PIVOTS, reglageDe, trouverTenue } from '../moteur/tenues/trouver.mjs';
 
 import { plusProche, vuDe } from './reperes.mjs';
 import { glisser, pincer } from './transformation.mjs';

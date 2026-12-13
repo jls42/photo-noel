@@ -1,6 +1,6 @@
 // Le panneau des réglages. Il se construit tout seul à partir de la description donnée par le PC.
 
-import { $, creer } from '/commun/dom.mjs';
+import { $, creer } from '../../commun/dom.mjs';
 
 import { ecouter, etat } from '../etat.mjs';
 import { lire } from '../pc.mjs';

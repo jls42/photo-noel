@@ -1,8 +1,8 @@
 // Fin de soirée : garder les photos, ou tout effacer.
 
-import { Confirmation } from '/commun/confirmation.mjs';
-import { $ } from '/commun/dom.mjs';
-import { compter } from '/commun/texte.mjs';
+import { Confirmation } from '../../commun/confirmation.mjs';
+import { $ } from '../../commun/dom.mjs';
+import { compter } from '../../commun/texte.mjs';
 
 import { etat } from '../etat.mjs';
 import { relire } from '../liste.mjs';

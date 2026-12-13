@@ -1,8 +1,8 @@
 // « 3, 2, 1 » avant la photo : le téléphone posé sur un support devient un photomaton.
 
-import { $, pause } from '/commun/dom.mjs';
+import { $, pause } from '../../commun/dom.mjs';
 
-const SECONDES = 3;
+const SECONDES = [3, 2, 1];
 
 let actif = false;
 let compte = 0; // change à chaque départ et à chaque abandon
@@ -19,7 +19,7 @@ export async function attendreZero() {
   if (!actif) return true;
   arreterCompte();
   const mien = compte;
-  for (let reste = SECONDES; reste > 0; reste--) {
+  for await (const reste of SECONDES) {
     $('compte').textContent = String(reste);
     $('compte').hidden = false;
     await pause(1000);

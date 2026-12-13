@@ -1,6 +1,6 @@
 // Une salle mal éclairée donne une photo sombre. Posés tels quels dans un lieu lumineux, les gens y seraient des ombres.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../../commun/dom.mjs';
 
 const COTE = 64;
 const ORDINAIRE = 0.5; // ce que dépasse, sur une photo bien éclairée, le dixième le plus clair des pixels

@@ -1,8 +1,8 @@
 // La pause. Elle se voit, et dit si des photos attendent : leur téléphone vient d'annoncer « C'est à
 // l'écran ! ».
 
-import { $ } from '/commun/dom.mjs';
-import { accorder } from '/commun/texte.mjs';
+import { $ } from '../commun/dom.mjs';
+import { accorder } from '../commun/texte.mjs';
 
 import { ecouter, etat } from './etat.mjs';
 import { regie } from './regie.mjs';

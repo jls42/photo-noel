@@ -60,10 +60,10 @@ try {
   let depart = null;
   let arrivee = null;
   while (Date.now() < fin) {
-    await unePhoto(page).catch(async (erreur) => {
+    await unePhoto(page).catch(async (error) => {
       console.log(`bloqué après ${photos} photos :`, await temoigner(page));
       await parcours.capturer(page, 'bloque');
-      throw erreur;
+      throw error;
     });
     photos += 1;
     if (photos % SERIE !== 0) continue;

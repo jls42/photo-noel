@@ -1,8 +1,8 @@
 // Retirer la photo affichée. Deux appuis, sur la même photo : on n'en efface pas une en s'appuyant sur le
 // clavier, ni une autre parce que l'écran vient de changer.
 
-import { Confirmation } from '/commun/confirmation.mjs';
-import { $ } from '/commun/dom.mjs';
+import { Confirmation } from '../commun/confirmation.mjs';
+import { $ } from '../commun/dom.mjs';
 
 import { annoncer } from './annonce.mjs';
 import { montrerBarre } from './barre.mjs';

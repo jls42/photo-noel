@@ -1,6 +1,6 @@
 // Un champ de saisie par type de réglage.
 
-import { creer } from '/commun/dom.mjs';
+import { creer } from '../../commun/dom.mjs';
 
 function ouiNon(_, valeur, changer) {
   const champ = creer('input', { type: 'checkbox', checked: valeur, className: 'interrupteur' });

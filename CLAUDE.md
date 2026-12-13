@@ -69,7 +69,8 @@ borne/                 le Wi-Fi que crée ce PC : un script par système, même 
 lib/
   gardien/             ce que le gardien sait faire, et les droits qu'il laisse au programme
   voies/               par où passent les téléphones : même Wi-Fi, Wi-Fi du PC, Internet
-  aiguillage.mjs       à qui va chaque demande, et qui y a droit
+  aiguillage.mjs       à qui va chaque demande ; telephone.mjs vérifie qui y a droit
+  lancement.mjs        où ranger la soirée, et sur quel port : variables TROMBINE_…
   routes/              une fonction par demande : écran, réglages, téléphone, validation
   photos/              dossier (la vérité), inventaire, réception, corbeille, album
   reglages/schema.mjs  tous les réglages de la soirée : une entrée de plus suffit

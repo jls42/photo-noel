@@ -24,7 +24,7 @@ export async function mettreEnAttente(envoi) {
 /** @param {object | null} reponse ce que dit le PC ; null s'il refuse la photo pour de bon */
 export function noterReponse(envoi, reponse) {
   if (!enAttente.delete(envoi.cle)) return; // retirée entre-temps : la demande d'effacement prime
-  noterPhoto(envoi.cle, null);
+  void noterPhoto(envoi.cle, null);
   if (reponse) {
     recus.set(envoi.cle, Object.assign(envoi, reponse));
     prevenir('arrivee', envoi);

@@ -3,15 +3,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import './navigateur.mjs';
-
-const { agrandir, deplacer, viser } = await import('/telephone/cible.mjs');
-const { plusProche } = await import('/telephone/reperes.mjs');
-const { objetTouche, placeAuSol, poserObjet } = await import('/moteur/objets.mjs');
-const { reglageDe, trouverTenue } = await import('/moteur/tenues/trouver.mjs');
-const { remplirLesVisages, toutLeMonde } = await import('/moteur/fond/presence.mjs');
-const { garderLesPersonnes } = await import('/moteur/fond/silhouette.mjs');
-const { deLoin, deplusPres } = await import('/moteur/fond/zones.mjs');
+import { agrandir, deplacer, viser } from '../public/telephone/cible.mjs';
+import { plusProche } from '../public/telephone/reperes.mjs';
+import { objetTouche, placeAuSol, poserObjet } from '../public/moteur/objets.mjs';
+import { reglageDe, trouverTenue } from '../public/moteur/tenues/trouver.mjs';
+import { remplirLesVisages, toutLeMonde } from '../public/moteur/fond/presence.mjs';
+import { garderLesPersonnes } from '../public/moteur/fond/silhouette.mjs';
+import { deLoin, deplusPres } from '../public/moteur/fond/zones.mjs';
 
 const proche = (obtenu, voulu) => assert.ok(Math.abs(obtenu - voulu) < 1e-6, `${obtenu} au lieu de ${voulu}`);
 

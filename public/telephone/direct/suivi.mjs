@@ -1,7 +1,7 @@
 // Suit les visages d'une image à l'autre : chacun garde sa tenue, et les bonnets ne tremblent pas.
 
-import { chercher, memeVisage, transposer } from '/moteur/visages/candidats.mjs';
-import { confirmer, poseDe } from '/moteur/visages/confirmer.mjs';
+import { chercher, memeVisage, transposer } from '../../moteur/visages/candidats.mjs';
+import { confirmer, poseDe } from '../../moteur/visages/confirmer.mjs';
 
 const OUBLI = 350; // ms pendant lesquelles on garde un visage que le modèle vient de perdre
 const REFUS = 700; // ms avant de relire un endroit où il n'y avait pas de visage

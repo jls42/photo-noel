@@ -1,7 +1,7 @@
 // De petites copies des photos, centrées sur les visages. Afficher vingt photos en pleine taille
 // demanderait plusieurs centaines de mégaoctets de mémoire.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../commun/dom.mjs';
 
 import { ouvrirPhoto } from './photo.mjs';
 

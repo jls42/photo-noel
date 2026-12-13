@@ -1,6 +1,6 @@
 // « Sans père Noël », dès l'accueil : on voit où on en est avant que la soirée commence, et un appui suffit.
 
-import { $ } from '/commun/dom.mjs';
+import { $ } from '../../commun/dom.mjs';
 
 import { ecouter, etat } from '../etat.mjs';
 import { regler } from '../regler.mjs';

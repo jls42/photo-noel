@@ -1,7 +1,7 @@
 // Le mur : les photos les plus récentes, côte à côte, qui remplissent tout l'écran.
 
-import { $, creer } from '/commun/dom.mjs';
-import { parPaquets } from '/commun/paquets.mjs';
+import { $, creer } from '../../commun/dom.mjs';
+import { parPaquets } from '../../commun/paquets.mjs';
 
 import { etat } from '../etat.mjs';
 import { vignette } from '../vignettes.mjs';

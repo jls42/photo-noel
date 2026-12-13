@@ -24,15 +24,13 @@ async function remplir() {
   await soiree.regler('sansPereNoel', true); // le mode d'emploi s'ouvre parfois devant quelqu'un qui en a peur
   const page = await parcours.telephone();
   const fichiers = (await fs.readdir(PHOTOS)).filter((nom) => nom.endsWith('.jpg')).sort();
-  const themes = soiree.application.catalogue.themes.length;
-  for (let theme = 0; theme < themes; theme++) {
-    for (const fichier of fichiers) {
-      await parcours.photographier(page, path.join(PHOTOS, fichier));
-      await parcours.voyager(page);
-      await parcours.porterLeTheme(page, theme);
-      await page.click('#envoyer');
-      await attendreResultat(page);
-    }
+  const rangs = soiree.application.catalogue.themes.keys();
+  for await (const [rang, fichier] of [...rangs].flatMap((un) => fichiers.map((nom) => [un, nom]))) {
+    await parcours.photographier(page, path.join(PHOTOS, fichier));
+    await parcours.voyager(page);
+    await parcours.porterLeTheme(page, rang);
+    await page.click('#envoyer');
+    await attendreResultat(page);
   }
   await parcours.photographier(page, path.join(PHOTOS, 'groupe.jpg'));
   await parcours.voyager(page);
@@ -43,7 +41,7 @@ async function photographierLEcran() {
   await soiree.regler('affichage', 'une');
   const page = await parcours.ecran({ width: 1280, height: 720 });
   await page.waitForTimeout(1500);
-  for (const [touche, nom] of [
+  for await (const [touche, nom] of [
     ['m', 'mur'],
     ['s', 'sapin'],
     ['b', 'boule-a-neige'],

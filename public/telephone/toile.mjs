@@ -1,8 +1,8 @@
 // La photo en cours de retouche, telle qu'on la voit sur le téléphone.
 
-import { $, creerToile } from '/commun/dom.mjs';
-import { composer } from '/moteur/composer.mjs';
-import { margeUtile } from '/moteur/marge.mjs';
+import { $, creerToile } from '../commun/dom.mjs';
+import { composer } from '../moteur/composer.mjs';
+import { margeUtile } from '../moteur/marge.mjs';
 
 import { DUREE, eclairer, entourer } from './anneau.mjs';
 import { ecouter, etat } from './etat.mjs';

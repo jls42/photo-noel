@@ -1,6 +1,6 @@
 // Dessine le décor décrit par le thème, élément par élément.
 
-import { hasard } from '/commun/hasard.mjs';
+import { hasard } from '../../commun/hasard.mjs';
 
 import { peutPartir } from '../fond/transporter.mjs';
 import { placeAuSol } from '../objets.mjs';

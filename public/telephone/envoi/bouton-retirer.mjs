@@ -1,7 +1,7 @@
 // Un bouton qui efface une photo en deux appuis.
 
-import { Confirmation } from '/commun/confirmation.mjs';
-import { creer } from '/commun/dom.mjs';
+import { Confirmation } from '../../commun/confirmation.mjs';
+import { creer } from '../../commun/dom.mjs';
 
 const REPENTIR = 4500; // ms, puis le bouton reprend son texte
 

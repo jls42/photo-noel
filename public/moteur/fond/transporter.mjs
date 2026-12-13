@@ -1,6 +1,6 @@
 // Pose les personnes dans la scène du thème, avec sa lumière et leur ombre.
 
-import { creerToile } from '/commun/dom.mjs';
+import { creerToile } from '../../commun/dom.mjs';
 
 import { accorder, ombrer } from './eclairage.mjs';
 

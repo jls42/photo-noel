@@ -48,7 +48,9 @@ export function poserObjet(modele, { width: largeur, height: hauteur }, { poses,
     ...modele,
     x: x + l / 2 + decale,
     y: y + h / 2 - (rang === 0 ? 0 : scene.petit * AU_SOL - (h * (1 - recul)) / 2),
-    ...{ taille: h * recul, angle: 0, miroir: retourner },
+    taille: h * recul,
+    angle: 0,
+    miroir: retourner,
   };
 }
 

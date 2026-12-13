@@ -73,7 +73,7 @@ async function dessiner({ largeur, hauteur, creux, pose }) {
 
 const navigateur = await chromium.launch({ channel: 'chrome' });
 const page = await navigateur.newPage();
-for (const dessin of DESSINS) {
+for await (const dessin of DESSINS) {
   await page.setViewportSize({ width: dessin.largeur, height: dessin.hauteur });
   await page.setContent(`<style>body{margin:0}svg{display:block}</style>${await dessiner(dessin)}`);
   await page.waitForFunction(() => [...document.images].every((image) => image.complete));

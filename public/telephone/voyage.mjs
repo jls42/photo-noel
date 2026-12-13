@@ -2,9 +2,9 @@
 //
 // La photo d'abord, le lieu ensuite. Rien ne l'attend, et si le modèle ne se charge pas, elle reste telle quelle.
 
-import { $, imagePeinte, pause } from '/commun/dom.mjs';
-import { decouper } from '/moteur/fond/decouper.mjs';
-import { imageDuFond } from '/moteur/fond/lieux.mjs';
+import { $, imagePeinte, pause } from '../commun/dom.mjs';
+import { decouper } from '../moteur/fond/decouper.mjs';
+import { imageDuFond } from '../moteur/fond/lieux.mjs';
 
 import { changer, etat } from './etat.mjs';
 import { signaler } from './pc.mjs';
@@ -37,10 +37,10 @@ async function decoller() {
 /** Une fois les visages connus. @returns {Promise<void>} toujours tenue, même sans lieu */
 export function partir() {
   if (etat.fond) {
-    enRoute = enRoute.then(decoller).catch((erreur) => {
+    enRoute = enRoute.then(decoller).catch((error) => {
       essai = {}; // un fichier perdu en route : on pourra réessayer
       $('attente').hidden = true;
-      signaler(`lieu impossible : ${erreur?.message ?? erreur}`);
+      signaler(`lieu impossible : ${error?.message ?? error}`);
     });
   }
   return enRoute;
@@ -52,7 +52,7 @@ export const arriver = () => Promise.race([enRoute, pause(PATIENCE)]);
 /** @param {object | null} fond null : on reste dans la salle. L'ancien lieu reste affiché tant que l'autre n'est pas là */
 export async function changerDeFond(fond) {
   changer({ fond }, 'choix');
-  const lieu = fond && (await imageDuFond(fond).catch((erreur) => signaler(`fond non chargé : ${erreur}`)));
+  const lieu = fond && (await imageDuFond(fond).catch((error) => signaler(`fond non chargé : ${error}`)));
   if (etat.fond !== fond || (fond && !lieu)) return;
   changer({ lieu }, 'scene');
   await partir();
