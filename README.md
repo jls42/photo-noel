@@ -109,7 +109,7 @@ application. Les photos restent, sauf si on demande de les effacer.
   photos, ou _en dessin_, avec 20 lieux, 49 accessoires et 40 personnages. Ou les deux ensemble.
 - **« Surprise »** tire tout au sort, à chaque photo.
 - **On choisit sur le PC** ce que les téléphones proposent, case par case. Une seule retire toute trace du père Noël, si quelqu'un
-  en a peur.
+  en a peur ; une autre, les personnages qui ressemblent à de vraies personnes.
 - **Un photomaton** : le téléphone sur un support, le filtre en direct et un minuteur de trois secondes.
 - **Quatre façons de montrer les photos** : une par une, en mur, en sapin dont les boules sont les photos, ou
   dans une boule à neige. Ou un peu de tout.

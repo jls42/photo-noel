@@ -17,18 +17,22 @@
       "gauche": [37, 741],
       "droite": [714, 741]
     },
-    "guirlande": { "fichier": "guirlande.webp" },
+    "guirlande": {
+      "fichier": "guirlande.webp"
+    },
     "pere-noel-vrai": {
       "nom": "Vrai père Noël",
       "fichier": "pere-noel-vrai.webp",
       "regard": "gauche",
-      "grandeur": 1.6
+      "grandeur": 1.6,
+      "humain": true
     },
     "mere-noel-vraie": {
       "nom": "Vraie mère Noël",
       "fichier": "mere-noel-vraie.webp",
       "regard": "gauche",
-      "grandeur": 1.5
+      "grandeur": 1.5,
+      "humain": true
     }
   },
   "tenues": {
@@ -36,26 +40,58 @@
       "nom": "Barbe de père Noël",
       "icone": "barbe-vraie",
       "calques": [
-        { "pose": "bouche", "image": "barbe-vraie", "largeur": 0.95 },
-        { "pose": "tete", "image": "bonnet-pere-noel-vrai", "largeur": 1.24, "y": -0.22 }
+        {
+          "pose": "bouche",
+          "image": "barbe-vraie",
+          "largeur": 0.95
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet-pere-noel-vrai",
+          "largeur": 1.24,
+          "y": -0.22
+        }
       ]
     },
     "bonnet-rouge": {
       "nom": "Bonnet de père Noël",
       "icone": "bonnet-pere-noel-vrai",
       "calques": [
-        { "pose": "joues" },
-        { "pose": "tete", "image": "bonnet-pere-noel-vrai", "largeur": 1.24, "y": -0.22 }
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet-pere-noel-vrai",
+          "largeur": 1.24,
+          "y": -0.22
+        }
       ]
     }
   },
   "decor": {
-    "derriere": [{ "element": "guirlande", "image": "guirlande" }],
+    "derriere": [
+      {
+        "element": "guirlande",
+        "image": "guirlande"
+      }
+    ],
     "devant": [
-      { "element": "neige-au-sol" },
-      { "element": "personnage", "images": ["pere-noel-vrai", "mere-noel-vraie"] },
-      { "element": "message", "texte": "Joyeux Noël", "couleur": "#a3161f" },
-      { "element": "flocons" }
+      {
+        "element": "neige-au-sol"
+      },
+      {
+        "element": "personnage",
+        "images": ["pere-noel-vrai", "mere-noel-vraie"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#a3161f"
+      },
+      {
+        "element": "flocons"
+      }
     ]
   }
 }

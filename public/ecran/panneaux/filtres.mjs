@@ -1,19 +1,24 @@
-// Les filtres de la vitrine : comme en vrai, en dessin, père Noël. Décocher retire d'un coup toute une famille.
+// Les filtres de la vitrine : comme en vrai, en dessin, père Noël, personnages humains. Décocher retire d'un coup toute une famille.
 
 import { $ } from '../../commun/dom.mjs';
+import { prendre } from '../../commun/prendre.mjs';
 
 import { etat } from '../etat.mjs';
 import { regler } from '../regler.mjs';
 
 const VRAI = 'filtre-vrai';
 const DESSIN = 'filtre-dessin';
-const PERE_NOEL = 'filtre-pere-noel';
+/** La case dit « avec », le réglage dit « sans ». */
+const SANS = new Map([
+  ['filtre-pere-noel', 'sansPereNoel'],
+  ['filtre-humains', 'sansHumains'],
+]);
 
 export function montrerFiltres() {
-  const { style, sansPereNoel } = etat.reglages;
+  const { style } = etat.reglages;
   $(VRAI).checked = style !== 'dessin';
   $(DESSIN).checked = style !== 'vrai';
-  $(PERE_NOEL).checked = !sansPereNoel;
+  for (const [filtre, reglage] of SANS) $(filtre).checked = !prendre(etat.reglages, reglage);
 }
 
 /** Il faut bien proposer quelque chose : décocher l'un des deux styles coche l'autre. */
@@ -26,9 +31,8 @@ function styleVoulu(touche) {
 /** @param {(souci: string) => void} suite une fois le PC prévenu */
 export function brancherFiltres(suite) {
   $('filtres').addEventListener('change', async ({ target }) => {
-    const [cle, valeur] =
-      target.id === PERE_NOEL ? ['sansPereNoel', !target.checked] : ['style', styleVoulu(target.id)];
-    const souci = await regler(cle, valeur);
+    const sans = SANS.get(target.id);
+    const souci = await (sans ? regler(sans, !target.checked) : regler('style', styleVoulu(target.id)));
     montrerFiltres(); // en panne, les cases redisent ce qui vaut vraiment
     suite(souci);
   });

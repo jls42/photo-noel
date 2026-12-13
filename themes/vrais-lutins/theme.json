@@ -32,30 +32,35 @@
       "nom": "Lutin qui salue",
       "fichier": "lutin-salue.webp",
       "regard": "gauche",
-      "grandeur": 1.15
+      "grandeur": 1.15,
+      "humain": true
     },
     "lutine-offre": {
       "nom": "Lutine et son cadeau",
       "fichier": "lutine-offre.webp",
       "regard": "gauche",
-      "grandeur": 1.15
+      "grandeur": 1.15,
+      "humain": true
     },
     "lutine-roulante": {
       "nom": "Lutine en fête",
       "fichier": "lutine-roulante.webp",
-      "regard": "gauche"
+      "regard": "gauche",
+      "humain": true
     },
     "lutin-lanterne": {
       "nom": "Lutin à la lanterne",
       "fichier": "lutin-lanterne.webp",
       "regard": "gauche",
-      "grandeur": 1.15
+      "grandeur": 1.15,
+      "humain": true
     },
     "lutine-chut": {
       "nom": "Lutine au secret",
       "fichier": "lutine-chut.webp",
       "regard": "gauche",
-      "grandeur": 1.15
+      "grandeur": 1.15,
+      "humain": true
     },
     "farceur-vert": {
       "nom": "Lutin farceur",

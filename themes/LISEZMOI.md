@@ -25,17 +25,17 @@ sans gêner les autres.
 
 ## theme.json
 
-| Rubrique   | Contenu                                                                                              |
-| ---------- | ---------------------------------------------------------------------------------------------------- |
-| `nom`      | le nom affiché sur le téléphone                                                                      |
-| `ordre`    | sa place dans la liste, un nombre différent pour chaque thème                                        |
-| `style`    | `vrai` ou `dessin` : on choisit sur le PC ce que les téléphones proposent. Absent : toujours proposé |
-| `icone`    | facultatif : l'image du personnage qui représente le thème dans la liste                             |
-| `fonds`    | les fonds qui lui vont, par leur identifiant : « Surprise » y puise                                  |
-| `pereNoel` | `true` si le père Noël y apparaît, même par son bonnet : « Sans père Noël » retire alors ce thème    |
-| `images`   | chaque image, avec ses **points d'accroche** en pixels ; un personnage a aussi un `nom`              |
-| `tenues`   | ce qu'une personne peut porter : un nom, une `icone`, et des `calques` du fond vers l'avant          |
-| `decor`    | les éléments `derriere` et `devant` les personnes                                                    |
+| Rubrique   | Contenu                                                                                                                                  |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `nom`      | le nom affiché sur le téléphone                                                                                                          |
+| `ordre`    | sa place dans la liste, un nombre différent pour chaque thème                                                                            |
+| `style`    | `vrai` ou `dessin` : on choisit sur le PC ce que les téléphones proposent. Absent : toujours proposé                                     |
+| `icone`    | facultatif : l'image du personnage qui représente le thème dans la liste                                                                 |
+| `fonds`    | les fonds qui lui vont, par leur identifiant : « Surprise » y puise                                                                      |
+| `pereNoel` | `true` si le père Noël y apparaît, même par son bonnet : « Sans père Noël » retire alors ce thème                                        |
+| `images`   | chaque image, avec ses **points d'accroche** en pixels ; un personnage a aussi un `nom`, et `humain` s'il ressemble à une vraie personne |
+| `tenues`   | ce qu'une personne peut porter : un nom, une `icone`, et des `calques` du fond vers l'avant                                              |
+| `decor`    | les éléments `derriere` et `devant` les personnes                                                                                        |
 
 ## Les fonds
 
