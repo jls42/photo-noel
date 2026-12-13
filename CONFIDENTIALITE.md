@@ -6,7 +6,8 @@ faire la personne qui organise.
 ## En bref
 
 - **Les photos restent sur le PC et le téléphone.** Aucun compte, aucun serveur à nous, aucune statistique, aucun cookie.
-- **Personne d'autre ne les reçoit**, sauf si tu choisis toi-même « Par Internet » : elles passent alors par Cloudflare.
+- **Personne d'autre ne les reçoit**, sauf si tu choisis toi-même « Par Internet » : elles passent alors par Cloudflare,
+  qui pourrait techniquement les voir.
 - **« Retirer » efface vraiment.** Pour tout effacer, vide le dossier des photos : le programme ne le fait jamais de lui-même.
 - **C'est toi qui organises, donc toi qui demandes l'accord des gens.** L'auteur du programme ne voit rien et ne reçoit rien.
 
@@ -34,10 +35,35 @@ ligne. Coupe cette sauvegarde avant la fête, et regarde la galerie à la fin.
 - **Les pages n'ont pas le droit d'appeler Internet** : le navigateur le leur interdit. Seules l'installation et la mise à jour
   vont sur GitHub, quand tu les demandes.
 
-## « Par Internet »
+## « Par Internet » : ce que Cloudflare peut voir
 
-Cette voie de secours est coupée au départ. Si tu la choisis, les photos passent par un tunnel de
-[Cloudflare](https://www.cloudflare.com/privacypolicy/), une entreprise américaine, avant d'arriver sur le PC. Trombine n'y range rien, mais elles y transitent : **dis-le aux personnes photographiées**. Le tunnel se ferme avec le programme.
+Cette voie de secours est coupée au départ. Si tu la choisis, les photos passent par un
+[tunnel gratuit et sans compte](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) de Cloudflare, une entreprise
+américaine, avant d'arriver sur le PC. Le tunnel se ferme avec le programme.
+
+**Ce n'est pas un simple tuyau : Cloudflare pourrait techniquement voir les photos.** Le trajet est chiffré du téléphone à
+Cloudflare, puis de Cloudflare au PC, mais pas d'un bout à l'autre. Entre les deux, c'est Cloudflare qui ouvre le chiffrement : le
+certificat de l'adresse est le sien, au nom de `trycloudflare.com`. Trombine, de son côté, demande qu'aucune photo ne soit gardée en
+chemin (`no-store`).
+
+Voici ce que disent ses textes, lus le **14 décembre 2026** et résumés en français :
+
+| La question                                     | Ce qu'en dit Cloudflare                                                                                                                                                                                                                                     | Où                                                                                                 |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Garde-t-il les photos ?                         | Pour ses services principaux, il « does not store customer content » (« ne stocke pas le contenu des clients »). Il parle de ses clients : rien ne précise que le tunnel sans compte en fait partie.                                                        | [Page RGPD](https://www.cloudflare.com/trust-hub/gdpr/)                                            |
+| Que note-t-il ?                                 | Des données sur le trafic, comme les adresses IP, pour une durée limitée, sans dire laquelle.                                                                                                                                                               | [Page RGPD](https://www.cloudflare.com/trust-hub/gdpr/)                                            |
+| Vend-il des données ?                           | Il s'engage à ne pas vendre ni louer les données personnelles. Il peut partager des statistiques anonymes.                                                                                                                                                  | [Politique de confidentialité](https://www.cloudflare.com/privacypolicy/), du 4 novembre 2025      |
+| Et les autorités ?                              | Il dit n'avoir jamais donné à la police un accès continu à ce qui passe par son réseau. Il répond aux demandes légales.                                                                                                                                     | [Rapport de transparence](https://www.cloudflare.com/transparency/)                                |
+| Est-ce nous, le produit ?                       | **Ce n'est pas exclu par écrit.** Les conditions du tunnel sans compte lui donnent un droit d'usage très large, gratuit et sans fin, sur ce qu'on envoie ou publie sur ses services. Elles ne disent pas si une photo qui ne fait que passer est concernée. | [Conditions d'utilisation](https://www.cloudflare.com/website-terms/), article 2, du 1er août 2025 |
+| Y a-t-il un contrat de protection des données ? | Pas sans compte : le sien complète un abonnement.                                                                                                                                                                                                           | [Accord sur les données](https://www.cloudflare.com/cloudflare-customer-dpa/), du 3 avril 2026     |
+
+**Ce que nous en retenons.** Nous n'avons rien trouvé qui dise que Cloudflare regarde ou garde ces photos. Mais aucun de ces textes
+ne le garantit pour le tunnel gratuit. Donc :
+
+- **Préfère le partage de connexion du téléphone, ou « Le Wi-Fi de ce PC ».** Les photos ne sortent pas de la salle.
+- **Garde « Par Internet » pour le dépannage**, et dis-le avant aux personnes photographiées. L'affichette a une case pour cela.
+- **Association, école, entreprise :** le RGPD demande en principe un contrat avec un tel prestataire. Ici, il n'y en a pas : mieux vaut
+  éviter cette voie.
 
 ## Ce que tu dois faire, si tu organises
 

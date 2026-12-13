@@ -134,7 +134,8 @@ d'emploi complet s'ouvre avec la touche A.
 | Par Internet      | un Wi-Fi qui isole les appareils, ou chacun en 4G | Internet sur le PC                        |
 
 La troisième passe par un tunnel [Cloudflare](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), sans
-compte : les photos transitent alors par un tiers. Elle est coupée au départ, et se ferme avec le programme.
+compte : les photos transitent alors par un tiers, qui pourrait techniquement les voir
+([ce qu'en dit Cloudflare](CONFIDENTIALITE.md)). Elle est coupée au départ, et se ferme avec le programme : à garder pour le dépannage.
 
 La première ouverture de la page pèse une trentaine de Mo par téléphone, 45 avec les deux familles d'images, et c'est le PC qui
 les envoie : en Wi-Fi, quelques secondes, pendant qu'on cadre la première photo. Par Internet, elle se contente de 25 Mo ; sur une
