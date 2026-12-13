@@ -8,6 +8,7 @@ fltmc >nul 2>&1
 if not errorlevel 1 goto administrateur
 if "%~1"=="eleve" goto refus
 echo Windows va demander l'autorisation de continuer : clique sur Oui.
+echo Elle sert a copier le programme, a laisser les telephones de ton reseau joindre ce PC, et a poser les icones.
 rem Un dossier nomme "Fete de l'asso & co" couperait la demande en deux : le chemin passe par une variable,
 rem et cmd recoit deux guillemets de chaque cote, car il en retire un. 34 est le code du guillemet.
 set "CE_FICHIER=%~f0"

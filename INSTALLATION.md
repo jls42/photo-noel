@@ -68,7 +68,7 @@ Ces scripts sont lancés avec l'option `-ExecutionPolicy Bypass`. Elle ne vaut q
 | Bureau                              | « Trombine » et « Photos de Trombine »                                                          | enlevés                                 |
 | Menu Démarrer, dossier « Trombine » | lancer, mettre à jour, désinstaller                                                             | enlevé                                  |
 | « Applications installées »         | une ligne « Trombine »                                                                          | enlevée                                 |
-| Téléchargements, dossier `Trombine` | le dossier d'installation. Copié sur une clé USB, il installe un PC sans Internet               | reste : supprime-le si tu veux          |
+| Téléchargements, dossier `Trombine` | le dossier d'installation. Copié sur une clé USB, il installe un PC sans Internet               | enlevé                                  |
 | Ton dossier personnel, `Trombine`   | au premier lancement : les photos, les réglages et un journal ([le détail](CONFIDENTIALITE.md)) | reste, sauf si tu demandes de l'effacer |
 | `AppData\Local\Trombine`            | au premier lancement : un profil d'Edge à part, pour ne pas toucher au tien                     | enlevé                                  |
 

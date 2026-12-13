@@ -30,6 +30,7 @@
     try {
         Dire
         Dire (Fr 'Trombine') 'Green'
+        Dire (Fr 'Tout ce que fait ce script : https://github.com/jls42/trombine/blob/main/INSTALLATION.md')
         Dire (Fr '1/3  T\u00e9l\u00e9chargement, 100 Mo...')
         # curl.exe est livre avec Windows : il montre ou il en est, et reessaie si le reseau hesite.
         curl.exe --fail --location --retry 3 --progress-bar --output $zip "$source/Trombine.zip"
@@ -42,7 +43,10 @@
         Expand-Archive $zip $la -Force
         Remove-Item $zip
 
-        Dire (Fr '3/3  Windows demande une autorisation : r\u00e9ponds \u00ab Oui \u00bb.')
+        Dire (Fr '3/3  Windows demande une autorisation : r\u00e9ponds \u00ab Oui \u00bb. Elle sert \u00e0 trois choses :')
+        Dire (Fr '       - copier le programme dans Program Files ;')
+        Dire (Fr '       - laisser les t\u00e9l\u00e9phones de ton r\u00e9seau joindre ce PC (pare-feu) ;')
+        Dire (Fr '       - poser les ic\u00f4nes sur le bureau et dans le menu D\u00e9marrer.')
         Start-Process (Join-Path $kit 'INSTALLER.cmd')
         Dire
         Dire (Fr 'Quand l''autre fen\u00eatre dit \u00ab C''est pr\u00eat \u00bb, double-clique sur \u00ab Trombine \u00bb, sur le bureau.') 'Green'

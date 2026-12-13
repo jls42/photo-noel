@@ -1,7 +1,8 @@
 ﻿# Enlève le programme : lancé par DESINSTALLER.cmd, ou depuis « Applications installées » dans les Paramètres de Windows.
 #
 # En deux temps. D'abord ce qui est au PC, avec les droits administrateur : le programme, le pare-feu, les icônes. Puis ce
-# qui est à la personne, avec les siens : ses photos, si elle le demande, et le profil d'Edge du diaporama.
+# qui est à la personne, avec les siens : ses photos, si elle le demande, le profil d'Edge du diaporama, et le dossier que
+# installer.ps1 a laissé dans ses Téléchargements.
 param([switch]$SansQuestion, [switch]$PartieDuPC)
 
 $ErrorActionPreference = 'Stop'
@@ -9,6 +10,7 @@ $ErrorActionPreference = 'Stop'
 Set-Location $env:TEMP # un dossier ouvert ne s'efface pas
 $donnees = Join-Path $env:USERPROFILE 'Trombine'
 $profilEdge = Join-Path $env:LOCALAPPDATA 'Trombine'
+$kit = Join-Path $env:USERPROFILE 'Downloads\Trombine'
 
 function EnleverDuPC {
     ArreterLeProgramme
@@ -34,6 +36,8 @@ function EnleverDuCompte([bool]$avecLesPhotos) {
         ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
     Start-Sleep -Seconds 1
     Remove-Item $profilEdge -Recurse -Force -ErrorAction SilentlyContinue
+    # Le nôtre, et non un dossier du même nom que la personne aurait rangé là.
+    if (Test-Path (Join-Path $kit 'programme\node.exe')) { Remove-Item $kit -Recurse -Force -ErrorAction SilentlyContinue }
     if ($avecLesPhotos) { Remove-Item $donnees -Recurse -Force }
 }
 
