@@ -209,11 +209,11 @@ test('une demande hors de la liste, ou un nom de Wi-Fi suspect, ne lance rien', 
 /** Sous 32 000 : plus haut, Linux prête ces numéros aux connexions ordinaires, et l'un d'eux serait parfois pris. */
 const portLibre = () => 20_000 + randomInt(12_000);
 
-const lancerGardien = (ou, port) =>
+const lancerGardien = (ou, port, env = {}) =>
   spawn(process.execPath, ['gardien.mjs'], {
     cwd: RACINE,
     stdio: 'ignore',
-    env: environnement({ dossier: ou, port }),
+    env: { ...environnement({ dossier: ou, port }), ...env },
   });
 
 /** Le programme ne dit rien dans sa fenêtre sous Windows : on lui demande directement s'il est là. */
@@ -256,6 +256,24 @@ test('icône cliquée deux fois au tout premier lancement : le code gardé est c
     const fins = lances.filter(({ exitCode }) => exitCode === null).map((gardien) => once(gardien, 'exit'));
     for (const gardien of lances) gardien.kill();
     await Promise.all(fins);
+  }
+});
+
+test('au lancement, la voie choisie la dernière fois se rouvre toute seule', async () => {
+  const soiree = path.join(dossier, 'reprise');
+  await fs.mkdir(soiree);
+  await fs.writeFile(path.join(soiree, 'voie.json'), '{ "voie": "borne" }');
+  const port = portLibre();
+  // Sans PATH, l'outil du Wi-Fi est introuvable : le gardien essaie, échoue aussitôt, et ce PC garde son réseau.
+  const gardien = lancerGardien(soiree, port, { PATH: soiree });
+  const fin = once(gardien, 'exit');
+  try {
+    await attendreReponse(`http://localhost:${port}`);
+    await attendre(1000);
+    assert.match(await fs.readFile(path.join(soiree, 'journal.log'), 'utf8'), /borne : echec ENOENT/);
+  } finally {
+    gardien.kill();
+    await fin;
   }
 });
 
