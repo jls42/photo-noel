@@ -31,7 +31,8 @@ export async function relire() {
   const liste = await lire('liste').catch(() => null);
   pannes = liste ? 0 : pannes + 1;
   $('panne').hidden = pannes < PANNES_TOLEREES;
-  if (liste) noter(liste);
+  if (!liste) return;
+  noter(liste);
 }
 
 export async function suivreLaListe() {

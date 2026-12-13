@@ -20,7 +20,8 @@ function afficher(adresse) {
 
 async function changer(voie) {
   const adresse = await agir('voie', { corps: { voie } }).catch(() => null);
-  if (adresse?.voie) afficher(adresse);
+  if (!adresse?.voie) return;
+  afficher(adresse);
 }
 
 async function actualiser() {
