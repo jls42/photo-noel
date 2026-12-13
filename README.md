@@ -56,7 +56,7 @@ Deux minutes, une seule fois par PC. Il faut Internet, et pouvoir répondre « O
 3. Windows demande une autorisation : **Oui**.
 4. Quand la fenêtre dit « C'est prêt », ouvre l'icône **Trombine**, sur le bureau.
 
-Le [mode d'emploi](https://github.com/jls42/trombine/releases/latest/download/GUIDE.pdf) tient sur une page recto verso. Il
+Le [mode d'emploi](GUIDE.pdf) tient sur une page recto verso. Il
 s'ouvre aussi dans le programme, avec la touche A.
 
 <details>
