@@ -3,6 +3,7 @@
 //   node tests/essai-choix.mjs <photo.jpg> <dossier de sortie>
 
 import assert from 'node:assert/strict';
+import path from 'node:path';
 
 import { bouger, suite } from './doigt.mjs';
 import { Parcours } from './parcours.mjs';
@@ -76,12 +77,42 @@ async function essayerLesAccessoires(page) {
     1,
     'une seule personne',
   );
+  await choix(page, 'accessoires', 'Grosse écharpe rouge').click();
+  await page.waitForTimeout(400);
+  ({ tenues } = await photoEnCours(page));
+  const ensemble = 'vrais-animaux/chapka+vrais-rennes/echarpe';
+  assert.equal(
+    tenues.filter(({ tenue }) => tenue === ensemble).length,
+    1,
+    'un bonnet et une écharpe ensemble',
+  );
+  assert.equal(await page.locator('#rangee-accessoires .choix[aria-pressed="true"]').count(), 2);
+  await parcours.capturer(page, '2-bonnet-et-echarpe');
   await page.click('#tous');
   await choix(page, 'accessoires', 'Mélanger').click();
   await page.waitForTimeout(400);
   ({ tenues } = await photoEnCours(page));
   assert.equal(new Set(tenues.map(({ tenue }) => tenue)).size, tenues.length, 'chacun la sienne');
   await parcours.capturer(page, '3-melange');
+}
+
+/** Seule sur la photo, une personne n'a pas besoin d'être désignée pour garder son bonnet avec l'écharpe. */
+async function essayerSeule() {
+  const page = await parcours.telephone();
+  await parcours.photographier(page, path.join(path.dirname(photo), 'portrait.jpg'));
+  await page.evaluate(async () => {
+    const { etat } = await import('/telephone/etat.mjs');
+    const { porter } = await import('/telephone/habillage.mjs');
+    etat.choisie = etat.poses[0]; // comme le hasard : pour elle, pas pour tous
+    await porter('vrais-animaux/pompon');
+    etat.choisie = null;
+  });
+  await page.click('#onglet-accessoires');
+  await choix(page, 'accessoires', 'Grosse écharpe rouge').click();
+  await page.waitForTimeout(400);
+  const [{ tenue }] = (await photoEnCours(page)).tenues;
+  assert.equal(tenue, 'vrais-animaux/pompon+vrais-rennes/echarpe');
+  await parcours.capturer(page, '3-seule');
 }
 
 /** Ajouter, déplacer, retourner, passer derrière, enlever. */
@@ -149,6 +180,7 @@ async function changerDeFamille(page) {
 try {
   const page = await essayerLaSurprise();
   await essayerLesAccessoires(page);
+  await essayerSeule();
   await essayerLesDecorations(page);
   await changerDeFamille(page);
 } finally {

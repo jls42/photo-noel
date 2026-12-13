@@ -1,18 +1,19 @@
 // Ce que le PC propose peut changer en pleine soirée : le père Noël coupé, un lieu ou un lutin décoché.
 
-import { SANS_TENUE } from '../moteur/tenues/habiller.mjs';
+import { morceaux } from '../moteur/tenues/assortir.mjs';
 
 import { changer, etat } from './etat.mjs';
 import { rhabiller } from './habillage.mjs';
 import { personnagesDe } from './personnages.mjs';
 
 /** « theme/tenue », ou son simple nom dans le thème porté. */
-function tenueProposee(cle) {
-  if (!cle || cle === SANS_TENUE) return true;
+function uneProposee(cle) {
   const [nom, id] = cle.split('/').toReversed();
   const theme = id ? etat.themes.find((autre) => autre.id === id) : etat.theme;
   return Boolean(theme && Object.hasOwn(theme.tenues, nom));
 }
+
+const tenueProposee = (cle) => morceaux(cle).every(uneProposee);
 
 /** Ce qui n'est plus proposé disparaît aussitôt de la photo en cours. */
 export function retirerLeReste() {

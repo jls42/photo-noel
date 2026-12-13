@@ -1,27 +1,18 @@
 // Qui porte quoi sur la photo en cours : thème, tenue commune, tenue d'une seule personne.
 
 import { hasard, melanger, nouvelleGraine } from '../commun/hasard.mjs';
-import { prendre } from '../commun/prendre.mjs';
+import { assortir } from '../moteur/tenues/assortir.mjs';
 import { distribuer, habillerTous } from '../moteur/tenues/habiller.mjs';
-import { imagesDuTheme, themePret } from '../moteur/themes.mjs';
+import { themePret } from '../moteur/themes.mjs';
 
 import { changer, etat } from './etat.mjs';
-import { signaler } from './pc.mjs';
+import { allerChercher, portee } from './garde-robe.mjs';
 
 /** Habille les personnes sans tenue choisie, selon le thème et la tenue commune. */
 export function rhabiller() {
   const { poses, theme, tenueCommune, graine } = etat;
   if (tenueCommune) habillerTous(poses, tenueCommune);
   else distribuer(poses, theme, graine);
-}
-
-/** Une tenue d'un autre thème, « theme/tenue », vient avec ses images. */
-async function allerChercher(cle) {
-  if (!cle?.includes('/') || etat.ailleurs.has(cle)) return;
-  const [id, nom] = cle.split('/');
-  const theme = etat.themes.find((autre) => autre.id === id);
-  const images = await imagesDuTheme(theme, signaler);
-  etat.ailleurs.set(cle, { calques: prendre(theme.tenues, nom).calques, images });
 }
 
 /**
@@ -36,6 +27,12 @@ export async function porter(tenue) {
     rhabiller();
   }
   changer({}, 'scene', 'choix');
+}
+
+/** Un accessoire de plus, ou de moins s'il est déjà porté : un bonnet et une écharpe vont ensemble. */
+export async function ajouter(tenue) {
+  await Promise.all([portee(), tenue].map(allerChercher));
+  return porter(assortir(portee(), tenue, etat));
 }
 
 /** Toutes les tenues qui peuvent se porter tout de suite, d'où qu'elles viennent. */

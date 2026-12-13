@@ -1,7 +1,8 @@
 // Ce que le doigt attrape : une décoration, une personne avec sa tenue, ou seulement son bonnet ou son écharpe.
 
 import { objetTouche } from '../moteur/objets.mjs';
-import { PARTIES, PIVOTS, reglageDe, trouverTenue } from '../moteur/tenues/trouver.mjs';
+import { calquesPortes } from '../moteur/tenues/assortir.mjs';
+import { PARTIES, PIVOTS, reglageDe } from '../moteur/tenues/trouver.mjs';
 
 import { plusProche, vuDe } from './reperes.mjs';
 import { glisser, pincer } from './transformation.mjs';
@@ -16,8 +17,8 @@ function partieVisee(pose, point, etat) {
   const [, hauteur] = vuDe(pose, point);
   const partie = hauteur < FRONT ? 'haut' : 'bas';
   if (hauteur >= FRONT && hauteur <= MENTON) return null;
-  const { calques } = trouverTenue(pose.tenue, etat);
-  return calques.some((calque) => PARTIES[calque.pose] === partie) ? partie : null;
+  const portes = calquesPortes(pose.tenue, etat);
+  return portes.some(({ calque }) => PARTIES[calque.pose] === partie) ? partie : null;
 }
 
 /** @returns {{objet: object} | {pose: object, partie: 'haut' | 'bas' | null} | null} */

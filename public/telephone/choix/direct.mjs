@@ -1,6 +1,6 @@
 // Les deux rangées du direct : les thèmes, et les tenues du thème porté.
 
-import { SANS_TENUE } from '../../moteur/tenues/habiller.mjs';
+import { SANS_TENUE } from '../../moteur/tenues/trouver.mjs';
 
 import { etat } from '../etat.mjs';
 import { porter } from '../habillage.mjs';

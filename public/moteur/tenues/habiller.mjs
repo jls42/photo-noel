@@ -7,12 +7,11 @@ import { dessinerSansGravite } from '../sans-gravite.mjs';
 import { bouche, joues, nez, nezRouge } from './visage.mjs';
 import { cou, oreilles, pendants } from './cotes.mjs';
 import { tete, yeux } from './tete.mjs';
-import { PARTIES, PIVOTS, reglageDe, trouverTenue } from './trouver.mjs';
+import { calquesPortes } from './assortir.mjs';
+import { PARTIES, PIVOTS, reglageDe } from './trouver.mjs';
 
 /** Les façons de porter un accessoire, telles que `theme.json` les nomme. */
 export const POSES = { tete, yeux, joues, 'nez-rouge': nezRouge, nez, bouche, oreilles, pendants, cou };
-
-export const SANS_TENUE = 'aucune';
 
 /** Distribue les tenues au hasard, en les utilisant toutes avant d'en répéter une. */
 export function distribuer(poses, theme, graine) {
@@ -45,12 +44,11 @@ function deplacerPartie(ctx, pose, calque) {
 export function dessinerTenues(ctx, poses, scene) {
   for (const pose of poses) {
     const { x, y, angle, taille, points, peau, tenue } = pose;
-    const { calques, images } = trouverTenue(tenue, scene);
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(angle);
     ctx.scale(taille, taille);
-    for (const calque of calques) {
+    for (const { calque, images } of calquesPortes(tenue, scene)) {
       ctx.save();
       deplacerPartie(ctx, pose, calque);
       dessinerSansGravite(ctx, calque.pose, () => POSES[calque.pose](ctx, calque, { points, peau, images }));

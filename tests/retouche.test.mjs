@@ -7,6 +7,7 @@ import { agrandir, deplacer, viser } from '../public/telephone/cible.mjs';
 import { redimensionner } from '../public/telephone/redimensionner.mjs';
 import { plusProche } from '../public/telephone/reperes.mjs';
 import { objetTouche, placeAuSol, poserObjet } from '../public/moteur/objets.mjs';
+import { assortir, calquesPortes } from '../public/moteur/tenues/assortir.mjs';
 import { reglageDe, trouverTenue } from '../public/moteur/tenues/trouver.mjs';
 import { remplirLesVisages, toutLeMonde } from '../public/moteur/fond/presence.mjs';
 import { garderLesPersonnes } from '../public/moteur/fond/silhouette.mjs';
@@ -112,6 +113,34 @@ test('une tenue prise dans un autre thème vient avec ses images, une tenue inco
   assert.deepEqual(trouverTenue('banquise/bonnet', scene({ ailleurs })), { calques: [1], images: 'siennes' });
   for (const cle of ['inconnue', 'autre/inconnue', 'aucune', undefined, null])
     assert.deepEqual(trouverTenue(cle, scene()).calques, []);
+});
+
+test('un bonnet et une écharpe vont ensemble, deux bonnets se remplacent', () => {
+  const tenue = (...poses) => ({ calques: poses.map((pose) => ({ pose })), images: poses.join() });
+  const ailleurs = new Map([
+    ['a/bonnet', tenue('joues', 'tete')],
+    ['a/chapka', tenue('joues', 'tete')],
+    ['b/echarpe', tenue('cou', 'joues')],
+    ['b/renne', tenue('cou', 'nez-rouge', 'tete')],
+  ]);
+  const etat = scene({ ailleurs });
+  const enchainer = (...choix) => choix.reduce((portee, cle) => assortir(portee, cle, etat), null);
+  assert.equal(enchainer('a/bonnet', 'b/echarpe'), 'a/bonnet+b/echarpe');
+  assert.equal(enchainer('a/bonnet', 'b/echarpe', 'a/chapka'), 'b/echarpe+a/chapka');
+  assert.equal(enchainer('a/bonnet', 'b/echarpe', 'b/renne'), 'b/renne', 'il a déjà son écharpe');
+  assert.equal(enchainer('a/bonnet', 'b/echarpe', 'a/bonnet'), 'b/echarpe', 'touché deux fois, il s’enlève');
+  assert.equal(enchainer('a/bonnet', 'a/bonnet'), 'aucune');
+  assert.equal(assortir('aucune', 'a/bonnet', etat), 'a/bonnet', 'après « Rien »');
+  const dessines = calquesPortes('a/bonnet+b/echarpe', etat).map(({ calque, images }) => [
+    calque.pose,
+    images,
+  ]);
+  assert.deepEqual(dessines, [
+    ['joues', 'joues,tete'],
+    ['tete', 'joues,tete'],
+    ['cou', 'cou,joues'],
+  ]);
+  assert.deepEqual(calquesPortes('aucune', etat), []);
 });
 
 const CARTE = { largeur: 100, hauteur: 100 };
