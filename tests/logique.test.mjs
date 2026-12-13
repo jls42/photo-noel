@@ -10,6 +10,7 @@ import { carre } from '../public/ecran/medaillon.mjs';
 import { texteWifi } from '../public/ecran/qr.mjs';
 import { hasard, melanger } from '../public/commun/hasard.mjs';
 import { parPaquets } from '../public/commun/paquets.mjs';
+import { insecable } from '../public/commun/texte.mjs';
 import { distribuer } from '../public/moteur/tenues/habiller.mjs';
 import { tournerCouleurs } from '../public/moteur/teinte.mjs';
 import { margeUtile } from '../public/moteur/marge.mjs';
@@ -252,4 +253,12 @@ test('deux onglets : un retrait l’emporte, une photo partie ailleurs ne repart
   assert.deepEqual([...envois.enAttente.keys()], ['ici', 'non-rangee', 'venue-d-ailleurs']);
   assert.equal(envois.recus.size, 0);
   assert.deepEqual([...envois.retraits], ['deja-demande', 'retiree', 'recue-puis-retiree']);
+});
+
+test('typographie : un guillemet ou un point d’interrogation ne commence jamais une ligne', () => {
+  assert.equal(
+    insecable('Rien ne s’ouvre ? Touche « Oui » : la page revient.'),
+    'Rien ne s’ouvre\u00a0? Touche «\u00a0Oui\u00a0»\u00a0: la page revient.',
+  );
+  assert.equal(insecable('http://192.168.1.2:8420'), 'http://192.168.1.2:8420');
 });
