@@ -1,5 +1,23 @@
 # Trombine
 
+![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
+![Licence : AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+
+[![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/91d450c2990f4f2a9bbd2d45dafb5ce4)](https://app.codacy.com/gh/jls42/trombine/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+
+[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=bugs)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+
 Toutes les trombines sur le grand écran ! On photographie les gens au téléphone. En deux secondes, les voilà au pays de Noël :
 dans un village de lutins, sous une aurore boréale ou devant un traîneau, un bonnet sur la tête. La photo passe aussitôt sur un
 PC relié à un projecteur. Comme un filtre Snapchat, mais **sur place** : aucune appli à installer, aucun compte, aucune photo
