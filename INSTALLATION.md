@@ -1,6 +1,6 @@
 # Ce que l'installation fait sur ton PC
 
-Coller une ligne dans un Terminal, puis répondre « Oui » à Windows, demande de la confiance. Voici tout ce qui se passe, et
+Coller une ligne dans PowerShell, puis répondre « Oui » à Windows, demande de la confiance. Voici tout ce qui se passe, et
 comment le vérifier.
 
 ## En bref

@@ -46,12 +46,14 @@ Les personnes de ces images n'existent pas : elles ont été inventées par une 
 
 Deux minutes, une seule fois par PC. Il faut Internet, et pouvoir répondre « Oui » quand Windows demande une autorisation.
 
-1. Clic droit sur le bouton **Démarrer**, puis **Terminal** (« Windows PowerShell » sur Windows 10).
+1. Ouvre le menu **Démarrer**, tape `powershell`, puis clique sur **Windows PowerShell**. C'est pareil sur Windows 10 et 11.
 2. Copie cette ligne avec le bouton à sa droite, colle-la dans la fenêtre d'un clic droit, puis **Entrée** :
 
    ```powershell
    irm https://github.com/jls42/trombine/releases/latest/download/installer.ps1 | iex
    ```
+
+   « irm n'est pas reconnu » ? C'est l'autre fenêtre noire, l'invite de commandes : la bonne affiche `PS` au début de la ligne.
 
 3. Windows demande une autorisation : **Oui**.
 4. Quand la fenêtre dit « C'est prêt », ouvre l'icône **Trombine**, sur le bureau.
@@ -66,7 +68,7 @@ s'ouvre aussi dans le programme, avec la touche A.
 
 ### À la main, avec le ZIP
 
-Sans passer par le Terminal. C'est aussi la façon de faire sans Internet, avec une clé USB.
+Sans passer par PowerShell. C'est aussi la façon de faire sans Internet, avec une clé USB.
 
 1. Télécharge [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), environ 110 Mo.
 2. Clic droit sur le ZIP, **Propriétés**, coche **Débloquer** en bas de la fenêtre, puis **OK**. Sans cela, Windows 11 peut
