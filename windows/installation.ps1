@@ -71,7 +71,7 @@ try {
         Get-NetFirewallRule | Where-Object { $_.Action -eq 'Block' } | Remove-NetFirewallRule
     New-NetFirewallRule -DisplayName $regle -Direction Inbound -Action Allow -Protocol TCP `
         -LocalPort 8420, 8421 -Program $node -RemoteAddress LocalSubnet -Profile Any | Out-Null
-    Etape 'pare-feu : le téléphone pourra joindre ce PC'
+    Etape 'pare-feu : les téléphones de ton réseau peuvent joindre ce programme, et lui seul'
     # Norton, McAfee et d'autres ont leur propre pare-feu, qui ignore la règle de Windows.
     foreach ($autre in Get-CimInstance -Namespace root/SecurityCenter2 -ClassName FirewallProduct -ErrorAction SilentlyContinue) {
         Dire "  ! $($autre.displayName) a son propre pare-feu : autorises-y « Node.js »," 'Yellow'
@@ -108,6 +108,7 @@ try {
 
     Dire
     Dire "C'est prêt. Double-clique sur « Trombine », sur le bureau." 'Green'
+    Dire 'Pour tout enlever un jour : Paramètres, « Applications installées », « Trombine ».'
 } catch {
     Remove-Item $arret -Force -ErrorAction SilentlyContinue
     Dire

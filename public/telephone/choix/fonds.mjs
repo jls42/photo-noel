@@ -4,13 +4,14 @@ import { creer, creerToile } from '../../commun/dom.mjs';
 import { vignetteDuFond } from '../../moteur/fond/lieux.mjs';
 
 import { etat } from '../etat.mjs';
-import { choisirFond, demanderSurprise } from '../surprise.mjs';
+import { choisirFond, reglerLeFond } from '../fond.mjs';
+import { demanderSurprise } from '../surprise.mjs';
 
 const VIGNETTE = [232, 174];
 
 const paysage = (fond) => creer('img', { src: vignetteDuFond(fond), alt: '', loading: 'lazy' });
 
-/** « Ma salle » montre la photo elle-même, telle qu'elle a été prise. */
+/** « Sans fond » montre la photo elle-même, telle qu'elle a été prise. */
 function photoPrise() {
   const toile = creerToile(...VIGNETTE);
   const { source } = etat;
@@ -26,18 +27,18 @@ const surprise = () => ({
   nom: 'Surprise',
   hasard: true,
   genre: 'lieu',
-  actif: etat.surprise,
+  actif: etat.surprise && !etat.sansFond,
   icones: () => ['?'],
-  action: demanderSurprise,
+  action: () => demanderSurprise({ unFond: true }),
 });
 
-const salle = () => ({
-  cle: etat.source ? `salle-${etat.numero}` : 'salle',
-  nom: 'Ma salle',
+const sansFond = () => ({
+  cle: etat.source ? `sans-${etat.numero}` : 'sans',
+  nom: 'Sans fond',
   genre: 'lieu',
   actif: !etat.fond,
   icones: () => [photoPrise()],
-  action: () => choisirFond(null),
+  action: () => reglerLeFond(true),
 });
 
 export function choixDesFonds() {
@@ -49,5 +50,5 @@ export function choixDesFonds() {
     icones: () => [paysage(fond)],
     action: () => choisirFond(fond),
   }));
-  return [surprise(), salle(), ...lieux];
+  return [surprise(), sansFond(), ...lieux];
 }

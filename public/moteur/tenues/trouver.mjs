@@ -4,6 +4,8 @@ import { prendre } from '../../commun/prendre.mjs';
 
 const VIDE = [];
 
+export const SANS_TENUE = 'aucune';
+
 /** Au-dessus et au-dessous du visage : un bonnet ou une écharpe se remettent en place sans bouger le reste. */
 export const PARTIES = { tete: 'haut', cou: 'bas' };
 /** Autour de quoi elles tournent : en largeurs de visage, depuis les yeux. */

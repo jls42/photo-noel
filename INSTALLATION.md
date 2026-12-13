@@ -68,7 +68,7 @@ Ces scripts sont lancés avec l'option `-ExecutionPolicy Bypass`. Elle ne vaut q
 | Bureau                              | « Trombine » et « Photos de Trombine »                                                          | enlevés                                 |
 | Menu Démarrer, dossier « Trombine » | lancer, mettre à jour, désinstaller                                                             | enlevé                                  |
 | « Applications installées »         | une ligne « Trombine »                                                                          | enlevée                                 |
-| Téléchargements, dossier `Trombine` | le dossier d'installation. Copié sur une clé USB, il installe un PC sans Internet               | reste : supprime-le si tu veux          |
+| Téléchargements, dossier `Trombine` | le dossier d'installation. Copié sur une clé USB, il installe un PC sans Internet               | enlevé                                  |
 | Ton dossier personnel, `Trombine`   | au premier lancement : les photos, les réglages et un journal ([le détail](CONFIDENTIALITE.md)) | reste, sauf si tu demandes de l'effacer |
 | `AppData\Local\Trombine`            | au premier lancement : un profil d'Edge à part, pour ne pas toucher au tien                     | enlevé                                  |
 
@@ -117,8 +117,8 @@ parler à Microsoft, comme d'habitude.
   Get-NetFirewallRule -DisplayName Trombine
   ```
 
-- **Le refaire toi-même.** [`construire.sh`](construire.sh) assemble le ZIP depuis ce dépôt, et refuse un Node.js ou un cloudflared
-  dont l'empreinte n'est pas l'officielle.
+- **Le refaire toi-même.** Le ZIP publié est assemblé sur le PC de l'auteur, avec [`construire.sh`](construire.sh). Tu peux lancer le
+  même script depuis ce dépôt. Il refuse un Node.js ou un cloudflared dont l'empreinte n'est pas l'officielle.
 - **Les essais.** À chaque changement, une machine Windows neuve installe Trombine, le lance, le malmène, le met à jour et le
   désinstalle : [le script](outils/essai-windows.ps1), et [ses passages](https://github.com/jls42/trombine/actions/workflows/ci.yml).
 

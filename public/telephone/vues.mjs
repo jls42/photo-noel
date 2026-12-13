@@ -3,12 +3,12 @@
 import { $ } from '../commun/dom.mjs';
 
 import { prevenir } from './etat.mjs';
+import { dire } from './phrase.mjs';
 
 const VUES = ['accueil', 'direct', 'retouche', 'envoi', 'validation'];
 const SOURDE = 500; // ms
 
 let entendre;
-let aide; // la phrase de l'accueil, quand il n'y a rien de spécial à dire
 
 export const visible = (vue) => !$(vue).hidden;
 
@@ -21,7 +21,7 @@ function ignorerLesAppuis() {
 
 export function montrer(vue) {
   if (visible(vue)) return;
-  if (visible('accueil')) $('aide-accueil').textContent = aide; // lu : un message ne reste pas toute la soirée
+  if (visible('accueil')) dire(); // lu : un message ne reste pas toute la soirée
   for (const nom of VUES) $(nom).hidden = nom !== vue;
   scrollTo(0, 0);
   ignorerLesAppuis();
@@ -32,10 +32,7 @@ export function montrer(vue) {
 
 export function accueillir(message) {
   montrer('accueil');
-  if (message) $('aide-accueil').textContent = message;
+  if (message) dire(message);
 }
 
-export function brancherRetour() {
-  aide = $('aide-accueil').textContent;
-  addEventListener('popstate', () => accueillir());
-}
+export const brancherRetour = () => addEventListener('popstate', () => accueillir());

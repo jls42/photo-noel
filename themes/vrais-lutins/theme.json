@@ -5,39 +5,92 @@
   "icone": "lutine-offre",
   "fonds": ["atelier-des-lutins", "village-des-lutins", "cuisine-des-lutins", "montagne-de-jouets"],
   "images": {
-    "oreille": { "fichier": "oreille-lutin.webp", "attache": [0, 613], "peau": [218, 170, 144] },
+    "oreille": {
+      "fichier": "oreille-lutin.webp",
+      "attache": [0, 613],
+      "peau": [218, 170, 144]
+    },
     "bonnet-lutin-velours": {
       "fichier": "bonnet-lutin-velours.webp",
       "gauche": [29, 872],
       "droite": [846, 872]
     },
-    "bonnet-raye-laine": { "fichier": "bonnet-raye-laine.webp", "gauche": [14, 881], "droite": [539, 881] },
-    "noeud-velours": { "fichier": "noeud-velours.webp", "gauche": [0, 249], "droite": [885, 250] },
-    "guirlande": { "fichier": "guirlande.webp" },
+    "bonnet-raye-laine": {
+      "fichier": "bonnet-raye-laine.webp",
+      "gauche": [14, 881],
+      "droite": [539, 881]
+    },
+    "noeud-velours": {
+      "fichier": "noeud-velours.webp",
+      "gauche": [0, 249],
+      "droite": [885, 250]
+    },
+    "guirlande": {
+      "fichier": "guirlande.webp"
+    },
     "lutin-salue": {
       "nom": "Lutin qui salue",
       "fichier": "lutin-salue.webp",
       "regard": "gauche",
-      "grandeur": 1.15
+      "grandeur": 1.15,
+      "humain": true
     },
     "lutine-offre": {
       "nom": "Lutine et son cadeau",
       "fichier": "lutine-offre.webp",
       "regard": "gauche",
-      "grandeur": 1.15
+      "grandeur": 1.15,
+      "humain": true
     },
-    "lutine-roulante": { "nom": "Lutine en fête", "fichier": "lutine-roulante.webp", "regard": "gauche" },
+    "lutine-roulante": {
+      "nom": "Lutine en fête",
+      "fichier": "lutine-roulante.webp",
+      "regard": "gauche",
+      "humain": true
+    },
     "lutin-lanterne": {
       "nom": "Lutin à la lanterne",
       "fichier": "lutin-lanterne.webp",
       "regard": "gauche",
-      "grandeur": 1.15
+      "grandeur": 1.15,
+      "humain": true
     },
     "lutine-chut": {
       "nom": "Lutine au secret",
       "fichier": "lutine-chut.webp",
       "regard": "gauche",
-      "grandeur": 1.15
+      "grandeur": 1.15,
+      "humain": true
+    },
+    "farceur-vert": {
+      "nom": "Lutin farceur",
+      "fichier": "farceur-vert.webp",
+      "regard": "gauche",
+      "grandeur": 0.95
+    },
+    "farceuse-rouge": {
+      "nom": "Lutine qui pouffe",
+      "fichier": "farceuse-rouge.webp",
+      "regard": "gauche",
+      "grandeur": 0.85
+    },
+    "farceur-suspendu": {
+      "nom": "Lutin acrobate",
+      "fichier": "farceur-suspendu.webp",
+      "regard": "gauche",
+      "grandeur": 1.05
+    },
+    "farceuse-cadeau": {
+      "nom": "Surprise !",
+      "fichier": "farceuse-cadeau.webp",
+      "regard": "gauche",
+      "grandeur": 1.0
+    },
+    "deux-farceurs": {
+      "nom": "Deux farceurs",
+      "fichier": "deux-farceurs.webp",
+      "regard": "gauche",
+      "grandeur": 0.95
     }
   },
   "tenues": {
@@ -45,38 +98,87 @@
       "nom": "Lutin de velours",
       "icone": "bonnet-lutin-velours",
       "calques": [
-        { "pose": "oreilles", "image": "oreille", "hauteur": 0.6 },
-        { "pose": "joues" },
-        { "pose": "tete", "image": "bonnet-lutin-velours", "largeur": 1.24, "y": -0.24 }
+        {
+          "pose": "oreilles",
+          "image": "oreille",
+          "hauteur": 0.6
+        },
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet-lutin-velours",
+          "largeur": 1.24,
+          "y": -0.24
+        }
       ]
     },
     "raye": {
       "nom": "Bonnet rayé",
       "icone": "bonnet-raye-laine",
       "calques": [
-        { "pose": "joues" },
-        { "pose": "tete", "image": "bonnet-raye-laine", "largeur": 1.24, "y": -0.2 }
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet-raye-laine",
+          "largeur": 1.24,
+          "y": -0.2
+        }
       ]
     },
     "noeud": {
       "nom": "Nœud de velours",
       "icone": "noeud-velours",
       "calques": [
-        { "pose": "joues" },
-        { "pose": "cou", "image": "noeud-velours", "largeur": 0.66, "y": 0.95 }
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "cou",
+          "image": "noeud-velours",
+          "largeur": 0.66,
+          "y": 0.95
+        }
       ]
     }
   },
   "decor": {
-    "derriere": [{ "element": "guirlande", "image": "guirlande" }],
+    "derriere": [
+      {
+        "element": "guirlande",
+        "image": "guirlande"
+      }
+    ],
     "devant": [
-      { "element": "neige-au-sol" },
+      {
+        "element": "neige-au-sol"
+      },
       {
         "element": "personnage",
-        "images": ["lutin-salue", "lutine-offre", "lutine-roulante", "lutin-lanterne", "lutine-chut"]
+        "images": [
+          "lutin-salue",
+          "lutine-offre",
+          "lutine-roulante",
+          "lutin-lanterne",
+          "lutine-chut",
+          "farceur-vert",
+          "farceuse-rouge",
+          "farceur-suspendu",
+          "farceuse-cadeau",
+          "deux-farceurs"
+        ]
       },
-      { "element": "message", "texte": "Joyeux Noël", "couleur": "#a3161f" },
-      { "element": "flocons" }
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#a3161f"
+      },
+      {
+        "element": "flocons"
+      }
     ]
   }
 }

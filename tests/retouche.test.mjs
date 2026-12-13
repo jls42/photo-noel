@@ -4,8 +4,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { agrandir, deplacer, viser } from '../public/telephone/cible.mjs';
+import { redimensionner } from '../public/telephone/redimensionner.mjs';
 import { plusProche } from '../public/telephone/reperes.mjs';
 import { objetTouche, placeAuSol, poserObjet } from '../public/moteur/objets.mjs';
+import { assortir, calquesPortes } from '../public/moteur/tenues/assortir.mjs';
 import { reglageDe, trouverTenue } from '../public/moteur/tenues/trouver.mjs';
 import { remplirLesVisages, toutLeMonde } from '../public/moteur/fond/presence.mjs';
 import { garderLesPersonnes } from '../public/moteur/fond/silhouette.mjs';
@@ -65,6 +67,20 @@ test('pincer agrandit un bonnet, sans dépasser le raisonnable', () => {
   assert.equal(reglageDe(pose, 'haut').taille, 3, 'trois fois sa taille, pas plus');
 });
 
+test('« Réduire » garde chaque chose à sa place, et s’arrête avant qu’elle ne disparaisse', () => {
+  const etat = scene();
+  const [pose] = etat.poses;
+  redimensionner({ pose, partie: 'haut' }, 0.5, 2000);
+  assert.deepEqual([reglageDe(pose, 'haut').taille, pose.taille], [0.5, 100], 'le bonnet seul');
+  redimensionner({ pose, partie: 'haut' }, 0.5, 2000);
+  assert.equal(reglageDe(pose, 'haut').taille, 0.35);
+  redimensionner({ pose, partie: null }, 0.5, 1000);
+  assert.deepEqual([pose.x, pose.y, pose.taille], [500, 400, 50], 'toute la tenue, sur le même visage');
+  const objet = { ...LUTIN, x: 500, y: 400, taille: 200, angle: 0 };
+  redimensionner({ objet, partie: null }, 0.5, 1000);
+  assert.deepEqual([objet.x, objet.y, objet.taille], [500, 450, 100], 'les pieds n’ont pas bougé');
+});
+
 test('une décoration passe avant la personne, et la plus en avant d’abord', () => {
   const dessous = { ...LUTIN, x: 500, y: 400, taille: 200, angle: 0 };
   const dessus = { ...dessous, x: 520 };
@@ -97,6 +113,34 @@ test('une tenue prise dans un autre thème vient avec ses images, une tenue inco
   assert.deepEqual(trouverTenue('banquise/bonnet', scene({ ailleurs })), { calques: [1], images: 'siennes' });
   for (const cle of ['inconnue', 'autre/inconnue', 'aucune', undefined, null])
     assert.deepEqual(trouverTenue(cle, scene()).calques, []);
+});
+
+test('un bonnet et une écharpe vont ensemble, deux bonnets se remplacent', () => {
+  const tenue = (...poses) => ({ calques: poses.map((pose) => ({ pose })), images: poses.join() });
+  const ailleurs = new Map([
+    ['a/bonnet', tenue('joues', 'tete')],
+    ['a/chapka', tenue('joues', 'tete')],
+    ['b/echarpe', tenue('cou', 'joues')],
+    ['b/renne', tenue('cou', 'nez-rouge', 'tete')],
+  ]);
+  const etat = scene({ ailleurs });
+  const enchainer = (...choix) => choix.reduce((portee, cle) => assortir(portee, cle, etat), null);
+  assert.equal(enchainer('a/bonnet', 'b/echarpe'), 'a/bonnet+b/echarpe');
+  assert.equal(enchainer('a/bonnet', 'b/echarpe', 'a/chapka'), 'b/echarpe+a/chapka');
+  assert.equal(enchainer('a/bonnet', 'b/echarpe', 'b/renne'), 'b/renne', 'il a déjà son écharpe');
+  assert.equal(enchainer('a/bonnet', 'b/echarpe', 'a/bonnet'), 'b/echarpe', 'touché deux fois, il s’enlève');
+  assert.equal(enchainer('a/bonnet', 'a/bonnet'), 'aucune');
+  assert.equal(assortir('aucune', 'a/bonnet', etat), 'a/bonnet', 'après « Rien »');
+  const dessines = calquesPortes('a/bonnet+b/echarpe', etat).map(({ calque, images }) => [
+    calque.pose,
+    images,
+  ]);
+  assert.deepEqual(dessines, [
+    ['joues', 'joues,tete'],
+    ['tete', 'joues,tete'],
+    ['cou', 'cou,joues'],
+  ]);
+  assert.deepEqual(calquesPortes('aucune', etat), []);
 });
 
 const CARTE = { largeur: 100, hauteur: 100 };

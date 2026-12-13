@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { Confirmation } from '../public/commun/confirmation.mjs';
+import { etat as ecran } from '../public/ecran/etat.mjs';
 import { Programme } from '../public/ecran/programme.mjs';
+import { duree } from '../public/ecran/rythme.mjs';
 import { placer } from '../public/ecran/scenes/boules.mjs';
 import { grille } from '../public/ecran/scenes/grille.mjs';
 import { portion } from '../public/ecran/vignettes.mjs';
@@ -67,6 +69,17 @@ test('programme : « un peu de tout » alterne mur et sapin, « mur » attend d�
   petit.actualiser(ids(2));
   assert.equal(petit.suivant('mur').scene, 'une');
   assert.equal(new Programme().suivant('mur'), null, 'sans photo, rien à montrer');
+});
+
+test('vitesse : le réglage change tout, du mur à la boule à neige', () => {
+  const enSecondes = (reglage) => {
+    ecran.reglages = { duree: reglage };
+    const plans = [{ scene: 'une', id: 'a' }, { scene: 'une', id: 'a', nouvelle: true }, { scene: 'mur' }];
+    return [...plans, { scene: 'globe', id: 'a' }].map((plan) => duree(plan) / 1000);
+  };
+  assert.deepEqual(enSecondes('8'), [8, 12, 24, 12]);
+  assert.deepEqual(enSecondes('20'), [20, 30, 60, 30]);
+  assert.deepEqual(enSecondes('3'), [3, 4.5, 9, 8], 'la neige a toujours le temps de retomber');
 });
 
 test('sapin : chaque photo a sa boule, dans le sapin, sans en cacher une autre', () => {

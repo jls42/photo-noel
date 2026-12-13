@@ -151,6 +151,64 @@ const ESSAIS = {
     assert.equal(await nombre(), 2);
   },
 
+  'la page fermée par Android derrière l’appareil photo dit que la photo est perdue': async () => {
+    const page = await parcours.telephone();
+    const accueil = (autre) => autre.textContent('#aide-accueil');
+    const ouvrir = () => Promise.all([page.waitForEvent('filechooser'), page.click('#accueil .geant')]);
+    const [appareil] = await ouvrir();
+    await appareil.setFiles(photo);
+    await page.waitForSelector('#retouche:not([hidden])');
+    await page.goBack();
+    await ouvrir();
+    await page.waitForTimeout(300);
+    const adresse = page.url();
+    const relancee = await page.context().newPage(); // Android a tout oublié de l'onglet
+    await page.close();
+    await relancee.goto(adresse);
+    await relancee.waitForSelector('#aide-accueil.importante');
+    assert.match(await accueil(relancee), /manqué de mémoire/);
+    await parcours.capturer(relancee, 'photo-perdue');
+    await relancee.reload(); // comme le lien de l'image figée que Chrome montre d'abord
+    await relancee.waitForSelector('#aide-accueil.importante');
+    await relancee.click('h1');
+    await relancee.waitForTimeout(300);
+    await relancee.reload();
+    await relancee.waitForTimeout(1500);
+    assert.doesNotMatch(await accueil(relancee), /mémoire/, 'lu : il ne revient pas');
+  },
+
+  'trois photos de suite par le vrai bouton : la mémoire rendue, les visages sont toujours trouvés':
+    async () => {
+      const page = await parcours.telephone();
+      for (const bouton of ['#accueil .geant', '#suivante', '#suivante']) {
+        const [appareil] = await Promise.all([page.waitForEvent('filechooser'), page.click(bouton)]);
+        await page.waitForTimeout(700); // le temps de l'alléger
+        await appareil.setFiles(photo);
+        await page.waitForFunction(() =>
+          /trouvés/.test(document.querySelector('#aide-retouche').textContent),
+        );
+        await parcours.voyager(page);
+        await page.click('#envoyer');
+        await attendreResultat(page);
+      }
+      assert.equal(await nombre(), 3);
+    },
+
+  'appareil photo annulé : l’écran d’attente s’efface tout seul, même si Android ne le dit pas': async () => {
+    const page = await parcours.telephone();
+    const ouvrir = () => Promise.all([page.waitForEvent('filechooser'), page.click('#accueil .geant')]);
+    await ouvrir();
+    assert.equal(await page.isVisible('#patience'), true);
+    await parcours.capturer(page, 'patience');
+    await page.evaluate(() => dispatchEvent(new Event('focus'))); // de retour sur la page
+    await page.waitForSelector('#patience', { state: 'hidden', timeout: 5000 });
+    await page.evaluate(async () => (await import('/telephone/patience.mjs')).patienter());
+    await page.click('#rien-ne-vient');
+    assert.equal(await page.isHidden('#patience'), true);
+    await parcours.photographier(page, photo);
+    assert.equal(await page.isVisible('#retouche'), true);
+  },
+
   'détection en panne : un visage déjà placé à la main suffit': async () => {
     const avant = (page) =>
       page.route('**/vendor/mediapipe/**', async (route) => {

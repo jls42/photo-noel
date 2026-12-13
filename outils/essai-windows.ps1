@@ -105,6 +105,37 @@ Verifier 'règle de pare-feu active, réseau local seulement' {
     $ports = ($regle | Get-NetFirewallPortFilter).LocalPort
     $regle.Enabled -eq 'True' -and $regle.Action -eq 'Allow' -and $adresse -eq 'LocalSubnet' -and $ports -contains '8420'
 }
+# Ce que promet INSTALLATION.md : rien d'autre ne change sur ce PC.
+function AuDemarrage {
+    foreach ($racine in 'HKLM:\SOFTWARE', 'HKCU:\SOFTWARE', 'HKLM:\SOFTWARE\WOW6432Node') {
+        foreach ($cle in 'Run', 'RunOnce') {
+            $lignes = Get-Item "$racine\Microsoft\Windows\CurrentVersion\$cle" -ErrorAction SilentlyContinue
+            $lignes.Property | Where-Object { $_ } | ForEach-Object { "démarrage $_ : $($lignes.GetValue($_))" }
+        }
+    }
+}
+function Traces {
+    @(
+        Get-CimInstance Win32_Service | ForEach-Object { "service $($_.Name) : $($_.PathName)" }
+        Get-ScheduledTask | ForEach-Object { "tâche $($_.TaskName) : $($_.Actions.Execute) $($_.Actions.Arguments)" }
+        AuDemarrage
+        foreach ($ou in 'Machine', 'User') {
+            [Environment]::GetEnvironmentVariables($ou).GetEnumerator() | ForEach-Object { "variable $($_.Key) : $($_.Value)" }
+        }
+    ) -like "*$installe*"
+}
+Verifier 'ni service, ni tâche planifiée, ni démarrage automatique' {
+    $traces = @(Traces)
+    if ($traces) { throw "il a posé : $($traces -join ', ')" }
+    $true
+}
+if ($MachineJetable) {
+    $auDemarrage = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce'
+    $null = New-Item $auDemarrage -ErrorAction SilentlyContinue
+    Set-ItemProperty $auDemarrage 'essai' "$installe\DEMARRER.cmd"
+    Verifier 'une trace posée exprès se voit (le contrôle est donc réel)' { @(Traces).Count -eq 1 }
+    Remove-ItemProperty $auDemarrage 'essai'
+}
 
 Dire "Lancement par l'icône"
 cmd /c "`"$installe\DEMARRER.cmd`""
@@ -119,6 +150,11 @@ Verifier 'la page sécurisée répond, avec le certificat de ce PC' {
 }
 Verifier 'Edge est ouvert sur le diaporama' {
     Get-CimInstance Win32_Process -Filter "name='msedge.exe'" | Where-Object { $_.CommandLine -like '*localhost:8420/ecran*' }
+}
+Verifier "il ne se connecte à personne en dehors de ce PC" {
+    $ici = @((Get-NetIPAddress).IPAddress)
+    -not (Get-NetTCPConnection -OwningProcess (NotreNode).Id -ErrorAction SilentlyContinue |
+        Where-Object { $_.State -ne 'Listen' -and ($_.RemoteAddress -replace '^::ffff:') -notin $ici })
 }
 Verifier 'le journal donne la bonne adresse' { (Get-Content "$donnees\journal.log" -Encoding utf8) -match [regex]::Escape($ip) }
 
@@ -226,6 +262,22 @@ if ($MachineJetable) {
     Installer
     'EFFACER' | powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $installe 'programme\desinstallation.ps1')
     Verifier 'et si on le demande, les photos partent aussi' { -not (Test-Path $donnees) -and -not (Test-Path $installe) }
+
+    Dire 'La ligne du README'
+    # Le ZIP vient d'ici et non de GitHub : c'est la version qui va être publiée qu'on essaie, pas la précédente.
+    $publie = Join-Path $env:TEMP 'publie'
+    New-Item -ItemType Directory -Force "$publie\Trombine" | Out-Null
+    Copy-Item "$Kit\*" "$publie\Trombine" -Recurse -Force
+    tar.exe -a -c -f "$publie\Trombine.zip" -C $publie Trombine
+    $env:TROMBINE_SOURCE = 'file:///' + $publie.Replace('\', '/')
+    & ([scriptblock]::Create((Get-Content -Raw (Join-Path $PSScriptRoot '..\windows\installer.ps1'))))
+    Remove-Item Env:\TROMBINE_SOURCE
+    $telecharge = Join-Path $env:USERPROFILE 'Downloads\Trombine'
+    Verifier 'elle télécharge, extrait et installe' {
+        (Test-Path "$telecharge\INSTALLER.cmd") -and (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine')
+    }
+    powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $installe 'programme\desinstallation.ps1') -SansQuestion
+    Verifier 'la désinstallation emporte aussi le dossier des Téléchargements' { -not (Test-Path $telecharge) -and -not (Test-Path $installe) }
     New-Item -ItemType Directory -Force "$donnees\photos" | Out-Null
 }
 

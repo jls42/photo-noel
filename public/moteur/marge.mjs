@@ -7,16 +7,20 @@ import { decorDe } from './decors/decor.mjs';
 import { partDuHaut } from './decors/haut.mjs';
 import { borner } from './tenues/geometrie.mjs';
 import { hauteurAtteinte } from './tenues/tete.mjs';
-import { reglageDe, trouverTenue } from './tenues/trouver.mjs';
+import { calquesPortes } from './tenues/assortir.mjs';
+import { reglageDe } from './tenues/trouver.mjs';
 
 const CRANE = 0.75; // sommet de la tête au-dessus des yeux, en largeurs de visage
 const MAXIMUM = 0.3; // part de la hauteur de la photo
 
 /** En largeurs de visage au-dessus des yeux, bonnet déplacé au doigt compris. */
 function hauteurDeTenue(pose, scene) {
-  const { calques, images } = trouverTenue(pose.tenue, scene);
+  const calques = calquesPortes(pose.tenue, scene);
   const { y, taille } = reglageDe(pose, 'haut');
-  return Math.max(CRANE, ...calques.map((calque) => hauteurAtteinte(calque, images) * taille - y));
+  return Math.max(
+    CRANE,
+    ...calques.map(({ calque, images }) => hauteurAtteinte(calque, images) * taille - y),
+  );
 }
 
 /**

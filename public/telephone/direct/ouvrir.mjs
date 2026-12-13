@@ -4,6 +4,7 @@
 import { $ } from '../../commun/dom.mjs';
 
 import { ecouter, etat } from '../etat.mjs';
+import { pourLeDirect } from '../memoire.mjs';
 import { accueillir, visible } from '../vues.mjs';
 import { brancherAllume } from './allume.mjs';
 import { cameraPossible } from './camera.mjs';
@@ -12,7 +13,10 @@ import { brancherMinuteur } from './minuteur.mjs';
 
 function ouvrir() {
   if (cameraPossible()) void demarrerDirect();
-  else location.assign(`https://${location.hostname}:${etat.pc.direct}${location.pathname}?direct`);
+  else {
+    const page = `https://${location.hostname}:${etat.pc.direct}${location.pathname}`;
+    location.assign(`${page}?direct${pourLeDirect(etat.sansFond)}`);
+  }
 }
 
 /** « Refaire » rouvre ce qui a servi à prendre la photo. */

@@ -5,41 +5,83 @@
   "icone": "reine-neiges",
   "fonds": ["reine-des-neiges", "aurore-boreale", "patinoire"],
   "images": {
-    "diademe-cristal": { "fichier": "diademe-cristal.webp", "gauche": [59, 593], "droite": [840, 592] },
-    "couronne-lumiere": { "fichier": "couronne-lumiere.webp", "gauche": [97, 502], "droite": [788, 502] },
+    "diademe-cristal": {
+      "fichier": "diademe-cristal.webp",
+      "gauche": [59, 593],
+      "droite": [840, 592]
+    },
+    "couronne-lumiere": {
+      "fichier": "couronne-lumiere.webp",
+      "gauche": [97, 502],
+      "droite": [788, 502]
+    },
     "reine-neiges": {
       "nom": "Reine au manteau blanc",
       "fichier": "reine-neiges.webp",
       "regard": "gauche",
-      "grandeur": 1.6
+      "grandeur": 1.6,
+      "humain": true
     },
-    "chouette-vraie": { "nom": "Chouette blanche", "fichier": "chouette-vraie.webp", "regard": "gauche" }
+    "chouette-vraie": {
+      "nom": "Chouette blanche",
+      "fichier": "chouette-vraie.webp",
+      "regard": "gauche"
+    }
   },
   "tenues": {
     "diademe": {
       "nom": "Diadème de cristal",
       "icone": "diademe-cristal",
       "calques": [
-        { "pose": "joues" },
-        { "pose": "tete", "image": "diademe-cristal", "largeur": 1.04, "y": -0.2 }
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "diademe-cristal",
+          "largeur": 1.04,
+          "y": -0.2
+        }
       ]
     },
     "lumiere": {
       "nom": "Couronne de lumière",
       "icone": "couronne-lumiere",
       "calques": [
-        { "pose": "joues" },
-        { "pose": "tete", "image": "couronne-lumiere", "largeur": 1.1, "y": -0.07 }
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "couronne-lumiere",
+          "largeur": 1.1,
+          "y": -0.07
+        }
       ]
     }
   },
   "decor": {
-    "derriere": [{ "element": "glacons" }],
+    "derriere": [
+      {
+        "element": "glacons"
+      }
+    ],
     "devant": [
-      { "element": "neige-au-sol" },
-      { "element": "personnage", "images": ["reine-neiges", "chouette-vraie"] },
-      { "element": "message", "texte": "Joyeux Noël", "couleur": "#1f3b6b" },
-      { "element": "flocons" }
+      {
+        "element": "neige-au-sol"
+      },
+      {
+        "element": "personnage",
+        "images": ["reine-neiges", "chouette-vraie"]
+      },
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#1f3b6b"
+      },
+      {
+        "element": "flocons"
+      }
     ]
   }
 }

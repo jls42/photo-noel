@@ -6,8 +6,8 @@ import { $, imagePeinte, pause } from '../commun/dom.mjs';
 import { decouper } from '../moteur/fond/decouper.mjs';
 import { imageDuFond } from '../moteur/fond/lieux.mjs';
 
-import { AIDE_SALLE } from './conseils.mjs';
-import { changer, etat } from './etat.mjs';
+import { conseilDArrivee } from './conseils.mjs';
+import { changer, etat, prevenir } from './etat.mjs';
 import { signaler } from './pc.mjs';
 
 const PATIENCE = 6000; // ms : au-delà, la photo part sans son lieu
@@ -29,13 +29,17 @@ async function decoller() {
   $('attente').textContent = 'La magie arrive…';
   $('attente').hidden = false;
   await imagePeinte();
+  if (source !== etat.source) return; // refaite entre-temps
   const debut = performance.now();
   const silhouettes = await decouper(source, poses);
   if (source !== etat.source) return; // une autre photo a pris sa place
   signaler(`lieu ${silhouettes ? 'posé' : 'refusé'} en ${Math.round(performance.now() - debut)} ms`);
   $('attente').hidden = true;
-  if (silhouettes) changer({ gens: silhouettes }, 'depart');
-  else $('aide-retouche').textContent = AIDE_SALLE;
+  etat.gens = silhouettes;
+  if (!etat.fond) return; // passée « Sans fond » entre-temps, la photo ne bouge pas
+  const aide = $('aide-retouche');
+  aide.textContent = conseilDArrivee(aide.textContent, etat);
+  if (silhouettes) prevenir('depart');
 }
 
 /** Une fois les visages connus. @returns {Promise<void>} toujours tenue, même sans lieu */
@@ -53,11 +57,12 @@ export function partir() {
 /** Avant d'envoyer : le lieu est là, ou on a assez attendu. */
 export const arriver = () => Promise.race([enRoute, pause(PATIENCE)]);
 
-/** @param {object | null} fond null : on reste dans la salle. L'ancien lieu reste affiché tant que l'autre n'est pas là */
-export async function changerDeFond(fond) {
+/** Sans effet « Sans fond ». L'ancien lieu reste affiché tant que l'autre n'est pas là. @param {object | null} voulu */
+export async function changerDeFond(voulu) {
+  const fond = etat.sansFond ? null : voulu;
   changer({ fond }, 'choix');
   const lieu = fond && (await imageDuFond(fond).catch((error) => signaler(`fond non chargé : ${error}`)));
-  if (etat.fond !== fond || (fond && !lieu)) return;
+  if (etat.fond?.id !== fond?.id || (fond && !lieu)) return; // un autre choix, ou un lieu retiré depuis le PC
   changer({ lieu }, 'scene');
   await partir();
 }

@@ -39,6 +39,10 @@
     <main id="accueil" class="vue accueil">
       <h1>Photo de Noël</h1>
       <p class="aide" id="aide-accueil">Prends la photo, les bonnets se posent tout seuls.</p>
+      <fieldset id="choix-du-fond" class="bascule" aria-label="Derrière les gens">
+        <button type="button" id="avec-fond" aria-pressed="true">Avec un fond</button>
+        <button type="button" id="sans-fond" aria-pressed="false">Sans fond</button>
+      </fieldset>
       <div class="actions">
         <button type="button" class="bouton principal geant" data-ouvre="appareil">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -96,8 +100,11 @@
           <button type="button" id="ajouter" class="pastille">+ Visage</button>
           <button type="button" id="enlever" class="pastille" hidden>− Enlever</button>
           <button type="button" id="tous" class="pastille" hidden>Tous</button>
+          <button type="button" id="reduire" class="pastille" hidden>Réduire</button>
+          <button type="button" id="agrandir" class="pastille" hidden>Agrandir</button>
           <button type="button" id="miroir" class="pastille" hidden>Retourner</button>
           <button type="button" id="derriere" class="pastille" hidden>Derrière</button>
+          <button type="button" id="fond" class="pastille" aria-pressed="true" hidden>Fond</button>
           <button type="button" id="decor" class="pastille" aria-pressed="true">Cadre</button>
         </div>
       </div>
@@ -184,6 +191,12 @@
       </div>
       <button type="button" id="plus-tard" class="bouton discret">Plus tard</button>
     </main>
+
+    <div id="patience" class="patience" hidden>
+      <p class="resultat">J'attends ta photo…</p>
+      <p class="aide">Prends-la, puis valide-la : elle arrive ici.</p>
+      <a id="rien-ne-vient" class="bouton secondaire" href="">Rien ne vient ? Touche ici</a>
+    </div>
 
     <noscript>Cette page a besoin de JavaScript.</noscript>
     <script type="module" src="/telephone/telephone.mjs"></script>

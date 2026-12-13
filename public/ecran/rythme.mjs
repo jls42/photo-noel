@@ -2,16 +2,19 @@
 
 import { etat } from './etat.mjs';
 
-const DUREE_NOUVELLE = 12_000;
-const DUREE_GRANDE_SCENE = 25_000;
-const DUREE_GLOBE = 12_000; // le temps que la neige retombe
+/** Par rapport à une photo ordinaire : le réglage de la vitesse change donc tout, du mur à la boule à neige. */
+const NOUVELLE = 1.5;
+const GRANDE_SCENE = 3;
+const GLOBE = 1.5;
+const MINIMUM_GLOBE = 8000; // ms : le temps que la neige retombe
 const MINIMUM = 2500; // une nouvelle photo n'en chasse pas une autre plus vite que ça
 
 /** @returns {number} en millisecondes */
 export function duree({ scene, id, nouvelle }) {
-  if (!id) return DUREE_GRANDE_SCENE;
-  const minimum = Math.max(nouvelle ? DUREE_NOUVELLE : 0, scene === 'globe' ? DUREE_GLOBE : 0);
-  return Math.max(minimum, Number(etat.reglages.duree) * 1000);
+  const ordinaire = Number(etat.reglages.duree) * 1000;
+  if (!id) return ordinaire * GRANDE_SCENE;
+  if (scene === 'globe') return Math.max(MINIMUM_GLOBE, ordinaire * GLOBE);
+  return nouvelle ? ordinaire * NOUVELLE : ordinaire;
 }
 
 /** Le temps du plan est passé, ou une nouvelle photo attend son tour. */

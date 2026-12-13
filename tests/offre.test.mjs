@@ -9,6 +9,7 @@ import { afterEach, beforeEach, test } from 'node:test';
 import { THEMES } from '../lib/application.mjs';
 import { lireFonds } from '../lib/themes/fonds.mjs';
 import { Soiree } from './aides.mjs';
+import { personnagesDe } from '../public/telephone/personnages.mjs';
 
 const POIDS_MAX = 420 * 1024;
 let soiree;
@@ -83,6 +84,33 @@ test('« Sans père Noël » : il n’en reste aucune trace, ni sur les téléph
   for (const { images } of apres.themes)
     for (const { fichier } of Object.values(images)) assert.ok(!siens.includes(fichier), fichier);
   assert.doesNotMatch(JSON.stringify(await vitrine()), PERE_NOEL);
+});
+
+test('« Sans personnages humains » : les poupées, les animaux et les dessins restent', async () => {
+  await soiree.regler('sansPereNoel', false);
+  await soiree.regler('style', 'tout');
+  const noms = ({ themes }) => themes.flatMap(personnagesDe).map(({ cle }) => cle);
+  const icones = ({ themes }) => themes.map(({ icone }) => icone);
+  const avant = await telephone('/themes');
+  const { offre } = await telephone('/etat');
+  const humains = avant.themes
+    .flatMap(({ images }) => Object.entries(images))
+    .flatMap(([cle, { humain }]) => (humain ? [cle] : []));
+  assert.equal(humains.length, 10);
+  await soiree.regler('sansHumains', true);
+  assert.notEqual((await telephone('/etat')).offre, offre, 'les téléphones déjà reliés le savent');
+  const apres = await telephone('/themes');
+  for (const cle of humains) {
+    assert.ok(noms(avant).includes(cle) && !noms(apres).includes(cle), cle);
+    assert.ok(!icones(apres).includes(cle), `${cle} reste sur le bouton de son thème`);
+  }
+  for (const cle of ['farceur-vert', 'renne-vrai', 'ours-vrai', 'pingouin'])
+    assert.ok(noms(apres).includes(cle), cle);
+  assert.equal(apres.themes.length, avant.themes.length, 'les bonnets et les lieux restent');
+  const decorations = (await vitrine()).decorations.map(({ cle }) => cle);
+  assert.ok(!decorations.includes('personnage/fee-noel') && decorations.includes('personnage/farceur-vert'));
+  await soiree.regler('sansHumains', false);
+  await soiree.regler('style', 'vrai');
 });
 
 test('« Comme en vrai » et « En dessin » ne se mélangent que si on le demande', async () => {

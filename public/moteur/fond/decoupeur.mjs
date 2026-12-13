@@ -25,6 +25,15 @@ export function chargerDecoupeur() {
   return chargement;
 }
 
+/** Rend sa mémoire au téléphone. Le modèle, resté en cache, revient à la photo suivante. */
+export function fermerDecoupeur() {
+  chargement?.then(
+    (decoupeur) => decoupeur.close(),
+    () => null,
+  );
+  chargement = null;
+}
+
 /** Met le modèle en cache pendant que la personne cadre, sans occuper la mémoire. */
 export const prechaufferDecoupeur = () =>
   chargement

@@ -16,6 +16,11 @@ function couvrir(ctx, image) {
 
 let derniere = {}; // la même scène sert à chaque dessin, tant qu'un doigt déplace un bonnet
 
+/** Trois toiles de la taille d'une photo : inutile de les garder entre deux. */
+export const oublierLaScene = () => {
+  derniere = {};
+};
+
 /** Vrai si la photo a de quoi partir : un fond est choisi, les gens sont découpés, et son image est chargée. */
 export const peutPartir = ({ fond, gens, lieu }) => Boolean(fond && gens && lieu);
 

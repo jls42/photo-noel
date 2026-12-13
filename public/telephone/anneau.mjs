@@ -30,6 +30,9 @@ function tracer(ctx, { x, y, l, h }, trait) {
   ctx.stroke();
 }
 
+/** Le bonnet ou l'écharpe que le doigt a désignés en dernier ; null pour toute la personne. */
+export const partieDesignee = () => partieMontree;
+
 /** Pour un instant, en partant de maintenant. @param {'haut' | 'bas' | null} partie null pour toute la personne */
 export function eclairer(partie) {
   partieMontree = partie;

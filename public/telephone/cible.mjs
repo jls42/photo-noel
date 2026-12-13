@@ -1,22 +1,24 @@
 // Ce que le doigt attrape : une décoration, une personne avec sa tenue, ou seulement son bonnet ou son écharpe.
 
 import { objetTouche } from '../moteur/objets.mjs';
-import { PARTIES, PIVOTS, reglageDe, trouverTenue } from '../moteur/tenues/trouver.mjs';
+import { calquesPortes } from '../moteur/tenues/assortir.mjs';
+import { PARTIES, PIVOTS, reglageDe } from '../moteur/tenues/trouver.mjs';
 
 import { plusProche, vuDe } from './reperes.mjs';
 import { glisser, pincer } from './transformation.mjs';
 
 const FRONT = -0.42; // en largeurs de visage, depuis les yeux : au-dessus, c'est le bonnet
 const MENTON = 0.66; // au-dessous, l'écharpe
-const TAILLES = { photo: [0.03, 1], partie: [0.35, 3] };
+/** De la plus petite à la plus grande : en part de la photo, ou de la taille d'origine pour un bonnet seul. */
+export const TAILLES = { photo: [0.03, 1], partie: [0.35, 3] };
 
 /** Le bonnet ou l'écharpe, si la tenue en a un à cet endroit. */
 function partieVisee(pose, point, etat) {
   const [, hauteur] = vuDe(pose, point);
   const partie = hauteur < FRONT ? 'haut' : 'bas';
   if (hauteur >= FRONT && hauteur <= MENTON) return null;
-  const { calques } = trouverTenue(pose.tenue, etat);
-  return calques.some((calque) => PARTIES[calque.pose] === partie) ? partie : null;
+  const portes = calquesPortes(pose.tenue, etat);
+  return portes.some(({ calque }) => PARTIES[calque.pose] === partie) ? partie : null;
 }
 
 /** @returns {{objet: object} | {pose: object, partie: 'haut' | 'bas' | null} | null} */
