@@ -35,7 +35,7 @@ async function essayer(nom, appareil) {
   assert.match(await page.textContent('#aide-retouche'), /visages? trouvés?/);
   await parcours.voyager(page);
   await parcours.capturer(page, `voyage ${nom}`);
-  await page.locator('#rangee-fonds .choix', { hasText: 'Ma salle' }).click();
+  await page.locator('#rangee-fonds .choix', { hasText: 'Sans fond' }).click();
   await page.click('#onglet-accessoires');
   await page.locator('#rangee-accessoires .choix', { hasText: /^Lutin$/ }).click();
   await page.waitForTimeout(500);

@@ -8,7 +8,8 @@ import { glisser, pincer } from './transformation.mjs';
 
 const FRONT = -0.42; // en largeurs de visage, depuis les yeux : au-dessus, c'est le bonnet
 const MENTON = 0.66; // au-dessous, l'écharpe
-const TAILLES = { photo: [0.03, 1], partie: [0.35, 3] };
+/** De la plus petite à la plus grande : en part de la photo, ou de la taille d'origine pour un bonnet seul. */
+export const TAILLES = { photo: [0.03, 1], partie: [0.35, 3] };
 
 /** Le bonnet ou l'écharpe, si la tenue en a un à cet endroit. */
 function partieVisee(pose, point, etat) {

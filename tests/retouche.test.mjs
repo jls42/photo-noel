@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { agrandir, deplacer, viser } from '../public/telephone/cible.mjs';
+import { redimensionner } from '../public/telephone/redimensionner.mjs';
 import { plusProche } from '../public/telephone/reperes.mjs';
 import { objetTouche, placeAuSol, poserObjet } from '../public/moteur/objets.mjs';
 import { reglageDe, trouverTenue } from '../public/moteur/tenues/trouver.mjs';
@@ -63,6 +64,20 @@ test('pincer agrandit un bonnet, sans dépasser le raisonnable', () => {
   proche(reglageDe(pose, 'haut').taille, 2);
   agrandir(cible, [500, 340], ecarter, 2000);
   assert.equal(reglageDe(pose, 'haut').taille, 3, 'trois fois sa taille, pas plus');
+});
+
+test('« Réduire » garde chaque chose à sa place, et s’arrête avant qu’elle ne disparaisse', () => {
+  const etat = scene();
+  const [pose] = etat.poses;
+  redimensionner({ pose, partie: 'haut' }, 0.5, 2000);
+  assert.deepEqual([reglageDe(pose, 'haut').taille, pose.taille], [0.5, 100], 'le bonnet seul');
+  redimensionner({ pose, partie: 'haut' }, 0.5, 2000);
+  assert.equal(reglageDe(pose, 'haut').taille, 0.35);
+  redimensionner({ pose, partie: null }, 0.5, 1000);
+  assert.deepEqual([pose.x, pose.y, pose.taille], [500, 400, 50], 'toute la tenue, sur le même visage');
+  const objet = { ...LUTIN, x: 500, y: 400, taille: 200, angle: 0 };
+  redimensionner({ objet, partie: null }, 0.5, 1000);
+  assert.deepEqual([objet.x, objet.y, objet.taille], [500, 450, 100], 'les pieds n’ont pas bougé');
 });
 
 test('une décoration passe avant la personne, et la plus en avant d’abord', () => {

@@ -7,20 +7,25 @@ import { peutPartir } from '../moteur/fond/transporter.mjs';
 import { AIDE_DECORATION, AIDE_PERSONNE, AIDE_TOUS } from './conseils.mjs';
 import { garderDecorations } from './decorations.mjs';
 import { changer, ecouter, etat } from './etat.mjs';
+import { reglerLeFond } from './fond.mjs';
 import { ajouterUnePersonne, enleverLaPersonne } from './personnes.mjs';
 
 const VISIBLES = {
   ajouter: ({ objetChoisi }) => !objetChoisi,
   enlever: ({ choisie, objetChoisi }) => choisie || objetChoisi,
+  reduire: ({ choisie, objetChoisi }) => choisie || objetChoisi,
+  agrandir: ({ choisie, objetChoisi }) => choisie || objetChoisi,
   tous: ({ choisie, poses }) => choisie && poses.length > 1,
   miroir: ({ objetChoisi }) => objetChoisi,
   derriere: (tout) => tout.objetChoisi && peutPartir(tout),
+  fond: ({ choisie, objetChoisi, fonds }) => !choisie && !objetChoisi && fonds.length > 0,
   decor: ({ objetChoisi }) => !objetChoisi,
 };
 
 function afficher() {
   for (const [id, visible] of Object.entries(VISIBLES)) $(id).hidden = !visible(etat);
-  const { choisie, objetChoisi, poses, decor } = etat;
+  const { choisie, objetChoisi, poses, decor, fond } = etat;
+  $('fond').setAttribute('aria-pressed', String(Boolean(fond)));
   $('decor').setAttribute('aria-pressed', String(decor));
   $('derriere').textContent = objetChoisi?.derriere ? 'Devant' : 'Derrière';
   if (choisie && poses.length > 1) $('aide-retouche').textContent = AIDE_PERSONNE;
@@ -48,6 +53,7 @@ export function brancherPastilles() {
   });
   $('miroir').addEventListener('click', () => basculer('miroir'));
   $('derriere').addEventListener('click', () => basculer('derriere'));
+  $('fond').addEventListener('click', () => reglerLeFond(Boolean(etat.fond)));
   $('decor').addEventListener('click', () => changer({ decor: !etat.decor }, 'scene', 'choix'));
   ecouter('choix', afficher);
 }

@@ -85,6 +85,32 @@ a.petit {
   font-weight: 600;
 }
 
+/* Deux choix côte à côte, dont un seul tient. */
+.bascule {
+  display: flex;
+  width: min(22rem, 100%);
+  align-self: center;
+  margin-top: 0.8rem;
+  padding: 0.25rem;
+  border-radius: 1rem;
+  background: var(--sapin-clair);
+}
+.bascule button {
+  flex: 1;
+  min-height: 3rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: none;
+  color: var(--creme);
+  font: inherit;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+.bascule [aria-pressed='true'] {
+  background: var(--creme);
+  color: var(--sapin);
+}
+
 /* Posées sur la photo : elles ne sont jamais dans l'image envoyée. */
 .pastille {
   min-height: 2.6rem;

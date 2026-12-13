@@ -46,7 +46,7 @@ async function essayerLaSurprise() {
   await page.waitForTimeout(600);
   assert.notEqual((await photoEnCours(page)).fond, 'pole-nord');
   await parcours.capturer(page, '2-surprise');
-  await choix(page, 'fonds', 'Ma salle').click();
+  await choix(page, 'fonds', 'Sans fond').click();
   await page.waitForTimeout(300);
   assert.deepEqual([(await photoEnCours(page)).fond, (await photoEnCours(page)).lieu], [null, false]);
   return page;

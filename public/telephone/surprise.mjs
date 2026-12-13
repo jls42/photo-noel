@@ -1,12 +1,11 @@
 // « Surprise » : un autre lieu, d'autres tenues et une autre mascotte, à chaque photo. Ce qui a été choisi reste.
 
-import { $ } from '../commun/dom.mjs';
 import { nouvelleGraine } from '../commun/hasard.mjs';
 
-import { AIDE_PERSONNE_VU, AIDE_SALLE } from './conseils.mjs';
 import { inviterLaMascotte } from './decorations.mjs';
 import { changer, etat } from './etat.mjs';
 import { rhabiller } from './habillage.mjs';
+import { retenir } from './memoire.mjs';
 import { changerTheme } from './themes.mjs';
 import { piocherUnFond, piocherUnTheme } from './tirage.mjs';
 import { changerDeFond } from './voyage.mjs';
@@ -19,25 +18,18 @@ export async function surprendre() {
   void changerDeFond(piocherUnFond()); // sans l'attendre : la photo s'affiche d'abord
 }
 
-/** Tout revient au hasard, y compris ce qui avait été choisi. */
-export async function demanderSurprise() {
+/**
+ * Tout revient au hasard, y compris ce qui avait été choisi.
+ * @param {{unFond?: boolean}} voulu vrai dans la rangée des lieux : « Sans fond » ne tient plus
+ */
+export async function demanderSurprise({ unFond = false } = {}) {
+  if (unFond) retenir(false);
+  const sansFond = etat.sansFond && !unFond;
   for (const pose of etat.poses) pose.choisie = false;
-  changer({ surprise: true, themeChoisi: false, tenueCommune: null, graine: nouvelleGraine() });
+  changer({ sansFond, surprise: true, themeChoisi: false, tenueCommune: null, graine: nouvelleGraine() });
   await surprendre();
   rhabiller(); // un seul thème de prêt : les tenues changent quand même de tête
   inviterLaMascotte();
-}
-
-/**
- * Choisi du doigt, il reste pour les photos suivantes. Si celle-ci n'a pas pu y aller, le téléphone dit pourquoi.
- * @param {object | null} fond null : on garde la salle
- */
-export async function choisirFond(fond) {
-  etat.surprise = false;
-  await changerDeFond(fond);
-  const { source, gens, poses } = etat;
-  const restee = fond && fond === etat.fond && source && !gens && $('attente').hidden; // la recherche est finie
-  if (restee) $('aide-retouche').textContent = poses.length > 0 ? AIDE_SALLE : AIDE_PERSONNE_VU;
 }
 
 /** En direct, on choisit tout un thème. Le lieu de la photo s'y accorde. */

@@ -16,6 +16,7 @@ export const etat = {
   fonds: [], // les lieux où l'on peut emmener les gens
   fond: null, // celui qui est choisi ; null : on garde le mur de la salle
   surprise: true, // un autre lieu à chaque photo ; faux dès que la personne en choisit un
+  sansFond: false, // la personne ne veut aucun lieu : `fond` reste alors à null
   themeChoisi: false, // en direct, la personne a choisi son thème : il reste
   images: new Map(), // images du thème, avec leurs points d'accroche
   ailleurs: new Map(), // les tenues prises dans d'autres thèmes : « theme/tenue » -> { calques, images }

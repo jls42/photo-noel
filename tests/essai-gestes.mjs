@@ -44,6 +44,13 @@ async function essayerLesGestes(page) {
 }
 
 async function essayerLesBoutons(page) {
+  for (const bouton of ['#reduire', '#agrandir']) {
+    const taille = await empreinte(page);
+    await page.click(bouton);
+    await page.waitForTimeout(200);
+    assert.notEqual(await empreinte(page), taille, `${bouton} change la taille`);
+  }
+  await parcours.capturer(page, 'gestes-taille');
   await page.click('#enlever');
   assert.equal(await page.isHidden('#enlever'), true);
   await page.click('#ajouter');

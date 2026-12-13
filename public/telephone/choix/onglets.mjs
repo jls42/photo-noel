@@ -3,12 +3,12 @@
 import { $ } from '../../commun/dom.mjs';
 import { prendre } from '../../commun/prendre.mjs';
 
-import { AIDE_TOUS } from '../conseils.mjs';
+import { AIDE_LIEU, AIDE_TOUS } from '../conseils.mjs';
 import { changer, ecouter, etat } from '../etat.mjs';
 import { montrerLActif } from './rangees.mjs';
 
 const ONGLETS = {
-  fonds: 'Choisis un lieu : les gens s’y retrouvent.',
+  fonds: AIDE_LIEU,
   accessoires: AIDE_TOUS,
   decorations: 'Touche un dessin pour l’ajouter, puis glisse-le où tu veux.',
 };

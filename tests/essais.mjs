@@ -31,6 +31,7 @@ const ESSAIS = [
   ['essai-navigateur', photos, dans('navigateur')],
   ['essai-gestes', groupe, dans('gestes')],
   ['essai-choix', groupe, dans('choix')],
+  ['essai-fond', groupe, dans('fond')],
   ['essai-tailles', groupe, dans('tailles')],
   ['essai-direct', await fausseCamera(), dans('direct')],
   ['essai-invites', groupe, dans('invites')],

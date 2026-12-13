@@ -56,6 +56,13 @@
 .accueil .aide {
   text-wrap: balance;
 }
+.accueil .importante {
+  padding: 0.7rem 1rem;
+  border-radius: 1rem;
+  background: var(--or);
+  color: #2b1a00;
+  font-weight: 700;
+}
 .accueil .souci {
   margin-top: auto;
 }
@@ -207,4 +214,17 @@
   max-width: 100%;
   max-height: 100%;
   border-radius: 0.75rem;
+}
+
+/* Par-dessus tout le reste, le temps de prendre la photo. */
+.patience {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--sapin);
+  text-align: center;
 }

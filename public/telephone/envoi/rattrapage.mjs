@@ -1,9 +1,9 @@
 // Dès que le PC répond de nouveau : efface ce qui doit l'être, puis envoie les photos en attente.
 
-import { $ } from '../../commun/dom.mjs';
 import { enSuite } from '../../commun/suite.mjs';
 
 import { ecouter } from '../etat.mjs';
+import { dire } from '../phrase.mjs';
 import { envois } from './listes.mjs';
 import { faireLeMenage } from './menage.mjs';
 import { oublierSoiree, soiree } from './reserve.mjs';
@@ -26,7 +26,7 @@ async function renvoyer(envoi) {
   if (envoi.enRoute) return; // la vue d'envoi s'en occupe déjà : sur un Wi-Fi lent, deux envois se gênent
   const reponse = await poster(envoi, [0]).catch((error) => {
     if (!(error instanceof Refus)) throw error;
-    if (!envoi.retiree) $('aide-accueil').textContent = error.message;
+    if (!envoi.retiree) dire(error.message);
     return null;
   });
   noterReponse(envoi, reponse);
@@ -48,7 +48,7 @@ async function rattraper() {
 
 /** « Tout effacer » vaut aussi pour les photos restées dans le téléphone. */
 function finirLaSoiree() {
-  if (envois.enAttente.size > 0) $('aide-accueil').textContent = ABANDON;
+  if (envois.enAttente.size > 0) dire(ABANDON);
   for (const liste of Object.values(envois)) liste.clear();
   void oublierSoiree(soiree);
   afficher();

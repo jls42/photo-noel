@@ -151,6 +151,32 @@ const ESSAIS = {
     assert.equal(await nombre(), 2);
   },
 
+  'la page fermée par Android derrière l’appareil photo dit que la photo est perdue': async () => {
+    const page = await parcours.telephone();
+    const accueil = (autre) => autre.textContent('#aide-accueil');
+    const ouvrir = () => Promise.all([page.waitForEvent('filechooser'), page.click('#accueil .geant')]);
+    const [appareil] = await ouvrir();
+    await appareil.setFiles(photo);
+    await page.waitForSelector('#retouche:not([hidden])');
+    await page.goBack();
+    await ouvrir();
+    await page.waitForTimeout(300);
+    const adresse = page.url();
+    const relancee = await page.context().newPage(); // Android a tout oublié de l'onglet
+    await page.close();
+    await relancee.goto(adresse);
+    await relancee.waitForSelector('#aide-accueil.importante');
+    assert.match(await accueil(relancee), /manqué de mémoire/);
+    await parcours.capturer(relancee, 'photo-perdue');
+    await relancee.reload(); // comme le lien de l'image figée que Chrome montre d'abord
+    await relancee.waitForSelector('#aide-accueil.importante');
+    await relancee.click('h1');
+    await relancee.waitForTimeout(300);
+    await relancee.reload();
+    await relancee.waitForTimeout(1500);
+    assert.doesNotMatch(await accueil(relancee), /mémoire/, 'lu : il ne revient pas');
+  },
+
   'détection en panne : un visage déjà placé à la main suffit': async () => {
     const avant = (page) =>
       page.route('**/vendor/mediapipe/**', async (route) => {

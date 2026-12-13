@@ -27,6 +27,15 @@ export function chargerDetecteur() {
   return chargement;
 }
 
+/** Rend sa mémoire au téléphone. Le modèle, resté en cache, revient à la photo suivante. */
+export function fermerDetecteur() {
+  chargement?.then(
+    (detecteur) => detecteur.close(),
+    () => null,
+  );
+  chargement = null;
+}
+
 /** Met les gros fichiers en cache pendant que la personne cadre, sans occuper la mémoire. */
 export async function prechauffer() {
   if (chargement) return; // déjà en service
