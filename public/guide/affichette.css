@@ -1,0 +1,74 @@
+/* Une feuille à mettre près de l'appareil : elle se lit debout, à deux mètres. */
+.affichette {
+  gap: 4mm;
+  padding-bottom: 11mm;
+  font-size: 18.5pt;
+}
+.affichette h1 {
+  margin-top: 2mm;
+  font-size: 42pt;
+  text-align: center;
+}
+.sous-titre {
+  margin-top: 2mm;
+  font-size: 20pt;
+  text-align: center;
+}
+.promesses {
+  display: grid;
+  gap: 4mm;
+  padding: 0;
+  list-style: none;
+}
+.promesses li {
+  margin: 0;
+  padding: 3mm 6mm 3.4mm;
+  border-radius: 4mm;
+  background: #f6efdf;
+}
+.promesses h2 {
+  margin-bottom: 0.6mm;
+  font-size: 24pt;
+}
+/* Une case à cocher à la main. */
+.case {
+  display: inline-block;
+  margin-right: 8mm;
+}
+.case::before {
+  content: '';
+  display: inline-block;
+  width: 5mm;
+  height: 5mm;
+  margin-right: 2.5mm;
+  border: 0.5mm solid #16302a;
+  border-radius: 1mm;
+  vertical-align: -0.6mm;
+}
+.promesses p > .case:only-child {
+  display: block;
+  margin-top: 1.5mm;
+  font-size: 14pt;
+}
+/* Une ligne à remplir à la main. */
+.ligne::after {
+  content: '';
+  display: inline-block;
+  width: 62mm;
+  margin-left: 3mm;
+  border-bottom: 0.4mm dotted #16302a;
+}
+.affichette footer {
+  display: grid;
+  gap: 3mm;
+  font-size: 15pt;
+}
+.affichette footer .ligne::after {
+  width: 96mm;
+}
+@media screen {
+  .affichette {
+    max-width: 60rem;
+    margin: auto;
+  }
+}

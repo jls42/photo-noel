@@ -24,7 +24,10 @@ première fête est Noël ; les suivantes ne demanderont que des images.
 - Aucun clignotement ni flash à l'écran (épilepsie), aucun son.
 - **« Sans père Noël » n'en laisse aucune trace**, ni sur les téléphones ni sur le PC : quelqu'un peut en avoir très peur.
   Les thèmes et les fonds où il apparaît sont marqués `pereNoel` ; tout le reste, mode d'emploi compris, n'en montre jamais.
-- Personne ne disparaît d'une photo : si le détourage oublie un seul visage, elle garde sa vraie salle.
+- Personne ne disparaît d'une photo : si le détourage oublie un seul visage, elle garde sa vraie salle. Et un personnage posé tout
+  seul ne monte jamais sur un visage.
+- **Deux familles d'images**, `vrai` et `dessin` : chaque thème et chaque fond dit la sienne (`style`), et chaque thème a un fond de
+  son style.
 - `@mediapipe/tasks-vision` est figé en 1.2.3.
 
 ## Norme du code
@@ -46,7 +49,7 @@ sont en français. Un commentaire dit pourquoi, pas comment.
 | `npm run verifier`         | format, norme et tests : à lancer avant chaque commit                          |
 | `npm run essais`           | tous les parcours dans un vrai Chrome (`tests/essai-*.mjs`), environ 8 minutes |
 | `npm run construire`       | assemble les versions Windows et Linux dans `dist/`                            |
-| `node guide/fabriquer.mjs` | refait `GUIDE.pdf`                                                             |
+| `node guide/fabriquer.mjs` | refait `GUIDE.pdf` et `AFFICHETTE.pdf`                                         |
 
 `node tests/essai-duree.mjs tests/photos 30 /tmp/duree` fait tourner l'écran une demi-heure, comme une soirée.
 `node tests/essai-comptes.mjs /tmp/comptes 80 4242 invite` joue une soirée au hasard (gestes, coupures, PC qui redémarre)

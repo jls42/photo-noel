@@ -56,7 +56,7 @@ try {
         ArreterLeProgramme
         Copier $PSScriptRoot $programme /MIR /XF arret
         # Nos fichiers et rien d'autre : posé à la racine d'une clé USB, le kit a toute la clé autour de lui.
-        Copier $source $cible INSTALLER.cmd DEMARRER.cmd DOSSIER.cmd METTRE-A-JOUR.cmd DESINSTALLER.cmd GUIDE.pdf CLAUDE.md
+        Copier $source $cible INSTALLER.cmd DEMARRER.cmd DOSSIER.cmd METTRE-A-JOUR.cmd DESINSTALLER.cmd GUIDE.pdf AFFICHETTE.pdf CLAUDE.md
         Remove-Item (Join-Path $cible 'PREPARER.cmd') -ErrorAction SilentlyContinue # son nom avant la 0.3
         Remove-Item $arret -Force -ErrorAction SilentlyContinue
         Get-ChildItem $cible -Recurse -File | Unblock-File -ErrorAction SilentlyContinue

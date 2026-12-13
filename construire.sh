@@ -70,7 +70,7 @@ done
 en_crlf outils/essai-windows.ps1 "$PROGRAMME/essai.ps1"
 en_crlf outils/essai-wifi.ps1 "$PROGRAMME/essai-wifi.ps1"
 for fichier in borne.ps1 borne.cs; do en_crlf "borne/$fichier" "$PROGRAMME/borne/$fichier"; done
-cp windows/CLAUDE.md GUIDE.pdf "$WINDOWS/"
+cp windows/CLAUDE.md GUIDE.pdf AFFICHETTE.pdf "$WINDOWS/"
 (cd dist && zip -qr Trombine.zip Trombine)
 
 # --- Linux
@@ -82,12 +82,12 @@ cp borne/borne.sh "$PROGRAMME/borne/"
 convert themes/atelier-des-lutins/bonnet-lutin.webp -background none -gravity center -extent 900x900 \
   -resize 256x256 "$PROGRAMME/icone.png"
 install -m 755 linux/trombine linux/lancer.sh linux/desinstaller.sh linux/installer.sh "$LINUX/"
-cp GUIDE.pdf "$LINUX/"
+cp GUIDE.pdf AFFICHETTE.pdf "$LINUX/"
 tar -czf dist/Trombine-linux.tar.gz -C dist/linux Trombine
 rm -r dist/linux
 
 # --- À publier à côté des deux
 en_crlf windows/installer.ps1 dist/installer.ps1
-cp linux/installer.sh GUIDE.pdf dist/
+cp linux/installer.sh GUIDE.pdf AFFICHETTE.pdf dist/
 echo "$VERSION" > dist/version.txt
 du -sh "$WINDOWS" dist/Trombine.zip dist/Trombine-linux.tar.gz
