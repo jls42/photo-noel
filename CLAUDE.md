@@ -1,8 +1,8 @@
 # Trombine
 
-Une fête de fin d'année : une personne qui n'est pas du métier photographie les participants avec un téléphone
-Android, les voilà dans un décor de Noël avec un bonnet sur la tête, et la photo validée passe en diaporama sur un PC portable
-Windows relié à un projecteur.
+Une fête : une personne qui n'est pas du métier photographie les participants avec un téléphone Android, les voilà dans un
+décor avec un bonnet sur la tête, et la photo validée passe en diaporama sur un PC portable Windows relié à un projecteur. La
+première fête est Noël ; les suivantes ne demanderont que des images.
 
 ## Règles
 
@@ -39,14 +39,14 @@ sont en français. Un commentaire dit pourquoi, pas comment.
 
 ## Commandes
 
-| Commande               | Effet                                                                          |
-| ---------------------- | ------------------------------------------------------------------------------ |
-| `npm start`            | lance le gardien et le programme : écran sur <http://localhost:8420/ecran>     |
-| `npm run demo`         | l'écran rempli de photos d'exemple, par tous les thèmes                        |
-| `npm run verifier`     | format, norme et tests : à lancer avant chaque commit                          |
-| `npm run essais`       | tous les parcours dans un vrai Chrome (`tests/essai-*.mjs`), environ 8 minutes |
-| `npm run construire`   | assemble les versions Windows et Linux dans `dist/`                            |
-| `node guide/fabriquer` | refait `GUIDE.pdf`                                                             |
+| Commande                   | Effet                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------ |
+| `npm start`                | lance le gardien et le programme : écran sur <http://localhost:8420/ecran>     |
+| `npm run demo`             | l'écran rempli de photos d'exemple, par tous les thèmes                        |
+| `npm run verifier`         | format, norme et tests : à lancer avant chaque commit                          |
+| `npm run essais`           | tous les parcours dans un vrai Chrome (`tests/essai-*.mjs`), environ 8 minutes |
+| `npm run construire`       | assemble les versions Windows et Linux dans `dist/`                            |
+| `node guide/fabriquer.mjs` | refait `GUIDE.pdf`                                                             |
 
 `node tests/essai-duree.mjs tests/photos 30 /tmp/duree` fait tourner l'écran une demi-heure, comme une soirée.
 `node tests/essai-comptes.mjs /tmp/comptes 80 4242 invite` joue une soirée au hasard (gestes, coupures, PC qui redémarre)
@@ -85,7 +85,7 @@ public/
     objets.mjs         les décorations posées sur la photo
   telephone/           la page du téléphone : un fichier par geste, choix/ (les onglets), envoi/ et direct/ à part
   ecran/               le grand écran : programme (quoi), régie (quand), scenes/ (comment), relier/ (l'accueil)
-  guide/               le mode d'emploi, touche A ; `node guide/fabriquer` en tire GUIDE.pdf
+  guide/               le mode d'emploi, touche A ; `node guide/fabriquer.mjs` en tire GUIDE.pdf
   commun/              petits outils partagés
 themes/                un dossier par thème et `_fonds/` pour les lieux, sans code : voir themes/LISEZMOI.md
 windows/, linux/       installation, lancement, mise à jour, désinstallation

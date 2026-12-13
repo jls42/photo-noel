@@ -1,8 +1,12 @@
 # Trombine
 
-On photographie les gens au téléphone. En deux secondes, les voilà au pays de Noël : dans un village de lutins, sous une
-aurore boréale ou devant un traîneau, un bonnet sur la tête. La photo passe aussitôt sur un PC relié à un projecteur. Comme un
-filtre Snapchat, mais **sur place** : aucune appli à installer, aucun compte, aucune photo sur Internet.
+Toutes les trombines sur le grand écran ! On photographie les gens au téléphone. En deux secondes, les voilà au pays de Noël :
+dans un village de lutins, sous une aurore boréale ou devant un traîneau, un bonnet sur la tête. La photo passe aussitôt sur un
+PC relié à un projecteur. Comme un filtre Snapchat, mais **sur place** : aucune appli à installer, aucun compte, aucune photo
+sur Internet.
+
+Noël est la première fête. Pour un mariage, un anniversaire ou Halloween, il suffit d'ajouter des images :
+voir [« Créer un thème »](#créer-un-thème-ajouter-un-fond).
 
 <p align="center">
   <img src="docs/telephone.jpg" height="420" alt="Sur le téléphone : cinq personnes dans un décor de Noël, et les onglets Fonds, Accessoires, Décorations" />
