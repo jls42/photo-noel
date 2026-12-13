@@ -16,9 +16,14 @@
     "guirlande": { "fichier": "guirlande.webp" },
     "lunettes": { "fichier": "lunettes-dorees.webp", "gauche": [0, 177], "droite": [899, 177] },
     "charlotte": { "fichier": "charlotte-mere-noel.webp", "gauche": [29, 486], "droite": [879, 486] },
-    "pere-noel": { "nom": "Père Noël", "fichier": "pere-noel.webp", "regard": "gauche" },
-    "mere-noel": { "nom": "Mère Noël", "fichier": "mere-noel.webp", "regard": "droite" },
-    "traineau": { "nom": "Traîneau", "fichier": "pere-noel-traineau.webp", "regard": "gauche" },
+    "pere-noel": { "nom": "Père Noël", "humain": true, "fichier": "pere-noel.webp", "regard": "gauche" },
+    "mere-noel": { "nom": "Mère Noël", "humain": true, "fichier": "mere-noel.webp", "regard": "droite" },
+    "traineau": {
+      "nom": "Traîneau",
+      "humain": true,
+      "fichier": "pere-noel-traineau.webp",
+      "regard": "gauche"
+    },
     "traineau-cadeaux": { "nom": "Traîneau plein", "fichier": "traineau-cadeaux.webp", "regard": "gauche" }
   },
   "tenues": {

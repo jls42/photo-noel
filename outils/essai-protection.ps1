@@ -7,8 +7,7 @@
 param([Parameter(Mandatory)][string]$Kit)
 
 $ErrorActionPreference = 'Stop'
-# Dans le dossier du programme une fois assemblé, dans windows/ tant qu'il est dans le dépôt.
-. ("$PSScriptRoot\dire.ps1", "$PSScriptRoot\..\windows\dire.ps1" | Where-Object { Test-Path $_ } | Select-Object -First 1)
+. (Join-Path $PSScriptRoot '..\windows\dire.ps1')
 $programme = Join-Path $env:ProgramFiles 'Trombine\programme'
 $dll = Join-Path $programme 'borne\borne.dll'
 $rapport = Join-Path $env:USERPROFILE 'Trombine\essai-wifi.txt'
@@ -22,7 +21,7 @@ function Installer { cmd /c "`"$(Join-Path $Kit 'INSTALLER.cmd')`" <nul" | Out-N
 
 # Ce que dit le Wi-Fi de ce PC. Cette machine n'a pas de carte : c'est la même réponse, avant et après, qui compte.
 function Reponse {
-    & (Join-Path $programme 'essai-wifi.ps1') -Patience 2 6>&1 | Out-Null
+    & (Join-Path $PSScriptRoot 'essai-wifi.ps1') -Patience 2 6>&1 | Out-Null
     @((Get-Content $rapport -Encoding utf8) -match 'réponse : ')[0]
 }
 

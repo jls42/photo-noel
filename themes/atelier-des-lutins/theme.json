@@ -11,52 +11,182 @@
     "montagne-de-jouets"
   ],
   "images": {
-    "bonnet": { "fichier": "bonnet-lutin.webp", "gauche": [2, 828], "droite": [856, 828] },
-    "oreille": { "fichier": "oreille-lutin.webp", "attache": [0, 613], "peau": [218, 170, 144] },
-    "lutin": { "nom": "Lutin", "fichier": "lutin.webp", "regard": "gauche" },
-    "guirlande": { "fichier": "guirlande.webp" },
-    "bonnet-bleu": { "fichier": "bonnet-lutin.webp", "teinte": 95, "gauche": [2, 828], "droite": [856, 828] },
-    "tresses": { "fichier": "bonnet-tresses.webp", "gauche": [47, 489], "droite": [631, 489] },
-    "lutine": { "nom": "Lutine", "fichier": "lutine.webp", "regard": "gauche" },
-    "lutine-fauteuil": { "nom": "Lutine en fauteuil", "fichier": "lutine-fauteuil.webp", "regard": "gauche" },
-    "lutine-cadeaux": { "nom": "Lutine aux cadeaux", "fichier": "lutine-cadeaux.webp", "regard": "gauche" },
-    "duo-lutins": { "nom": "Deux lutins", "fichier": "duo-lutins.webp", "regard": "gauche" }
+    "bonnet": {
+      "fichier": "bonnet-lutin.webp",
+      "gauche": [2, 828],
+      "droite": [856, 828]
+    },
+    "oreille": {
+      "fichier": "oreille-lutin.webp",
+      "attache": [0, 613],
+      "peau": [218, 170, 144]
+    },
+    "lutin": {
+      "nom": "Lutin",
+      "humain": true,
+      "fichier": "lutin.webp",
+      "regard": "gauche"
+    },
+    "guirlande": {
+      "fichier": "guirlande.webp"
+    },
+    "bonnet-bleu": {
+      "fichier": "bonnet-lutin.webp",
+      "teinte": 95,
+      "gauche": [2, 828],
+      "droite": [856, 828]
+    },
+    "tresses": {
+      "fichier": "bonnet-tresses.webp",
+      "gauche": [47, 489],
+      "droite": [631, 489]
+    },
+    "lutine": {
+      "nom": "Lutine",
+      "humain": true,
+      "fichier": "lutine.webp",
+      "regard": "gauche"
+    },
+    "lutine-fauteuil": {
+      "nom": "Lutine en fauteuil",
+      "humain": true,
+      "fichier": "lutine-fauteuil.webp",
+      "regard": "gauche"
+    },
+    "lutine-cadeaux": {
+      "nom": "Lutine aux cadeaux",
+      "humain": true,
+      "fichier": "lutine-cadeaux.webp",
+      "regard": "gauche"
+    },
+    "duo-lutins": {
+      "nom": "Deux lutins",
+      "humain": true,
+      "fichier": "duo-lutins.webp",
+      "regard": "gauche"
+    },
+    "farceur-vert": {
+      "nom": "Lutin farceur",
+      "fichier": "farceur-vert.webp",
+      "regard": "gauche",
+      "grandeur": 0.95
+    },
+    "farceuse-rouge": {
+      "nom": "Lutine qui pouffe",
+      "fichier": "farceuse-rouge.webp",
+      "regard": "gauche",
+      "grandeur": 0.85
+    },
+    "farceur-suspendu": {
+      "nom": "Lutin acrobate",
+      "fichier": "farceur-suspendu.webp",
+      "regard": "gauche",
+      "grandeur": 1.05
+    },
+    "farceuse-cadeau": {
+      "nom": "Surprise !",
+      "fichier": "farceuse-cadeau.webp",
+      "regard": "gauche",
+      "grandeur": 1.0
+    },
+    "deux-farceurs": {
+      "nom": "Deux farceurs",
+      "fichier": "deux-farceurs.webp",
+      "regard": "gauche",
+      "grandeur": 0.95
+    }
   },
   "tenues": {
     "lutin": {
       "nom": "Lutin",
       "icone": "bonnet",
       "calques": [
-        { "pose": "oreilles", "image": "oreille", "hauteur": 0.6 },
-        { "pose": "joues" },
-        { "pose": "tete", "image": "bonnet", "largeur": 1.2, "y": -0.3 }
+        {
+          "pose": "oreilles",
+          "image": "oreille",
+          "hauteur": 0.6
+        },
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet",
+          "largeur": 1.2,
+          "y": -0.3
+        }
       ]
     },
     "lutin-bleu": {
       "nom": "Lutin bleu",
       "icone": "bonnet-bleu",
       "calques": [
-        { "pose": "oreilles", "image": "oreille", "hauteur": 0.6 },
-        { "pose": "joues" },
-        { "pose": "tete", "image": "bonnet-bleu", "largeur": 1.2, "y": -0.3 }
+        {
+          "pose": "oreilles",
+          "image": "oreille",
+          "hauteur": 0.6
+        },
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "bonnet-bleu",
+          "largeur": 1.2,
+          "y": -0.3
+        }
       ]
     },
     "tresses": {
       "nom": "Bonnet à tresses",
       "icone": "tresses",
-      "calques": [{ "pose": "joues" }, { "pose": "tete", "image": "tresses", "largeur": 1.28, "y": -0.3 }]
+      "calques": [
+        {
+          "pose": "joues"
+        },
+        {
+          "pose": "tete",
+          "image": "tresses",
+          "largeur": 1.28,
+          "y": -0.3
+        }
+      ]
     }
   },
   "decor": {
-    "derriere": [{ "element": "guirlande", "image": "guirlande" }],
+    "derriere": [
+      {
+        "element": "guirlande",
+        "image": "guirlande"
+      }
+    ],
     "devant": [
-      { "element": "neige-au-sol" },
+      {
+        "element": "neige-au-sol"
+      },
       {
         "element": "personnage",
-        "images": ["lutin", "lutine", "lutine-fauteuil", "lutine-cadeaux", "duo-lutins"]
+        "images": [
+          "farceur-vert",
+          "farceuse-rouge",
+          "farceur-suspendu",
+          "farceuse-cadeau",
+          "deux-farceurs",
+          "lutin",
+          "lutine",
+          "lutine-fauteuil",
+          "lutine-cadeaux",
+          "duo-lutins"
+        ]
       },
-      { "element": "message", "texte": "Joyeux Noël", "couleur": "#a3161f" },
-      { "element": "flocons" }
+      {
+        "element": "message",
+        "texte": "Joyeux Noël",
+        "couleur": "#a3161f"
+      },
+      {
+        "element": "flocons"
+      }
     ]
   }
 }

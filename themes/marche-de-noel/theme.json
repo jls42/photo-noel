@@ -22,16 +22,19 @@
     },
     "marchand": {
       "nom": "Marchand",
+      "humain": true,
       "fichier": "marchand-marrons.webp",
       "regard": "gauche"
     },
     "marchande": {
       "nom": "Marchande",
+      "humain": true,
       "fichier": "marchande-pains-d-epices.webp",
       "regard": "gauche"
     },
     "lutine-danse": {
       "nom": "Lutine qui danse",
+      "humain": true,
       "fichier": "lutine-danse.webp",
       "regard": "gauche"
     }

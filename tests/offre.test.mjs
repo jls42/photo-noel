@@ -9,7 +9,7 @@ import { afterEach, beforeEach, test } from 'node:test';
 import { THEMES } from '../lib/application.mjs';
 import { lireFonds } from '../lib/themes/fonds.mjs';
 import { Soiree } from './aides.mjs';
-import { personnagesDe } from '../public/telephone/personnages.mjs';
+import { personnagesDe, tousLesPersonnages } from '../public/telephone/personnages.mjs';
 
 const POIDS_MAX = 420 * 1024;
 let soiree;
@@ -86,7 +86,7 @@ test('« Sans père Noël » : il n’en reste aucune trace, ni sur les téléph
   assert.doesNotMatch(JSON.stringify(await vitrine()), PERE_NOEL);
 });
 
-test('« Sans personnages humains » : les poupées, les animaux et les dessins restent', async () => {
+test('« Sans humains ni lutins », en vrai ou en dessin : les animaux, les bonshommes et les poupées restent', async () => {
   await soiree.regler('sansPereNoel', false);
   await soiree.regler('style', 'tout');
   const noms = ({ themes }) => themes.flatMap(personnagesDe).map(({ cle }) => cle);
@@ -96,7 +96,7 @@ test('« Sans personnages humains » : les poupées, les animaux et les dessins 
   const humains = avant.themes
     .flatMap(({ images }) => Object.entries(images))
     .flatMap(([cle, { humain }]) => (humain ? [cle] : []));
-  assert.equal(humains.length, 10);
+  assert.ok(humains.includes('reine') && humains.includes('reine-neiges'), 'en dessin et en vrai');
   await soiree.regler('sansHumains', true);
   assert.notEqual((await telephone('/etat')).offre, offre, 'les téléphones déjà reliés le savent');
   const apres = await telephone('/themes');
@@ -104,13 +104,49 @@ test('« Sans personnages humains » : les poupées, les animaux et les dessins 
     assert.ok(noms(avant).includes(cle) && !noms(apres).includes(cle), cle);
     assert.ok(!icones(apres).includes(cle), `${cle} reste sur le bouton de son thème`);
   }
-  for (const cle of ['farceur-vert', 'renne-vrai', 'ours-vrai', 'pingouin'])
+  for (const cle of [
+    'farceur-vert',
+    'renne-vrai',
+    'ours-vrai',
+    'pingouin',
+    'chat',
+    'couple',
+    'pain-epices-vrai',
+  ])
     assert.ok(noms(apres).includes(cle), cle);
-  assert.equal(apres.themes.length, avant.themes.length, 'les bonnets et les lieux restent');
-  const decorations = (await vitrine()).decorations.map(({ cle }) => cle);
-  assert.ok(!decorations.includes('personnage/fee-noel') && decorations.includes('personnage/farceur-vert'));
+  assert.equal(apres.themes.length, avant.themes.length, 'les bonnets restent');
+  const retires = avant.fonds.filter(({ id }) => !apres.fonds.some((fond) => fond.id === id));
+  assert.deepEqual(
+    retires.map(({ id }) => id),
+    ['pere-noel-en-route', 'chez-le-pere-noel'],
+    'les lieux où l’on voit un visage partent aussi',
+  );
+  // Un nouveau personnage sans son étiquette se trahit par son nom. Les farceurs sont des poupées.
+  const restes = (await vitrine()).decorations.filter(({ cle }) => !/farceu/.test(cle));
+  const gens = /lutin|fée|reine|marchand|soldat|[mp]ère/i;
+  assert.deepEqual(
+    restes.map(({ nom }) => nom).filter((nom) => gens.test(nom)),
+    [],
+  );
   await soiree.regler('sansHumains', false);
   await soiree.regler('style', 'vrai');
+});
+
+test('les lutins farceurs, des poupées, sont là en vrai comme en dessin, avec ou sans humains', async () => {
+  const farceurs = ['farceur-vert', 'farceuse-rouge', 'farceur-suspendu', 'farceuse-cadeau', 'deux-farceurs'];
+  for (const style of ['dessin', 'tout', 'vrai'])
+    for (const sansHumains of [true, false]) {
+      await soiree.regler('style', style);
+      await soiree.regler('sansHumains', sansHumains);
+      const { themes } = await telephone('/themes');
+      const cles = tousLesPersonnages(themes).map(({ cle }) => cle);
+      assert.deepEqual(
+        cles.filter((cle) => farceurs.includes(cle)),
+        farceurs,
+        `${style}, sans humains : ${sansHumains}`,
+      );
+      if (sansHumains) assert.deepEqual(cles.slice(0, 5), farceurs, 'les premiers de la rangée');
+    }
 });
 
 test('« Comme en vrai » et « En dessin » ne se mélangent que si on le demande', async () => {

@@ -56,6 +56,9 @@ Deux minutes, une seule fois par PC. Il faut Internet, et pouvoir répondre « O
 3. Windows demande une autorisation : **Oui**.
 4. Quand la fenêtre dit « C'est prêt », ouvre l'icône **Trombine**, sur le bureau.
 
+**Pour mettre à jour**, colle la même ligne, ou passe par le menu Démarrer, « Mettre à jour Trombine ». Tes photos et tes
+réglages restent.
+
 Tu préfères savoir ce que fait cette ligne avant de la coller ? [Tout est expliqué, mot à mot](INSTALLATION.md).
 
 Le [mode d'emploi](GUIDE.pdf) tient sur une page recto verso. Il
@@ -91,7 +94,7 @@ extrais-le, puis lance `bash Trombine/installer.sh`.
 
 Sous Windows, elle copie le programme dans `C:\Program Files\Trombine`, autorise les téléphones du réseau local à le joindre
 (pare-feu), et pose deux icônes sur le bureau. Sous Linux, tout va dans `~/.local/share/trombine`. Rien ne démarre avec le PC.
-Les photos vont dans le dossier personnel, `Trombine` ; « Fin de soirée » permet de tout effacer.
+Les photos vont dans le dossier personnel, `Trombine` ; « Fin de soirée » ouvre ce dossier.
 
 **Le détail**, avec ce que contient le ZIP et comment tout vérifier : [INSTALLATION.md](INSTALLATION.md).
 

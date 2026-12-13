@@ -29,7 +29,7 @@ irm https://github.com/jls42/trombine/releases/latest/download/installer.ps1 | i
 | `iex`     | l'exécute (`Invoke-Expression`), comme si tu l'avais tapé toi-même |
 
 **Pour le lire sans le lancer**, colle la même ligne sans `| iex` : il s'affiche, et rien ne s'exécute. Il est aussi
-[dans ce dépôt](windows/installer.ps1) : une cinquantaine de lignes.
+[dans ce dépôt](windows/installer.ps1) : une soixantaine de lignes.
 
 ## Étape par étape, sous Windows
 
@@ -80,7 +80,7 @@ Ces scripts sont lancés avec l'option `-ExecutionPolicy Bypass`. Elle ne vaut q
 | `cloudflared.exe` | 54 Mo         | [cloudflared 2026.12.0](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.0), l'original, signé par Cloudflare. Il ne sert qu'à « Par Internet »                  |
 | `themes`          | 39 Mo         | les images                                                                                                                                                                     |
 | `public`          | 33 Mo         | les pages du téléphone et du grand écran, surtout [MediaPipe](https://www.npmjs.com/package/@mediapipe/tasks-vision), de Google : il trouve les visages dans le téléphone même |
-| le reste          | moins de 1 Mo | notre code, les scripts, les licences, et deux scripts de dépannage qui ne se lancent jamais tout seuls                                                                        |
+| le reste          | moins de 1 Mo | notre code, les scripts d'installation, les licences                                                                                                                           |
 
 ## Pendant la fête
 
@@ -121,6 +121,15 @@ parler à Microsoft, comme d'habitude.
   même script depuis ce dépôt. Il refuse un Node.js ou un cloudflared dont l'empreinte n'est pas l'officielle.
 - **Les essais.** À chaque changement, une machine Windows neuve installe Trombine, le lance, le malmène, le met à jour et le
   désinstalle : [le script](outils/essai-windows.ps1), et [ses passages](https://github.com/jls42/trombine/actions/workflows/ci.yml).
+
+## Si ton antivirus réagit
+
+Trombine n'est pas signé par un éditeur connu, et un antivirus peut se méfier d'un programme nouveau. Jusqu'à la version 0.3.2, le
+ZIP contenait aussi nos scripts d'essai, qui coupent, relancent et désinstallent le programme : Bitdefender a pris `essai.ps1` pour
+un virus. Il ne servait à rien chez toi : il n'y est plus.
+
+Si le tien signale autre chose, n'autorise rien et ne coupe pas ta protection : note le nom du fichier et celui de la menace, et
+[dis-le-nous](https://github.com/jls42/trombine/issues).
 
 ## Mettre à jour, désinstaller
 

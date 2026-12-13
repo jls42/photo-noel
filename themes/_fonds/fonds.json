@@ -233,6 +233,7 @@
       "nom": "Père Noël en route",
       "style": "vrai",
       "pereNoel": true,
+      "humain": true,
       "decor": "nuit"
     },
     {
@@ -240,6 +241,7 @@
       "nom": "Chez le père Noël",
       "style": "vrai",
       "pereNoel": true,
+      "humain": true,
       "decor": "interieur"
     },
     {

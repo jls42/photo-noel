@@ -19,11 +19,13 @@
     },
     "reine": {
       "nom": "Reine des neiges",
+      "humain": true,
       "fichier": "reine-des-glaces.webp",
       "regard": "gauche"
     },
     "lutine-etoile": {
       "nom": "Lutine à l’étoile",
+      "humain": true,
       "fichier": "lutine-etoile.webp",
       "regard": "gauche"
     }

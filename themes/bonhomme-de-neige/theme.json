@@ -33,6 +33,7 @@
     },
     "lutin-cloche": {
       "nom": "Lutin à la cloche",
+      "humain": true,
       "fichier": "lutin-cloche.webp",
       "regard": "gauche"
     }

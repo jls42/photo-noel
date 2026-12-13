@@ -33,6 +33,7 @@
     },
     "pile-cadeaux": {
       "nom": "Lutine perchée",
+      "humain": true,
       "fichier": "pile-cadeaux.webp",
       "regard": "gauche"
     }
