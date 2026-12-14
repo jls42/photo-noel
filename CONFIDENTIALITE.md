@@ -1,15 +1,15 @@
 # Confidentialité
 
-Trombine est fait pour photographier des gens pendant une fête. Voici où vont leurs photos, qui peut les voir, et ce que doit
-faire la personne qui organise.
+Trombine est fait pour photographier des gens pendant une fête. Voici où vont leurs photos, qui peut les voir, et les bons
+réflexes quand on organise.
 
 ## En bref
 
 - **Les photos restent sur le PC et le téléphone.** Aucun compte, aucun serveur à nous, aucune statistique, aucun cookie.
-- **Personne d'autre ne les reçoit**, sauf si tu choisis toi-même « Par Internet » : elles passent alors par Cloudflare,
-  qui pourrait techniquement les voir.
+- **Personne d'autre ne les reçoit.** Seule exception, si tu la choisis : « Par Internet », où elles passent par les serveurs de
+  Cloudflare ([ce que ça change](#le-rôle-de-cloudflare)).
 - **« Retirer » efface vraiment.** Pour tout effacer, vide le dossier des photos : le programme ne le fait jamais de lui-même.
-- **C'est toi qui organises, donc toi qui demandes l'accord des gens.** L'auteur du programme ne voit rien et ne reçoit rien.
+- **On demande aux gens avant, et un non reste un non.** C'est à peu près tout ce qu'il y a à faire.
 
 ## Ce qui est gardé, où, et combien de temps
 
@@ -35,51 +35,55 @@ ligne. Coupe cette sauvegarde avant la fête, et regarde la galerie à la fin.
 - **Les pages n'ont pas le droit d'appeler Internet** : le navigateur le leur interdit. Seules l'installation et la mise à jour
   vont sur GitHub, quand tu les demandes.
 
-## « Par Internet » : ce que Cloudflare peut voir
+## Le rôle de Cloudflare
 
-Cette voie de secours est coupée au départ. Si tu la choisis, les photos passent par un
+Sur le même Wi-Fi, ou avec « Le Wi-Fi de ce PC », cette partie ne te concerne pas : les photos ne sortent pas de la salle.
+
+« Par Internet » est une voie de secours, coupée au départ. Les photos passent alors par un
 [tunnel gratuit et sans compte](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) de Cloudflare, une entreprise
-américaine, avant d'arriver sur le PC. Le tunnel se ferme avec le programme.
+américaine dont beaucoup de sites se servent déjà. Il se ferme avec le programme.
 
-**Ce n'est pas un simple tuyau : Cloudflare pourrait techniquement voir les photos.** Le trajet est chiffré du téléphone à
-Cloudflare, puis de Cloudflare au PC, mais pas d'un bout à l'autre. Entre les deux, c'est Cloudflare qui ouvre le chiffrement : le
-certificat de l'adresse est le sien, au nom de `trycloudflare.com`. Trombine, de son côté, demande qu'aucune photo ne soit gardée en
-chemin (`no-store`).
+**Le trajet est chiffré, mais pas d'un bout à l'autre** : Cloudflare ouvre le chiffrement au milieu, comme pour les sites qui passent par
+lui. Il pourrait donc techniquement voir les photos. Nous n'avons rien trouvé qui dise qu'il les regarde ou les garde, et Trombine
+demande qu'aucune ne soit conservée en chemin (`no-store`).
 
-Voici ce que disent ses textes, lus le **14 décembre 2026** et résumés en français :
+**En pratique :**
 
-| La question                                     | Ce qu'en dit Cloudflare                                                                                                                                                                                                                                     | Où                                                                                                 |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Garde-t-il les photos ?                         | Pour ses services principaux, il « does not store customer content » (« ne stocke pas le contenu des clients »). Il parle de ses clients : rien ne précise que le tunnel sans compte en fait partie.                                                        | [Page RGPD](https://www.cloudflare.com/trust-hub/gdpr/)                                            |
-| Que note-t-il ?                                 | Des données sur le trafic, comme les adresses IP, pour une durée limitée, sans dire laquelle.                                                                                                                                                               | [Page RGPD](https://www.cloudflare.com/trust-hub/gdpr/)                                            |
-| Vend-il des données ?                           | Il s'engage à ne pas vendre ni louer les données personnelles. Il peut partager des statistiques anonymes.                                                                                                                                                  | [Politique de confidentialité](https://www.cloudflare.com/privacypolicy/), du 4 novembre 2025      |
-| Et les autorités ?                              | Il dit n'avoir jamais donné à la police un accès continu à ce qui passe par son réseau. Il répond aux demandes légales.                                                                                                                                     | [Rapport de transparence](https://www.cloudflare.com/transparency/)                                |
-| Est-ce nous, le produit ?                       | **Ce n'est pas exclu par écrit.** Les conditions du tunnel sans compte lui donnent un droit d'usage très large, gratuit et sans fin, sur ce qu'on envoie ou publie sur ses services. Elles ne disent pas si une photo qui ne fait que passer est concernée. | [Conditions d'utilisation](https://www.cloudflare.com/website-terms/), article 2, du 1er août 2025 |
-| Y a-t-il un contrat de protection des données ? | Pas sans compte : le sien complète un abonnement.                                                                                                                                                                                                           | [Accord sur les données](https://www.cloudflare.com/cloudflare-customer-dpa/), du 3 avril 2026     |
+- **En famille ou entre amis**, sers-t'en si cela t'arrange, et dis-le simplement aux gens.
+- **Pour une association, une école ou une entreprise**, choisis plutôt l'une des deux autres voies : tout reste sur place, et la
+  question ne se pose plus. Le RGPD prévoit en principe un contrat avec un prestataire comme celui-ci, et il n'y en a pas sans compte.
 
-**Ce que nous en retenons.** Nous n'avons rien trouvé qui dise que Cloudflare regarde ou garde ces photos. Mais aucun de ces textes
-ne le garantit pour le tunnel gratuit. Donc :
+Pour les curieux, voici ce que disent ses textes, lus le **14 décembre 2026** et résumés en français :
 
-- **Préfère le partage de connexion du téléphone, ou « Le Wi-Fi de ce PC ».** Les photos ne sortent pas de la salle.
-- **Garde « Par Internet » pour le dépannage**, et dis-le avant aux personnes photographiées. L'affichette a une case pour cela.
-- **Association, école, entreprise :** le RGPD demande en principe un contrat avec un tel prestataire. Ici, il n'y en a pas : mieux vaut
-  éviter cette voie.
+| La question                                     | Ce qu'en dit Cloudflare                                                                                                                                                                                  | Où                                                                                                 |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Garde-t-il les photos ?                         | Pour ses services principaux, il « does not store customer content » (« ne stocke pas le contenu des clients »). Il ne parle pas du tunnel sans compte en particulier.                                   | [Page RGPD](https://www.cloudflare.com/trust-hub/gdpr/)                                            |
+| Que note-t-il ?                                 | Des données sur le trafic, comme les adresses IP, pour une durée limitée, sans dire laquelle.                                                                                                            | [Page RGPD](https://www.cloudflare.com/trust-hub/gdpr/)                                            |
+| Vend-il des données ?                           | Il s'engage à ne pas vendre ni louer les données personnelles. Il peut partager des statistiques anonymes.                                                                                               | [Politique de confidentialité](https://www.cloudflare.com/privacypolicy/), du 4 novembre 2025      |
+| Et les autorités ?                              | Il répond aux demandes légales, et dit n'avoir jamais donné à la police un accès continu à son réseau.                                                                                                   | [Rapport de transparence](https://www.cloudflare.com/transparency/)                                |
+| Est-ce nous, le produit ?                       | Rien ne l'indique, mais il ne l'exclut pas par écrit : ses conditions lui donnent un droit d'usage large sur ce qu'on envoie ou publie sur ses services, sans parler d'une photo qui ne fait que passer. | [Conditions d'utilisation](https://www.cloudflare.com/website-terms/), article 2, du 1er août 2025 |
+| Y a-t-il un contrat de protection des données ? | Pas sans compte : le sien complète un abonnement.                                                                                                                                                        | [Accord sur les données](https://www.cloudflare.com/cloudflare-customer-dpa/), du 3 avril 2026     |
 
-## Ce que tu dois faire, si tu organises
+## Avec les gens que tu photographies
 
-Pour une association, une école ou une entreprise, le RGPD s'applique, et c'est la structure qui est responsable des photos. En
-famille, il ne s'applique pas ; le droit à l'image, si.
+**En famille ou entre amis, le bon sens suffit** : on demande, on montre la photo, et un non reste un non.
 
-1. **Préviens avant.** Une [affichette à imprimer](AFFICHETTE.pdf) le fait pour toi, à mettre près de l'appareil.
-2. **Demande l'accord de chaque personne**, de préférence par écrit : pour quoi, où la photo sera montrée, combien de temps tu la
-   gardes. Pour un mineur ou une personne protégée, demande à son représentant légal.
-3. **Montre l'aperçu avant d'envoyer** : « On l'affiche à l'écran ? » Non, c'est non, et sans se justifier.
-4. **Choisis quand effacer**, et fais-le : touche E, « Ouvrir le dossier des photos », supprime-les, puis vide la corbeille. Sans cela,
-   elles repasseront à l'écran à la fête suivante.
-5. **Ne publie rien ensuite sans un accord pour cela** : être montré à l'écran pendant la fête n'autorise ni Facebook, ni le journal.
-6. **Quelqu'un change d'avis ?** « Retirer cette photo » sur le téléphone, ou la touche `Suppr` sur le PC.
+**Pour une association, une école ou une entreprise**, c'est à peine plus. La structure est responsable des photos, au sens du RGPD :
+autant s'organiser un peu avant.
 
-Deux réglages sont à voir avec ta structure avant de les allumer, touche R : « Les invités prennent aussi des photos » et « Chacun peut
+1. **Préviens.** Une [affichette à imprimer](AFFICHETTE.pdf) le fait pour toi, à mettre près de l'appareil.
+2. **Demande l'accord** : à quoi sert la photo, où on la montre, combien de temps tu la gardes. Ta structure a peut-être déjà une
+   autorisation signée : regarde si elle couvre la fête. Sinon, un mot signé est plus simple à retrouver qu'un oui à l'oral.
+   Pour un mineur, ce sont ses parents ou son représentant légal qui donnent l'accord. Un adulte sous tutelle ou curatelle décide
+   lui-même quand il le peut, avec l'aide de son tuteur ou de son curateur si besoin.
+3. **Montre l'aperçu avant d'envoyer** : « On l'affiche à l'écran ? »
+4. **Après la fête, garde ou efface**, selon ce que tu as dit : touche E, « Ouvrir le dossier des photos ». Si tu effaces, vide aussi la
+   corbeille. Celles qui restent dans ce dossier repasseront à l'écran la fois suivante.
+5. **Pour les publier ensuite**, sur Facebook ou dans un journal, redemande : c'est un autre accord.
+
+**Quelqu'un change d'avis ?** « Retirer cette photo » sur le téléphone, ou la touche `Suppr` sur le PC.
+
+Deux réglages, touche R, méritent d'en parler d'abord avec ta structure : « Les invités prennent aussi des photos » et « Chacun peut
 garder sa photo sur son téléphone ».
 
 Pour aller plus loin : le [guide de la CNIL pour les associations](https://www.cnil.fr/sites/cnil/files/atoms/files/cnil-guide_association.pdf)
