@@ -42,11 +42,16 @@ Les personnes de ces images n'existent pas : elles ont été inventées par une 
 - **Réseau** : le partage de connexion du téléphone suffit. Sinon, le PC crée son propre Wi-Fi, ou passe par Internet :
   on choisit en haut de l'écran.
 
-## Installer sur un PC Windows
+## Installer
 
-Deux minutes, une seule fois par PC. Il faut Internet, et pouvoir répondre « Oui » quand Windows demande une autorisation.
+Deux minutes, une seule fois par PC, avec Internet. Va à ton système : [Windows](#sous-windows) ou [Linux](#sous-linux).
+Ensuite, l'écran, les touches et les téléphones sont les mêmes.
 
-1. Ouvre le menu **Démarrer**, tape `powershell`, puis clique sur **Windows PowerShell**. C'est pareil sur Windows 10 et 11.
+### Sous Windows
+
+Windows 10 ou 11. Il faut pouvoir répondre « Oui » quand Windows demande une autorisation.
+
+1. Ouvre le menu **Démarrer**, tape `powershell`, puis clique sur **Windows PowerShell**.
 2. Copie cette ligne avec le bouton à sa droite, colle-la dans la fenêtre d'un clic droit, puis **Entrée** :
 
    ```powershell
@@ -58,50 +63,79 @@ Deux minutes, une seule fois par PC. Il faut Internet, et pouvoir répondre « O
 3. Windows demande une autorisation : **Oui**.
 4. Quand la fenêtre dit « C'est prêt », ouvre l'icône **Trombine**, sur le bureau.
 
-**Pour mettre à jour**, colle la même ligne, ou passe par le menu Démarrer, « Mettre à jour Trombine ». Tes photos et tes
-réglages restent.
+### Sous Linux
 
-Tu préfères savoir ce que fait cette ligne avant de la coller ? [Tout est expliqué, mot à mot](INSTALLATION.md).
+Un PC 64 bits (x86-64). Aucun droit d'administrateur pour Trombine lui-même : tout va dans ton dossier personnel.
 
-Le [mode d'emploi](GUIDE.pdf) tient sur une page recto verso. Il
-s'ouvre aussi dans le programme, avec la touche A.
+1. Ouvre un **terminal**, depuis le menu des applications.
+2. Trombine se sert de `curl`, qu'Ubuntu ne fournit pas d'origine. Sous Ubuntu ou Debian, cette ligne l'ajoute s'il manque :
 
-### À la main, avec le ZIP
+   ```bash
+   sudo apt install curl
+   ```
 
-Sans passer par PowerShell. C'est aussi la façon de faire sans Internet, avec une clé USB.
+3. Copie cette ligne avec le bouton à sa droite, colle-la avec **Ctrl + Maj + V**, puis **Entrée** :
+
+   ```bash
+   curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
+   ```
+
+4. Quand le terminal dit « C'est prêt », ouvre **Trombine**, dans le menu des applications.
+5. **Seulement si ton pare-feu est allumé** : il bloquerait les téléphones. Sous Ubuntu, il est éteint d'origine ; `sudo ufw status`
+   te le dit. S'il est actif, cette ligne laisse passer les appareils de ton réseau, et eux seuls :
+
+   ```bash
+   for r in 192.168.0.0/16 10.0.0.0/8 172.16.0.0/12; do sudo ufw allow proto tcp from $r to any port 8420,8421; done
+   ```
+
+   Sous Fedora Workstation, rien à faire, sauf pour « Le Wi-Fi de ce PC » : [la commande est ici](INSTALLATION.md#le-pare-feu).
+
+Installé et lancé sur des systèmes neufs, le 14 décembre 2026 : Ubuntu 22.04, 24.04 et 26.04, Debian 12 et 13, Fedora 45, openSUSE Leap
+15.6 et Arch.
+
+### À la main, ou sans Internet
+
+Pour un PC sans Internet, avec une clé USB, ou simplement si tu préfères.
+
+**Windows**
 
 1. Télécharge [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), environ 110 Mo.
 2. Clic droit sur le ZIP, **Propriétés**, coche **Débloquer** en bas de la fenêtre, puis **OK**. Sans cela, Windows 11 peut
    bloquer la suite : « Contrôle intelligent des applications a bloqué un fichier potentiellement dangereux ».
-3. Clic droit encore, puis **Extraire tout**.
+3. Clic droit encore, puis **Extraire tout**. Pour un autre PC, copie le dossier obtenu sur la clé.
 4. Ouvre le dossier `Trombine`, puis celui du même nom qu'il contient. Double-clic sur **INSTALLER**, puis **Oui**.
-5. Quand la fenêtre dit « C'est prêt », ouvre l'icône **Trombine**, sur le bureau.
 
-Pour un PC sans Internet, copie le dossier où se trouve **INSTALLER** sur une clé USB, et double-clique dessus sur l'autre PC.
+**Linux**
 
-### Sous Linux
+1. Télécharge [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), environ 125 Mo.
+   Pour un autre PC, copie ce fichier tel quel sur la clé, sans l'extraire : une clé USB perd souvent le droit de lancer un programme.
+2. Sur le PC, clic droit sur le fichier, puis **Extraire ici**.
+3. Ouvre un terminal dans le dossier où tu l'as extrait, et lance `bash Trombine/installer.sh`. `curl` doit déjà y être.
 
-Une ligne, sans droits particuliers, pour un PC 64 bits. La même ligne met à jour.
+### Windows et Linux, côte à côte
 
-```bash
-curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
-```
+|                         | Windows                                                     | Linux                                                                               |
+| ----------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Ouvrir                  | « Trombine », sur le bureau                                 | « Trombine », dans le menu des applications                                         |
+| Le grand écran          | dans Edge, en plein écran                                   | dans Chrome, Edge ou Chromium, en plein écran ; sinon dans ton navigateur, touche F |
+| Le projecteur           | Windows + P, puis « Dupliquer »                             | les réglages d'affichage, ou souvent Windows + P                                    |
+| Retrouver les photos    | « Photos de Trombine », sur le bureau                       | « Photos de Trombine », dans le menu                                                |
+| Leur dossier            | `Trombine\photos`, dans ton dossier personnel               | `~/Trombine/photos`                                                                 |
+| Quitter                 | touche E                                                    | touche E                                                                            |
+| Mettre à jour           | menu Démarrer, « Mettre à jour Trombine », ou la même ligne | menu, « Mettre à jour Trombine », ou la même ligne                                  |
+| Désinstaller            | Paramètres, « Applications installées »                     | menu, « Désinstaller Trombine »                                                     |
+| Où va le programme      | `C:\Program Files\Trombine`, 215 Mo                         | `~/.local/share/trombine`, 235 Mo                                                   |
+| Pour qui                | tous les comptes du PC                                      | ton compte seulement                                                                |
+| Droits d'administrateur | un « Oui », pour ce dossier et le pare-feu                  | aucun, sauf pour `curl` et le pare-feu                                              |
+| Pare-feu                | une règle, posée puis enlevée avec le programme             | pas touché : c'est toi qui lances la commande                                       |
 
-À la main : télécharge [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz),
-extrais-le, puis lance `bash Trombine/installer.sh`.
+Rien ne démarre avec le PC. Mettre à jour garde tes photos et tes réglages ; désinstaller aussi, sauf si tu demandes de les effacer.
 
-« Trombine » est alors dans le menu des applications. Si un pare-feu est actif, l'installation dit quoi lui demander.
+**Envie de savoir ce que fait la ligne avant de la coller ?** [INSTALLATION.md](INSTALLATION.md) l'explique mot à mot, pour
+[Windows](INSTALLATION.md#la-ligne-à-coller-mot-à-mot) et pour [Linux](INSTALLATION.md#sous-linux).
 
-### Ce que l'installation fait, et comment revenir en arrière
-
-Sous Windows, elle copie le programme dans `C:\Program Files\Trombine`, autorise les téléphones du réseau local à le joindre
-(pare-feu), et pose deux icônes sur le bureau. Sous Linux, tout va dans `~/.local/share/trombine`. Rien ne démarre avec le PC.
-Les photos vont dans le dossier personnel, `Trombine` ; « Fin de soirée » ouvre ce dossier.
-
-**Le détail**, avec ce que contient le ZIP et comment tout vérifier : [INSTALLATION.md](INSTALLATION.md).
-
-**Mettre à jour** et **désinstaller** : dans le menu des applications, ou dans les Paramètres de Windows, comme toute
-application. Les photos restent, sauf si on demande de les effacer.
+Le [mode d'emploi](GUIDE.pdf) tient sur une page recto verso, et s'ouvre aussi dans le programme avec la touche A. Il est écrit pour
+Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le reste est pareil.
 
 ## Ce qu'on peut faire
 
@@ -114,7 +148,7 @@ application. Les photos restent, sauf si on demande de les effacer.
   photos, ou _en dessin_, avec 20 lieux, 49 accessoires et 40 personnages. Ou les deux ensemble.
 - **« Surprise »** tire tout au sort, à chaque photo.
 - **On choisit sur le PC** ce que les téléphones proposent, case par case. Une seule retire toute trace du père Noël, si quelqu'un
-  en a peur ; une autre, les personnages qui ressemblent à de vraies personnes.
+  en a peur ; une autre, les humains et les lutins qui leur ressemblent.
 - **Un photomaton** : le téléphone sur un support, le filtre en direct et un minuteur de trois secondes.
 - **Quatre façons de montrer les photos** : une par une, en mur, en sapin dont les boules sont les photos, ou
   dans une boule à neige. Ou un peu de tout.
@@ -127,15 +161,15 @@ d'emploi complet s'ouvre avec la touche A.
 
 ## Relier les téléphones, partout
 
-| Voie              | Quand                                             | Ce qu'il faut                             |
-| ----------------- | ------------------------------------------------- | ----------------------------------------- |
-| Le même Wi-Fi     | une box, un routeur, ou le partage du téléphone   | rien de plus                              |
-| Le Wi-Fi de ce PC | une salle sans aucun réseau                       | une carte Wi-Fi récente, Windows ou Linux |
-| Par Internet      | un Wi-Fi qui isole les appareils, ou chacun en 4G | Internet sur le PC                        |
+| Voie              | Quand                                             | Ce qu'il faut                                        |
+| ----------------- | ------------------------------------------------- | ---------------------------------------------------- |
+| Le même Wi-Fi     | une box, un routeur, ou le partage du téléphone   | rien de plus                                         |
+| Le Wi-Fi de ce PC | une salle sans aucun réseau                       | une carte Wi-Fi récente ; sous Linux, NetworkManager |
+| Par Internet      | un Wi-Fi qui isole les appareils, ou chacun en 4G | Internet sur le PC                                   |
 
 La troisième passe par un tunnel [Cloudflare](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), sans
-compte : les photos transitent alors par un tiers, qui pourrait techniquement les voir
-([ce qu'en dit Cloudflare](CONFIDENTIALITE.md)). Elle est coupée au départ, et se ferme avec le programme : à garder pour le dépannage.
+compte : les photos passent alors par ses serveurs ([ce que ça change](CONFIDENTIALITE.md#le-rôle-de-cloudflare)). Elle est coupée au départ, et se ferme
+avec le programme.
 
 La première ouverture de la page pèse une trentaine de Mo par téléphone, 45 avec les deux familles d'images, et c'est le PC qui
 les envoie : en Wi-Fi, quelques secondes, pendant qu'on cadre la première photo. Par Internet, elle se contente de 25 Mo ; sur une
@@ -144,7 +178,7 @@ connexion faible, mieux vaut faire scanner les invités les uns après les autre
 ## Vie privée et sécurité
 
 Les photos restent sur le PC et le téléphone, et « Retirer » les efface vraiment. [CONFIDENTIALITE.md](CONFIDENTIALITE.md) dit où va
-chaque chose, et ce que doit faire la personne qui organise. Une [affichette à imprimer](AFFICHETTE.pdf) prévient les gens.
+chaque chose, et les bons réflexes quand on organise. Une [affichette à imprimer](AFFICHETTE.pdf) prévient les gens.
 
 - Le grand écran et les photos ne s'ouvrent que sur le PC. Un téléphone entre avec le code secret de son QR code.
 - Le programme qui parle au réseau est enfermé par Node : il ne lit que ses propres fichiers, n'écrit que dans le dossier
