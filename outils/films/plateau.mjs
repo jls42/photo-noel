@@ -31,7 +31,7 @@ export async function dresser(navigateur, { largeur, hauteur, vues }) {
   const contexte = await navigateur.newContext({ viewport: { width: largeur, height: hauteur } });
   const page = await contexte.newPage();
   await page.setContent(
-    `<style>${STYLE}</style><body style="--l:${largeur}px;--h:${hauteur}px">${vues.map(boite).join('')}`,
+    `<style>${STYLE}</style><body style="--l:${largeur}px;--h:${hauteur}px">${vues.map((vue, i) => boite(vue, i)).join('')}`,
   );
   return page;
 }

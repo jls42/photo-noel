@@ -1,5 +1,6 @@
 // Ce que l'on joue devant la caméra. Chaque scène touche la vraie page, comme une vraie main ; `avant` se joue sans filmer.
 
+import { derniereDecoration } from '../../tests/doigt.mjs';
 import { attendreResultat } from '../../tests/parcours.mjs';
 
 import { personnes } from './album.mjs';
@@ -34,16 +35,6 @@ const dejaPrise = (nom, lieu) => async (tournage) => {
   await essayer(page, 'decorations', ['Aucune'], 100);
   await onglet(page, 'fonds');
 };
-
-/** Où se trouve la dernière décoration posée, en pixels de la page. */
-const derniereDecoration = (page) =>
-  page.evaluate(async () => {
-    const { etat } = await import('/telephone/etat.mjs');
-    const { x, y } = etat.objets.at(-1);
-    const { left, top, width } = document.querySelector('#toile').getBoundingClientRect();
-    const echelle = width / etat.source.width;
-    return [left + x * echelle, top + (y + etat.marge) * echelle];
-  });
 
 export const fete = {
   avant: ({ page }) => page.waitForTimeout(4000), // la première photo est à l’écran
