@@ -15,10 +15,15 @@ photos restent chez toi. Il te faut un téléphone, un PC sous Windows ou Linux,
 
 ## En images
 
-| Changer de décor                                                                                                                                                                             | Mettre des bonnets                                                                                                                                                                   | Poser un bonhomme de neige                                                                                                                                    |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/films/decor.webp" width="270" alt="Film : un couple passe d'une cuisine à une aurore boréale, un village de pain d'épices, une fête foraine, puis une nuit de pleine lune" /> | <img src="docs/films/chapeaux.webp" width="270" alt="Film : deux amies essaient des bonnets, puis l'une reçoit un bonnet ours et des bois de renne, et l'autre garde son chapeau" /> | <img src="docs/films/bonhomme.webp" width="270" alt="Film : un bonhomme de neige se déplace au doigt, s'agrandit à deux doigts, puis un renard le rejoint" /> |
-| Un appui, et tout le monde change de lieu.                                                                                                                                                   | Pour tout le monde, ou pour une seule personne.                                                                                                                                      | Il se déplace au doigt, et s'agrandit à deux doigts.                                                                                                          |
+- **Changer de décor** : un appui, et tout le monde change de lieu.
+- **Mettre des bonnets**, des bois de renne ou une couronne : à tout le monde, ou à une seule personne.
+- **Poser un bonhomme de neige**, un renard ou un lutin : il se déplace au doigt, et s'agrandit à deux doigts.
+
+<p align="center">
+  <img src="docs/films/decor.webp" width="270" alt="Film : un couple passe d'une cuisine à une aurore boréale, un village de pain d'épices, une fête foraine, puis une nuit de pleine lune" />
+  <img src="docs/films/chapeaux.webp" width="270" alt="Film : deux amies essaient des bonnets, puis l'une reçoit un bonnet ours et des bois de renne, et l'autre garde son chapeau" />
+  <img src="docs/films/bonhomme.webp" width="270" alt="Film : un bonhomme de neige se déplace au doigt, s'agrandit à deux doigts, puis un renard le rejoint" />
+</p>
 
 **Le téléphone se tient debout ou couché**, comme on veut :
 
