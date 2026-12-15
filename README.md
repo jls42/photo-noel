@@ -211,6 +211,14 @@ règles, les commandes et le plan du code sont dans [CLAUDE.md](CLAUDE.md).
 
 Les textes de ces licences accompagnent les fichiers. Les accessoires, les personnages et les lieux ont été générés par IA ; les prompts sont dans `themes/PROMPTS.txt`.
 
+## Offrir un chocolat chaud
+
+Trombine est gratuit, sans publicité ni version payante. Si une fête t'a plu et que le cœur t'en dit :
+
+[☕ Offrir un chocolat chaud](https://paypal.me/jls)
+
+Le lien ouvre une page PayPal personnelle ; tu choisis le montant.
+
 ## Licence
 
 [AGPL-3.0 ou plus récente](LICENSE), images comprises. Chacun peut s'en servir, le modifier et le partager ; une version modifiée
