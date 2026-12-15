@@ -186,6 +186,18 @@ foreach ($quoi in 'le programme', 'le gardien et le programme') {
 
 function Tunnels { @(Get-Process cloudflared -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$installe*" }) }
 
+# Cloudflare donne l'adresse aussitôt, mais met parfois vingt minutes à la publier (cloudflared, ticket 1835). Ses propres
+# serveurs de noms le disent. Les interroger d'abord évite aussi que ce PC retienne « inconnue » pendant une minute.
+function EstPubliee([string]$Hote) {
+    try {
+        $serveur = (Resolve-DnsName 'trycloudflare.com' -Type NS | Where-Object NameHost | Select-Object -First 1).NameHost
+        $null = Resolve-DnsName $Hote -Type A -Server $serveur -DnsOnly -ErrorAction Stop
+        $true
+    }
+    # Toute autre panne que « ce nom n'existe pas » laisse l'essai se faire : il dira ce qui ne va pas.
+    catch { $_.FullyQualifiedErrorId -notlike 'DNS_ERROR_RCODE_NAME_ERROR*' }
+}
+
 Dire 'Passage par Internet'
 $null = Relier 'internet'
 # Cloudflare refuse parfois une machine qui en ouvre trop, et celles de GitHub partagent leurs adresses : le programme
@@ -196,8 +208,18 @@ if ((Adresse).voie -ne 'internet') { Dire "  non essayé : $((Adresse).message)"
 else {
     $url = (Adresse).url
     $dehors = ([uri]$url).GetLeftPart('Authority')
-    Verifier 'la page du téléphone répond depuis Internet' { (curl.exe -s --max-time 5 "$dehors/sante") -eq 'trombine' }
-    Verifier 'le grand écran, non' { (curl.exe -s -o NUL -w '%{http_code}' --max-time 5 "$dehors/ecran") -eq '403' }
+    $hote = ([uri]$url).Host
+    $fin = (Get-Date).AddSeconds(120)
+    while (-not (EstPubliee $hote) -and (Get-Date) -lt $fin) { Start-Sleep -Seconds 3 }
+    if (EstPubliee $hote) {
+        Verifier 'la page du téléphone répond depuis Internet' {
+            $recu = curl.exe -s --max-time 5 "$dehors/sante"
+            if ($LASTEXITCODE) { throw "(curl $LASTEXITCODE)" }
+            $recu -eq 'trombine'
+        }
+        Verifier 'le grand écran, non' { (curl.exe -s -o NUL -w '%{http_code}' --max-time 5 "$dehors/ecran") -eq '403' }
+    }
+    else { Dire "  non essayé depuis Internet : Cloudflare n'a pas encore publié $hote" 'Yellow' }
     LeProgramme | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
     Verifier 'après un plantage, les téléphones retrouvent la même adresse' { (Adresse).url -eq $url -and (Adresse).etat -eq 'ouverte' }
     Verifier 'et un seul tunnel tourne' { (Tunnels).Count -eq 1 }
