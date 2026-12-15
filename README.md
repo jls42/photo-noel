@@ -2,6 +2,7 @@
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
 ![Licence : AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+[![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-PayPal-00457C?logo=paypal&logoColor=white)](https://paypal.me/jls)
 
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/91d450c2990f4f2a9bbd2d45dafb5ce4)](https://app.codacy.com/gh/jls42/trombine/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
@@ -213,11 +214,11 @@ Les textes de ces licences accompagnent les fichiers. Les accessoires, les perso
 
 ## Offrir un chocolat chaud
 
-Trombine est gratuit, sans publicité ni version payante. Si une fête t'a plu et que le cœur t'en dit :
+**Trombine t'a fait passer une bonne soirée ?** Il est gratuit, sans pub ni version payante, et je le fais sur mon temps libre. Si les trombines sur le grand écran ont fait rire tout le monde, offre-moi un chocolat chaud (une bière marche aussi) : c'est ce qui me donne l'élan de préparer la prochaine fête.
 
-[☕ Offrir un chocolat chaud](https://paypal.me/jls)
+[![☕ Offrir un chocolat chaud par PayPal](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/jls)
 
-Le lien ouvre une page PayPal personnelle ; tu choisis le montant.
+Le lien ouvre ma page PayPal, et tu choisis le montant, même tout petit.
 
 ## Licence
 
