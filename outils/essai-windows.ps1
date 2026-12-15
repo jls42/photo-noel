@@ -17,10 +17,10 @@ $donnees = Join-Path $env:USERPROFILE 'Trombine'
 $node = Join-Path $installe 'programme\node.exe'
 $bureau = Join-Path $env:PUBLIC 'Desktop'
 
-# Attend qu'une condition devienne vraie, 40 secondes au plus.
-function Verifier([string]$Quoi, [scriptblock]$Controle) {
+# Attend qu'une condition devienne vraie, une quarantaine de secondes sauf indication contraire.
+function Verifier([string]$Quoi, [scriptblock]$Controle, [int]$Essais = 40) {
     # Le bloc contrôlé voit les variables d'ici : un nom banal remplacerait l'une des siennes.
-    foreach ($tentativeDeVerifier in 1..40) {
+    foreach ($tentativeDeVerifier in 1..$Essais) {
         try { if (& $Controle) { Dire "  bon   : $Quoi"; return } } catch { $derniere = $_ }
         Start-Sleep -Seconds 1
     }
@@ -196,7 +196,12 @@ if ((Adresse).voie -ne 'internet') { Dire "  non essayé : $((Adresse).message)"
 else {
     $url = (Adresse).url
     $dehors = ([uri]$url).GetLeftPart('Authority')
-    Verifier 'la page du téléphone répond depuis Internet' { (curl.exe -s --max-time 5 "$dehors/sante") -eq 'trombine' }
+    # L'adresse vient de naître. Demandée trop tôt, « inconnue » reste en mémoire 60 secondes : il faut attendre plus.
+    Verifier 'la page du téléphone répond depuis Internet' -Essais 120 {
+        $recu = curl.exe -s --max-time 5 "$dehors/sante"
+        if ($LASTEXITCODE) { throw "curl $LASTEXITCODE" }
+        $recu -eq 'trombine'
+    }
     Verifier 'le grand écran, non' { (curl.exe -s -o NUL -w '%{http_code}' --max-time 5 "$dehors/ecran") -eq '403' }
     LeProgramme | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
     Verifier 'après un plantage, les téléphones retrouvent la même adresse' { (Adresse).url -eq $url -and (Adresse).etat -eq 'ouverte' }
