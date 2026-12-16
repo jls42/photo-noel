@@ -30,7 +30,7 @@ const avantApres = (nom, fond, accessoires, compagnon) => ({
 
 export const magie = [
   avantApres('trois-amis', 'Clairière des rennes', ['Renne en écharpe'], "Renne à l'écharpe"),
-  avantApres('collegues', 'Pain d', ['Serre-tête de houx', 'Nœud de velours'], "Bonhomme de pain d'épices"),
+  avantApres('equipe', 'Pain d', ['Serre-tête de houx', 'Écharpe écossaise'], "Bonhomme de pain d'épices"),
   avantApres('groupe', 'Traîneau devant la lune', ['Bois de renne'], 'Renne au harnais'),
   avantApres('grands-parents', 'Aurore boréale', ['Serre-tête de houx'], 'Bonhomme au chapeau noir'),
 ];
@@ -45,20 +45,26 @@ async function prendre({ parcours, page }, nom) {
   await parcours.voyager(page);
 }
 
+/** Envoie la photo, et laisse le temps de la voir arriver sur le grand écran. */
+async function envoyer(page, attente = 5500) {
+  await page.waitForTimeout(600);
+  await toucher(page, '#envoyer', 0);
+  await attendreResultat(page);
+  await page.waitForTimeout(attente);
+}
+
 export const fete = [
   {
-    avant: ({ page }) => page.waitForTimeout(4000), // la première photo est à l'écran
+    avant: ({ page }) => page.waitForTimeout(4000), // le mur a fini de se remplir
     async jouer(tournage) {
       const { page } = tournage;
-      await prendre(tournage, 'trois-amis');
-      await essayer(page, 'fonds', ['Village des lutins'], 1700);
+      await prendre(tournage, 'copains');
+      await essayer(page, 'fonds', ['Village des lutins'], 1500);
       await onglet(page, 'accessoires');
-      await essayer(page, 'accessoires', ['Rien', 'Serre-tête de houx', 'Écharpe écossaise'], 800);
+      await essayer(page, 'accessoires', ['Rien', 'Serre-tête de houx', 'Nœud de velours'], 800);
       await onglet(page, 'decorations');
-      await essayer(page, 'decorations', ['Lutin à la lanterne'], 1300);
-      await toucher(page, '#envoyer', 0);
-      await attendreResultat(page);
-      await page.waitForTimeout(6000);
+      await essayer(page, 'decorations', ['Lutin à la lanterne'], 900);
+      await envoyer(page);
     },
   },
 ];
@@ -66,31 +72,27 @@ export const fete = [
 export const decor = [
   {
     avant: (tournage) =>
-      preparer(tournage, 'amoureux', { fond: 'Au coin du feu', accessoires: ['Couronne de lumière'] }),
+      preparer(tournage, 'couple', { fond: 'Au coin du feu', accessoires: ['Serre-tête de houx'] }),
     async jouer({ page }) {
       await page.waitForTimeout(500);
-      const lieux = ['Reine des neiges', 'Aurore boréale', 'Traîneau devant la lune', 'Village des lutins'];
-      await essayer(page, 'fonds', lieux, 1700);
+      await essayer(page, 'fonds', ['Reine des neiges', 'Aurore boréale', 'Traîneau devant la lune'], 1600);
+      await envoyer(page, 4500);
     },
   },
 ];
 
 export const accessoires = [
   {
-    avant: (tournage) => preparer(tournage, 'duo', { fond: 'Allée de lumières' }),
+    avant: (tournage) => preparer(tournage, 'voisines', { fond: 'Allée de lumières' }),
     async jouer({ page }) {
       await onglet(page, 'accessoires');
-      await essayer(
-        page,
-        'accessoires',
-        ['Serre-tête de houx', 'Couronne de lumière', 'Bois de renne'],
-        1200,
-      );
+      await essayer(page, 'accessoires', ['Serre-tête de houx', 'Bois de renne'], 1100);
       // Toucher quelqu'un : le choix suivant ne vaut que pour cette personne.
       const { x, y, width, height } = await page.locator('#toile').boundingBox();
       await page.touchscreen.tap(x + width * 0.29, y + height * 0.5);
       await page.waitForTimeout(700);
-      await essayer(page, 'accessoires', ['Cache-oreilles blanc', 'Serre-tête de houx'], 1300);
+      await essayer(page, 'accessoires', ['Cache-oreilles blanc'], 1200);
+      await envoyer(page, 4500);
     },
   },
 ];
@@ -123,7 +125,7 @@ export const bonhomme = [
       await page.waitForTimeout(500);
       await essayer(page, 'decorations', ["Bonhomme de pain d'épices"], 700);
       await changerDeCote(page);
-      await page.waitForTimeout(1500);
+      await envoyer(page, 4500);
     },
   },
 ];
@@ -133,11 +135,12 @@ export const paysage = [
     avant: (tournage) => preparer(tournage, 'collegues', { fond: 'Marché de Noël' }),
     async jouer({ page }) {
       await page.waitForTimeout(400);
-      await essayer(page, 'fonds', ['Carrousel', 'Pain d'], 1600);
+      await essayer(page, 'fonds', ['Carrousel'], 1500);
       await onglet(page, 'accessoires');
-      await essayer(page, 'accessoires', ['Serre-tête de houx', 'Nœud de velours'], 1100);
+      await essayer(page, 'accessoires', ['Couronne de lumière', 'Nœud de velours'], 1000);
       await onglet(page, 'decorations');
-      await essayer(page, 'decorations', ["Bonhomme de pain d'épices"], 1800);
+      await essayer(page, 'decorations', ["Bonhomme de pain d'épices"], 900);
+      await envoyer(page);
     },
   },
 ];

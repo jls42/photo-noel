@@ -16,6 +16,7 @@ const STYLE = `
     box-shadow: 0 0 0 1.5px #56635d, 0 16px 36px rgb(0 0 0 / .5) }
   .tel img { border-radius: 23px }
   .ecran { border: 9px solid #f4f1ea; border-radius: 4px; box-shadow: 0 14px 44px rgb(0 0 0 / .55) }
+  .petit { border-width: 5px }
   img { position: absolute; left: 0; top: 0; width: 100%; height: 100% }`;
 
 const boite = ({ sorte, x, y, l, h }, i) =>
