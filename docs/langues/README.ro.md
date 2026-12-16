@@ -13,6 +13,9 @@
 
 > Trombine vorbește franceză: butoanele, mesajele și instrucțiunile sale nu sunt încă traduse.
 
+[![Instalează](https://img.shields.io/badge/Instaleaz%C4%83-2_min-a3161f?style=for-the-badge)](#instalare)
+[![☕ Oferă o ciocolată caldă](https://img.shields.io/badge/%E2%98%95_Ofer%C4%83_o_ciocolat%C4%83_cald%C4%83-7b3f00?style=for-the-badge)](https://paypal.me/jls)
+
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
 ![Licență: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
@@ -37,9 +40,6 @@ pe tărâmul Crăciunului, iar toată sala îi vede pe ecranul mare.
 
 Ca un filtru Snapchat, dar **la fața locului**: nicio aplicație de instalat pe telefoane, niciun cont, nicio reclamă, iar
 fotografiile rămân la tine. Ai nevoie de un telefon, un PC cu Windows sau Linux și un proiector sau un televizor.
-
-[![Instalează](https://img.shields.io/badge/Instaleaz%C4%83-2_min-a3161f?style=for-the-badge)](#instalare)
-[![☕ Oferă o ciocolată caldă](https://img.shields.io/badge/%E2%98%95_Ofer%C4%83_o_ciocolat%C4%83_cald%C4%83-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 Un proiect **[jls42.org](https://jls42.org)**, blogul meu despre cloud și inteligență artificială. Ai o întrebare, o idee?
 Scrie-mi: [contact@jls42.org](mailto:contact@jls42.org).

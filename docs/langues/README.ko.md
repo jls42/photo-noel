@@ -13,6 +13,9 @@
 
 > Trombine은 프랑스어로 제공됩니다. 버튼, 메시지, 사용 설명서는 아직 번역되지 않았습니다.
 
+[![설치하기](https://img.shields.io/badge/%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0-2_min-a3161f?style=for-the-badge)](#설치하기)
+[![☕ 따뜻한 초콜릿 한 잔 후원하기](https://img.shields.io/badge/%E2%98%95_%EB%94%B0%EB%9C%BB%ED%95%9C_%EC%B4%88%EC%BD%9C%EB%A6%BF_%ED%95%9C_%EC%9E%94_%ED%9B%84%EC%9B%90%ED%95%98%EA%B8%B0-7b3f00?style=for-the-badge)](https://paypal.me/jls)
+
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
 ![라이선스: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
@@ -37,9 +40,6 @@
 
 Snapchat 필터처럼 작동하지만 **현장에서 바로** 사용할 수 있습니다. 휴대전화에 앱을 설치하거나 계정을 만들 필요가 없고, 광고도 없으며,
 사진은 내 기기에 보관됩니다. 휴대전화, Windows 또는 Linux PC, 프로젝터나 텔레비전만 있으면 됩니다.
-
-[![설치하기](https://img.shields.io/badge/%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0-2_min-a3161f?style=for-the-badge)](#설치하기)
-[![☕ 따뜻한 초콜릿 한 잔 후원하기](https://img.shields.io/badge/%E2%98%95_%EB%94%B0%EB%9C%BB%ED%95%9C_%EC%B4%88%EC%BD%9C%EB%A6%BF_%ED%95%9C_%EC%9E%94_%ED%9B%84%EC%9B%90%ED%95%98%EA%B8%B0-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 클라우드와 인공지능을 다루는 제 블로그 **[jls42.org](https://jls42.org)**의 프로젝트입니다. 질문이나 아이디어가 있으신가요?
 [contact@jls42.org](mailto:contact@jls42.org)로 연락해 주세요.

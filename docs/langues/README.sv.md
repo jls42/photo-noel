@@ -13,6 +13,9 @@
 
 > Trombine talar franska: knapparna, meddelandena och bruksanvisningen är ännu inte översatta.
 
+[![Installera](https://img.shields.io/badge/Installera-2_min-a3161f?style=for-the-badge)](#installera)
+[![☕ Bjud på varm choklad](https://img.shields.io/badge/%E2%98%95_Bjud_p%C3%A5_varm_choklad-7b3f00?style=for-the-badge)](https://paypal.me/jls)
+
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
 ![Licens: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
@@ -37,9 +40,6 @@ i julens värld, och hela lokalen ser dem på storbildsskärmen.
 
 Som ett Snapchat-filter, men **på plats**: ingen app att installera på telefonerna, inget konto, ingen reklam, och
 bilderna stannar hos dig. Du behöver en telefon, en PC med Windows eller Linux och en projektor eller en tv.
-
-[![Installera](https://img.shields.io/badge/Installera-2_min-a3161f?style=for-the-badge)](#installera)
-[![☕ Bjud på varm choklad](https://img.shields.io/badge/%E2%98%95_Bjud_p%C3%A5_varm_choklad-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 Ett projekt från **[jls42.org](https://jls42.org)**, min blogg om molnet och artificiell intelligens. En fråga eller en idé?
 Skriv till mig: [contact@jls42.org](mailto:contact@jls42.org).

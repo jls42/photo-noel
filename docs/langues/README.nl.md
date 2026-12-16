@@ -13,6 +13,9 @@
 
 > Trombine spreekt Frans: de knoppen, berichten en handleiding zijn nog niet vertaald.
 
+[![Installeren](https://img.shields.io/badge/Installeren-2_min-a3161f?style=for-the-badge)](#installeren)
+[![☕ Trakteer op warme chocolademelk](https://img.shields.io/badge/%E2%98%95_Trakteer_op_warme_chocolademelk-7b3f00?style=for-the-badge)](https://paypal.me/jls)
+
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
 ![Licentie: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
@@ -37,9 +40,6 @@ in een kerstwereld, en ziet de hele zaal ze op het grote scherm.
 
 Net als een Snapchat-filter, maar **ter plaatse**: geen app om op de telefoons te installeren, geen account, geen reclame, en de
 foto's blijven bij jou. Je hebt een telefoon, een PC met Windows of Linux en een projector of tv nodig.
-
-[![Installeren](https://img.shields.io/badge/Installeren-2_min-a3161f?style=for-the-badge)](#installeren)
-[![☕ Trakteer op warme chocolademelk](https://img.shields.io/badge/%E2%98%95_Trakteer_op_warme_chocolademelk-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 Een project van **[jls42.org](https://jls42.org)**, mijn blog over de cloud en kunstmatige intelligentie. Een vraag of een idee?
 Mail me: [contact@jls42.org](mailto:contact@jls42.org).

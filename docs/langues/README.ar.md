@@ -13,6 +13,9 @@
 
 > يتحدث Trombine الفرنسية: لم تُترجم أزراره ورسائله ودليل استخدامه بعد.
 
+[![تثبيت](https://img.shields.io/badge/%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA-2_min-a3161f?style=flat-square)](#التثبيت)
+[![☕ إهداء كوب شوكولاتة ساخنة](https://img.shields.io/badge/%E2%98%95_%D8%A5%D9%87%D8%AF%D8%A7%D8%A1_%D9%83%D9%88%D8%A8_%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9_%D8%B3%D8%A7%D8%AE%D9%86%D8%A9-7b3f00?style=flat-square)](https://paypal.me/jls)
+
 ![التكامل المستمر](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
 ![الرخصة: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
@@ -37,9 +40,6 @@
 
 مثل مرشح Snapchat، لكن **في المكان نفسه**: لا تطبيقات لتثبيتها على الهواتف، ولا حسابات، ولا إعلانات،
 وتبقى الصور لديك. تحتاج إلى هاتف، وحاسوب يعمل بنظام Windows أو Linux، وجهاز عرض أو تلفاز.
-
-[![تثبيت](https://img.shields.io/badge/%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA-2_min-a3161f?style=flat-square)](#التثبيت)
-[![☕ إهداء كوب شوكولاتة ساخنة](https://img.shields.io/badge/%E2%98%95_%D8%A5%D9%87%D8%AF%D8%A7%D8%A1_%D9%83%D9%88%D8%A8_%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9_%D8%B3%D8%A7%D8%AE%D9%86%D8%A9-7b3f00?style=flat-square)](https://paypal.me/jls)
 
 مشروع من **[jls42.org](https://jls42.org)**، مدونتي عن الحوسبة السحابية والذكاء الاصطناعي. لديك سؤال أو فكرة؟
 راسلني: [contact@jls42.org](mailto:contact@jls42.org).

@@ -11,6 +11,9 @@
 
 <!-- /langues -->
 
+[![Installer](https://img.shields.io/badge/Installer-2_minutes-a3161f?style=for-the-badge)](#installer)
+[![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-7b3f00?style=for-the-badge)](https://paypal.me/jls)
+
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
 ![Licence : AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
@@ -35,9 +38,6 @@ au pays de Noël, et toute la salle les voit sur le grand écran.
 
 Comme un filtre Snapchat, mais **sur place** : aucune appli à installer sur les téléphones, aucun compte, aucune publicité, et les
 photos restent chez toi. Il te faut un téléphone, un PC sous Windows ou Linux, et un projecteur ou une télé.
-
-[![Installer](https://img.shields.io/badge/Installer-2_minutes-a3161f?style=for-the-badge)](#installer)
-[![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 Un projet de **[jls42.org](https://jls42.org)**, mon blog sur le cloud et l'intelligence artificielle. Une question, une idée ?
 Écrivez-moi : [contact@jls42.org](mailto:contact@jls42.org).

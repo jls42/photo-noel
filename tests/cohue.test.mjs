@@ -11,17 +11,24 @@ import { ECRAN, Soiree, nouvelleCle } from './aides.mjs';
 
 const PHOTOS = 250;
 
+const RAPPELS = 100; // assez pour laisser passer l'affluence ; sans limite, un échec ferait tourner l'essai sans fin
+const PAS_JOINT = new Set(['ECONNREFUSED', 'ETIMEDOUT']);
+
+/** L'appel n'a même pas atteint le programme. « localhost » a deux adresses : chacune peut échouer à sa façon. */
+const pasJoint = ({ cause }) =>
+  [cause, ...(cause?.errors ?? [])].some((erreur) => PAS_JOINT.has(erreur?.code));
+
 /**
  * Trop d'appels à la fois : Windows en refuse avant même que le programme les voie. Un téléphone rappelle, l'essai aussi.
  * Toute autre erreur est un vrai échec.
  */
-async function insister(appeler) {
+async function insister(appeler, reste = RAPPELS) {
   try {
     return await appeler();
   } catch (error) {
-    if (error.cause?.code !== 'ECONNREFUSED') throw error;
+    if (reste === 0 || !pasJoint(error)) throw error;
     await new Promise((ok) => setTimeout(ok, 30));
-    return insister(appeler);
+    return insister(appeler, reste - 1);
   }
 }
 
@@ -61,14 +68,14 @@ test('dans la cohue, aucune photo perdue, en double, ni revenue après un retrai
   essai.after(() => clearInterval(lister)); // même en échec : sinon, il tournerait sans fin
   const vies = await Promise.all(Array.from({ length: PHOTOS }, () => vivre(soiree, tirage)));
   clearInterval(lister);
-  await soiree.liste();
+  const { photos } = await insister(() => soiree.liste());
 
   const restantes = vies.filter(({ retiree, parLePC }) => !retiree && !parLePC);
   const compter = async (dossier) => (await fs.readdir(path.join(soiree.dossier, dossier))).length;
   const acceptees = restantes.filter(({ acceptee }) => acceptee).length;
   assert.equal(await compter('photos'), acceptees, 'à l’écran');
   assert.equal(await compter('attente'), restantes.length - acceptees, 'en attente');
-  assert.equal((await soiree.liste()).photos.length, acceptees, 'toutes montrables');
+  assert.equal(photos.length, acceptees, 'toutes montrables');
   const album = soiree.application.album;
   for (const { cle, retiree, parLePC } of vies) {
     assert.equal(album.trouverEnvoi(cle) === null, retiree || parLePC, cle);

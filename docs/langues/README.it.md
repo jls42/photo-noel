@@ -13,6 +13,9 @@
 
 > Trombine parla francese: i suoi pulsanti, i suoi messaggi e le sue istruzioni per l'uso non sono ancora tradotti.
 
+[![Installa](https://img.shields.io/badge/Installa-2_min-a3161f?style=for-the-badge)](#installare)
+[![☕ Offri una cioccolata calda](https://img.shields.io/badge/%E2%98%95_Offri_una_cioccolata_calda-7b3f00?style=for-the-badge)](https://paypal.me/jls)
+
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
 ![Licenza: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
@@ -37,9 +40,6 @@ nel paese del Natale, e tutta la sala le vede sul grande schermo.
 
 Come un filtro Snapchat, ma **sul posto**: nessuna app da installare sui telefoni, nessun account, nessuna pubblicità, e le
 foto restano da te. Ti servono un telefono, un PC con Windows o Linux e un proiettore o una TV.
-
-[![Installa](https://img.shields.io/badge/Installa-2_min-a3161f?style=for-the-badge)](#installare)
-[![☕ Offri una cioccolata calda](https://img.shields.io/badge/%E2%98%95_Offri_una_cioccolata_calda-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 Un progetto di **[jls42.org](https://jls42.org)**, il mio blog sul cloud e sull'intelligenza artificiale. Una domanda, un'idea?
 Scrivetemi: [contact@jls42.org](mailto:contact@jls42.org).
