@@ -4,7 +4,7 @@
 #   powershell -ExecutionPolicy Bypass -File outils\essai-protection.ps1 -Kit <dossier Trombine>
 #
 # Pour l'intégration continue : la politique reste, la machine doit être jetable.
-param([Parameter(Mandatory)][string]$Kit)
+param([Parameter(Mandatory)][string]$Kit, [string]$Installeur)
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '..\windows\dire.ps1')
@@ -58,6 +58,13 @@ Verifier 'le Wi-Fi répond toujours pareil' ((Reponse) -eq $avant)
 foreach ($outil in 'node.exe', 'cloudflared.exe') {
     $version = & (Join-Path $programme $outil) --version
     Verifier "$outil est accepté ($version)" ($LASTEXITCODE -eq 0)
+}
+# L'installeur, lui, n'est pas signé : cette protection le refuse, et le README donne alors l'autre chemin. Si ce n'est plus
+# vrai un jour, tant mieux : il faudra le dire dans le README.
+if ($Installeur) {
+    Set-Content $Installeur -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3" # comme venu du navigateur
+    $refus = try { $null = Start-Process $Installeur '/S' -Wait -PassThru; 'aucun' } catch { $_.Exception.Message }
+    Dire "  Installer-Trombine.exe, refus : $refus" 'Yellow'
 }
 cmd /c "`"$(Join-Path $env:ProgramFiles 'Trombine\DESINSTALLER.cmd')`" -SansQuestion <nul" | Out-Null
 Verifier 'la désinstallation va au bout' (-not (Test-Path (Join-Path $env:ProgramFiles 'Trombine')))

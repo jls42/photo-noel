@@ -105,6 +105,14 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+      - name: Mise à disposition de l'installeur
+        uses: actions/upload-artifact@v7
+        with:
+          name: Installeur
+          path: dist/Installer-Trombine.exe
+          retention-days: 1
+          if-no-files-found: error
+
   windows:
     name: Installation et lancement sous Windows
     needs: assemblage
@@ -135,6 +143,11 @@ jobs:
           name: Trombine
           path: kit
 
+      - name: Récupération de l'installeur
+        uses: actions/download-artifact@v8
+        with:
+          name: Installeur
+
       # Le pare-feu est vérifié depuis un conteneur, qui se présente comme un autre appareil du réseau.
       - name: Installation, pare-feu, lancement, arrêt brutal, mise à jour et désinstallation
         shell: powershell
@@ -142,7 +155,7 @@ jobs:
 
       - name: Avec Smart App Control, la protection des Windows 11 récents
         shell: powershell
-        run: ./outils/essai-protection.ps1 -Kit kit
+        run: ./outils/essai-protection.ps1 -Kit kit -Installeur Installer-Trombine.exe
 
       - name: Journal du programme
         if: always()
@@ -155,4 +168,32 @@ jobs:
         with:
           name: capture-windows
           path: ecran-windows.png
+          retention-days: 7
+
+  installeur:
+    name: L'installeur Windows, d'un double-clic
+    needs: assemblage
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Récupération de l'installeur
+        uses: actions/download-artifact@v8
+        with:
+          name: Installeur
+
+      - name: Ouverture, installation, lancement, mise à jour et désinstallation
+        shell: powershell
+        run: ./outils/essai-installeur.ps1 -Installeur Installer-Trombine.exe -Captures "$PWD"
+
+      - name: Captures des fenêtres
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: captures-installeur
+          path: installeur-*.png
           retention-days: 7
