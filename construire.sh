@@ -71,8 +71,7 @@ PROGRAMME="$WINDOWS/programme"
 copier_le_programme "$PROGRAMME"
 cp "$CACHE/$NODE/node.exe" "$PROGRAMME/"
 cp "$CACHE/cloudflared-$TUNNEL.exe" "$PROGRAMME/cloudflared.exe"
-convert themes/atelier-des-lutins/bonnet-lutin.webp -background none -gravity center -extent 900x900 \
-  -define icon:auto-resize=256,64,48,32,16 "$PROGRAMME/icone.ico"
+convert docs/logo.png -define icon:auto-resize=256,64,48,32,16 "$PROGRAMME/icone.ico"
 for fichier in INSTALLER DEMARRER DOSSIER METTRE-A-JOUR DESINSTALLER; do
   en_crlf "windows/$fichier.cmd" "$WINDOWS/$fichier.cmd"
 done
@@ -96,8 +95,7 @@ copier_le_programme "$PROGRAMME"
 tar -xJf "$CACHE/$NODE/linux.tar.xz" -C "$PROGRAMME" --strip-components=2 "node-$NODE-linux-x64/bin/node"
 install -m 755 "$CACHE/cloudflared-$TUNNEL-linux" "$PROGRAMME/cloudflared"
 cp borne/borne.sh "$PROGRAMME/borne/"
-convert themes/atelier-des-lutins/bonnet-lutin.webp -background none -gravity center -extent 900x900 \
-  -resize 256x256 "$PROGRAMME/icone.png"
+convert docs/logo.png -resize 256x256 "$PROGRAMME/icone.png"
 install -m 755 linux/trombine linux/lancer.sh linux/desinstaller.sh linux/installer.sh "$LINUX/"
 cp GUIDE.pdf AFFICHETTE.pdf "$LINUX/"
 tar -czf dist/Trombine-linux.tar.gz -C dist/linux Trombine
