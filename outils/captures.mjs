@@ -1,4 +1,4 @@
-// Refait les captures du README et du mode d'emploi, avec les personnes inventées de tests/photos.
+// Refait les captures du mode d'emploi, avec les personnes inventées de tests/photos.
 //
 //   node outils/captures.mjs
 
@@ -17,10 +17,10 @@ const { soiree } = parcours;
 
 const GUIDE = path.join('public', 'guide', 'images');
 
-const enregistrer = (page, nom, dossier = GUIDE) =>
-  page.screenshot({ path: path.join(RACINE, dossier, `${nom}.jpg`), type: 'jpeg', quality: QUALITE });
+const enregistrer = (page, nom) =>
+  page.screenshot({ path: path.join(RACINE, GUIDE, `${nom}.jpg`), type: 'jpeg', quality: QUALITE });
 
-/** Chaque photo d'essai, habillée par plusieurs thèmes ; la dernière reste en retouche pour la capture. */
+/** Chaque photo d'essai, habillée par plusieurs thèmes. */
 async function remplir() {
   await soiree.regler('sansPereNoel', true); // le mode d'emploi s'ouvre parfois devant quelqu'un qui en a peur
   const page = await parcours.telephone();
@@ -34,9 +34,6 @@ async function remplir() {
     await page.click('#envoyer');
     await attendreResultat(page);
   });
-  await parcours.photographier(page, path.join(PHOTOS, 'groupe.jpg'));
-  await parcours.voyager(page);
-  await enregistrer(page, 'telephone', 'docs');
 }
 
 async function photographierLEcran() {
@@ -56,4 +53,4 @@ try {
 } finally {
   await parcours.finir();
 }
-console.log('téléphone, mur, sapin et boule à neige');
+console.log('mur, sapin et boule à neige');

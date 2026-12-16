@@ -1,47 +1,70 @@
 # Trombine
 
-![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
-![Licence : AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
-[![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-PayPal-00457C?logo=paypal&logoColor=white)](https://paypal.me/jls)
-
-[![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/91d450c2990f4f2a9bbd2d45dafb5ce4)](https://app.codacy.com/gh/jls42/trombine/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=bugs)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-
-Toutes les trombines sur le grand écran ! On photographie les gens au téléphone. En deux secondes, les voilà au pays de Noël :
-dans un village de lutins, sous une aurore boréale ou devant un traîneau, un bonnet sur la tête. La photo passe aussitôt sur un
-PC relié à un projecteur. Comme un filtre Snapchat, mais **sur place** : aucune appli à installer, aucun compte, aucune photo
-sur Internet.
-
-Noël est la première fête. Pour un mariage, un anniversaire ou Halloween, il suffit d'ajouter des images :
-voir [« Créer un thème »](#créer-un-thème-ajouter-un-fond).
+**Toutes les trombines sur le grand écran !** Tu prends les gens en photo avec ton téléphone. Deux secondes plus tard, les voilà
+au pays de Noël, et toute la salle les voit sur le grand écran.
 
 <p align="center">
-  <img src="docs/telephone.jpg" height="420" alt="Sur le téléphone : cinq personnes dans un décor de Noël, et les onglets Fonds, Accessoires, Décorations" />
+  <img src="docs/films/magie.webp" width="900" alt="Film, avant et après : quatre groupes photographiés dans une salle toute simple se retrouvent dans une clairière enneigée, un village de pain d'épices, sous la pleine lune, puis sous une aurore boréale, avec des bois de renne, des couronnes de houx, et un petit personnage à côté d'eux" />
 </p>
 
-| Le mur                                                   | Le sapin                                                                   | La boule à neige                                                                           |
-| -------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| ![Vingt photos côte à côte](public/guide/images/mur.jpg) | ![Un sapin dont les boules sont les photos](public/guide/images/sapin.jpg) | ![Un groupe dans une boule de verre, sous la neige](public/guide/images/boule-a-neige.jpg) |
+Comme un filtre Snapchat, mais **sur place** : aucune appli à installer sur les téléphones, aucun compte, aucune publicité, et les
+photos restent chez toi. Il te faut un téléphone, un PC sous Windows ou Linux, et un projecteur ou une télé.
 
-Les personnes de ces images n'existent pas : elles ont été inventées par une IA.
+[![Installer](https://img.shields.io/badge/Installer-2_minutes-a3161f?style=for-the-badge)](#installer)
+[![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/jls)
+
+## En images
+
+**Du téléphone au grand écran** : une photo, un décor, une couronne de houx, un petit lutin, et c'est affiché.
+
+<p align="center">
+  <img src="docs/films/fete.webp" width="960" alt="Film : sur le téléphone, trois amis pris en photo se retrouvent dans un village de lutins, avec des couronnes de houx et des écharpes ; la photo part, et s'affiche en grand sur l'écran de la salle" />
+</p>
+
+- **Changer de décor** : un appui, et tout le monde change de lieu.
+- **Habiller les gens** : couronne de houx, bois de renne, écharpe, cache-oreilles ou bonnet, pour tous ou pour une seule personne.
+- **Inviter un petit personnage** : bonhomme de neige, pain d'épices, lutin ou renard. Il se déplace au doigt, et s'agrandit à deux doigts.
+
+<p align="center">
+  <img src="docs/films/decor.webp" width="270" alt="Film : un couple passe du coin du feu à une forêt gelée, une aurore boréale, une nuit de pleine lune, puis un village de lutins" />
+  <img src="docs/films/accessoires.webp" width="270" alt="Film : deux amies portent des couronnes de houx, puis des bois de renne ; l'une essaie ensuite un cache-oreilles" />
+  <img src="docs/films/bonhomme.webp" width="270" alt="Film : un bonhomme de neige se déplace au doigt et s'agrandit à deux doigts, puis un bonhomme de pain d'épices le rejoint" />
+</p>
+
+**Le téléphone se tient debout ou couché**, comme on veut :
+
+<p align="center">
+  <img src="docs/films/paysage.webp" width="800" alt="Film : le téléphone couché, quatre collègues passent d'une fête foraine à un village de pain d'épices, avec des couronnes de houx et des nœuds papillon" />
+</p>
+
+**Sur le grand écran**, les photos passent une par une, en mur, dans un sapin ou dans une boule à neige :
+
+<p align="center">
+  <img src="docs/films/ecran.webp" width="800" alt="Film : le grand écran montre une photo, puis un mur de vingt photos, un sapin dont les boules sont les photos, et une boule à neige" />
+</p>
+
+C'est la vraie appli, filmée en marche. Les personnes, elles, n'existent pas : elles ont été inventées par une IA.
+
+## Offrir un chocolat chaud
+
+**« Tu devrais le vendre ! »** On me l'a dit après une vraie fête. Trombine est gratuit, sans pub ni version payante, et je le fais
+sur mon temps libre. Alors si toi aussi tu l'aurais acheté, offre-moi plutôt un chocolat chaud, à 4 ou 5 € (une bière marche
+aussi) : c'est ce qui me donne l'élan de préparer la prochaine fête.
+
+[![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/jls)
+
+Le lien ouvre ma page PayPal, et tu choisis le montant.
+
+## Comment ça marche
 
 - **Téléphone** : une page ouverte en scannant un QR code. Photo simple, ou filtre en direct. Pensé pour
   Android ; sur iPhone, essayé seulement dans le moteur de Safari.
 - **PC**, sous Windows ou Linux : un petit programme qui sert la page, reçoit les photos et les montre.
 - **Réseau** : le partage de connexion du téléphone suffit. Sinon, le PC crée son propre Wi-Fi, ou passe par Internet :
   on choisit en haut de l'écran.
+
+Noël est la première fête. Pour un mariage, un anniversaire ou Halloween, il suffit d'ajouter des images :
+voir [« Créer un thème »](#créer-un-thème-ajouter-un-fond).
 
 ## Installer
 
@@ -196,7 +219,25 @@ expliqué dans [themes/LISEZMOI.md](themes/LISEZMOI.md).
 ## Développer
 
 Node 24 ou plus, et Chrome pour les essais. `npm install`, `npm start`, puis <http://localhost:8420/ecran>. Les
-règles, les commandes et le plan du code sont dans [CLAUDE.md](CLAUDE.md).
+règles, les commandes et le plan du code sont dans [CLAUDE.md](CLAUDE.md). `node outils/films.mjs` refait les films de cette page.
+
+![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
+![Licence : AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+
+[![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/91d450c2990f4f2a9bbd2d45dafb5ce4)](https://app.codacy.com/gh/jls42/trombine/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+
+[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=bugs)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
 
 ## Ce qui vient d'ailleurs
 
@@ -211,14 +252,6 @@ règles, les commandes et le plan du code sont dans [CLAUDE.md](CLAUDE.md).
 | [cloudflared](https://github.com/cloudflare/cloudflared), pour « Par Internet », ajouté à l'assemblage | 2026.12.0 | Apache 2.0  |
 
 Les textes de ces licences accompagnent les fichiers. Les accessoires, les personnages et les lieux ont été générés par IA ; les prompts sont dans `themes/PROMPTS.txt`.
-
-## Offrir un chocolat chaud
-
-**Trombine t'a fait passer une bonne soirée ?** Il est gratuit, sans pub ni version payante, et je le fais sur mon temps libre. Si les trombines sur le grand écran ont fait rire tout le monde, offre-moi un chocolat chaud (une bière marche aussi) : c'est ce qui me donne l'élan de préparer la prochaine fête.
-
-[![☕ Offrir un chocolat chaud par PayPal](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/jls)
-
-Le lien ouvre ma page PayPal, et tu choisis le montant, même tout petit.
 
 ## Licence
 

@@ -38,3 +38,13 @@ export async function bouger(page, etapes) {
 }
 
 export const suite = (n, etape) => Array.from({ length: n }, (_, i) => etape(i));
+
+/** Où se trouve la dernière décoration posée, en pixels de la page. */
+export const derniereDecoration = (page) =>
+  page.evaluate(async () => {
+    const { etat } = await import('/telephone/etat.mjs');
+    const { x, y } = etat.objets.at(-1);
+    const { left, top, width } = document.querySelector('#toile').getBoundingClientRect();
+    const echelle = width / etat.source.width;
+    return [left + x * echelle, top + (y + etat.marge) * echelle];
+  });

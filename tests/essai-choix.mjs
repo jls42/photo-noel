@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 
-import { bouger, suite } from './doigt.mjs';
+import { bouger, derniereDecoration, suite } from './doigt.mjs';
 import { Parcours } from './parcours.mjs';
 
 const [photo, sortie] = process.argv.slice(2);
@@ -123,13 +123,7 @@ async function essayerLesDecorations(page) {
   await choix(page, 'decorations', 'Renard roux').click();
   await page.waitForTimeout(300);
   const [pose] = (await photoEnCours(page)).objets;
-  const { x, y } = await page.evaluate(async () => {
-    const { etat } = await import('/telephone/etat.mjs');
-    const [objet] = etat.objets;
-    const { left, top, width } = document.querySelector('#toile').getBoundingClientRect();
-    const echelle = width / etat.source.width;
-    return { x: left + objet.x * echelle, y: top + (objet.y + etat.marge) * echelle };
-  });
+  const [x, y] = await derniereDecoration(page);
   await bouger(
     page,
     suite(6, (i) => [[x - i * 6, y - i * 4]]),
