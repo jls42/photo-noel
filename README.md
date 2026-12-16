@@ -45,9 +45,10 @@ photos restent chez toi. Il te faut un téléphone, un PC sous Windows ou Linux,
 
 C'est la vraie appli, filmée en marche. Les personnes, elles, n'existent pas : elles ont été inventées par une IA.
 
-## Un chocolat chaud ?
+## ☕ Soutenir le projet
 
-Trombine est gratuit et open source. Si ça vous plaît, vous pouvez toujours me payer un chocolat chaud. Ou une bière !
+Trombine est gratuit et open source. Si ça vous plaît et que vous voulez donner un coup de pouce, vous pouvez m'offrir un
+chocolat chaud. Ou une bière !
 
 [![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/jls)
 
