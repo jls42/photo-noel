@@ -28,6 +28,10 @@ première fête est Noël ; les suivantes ne demanderont que des images.
   personnage posé tout seul ne monte jamais sur un visage.
 - **Deux familles d'images**, `vrai` et `dessin` : chaque thème et chaque fond dit la sienne (`style`), et chaque thème a un fond de
   son style.
+- **Chaque fête a ses images** (`public/commun/fetes.mjs`) : un thème ou un fond sans `fetes` est de Noël. Un verre ou une bouteille se
+  marque `alcool`, et « Sans alcool » le retire partout.
+- **La page envoyée à une télé** (`ecran/tele-recue.mjs`) ne décide de rien : elle montre ce que montre le PC.
+- Cloudflare publie parfois l'adresse du tunnel avec vingt minutes de retard : pas de QR code avant (`lib/gardien/publication.mjs`).
 - `@mediapipe/tasks-vision` est figé en 1.2.3.
 
 ## Norme du code

@@ -3,11 +3,27 @@
   "ordre": 31,
   "fetes": ["jour-de-l-an"],
   "icone": "boule-facettes",
-  "fonds": ["feu-d-artifice-fleuve", "lanternes-volantes", "allee-de-lumieres", "tunnel-de-lumieres"],
+  "fonds": [
+    "feu-d-artifice-fleuve",
+    "piste-de-danse",
+    "pluie-de-confettis",
+    "lanternes-volantes",
+    "chalet-feu-d-artifice",
+    "tunnel-de-lumieres"
+  ],
   "images": {
     "couronne-ballons": { "fichier": "couronne-ballons.webp", "gauche": [85, 410], "droite": [640, 410] },
     "guirlande-cou": { "fichier": "guirlande-cou.webp", "gauche": [1, 230], "droite": [809, 228] },
-    "boule-facettes": { "nom": "Boule à facettes", "fichier": "boule-facettes.webp" }
+    "lunettes-paillettes": {
+      "fichier": "lunettes-paillettes.webp",
+      "gauche": [0, 218],
+      "droite": [899, 216]
+    },
+    "loup-dore": { "fichier": "loup-dore.webp", "gauche": [0, 274], "droite": [899, 274] },
+    "boule-facettes": { "nom": "Boule à facettes", "fichier": "boule-facettes.webp", "grandeur": 0.8 },
+    "renard-noeud": { "nom": "Renard élégant", "fichier": "renard-noeud.webp", "regard": "gauche" },
+    "lapin-danseur": { "nom": "Lapin danseur", "fichier": "lapin-danseur.webp", "regard": "gauche" },
+    "chouette-doree": { "nom": "Chouette de minuit", "fichier": "chouette-doree.webp" }
   },
   "tenues": {
     "ballons": {
@@ -18,6 +34,19 @@
         { "pose": "tete", "image": "couronne-ballons", "largeur": 1.1, "y": -0.07 }
       ]
     },
+    "lunettes": {
+      "nom": "Lunettes à paillettes",
+      "icone": "lunettes-paillettes",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "yeux", "image": "lunettes-paillettes", "largeur": 1.02, "y": 0.02 }
+      ]
+    },
+    "loup": {
+      "nom": "Loup doré",
+      "icone": "loup-dore",
+      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "loup-dore", "largeur": 1.14, "y": 0 }]
+    },
     "collier": {
       "nom": "Collier d'étoiles",
       "icone": "guirlande-cou",
@@ -26,7 +55,10 @@
   },
   "decor": {
     "devant": [
-      { "element": "personnage", "images": ["boule-facettes"] },
+      {
+        "element": "personnage",
+        "images": ["boule-facettes", "renard-noeud", "lapin-danseur", "chouette-doree"]
+      },
       { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },
       { "element": "flocons", "nombre": 70, "couleur": "255, 214, 120" }
     ]

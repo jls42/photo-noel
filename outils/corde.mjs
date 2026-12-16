@@ -38,11 +38,12 @@ const LONGUE = [
 ];
 
 const NOUVEL_AN = [
-  ['reveillon-dore/serre-tete-etoiles', 196, -3, 0.5],
-  ['reveillon-dore/echarpe-paillettes', 170, 2, 0.05, [-0.3, 0.3]],
-  ['minuit-en-fete/couronne-ballons', 200, 4, 0.3],
-  ['reveillon-dore/diademe-etoiles', 196, -4, 0.3],
-  ['minuit-en-fete/guirlande-cou', 176, 2, 0.04, [-0.36, 0.36]],
+  ['reveillon-dore/serre-tete-etoiles', 190, -3, 0.5],
+  ['minuit-en-fete/loup-dore', 186, 4, 0.2],
+  ['reveillon-dore/echarpe-paillettes', 160, 2, 0.05, [-0.3, 0.3]],
+  ['tour-du-monde/serre-tete-plumes', 186, 3, 0.4],
+  ['reveillon-dore/noeud-dore', 170, -5, 0.3],
+  ['minuit-en-fete/couronne-ballons', 180, 4, 0.3],
 ];
 
 const DESSINS = [
