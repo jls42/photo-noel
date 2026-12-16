@@ -13,6 +13,9 @@
 
 > Trombine 使用法语：按钮、消息和使用说明尚未翻译。
 
+[![安装](https://img.shields.io/badge/%E5%AE%89%E8%A3%85-2_min-a3161f?style=for-the-badge)](#安装)
+[![☕ 请我喝杯热巧克力](https://img.shields.io/badge/%E2%98%95_%E8%AF%B7%E6%88%91%E5%96%9D%E6%9D%AF%E7%83%AD%E5%B7%A7%E5%85%8B%E5%8A%9B-7b3f00?style=for-the-badge)](https://paypal.me/jls)
+
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
 ![许可证：AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
@@ -37,9 +40,6 @@
 
 就像 Snapchat 滤镜一样，但**就在现场**：手机不用安装应用，不用注册账号，没有广告，
 照片也保存在你这里。只需一部手机、一台运行 Windows 或 Linux 的电脑，以及一台投影仪或电视。
-
-[![安装](https://img.shields.io/badge/%E5%AE%89%E8%A3%85-2_min-a3161f?style=for-the-badge)](#安装)
-[![☕ 请我喝杯热巧克力](https://img.shields.io/badge/%E2%98%95_%E8%AF%B7%E6%88%91%E5%96%9D%E6%9D%AF%E7%83%AD%E5%B7%A7%E5%85%8B%E5%8A%9B-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 这是 **[jls42.org](https://jls42.org)** 的一个项目，我在这个博客上分享云计算和人工智能相关内容。有问题或想法？
 请写信给我：[contact@jls42.org](mailto:contact@jls42.org)。

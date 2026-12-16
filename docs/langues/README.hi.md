@@ -13,6 +13,9 @@
 
 > Trombine फ़्रेंच में है: इसके बटन, संदेश और उपयोग निर्देशों का अभी अनुवाद नहीं हुआ है।
 
+[![इंस्टॉल करें](https://img.shields.io/badge/%E0%A4%87%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%89%E0%A4%B2_%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82-2_min-a3161f?style=flat-square)](#इंस्टॉल-करें)
+[![☕ गरम चॉकलेट पिलाएँ](https://img.shields.io/badge/%E2%98%95_%E0%A4%97%E0%A4%B0%E0%A4%AE_%E0%A4%9A%E0%A5%89%E0%A4%95%E0%A4%B2%E0%A5%87%E0%A4%9F_%E0%A4%AA%E0%A4%BF%E0%A4%B2%E0%A4%BE%E0%A4%8F%E0%A4%81-7b3f00?style=flat-square)](https://paypal.me/jls)
+
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
 ![लाइसेंस: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
@@ -37,9 +40,6 @@
 
 Snapchat के फ़िल्टर जैसा, लेकिन **वहीं पर**: फ़ोन पर कोई ऐप इंस्टॉल करने की ज़रूरत नहीं, कोई खाता नहीं, कोई विज्ञापन नहीं, और
 फ़ोटो तुम्हारे पास ही रहती हैं। तुम्हें एक फ़ोन, Windows या Linux वाला PC, और एक प्रोजेक्टर या टीवी चाहिए।
-
-[![इंस्टॉल करें](https://img.shields.io/badge/%E0%A4%87%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%89%E0%A4%B2_%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82-2_min-a3161f?style=flat-square)](#इंस्टॉल-करें)
-[![☕ गरम चॉकलेट पिलाएँ](https://img.shields.io/badge/%E2%98%95_%E0%A4%97%E0%A4%B0%E0%A4%AE_%E0%A4%9A%E0%A5%89%E0%A4%95%E0%A4%B2%E0%A5%87%E0%A4%9F_%E0%A4%AA%E0%A4%BF%E0%A4%B2%E0%A4%BE%E0%A4%8F%E0%A4%81-7b3f00?style=flat-square)](https://paypal.me/jls)
 
 यह **[jls42.org](https://jls42.org)** की एक परियोजना है, जो क्लाउड और कृत्रिम बुद्धिमत्ता पर मेरा ब्लॉग है। कोई सवाल या सुझाव है?
 मुझे लिखें: [contact@jls42.org](mailto:contact@jls42.org)।

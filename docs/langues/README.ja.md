@@ -13,6 +13,9 @@
 
 > Trombineはフランス語で動作します。ボタン、メッセージ、使い方ガイドはまだ翻訳されていません。
 
+[![インストール](https://img.shields.io/badge/%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB-2_min-a3161f?style=for-the-badge)](#インストール)
+[![☕ ホットチョコレートを贈る](https://img.shields.io/badge/%E2%98%95_%E3%83%9B%E3%83%83%E3%83%88%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88%E3%82%92%E8%B4%88%E3%82%8B-7b3f00?style=for-the-badge)](https://paypal.me/jls)
+
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
 ![ライセンス：AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
@@ -37,9 +40,6 @@
 
 Snapchatのフィルターのような楽しさを、**その場で**。スマートフォンへのアプリのインストールも、アカウントも、広告もなく、
 写真は手元に残ります。必要なのはスマートフォン、WindowsまたはLinuxのPC、そしてプロジェクターかテレビです。
-
-[![インストール](https://img.shields.io/badge/%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB-2_min-a3161f?style=for-the-badge)](#インストール)
-[![☕ ホットチョコレートを贈る](https://img.shields.io/badge/%E2%98%95_%E3%83%9B%E3%83%83%E3%83%88%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88%E3%82%92%E8%B4%88%E3%82%8B-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 クラウドと人工知能について書いている私のブログ、**[jls42.org](https://jls42.org)** のプロジェクトです。質問やアイデアがあれば、
 こちらへご連絡ください：[contact@jls42.org](mailto:contact@jls42.org)。
