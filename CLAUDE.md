@@ -46,15 +46,16 @@ sont en français. Un commentaire dit pourquoi, pas comment.
 
 ## Commandes
 
-| Commande                   | Effet                                                                          |
-| -------------------------- | ------------------------------------------------------------------------------ |
-| `npm start`                | lance le gardien et le programme : écran sur <http://localhost:8420/ecran>     |
-| `npm run demo`             | l'écran rempli de photos d'exemple, par tous les thèmes                        |
-| `npm run verifier`         | format, norme et tests : à lancer avant chaque commit                          |
-| `npm run essais`           | tous les parcours dans un vrai Chrome (`tests/essai-*.mjs`), environ 8 minutes |
-| `npm run construire`       | assemble les versions Windows et Linux dans `dist/`                            |
-| `node guide/fabriquer.mjs` | refait `GUIDE.pdf` et `AFFICHETTE.pdf`                                         |
-| `node outils/films.mjs`    | refait les films du README, avec la vraie appli : environ 5 minutes            |
+| Commande                   | Effet                                                                                                       |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `npm start`                | lance le gardien et le programme : écran sur <http://localhost:8420/ecran>                                  |
+| `npm run demo`             | l'écran rempli de photos d'exemple, par tous les thèmes                                                     |
+| `npm run verifier`         | format, norme et tests : à lancer avant chaque commit                                                       |
+| `npm run essais`           | tous les parcours dans un vrai Chrome (`tests/essai-*.mjs`), environ 8 minutes                              |
+| `npm run construire`       | assemble les versions Windows et Linux dans `dist/`                                                         |
+| `node guide/fabriquer.mjs` | refait `GUIDE.pdf` et `AFFICHETTE.pdf`                                                                      |
+| `node outils/films.mjs`    | refait les films du README, avec la vraie appli : environ 5 minutes                                         |
+| `node outils/langues.mjs`  | retraduit le README dans les 14 autres langues (`aipmt` et Codex) : à faire après un changement du français |
 
 `node tests/essai-duree.mjs tests/photos 30 /tmp/duree` fait tourner l'écran une demi-heure, comme une soirée.
 `node tests/essai-comptes.mjs /tmp/comptes 80 4242 invite` joue une soirée au hasard (gestes, coupures, PC qui redémarre)
@@ -99,7 +100,7 @@ public/
 themes/                un dossier par thème et `_fonds/` pour les lieux, sans code : voir themes/LISEZMOI.md
 windows/, linux/       installation, lancement, mise à jour, désinstallation
 outils/                règle ESLint maison, essai de l'installation sous Windows, films du README (`films/`)
-docs/                  ce que montre le README : les films, et les personnes inventées qui y jouent. Hors du kit
+docs/                  ce que montre le README : les films, les personnes inventées qui y jouent, et ses traductions (`langues/`). Hors du kit
 sources/               images d'origine, scripts de finition et de vignettes
 ```
 
