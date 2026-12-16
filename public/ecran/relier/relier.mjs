@@ -8,7 +8,7 @@ import { demanderQR } from '../vues.mjs';
 import { montrerChoix } from './choix.mjs';
 import { montrerCodes } from './codes.mjs';
 import { expliquer } from './consignes.mjs';
-import { brancherPereNoel } from './pere-noel.mjs';
+import { brancherRapides } from './rapides.mjs';
 
 const INTERVALLE = 2000;
 
@@ -37,7 +37,7 @@ export function brancherRelier() {
     demanderQR(false);
   });
   $('adresse-suivante').addEventListener('click', async () => afficher(await agir('adresse-suivante')));
-  brancherPereNoel();
+  brancherRapides();
   ecouter('vue', actualiser);
   setInterval(actualiser, INTERVALLE);
   return actualiser();

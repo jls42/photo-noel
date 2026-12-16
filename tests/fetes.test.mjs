@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, test } from 'node:test';
 
+import { SCHEMA } from '../lib/reglages/schema.mjs';
 import { proposer } from '../lib/themes/offre.mjs';
 import { estDe, FETES, feteDe, plaque, PREMIERE } from '../public/commun/fetes.mjs';
 import { Soiree } from './aides.mjs';
@@ -69,6 +70,15 @@ test('changer de fête prévient les téléphones, et change le petit mot si per
   await soiree.regler('message', 'Vive nous !');
   await soiree.regler('fete', 'noel');
   assert.equal((await telephone('/etat')).marque.message, 'Vive nous !');
+});
+
+test('un réglage propre à une fête en nomme une vraie', () => {
+  const propres = Object.entries(SCHEMA).filter(([, { fete }]) => fete);
+  assert.deepEqual(
+    propres.map(([cle]) => cle),
+    ['sansPereNoel', 'sansAlcool'],
+  );
+  for (const [cle, { fete }] of propres) assert.ok(Object.hasOwn(FETES, fete), cle);
 });
 
 test('une fête inconnue est refusée, et un ancien réglage sans fête reste à Noël', async () => {

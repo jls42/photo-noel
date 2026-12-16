@@ -1,4 +1,4 @@
-// Les filtres de la vitrine : comme en vrai, en dessin, père Noël, humains et lutins. Décocher retire d'un coup toute une famille.
+// Les filtres de la vitrine : comme en vrai, en dessin, père Noël, alcool, humains et lutins. Décocher retire d'un coup toute une famille.
 
 import { $ } from '../../commun/dom.mjs';
 import { prendre } from '../../commun/prendre.mjs';
@@ -11,6 +11,7 @@ const DESSIN = 'filtre-dessin';
 /** La case dit « avec », le réglage dit « sans ». */
 const SANS = new Map([
   ['filtre-pere-noel', 'sansPereNoel'],
+  ['filtre-alcool', 'sansAlcool'],
   ['filtre-humains', 'sansHumains'],
 ]);
 
