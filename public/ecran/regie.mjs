@@ -35,6 +35,7 @@ export async function jouer(plan) {
 }
 
 function tic() {
+  if (etat.tele) return; // la télé attend ce que le PC lui dit de montrer
   if (regie.enPause || regie.occupee || $('scenes').hidden || !estTemps(regie, performance.now())) return;
   void jouer(regie.programme.suivant(etat.reglages.affichage, regie.plan?.id));
 }

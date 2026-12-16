@@ -163,3 +163,18 @@ body:has(#relier:not([hidden])) #neige {
     display: none;
   }
 }
+
+/* Hors de Noël : ni bonnets sur leur corde, ni petits amis de l'hiver, ni case du père Noël. */
+html[data-fete='jour-de-l-an'] .attente {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: none;
+}
+html[data-fete='jour-de-l-an'] .attente div {
+  margin-bottom: 0;
+}
+html[data-fete='jour-de-l-an'] .attente img,
+html[data-fete='jour-de-l-an'] .option:has(#sans-pere-noel) {
+  display: none;
+}

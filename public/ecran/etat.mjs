@@ -10,6 +10,7 @@ const bus = new EventTarget();
 export const etat = {
   photos: new Map(), // identifiant -> { id, date, cadre }, de la plus ancienne à la plus récente
   reglages: {},
+  tele: false, // vrai sur la page envoyée à une télé : voir tele-recue.mjs
   enAttente: 0,
   visites: 0, // combien de fois le téléphone s'est relié
   qrDemande: true, // au départ, on montre le QR code
