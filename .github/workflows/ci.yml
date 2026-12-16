@@ -154,6 +154,7 @@ jobs:
         run: ./outils/essai-windows.ps1 -Kit kit -Captures "$PWD" -MachineJetable
 
       - name: Avec Smart App Control, la protection des Windows 11 récents
+        timeout-minutes: 6 # d'habitude, moins de deux : une fenêtre de Windows attend peut-être une réponse
         shell: powershell
         run: ./outils/essai-protection.ps1 -Kit kit -Installeur Installer-Trombine.exe
 

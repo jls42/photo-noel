@@ -60,11 +60,14 @@ foreach ($outil in 'node.exe', 'cloudflared.exe') {
     Verifier "$outil est accepté ($version)" ($LASTEXITCODE -eq 0)
 }
 # L'installeur, lui, n'est pas signé : sous cette protection, il n'aboutit pas, et le README donne alors l'autre chemin. Si ce
-# n'est plus vrai un jour, tant mieux : il faudra le dire dans le README.
+# n'est plus vrai un jour, tant mieux : il faudra le dire dans le README. Il est lancé directement, et non comme d'un double-clic :
+# un refus de Windows revient alors en erreur, au lieu d'ouvrir une fenêtre qui attend une réponse.
 if ($Installeur) {
-    Set-Content $Installeur -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3" # comme venu du navigateur
-    $passage = try { Start-Process $Installeur '/S' -PassThru } catch { Dire "  $($_.Exception.Message)" }
+    $demande = New-Object Diagnostics.ProcessStartInfo (Resolve-Path $Installeur).Path, '/S'
+    $demande.UseShellExecute = $false
+    $passage = try { [Diagnostics.Process]::Start($demande) } catch { Dire "  Windows répond : $($_.Exception.GetBaseException().Message)" }
     $abouti = $passage -and $passage.WaitForExit(90000) -and $passage.ExitCode -eq 0
+    if ($passage -and $passage.HasExited) { Dire "  code de fin : $($passage.ExitCode)" }
     if ($passage -and -not $passage.HasExited) { $passage.Kill() }
     Dire "  Installer-Trombine.exe sous cette protection : $(if ($abouti) { 'il aboutit, le README peut le dire' } else { 'il n''aboutit pas' })" 'Yellow'
 }
