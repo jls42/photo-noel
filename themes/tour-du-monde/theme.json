@@ -13,7 +13,17 @@
     "new-york-toits",
     "prague-pont",
     "lisbonne-tramway",
-    "budapest-danube"
+    "budapest-danube",
+    "venise-grand-canal",
+    "istanbul-bosphore",
+    "rio-baie",
+    "sydney-port",
+    "marrakech-palais",
+    "quebec-neige",
+    "mont-saint-michel",
+    "savane-kilimandjaro",
+    "grande-muraille",
+    "phare-breton"
   ],
   "images": {
     "serre-tete-etoiles": {
@@ -29,7 +39,21 @@
     },
     "serre-tete-plumes": { "fichier": "serre-tete-plumes.webp", "gauche": [32, 661], "droite": [734, 662] },
     "biere-trouble": { "nom": "Bière trouble", "fichier": "biere-trouble.webp", "alcool": true },
-    "deux-bieres": { "nom": "Deux bières qui trinquent", "fichier": "deux-bieres.webp", "alcool": true }
+    "deux-bieres": { "nom": "Deux bières qui trinquent", "fichier": "deux-bieres.webp", "alcool": true },
+    "serre-tete-monuments": {
+      "fichier": "serre-tete-monuments.webp",
+      "gauche": [17, 724],
+      "droite": [884, 724]
+    },
+    "collier-lampions": { "fichier": "collier-lampions.webp", "gauche": [0, 235], "droite": [899, 234] },
+    "noeud-ecossais": { "fichier": "noeud-ecossais.webp", "gauche": [0, 262], "droite": [899, 270] },
+    "globe-voyageur": { "nom": "Globe voyageur", "fichier": "globe-voyageur.webp" },
+    "planche-de-bieres": {
+      "nom": "Planche de bières",
+      "fichier": "planche-de-bieres.webp",
+      "alcool": true,
+      "grandeur": 0.55
+    }
   },
   "tenues": {
     "plumes": {
@@ -47,13 +71,44 @@
         { "pose": "joues" },
         { "pose": "tete", "image": "serre-tete-etoiles", "largeur": 1.08, "y": -0.07 }
       ]
+    },
+    "monuments": {
+      "nom": "Monuments du monde",
+      "icone": "serre-tete-monuments",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "serre-tete-monuments", "largeur": 1.08, "y": -0.07 }
+      ]
+    },
+    "lampions": {
+      "nom": "Collier de lampions",
+      "icone": "collier-lampions",
+      "calques": [
+        { "pose": "cou", "image": "collier-lampions", "largeur": 1.0, "y": 0.84 },
+        { "pose": "joues" }
+      ]
+    },
+    "ecossais": {
+      "nom": "Nœud écossais",
+      "icone": "noeud-ecossais",
+      "calques": [
+        { "pose": "cou", "image": "noeud-ecossais", "largeur": 0.66, "y": 0.95 },
+        { "pose": "joues" }
+      ]
     }
   },
   "decor": {
     "devant": [
       {
         "element": "personnage",
-        "images": ["biere-trouble", "deux-bieres", "coupes-de-champagne", "ballons"]
+        "images": [
+          "biere-trouble",
+          "deux-bieres",
+          "coupes-de-champagne",
+          "ballons",
+          "planche-de-bieres",
+          "globe-voyageur"
+        ]
       },
       { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },
       { "element": "flocons", "nombre": 70, "couleur": "255, 214, 120" }

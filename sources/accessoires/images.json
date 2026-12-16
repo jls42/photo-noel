@@ -246,5 +246,88 @@
     "estompe": [0, 0.12]
   },
   "biere-trouble": { "themes": ["tour-du-monde"], "accroche": "aucune" },
-  "deux-bieres": { "themes": ["tour-du-monde"], "accroche": "aucune" }
+  "deux-bieres": { "themes": ["tour-du-monde"], "accroche": "aucune" },
+  "serre-tete-disco": {
+    "themes": ["soiree-disco"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 500],
+    "estompe": [0, 0.12]
+  },
+  "lunettes-disco": { "themes": ["soiree-disco"], "accroche": "cotes" },
+  "noeud-argent": { "themes": ["soiree-disco"], "accroche": "cotes" },
+  "boucle-disco": { "themes": ["soiree-disco"], "accroche": "crochet", "coupe": [0, 405, 0, 0] },
+  "cravate-sequins": { "themes": ["reveillon-dore"], "accroche": "col" },
+  "bandeau-perles": {
+    "themes": ["annees-folles"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 565],
+    "estompe": [0, 0.12]
+  },
+  "sautoir-perles": {
+    "themes": ["annees-folles"],
+    "accroche": "col",
+    "estompe": [0.14, 0],
+    "coupe": [0, 260, 0, 0]
+  },
+  "boa-plumes": {
+    "themes": ["annees-folles"],
+    "accroche": "col",
+    "estompe": [0.16, 0],
+    "coupe": [0, 150, 0, 0]
+  },
+  "moustache-doree": { "themes": ["annees-folles"], "accroche": "moustache" },
+  "couronne-tropicale": {
+    "themes": ["reveillon-au-soleil"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 562],
+    "estompe": [0, 0.12]
+  },
+  "collier-fleurs": {
+    "themes": ["reveillon-au-soleil"],
+    "accroche": "col",
+    "estompe": [0.16, 0],
+    "coupe": [0, 150, 0, 0]
+  },
+  "lunettes-ananas": { "themes": ["reveillon-au-soleil"], "accroche": "cotes" },
+  "noeud-tropical": { "themes": ["reveillon-au-soleil"], "accroche": "cotes" },
+  "serre-tete-planetes": {
+    "themes": ["voyage-extraordinaire"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 505],
+    "estompe": [0, 0.12]
+  },
+  "lunettes-aviateur": { "themes": ["voyage-extraordinaire"], "accroche": "cotes" },
+  "foulard-aviateur": { "themes": ["voyage-extraordinaire"], "accroche": "col", "estompe": [0.06, 0] },
+  "serre-tete-monuments": {
+    "themes": ["tour-du-monde"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 495],
+    "estompe": [0, 0.12]
+  },
+  "collier-lampions": { "themes": ["tour-du-monde"], "accroche": "col", "estompe": [0.12, 0] },
+  "noeud-ecossais": { "themes": ["tour-du-monde"], "accroche": "cotes" },
+  "panda-dj": { "themes": ["soiree-disco"], "accroche": "aucune" },
+  "loutre-patins": { "themes": ["soiree-disco"], "accroche": "aucune" },
+  "lama-lunettes": { "themes": ["soiree-disco"], "accroche": "aucune" },
+  "jukebox": { "themes": ["soiree-disco"], "accroche": "aucune" },
+  "chat-perles": { "themes": ["annees-folles"], "accroche": "aucune" },
+  "suricate-saxophone": { "themes": ["annees-folles"], "accroche": "aucune" },
+  "gramophone": { "themes": ["annees-folles"], "accroche": "aucune" },
+  "voiture-ancienne": { "themes": ["annees-folles"], "accroche": "aucune" },
+  "toucan-noeud": { "themes": ["reveillon-au-soleil"], "accroche": "aucune" },
+  "paresseux-endormi": { "themes": ["reveillon-au-soleil"], "accroche": "aucune" },
+  "tortue-fete": { "themes": ["reveillon-au-soleil"], "accroche": "aucune" },
+  "capybara-chic": { "themes": ["reveillon-au-soleil"], "accroche": "aucune" },
+  "chien-astronaute": { "themes": ["voyage-extraordinaire"], "accroche": "aucune" },
+  "robot-gateau": { "themes": ["voyage-extraordinaire"], "accroche": "aucune" },
+  "fusee-doree": { "themes": ["voyage-extraordinaire"], "accroche": "aucune" },
+  "globe-voyageur": { "themes": ["voyage-extraordinaire", "tour-du-monde"], "accroche": "aucune" },
+  "raton-confettis": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
+  "herissons-danseurs": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
+  "horloge-minuit": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
+  "cotillons": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
+  "branche-de-gui": { "themes": ["reveillon-dore"], "accroche": "aucune" },
+  "gateau-de-minuit": { "themes": ["reveillon-dore"], "accroche": "aucune" },
+  "pyramide-de-champagne": { "themes": ["reveillon-dore", "annees-folles"], "accroche": "aucune" },
+  "planche-de-bieres": { "themes": ["tour-du-monde"], "accroche": "aucune" }
 }

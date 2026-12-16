@@ -10,7 +10,9 @@
     "salon-sous-la-mer",
     "nacelle-de-montgolfiere",
     "cabine-de-grande-roue",
-    "table-des-geants"
+    "table-des-geants",
+    "hall-art-deco",
+    "igloo-de-verre"
   ],
   "images": {
     "plastron-smoking": { "fichier": "plastron-smoking.webp", "gauche": [237, 89], "droite": [672, 89] },
@@ -46,7 +48,7 @@
       "calques": [{ "pose": "cou", "image": "noeud-noir", "largeur": 0.66, "y": 0.95 }, { "pose": "joues" }]
     },
     "plumes-noires": {
-      "nom": "Années folles",
+      "nom": "Plumes et nœud noir",
       "icone": "serre-tete-plumes",
       "calques": [
         { "pose": "cou", "image": "noeud-noir", "largeur": 0.66, "y": 0.95 },

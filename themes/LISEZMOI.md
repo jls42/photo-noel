@@ -13,7 +13,7 @@ themes/
     petit/            facultatif : les mêmes en petit, faites par sources/vignettes.py
   _fonds/             les lieux où l'on emmène les gens, communs à tous les thèmes
     fonds.json
-    pole-nord.webp    carré, 1500 px, 420 Ko au plus
+    pole-nord.webp    carré de préférence, 1500 px, 420 Ko au plus
     pole-nord-petit.webp
 ```
 
@@ -51,6 +51,8 @@ Une image dans `_fonds/`, et une ligne dans `fonds.json` :
 
 Un bon fond ressemble à une vraie photo, prise à hauteur des yeux, avec un sol simple et dégagé dans le tiers du bas : les
 gens y sont posés debout ou assis. L'essentiel est en haut et sur les côtés, car ils cachent le milieu.
+
+Sur une photo en portrait, seul le milieu d'un fond plus large que haut se voit : ce qui compte doit tenir dans sa moitié centrale.
 
 ## Porter un accessoire
 
