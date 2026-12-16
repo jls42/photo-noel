@@ -44,11 +44,9 @@ async function insister(envoi, [delai, ...suite], souci = MUET) {
 }
 
 /** @returns {Promise<{id: string, enAttente: boolean}>} ce que le PC répond */
-export async function poster(envoi, essais = ESSAIS) {
+export function poster(envoi, essais = ESSAIS) {
   envoi.enRoute = true;
-  try {
-    return await insister(envoi, essais);
-  } finally {
+  return insister(envoi, essais).finally(() => {
     envoi.enRoute = false;
-  }
+  });
 }

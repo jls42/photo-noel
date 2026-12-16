@@ -1,37 +1,18 @@
 // De la photo prise à la photo prête à retoucher : réduction, puis recherche des visages.
 
-import { $, creerToile, imagePeinte, pause } from '../commun/dom.mjs';
+import { $, imagePeinte, pause } from '../commun/dom.mjs';
 import { poseManuelle } from '../moteur/visages/pose.mjs';
 import { trouverVisages } from '../moteur/visages/trouver.mjs';
 
 import { etat } from './etat.mjs';
 import { installer, oublierPhoto, recevoirVisages } from './retouche.mjs';
 import { signaler } from './pc.mjs';
+import { reduire } from './reduire.mjs';
 import { surprendre } from './surprise.mjs';
 import { partir } from './voyage.mjs';
 import { accueillir, montrer } from './vues.mjs';
 
-const COTE_MAX = 1920; // un projecteur affiche 1920 × 1080 : inutile d'envoyer plus
 const ATTENTE_MAX = 30_000; // sur un Wi-Fi chargé, le détecteur met du temps à arriver. La photo peut partir avant.
-
-/** Réduit la photo à la taille utile. Le navigateur la redresse au passage. */
-async function reduire(fichier) {
-  const adresse = URL.createObjectURL(fichier);
-  try {
-    const image = new Image();
-    image.src = adresse;
-    await image.decode();
-    const { naturalWidth: l, naturalHeight: h } = image;
-    const echelle = Math.min(1, COTE_MAX / Math.max(l, h));
-    const toile = creerToile(l * echelle, h * echelle);
-    const ctx = toile.getContext('2d', { alpha: false });
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(image, 0, 0, toile.width, toile.height);
-    return toile;
-  } finally {
-    URL.revokeObjectURL(adresse);
-  }
-}
 
 const tropLong = async () => {
   await pause(ATTENTE_MAX);
