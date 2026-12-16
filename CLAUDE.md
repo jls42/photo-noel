@@ -11,7 +11,7 @@ première fête est Noël ; les suivantes ne demanderont que des images.
   politique de sécurité (`connect-src 'self'`) bloque aussi les statistiques que MediaPipe envoie à
   Google : ne pas l'assouplir.
 - **Jamais de vraie photo dans git**, ni le nom d'une personne ou d'une structure, ni rien sur le public d'une soirée. Les
-  personnes de `tests/photos` sont inventées.
+  personnes de `tests/photos` et de `docs/personnes` sont inventées.
 - L'écran et les photos ne sont servis qu'au PC lui-même (`lib/provenance.mjs`). Un téléphone présente le code de son
   QR code. Par le tunnel, toutes les demandes viennent de ce PC : ne jamais se fier à la seule adresse.
 - **Le programme est enfermé** (`node --permission`) : il ne lit que ses fichiers et ne lance rien. Ce qu'il ne peut pas
@@ -50,6 +50,7 @@ sont en français. Un commentaire dit pourquoi, pas comment.
 | `npm run essais`           | tous les parcours dans un vrai Chrome (`tests/essai-*.mjs`), environ 8 minutes |
 | `npm run construire`       | assemble les versions Windows et Linux dans `dist/`                            |
 | `node guide/fabriquer.mjs` | refait `GUIDE.pdf` et `AFFICHETTE.pdf`                                         |
+| `node outils/films.mjs`    | refait les films du README, avec la vraie appli : environ 5 minutes            |
 
 `node tests/essai-duree.mjs tests/photos 30 /tmp/duree` fait tourner l'écran une demi-heure, comme une soirée.
 `node tests/essai-comptes.mjs /tmp/comptes 80 4242 invite` joue une soirée au hasard (gestes, coupures, PC qui redémarre)
@@ -93,7 +94,8 @@ public/
   commun/              petits outils partagés
 themes/                un dossier par thème et `_fonds/` pour les lieux, sans code : voir themes/LISEZMOI.md
 windows/, linux/       installation, lancement, mise à jour, désinstallation
-outils/                règle ESLint maison, essai de l'installation sous Windows
+outils/                règle ESLint maison, essai de l'installation sous Windows, films du README (`films/`)
+docs/                  ce que montre le README : les films, et les personnes inventées qui y jouent. Hors du kit
 sources/               images d'origine, scripts de finition et de vignettes
 ```
 

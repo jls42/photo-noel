@@ -1,0 +1,157 @@
+// Ce que l'on joue devant la caméra. Un film est une suite de prises : `avant` se joue sans filmer, puis `jouer`.
+// Chaque prise touche la vraie page, comme une vraie main.
+
+import { derniereDecoration } from '../../tests/doigt.mjs';
+import { attendreResultat } from '../../tests/parcours.mjs';
+
+import { personnes } from './album-photos.mjs';
+import { glisser, toucher } from './doigt.mjs';
+import { choisir, essayer, onglet, preparer } from './mains.mjs';
+
+/** La photo toute simple, puis la même au pays de Noël. On ne filme qu'elle, sans les boutons. */
+const avantApres = (nom, fond, accessoires, compagnon) => ({
+  async avant(tournage) {
+    const { page } = tournage;
+    await preparer(tournage, nom, { fond: 'Sans fond' });
+    await page.evaluate(() => {
+      const cadre = document.querySelector('#decor');
+      if (cadre.getAttribute('aria-pressed') === 'true') cadre.click();
+      cadre.closest('.pastilles').style.visibility = 'hidden';
+    });
+  },
+  async jouer({ page }) {
+    await page.waitForTimeout(1000);
+    await page.evaluate(() => document.querySelector('#decor').click());
+    await choisir(page, 'fonds', [fond], 1500);
+    await choisir(page, 'accessoires', accessoires, 450);
+    await choisir(page, 'decorations', [compagnon], 2100);
+  },
+});
+
+export const magie = [
+  avantApres('trois-amis', 'Clairière des rennes', ['Renne en écharpe'], "Renne à l'écharpe"),
+  avantApres('collegues', 'Pain d', ['Serre-tête de houx', 'Nœud de velours'], "Bonhomme de pain d'épices"),
+  avantApres('groupe', 'Traîneau devant la lune', ['Bois de renne'], 'Renne au harnais'),
+  avantApres('grands-parents', 'Aurore boréale', ['Serre-tête de houx'], 'Bonhomme au chapeau noir'),
+];
+
+/** Touche « Prendre la photo » : l'appareil du téléphone rend aussitôt la photo inventée. */
+async function prendre({ parcours, page }, nom) {
+  const [appareil] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    toucher(page, '#accueil [data-ouvre="appareil"]', 0),
+  ]);
+  await appareil.setFiles(personnes(nom));
+  await parcours.voyager(page);
+}
+
+export const fete = [
+  {
+    avant: ({ page }) => page.waitForTimeout(4000), // la première photo est à l'écran
+    async jouer(tournage) {
+      const { page } = tournage;
+      await prendre(tournage, 'trois-amis');
+      await essayer(page, 'fonds', ['Village des lutins'], 1700);
+      await onglet(page, 'accessoires');
+      await essayer(page, 'accessoires', ['Rien', 'Serre-tête de houx', 'Écharpe écossaise'], 800);
+      await onglet(page, 'decorations');
+      await essayer(page, 'decorations', ['Lutin à la lanterne'], 1300);
+      await toucher(page, '#envoyer', 0);
+      await attendreResultat(page);
+      await page.waitForTimeout(6000);
+    },
+  },
+];
+
+export const decor = [
+  {
+    avant: (tournage) =>
+      preparer(tournage, 'amoureux', { fond: 'Au coin du feu', accessoires: ['Couronne de lumière'] }),
+    async jouer({ page }) {
+      await page.waitForTimeout(500);
+      const lieux = ['Reine des neiges', 'Aurore boréale', 'Traîneau devant la lune', 'Village des lutins'];
+      await essayer(page, 'fonds', lieux, 1700);
+    },
+  },
+];
+
+export const accessoires = [
+  {
+    avant: (tournage) => preparer(tournage, 'duo', { fond: 'Allée de lumières' }),
+    async jouer({ page }) {
+      await onglet(page, 'accessoires');
+      await essayer(
+        page,
+        'accessoires',
+        ['Serre-tête de houx', 'Couronne de lumière', 'Bois de renne'],
+        1200,
+      );
+      // Toucher quelqu'un : le choix suivant ne vaut que pour cette personne.
+      const { x, y, width, height } = await page.locator('#toile').boundingBox();
+      await page.touchscreen.tap(x + width * 0.29, y + height * 0.5);
+      await page.waitForTimeout(700);
+      await essayer(page, 'accessoires', ['Cache-oreilles blanc', 'Serre-tête de houx'], 1300);
+    },
+  },
+];
+
+/** Emmène la dernière décoration de l'autre côté des gens. @returns où elle se trouve maintenant */
+async function changerDeCote(page) {
+  const [x, y] = await derniereDecoration(page);
+  const { x: gauche, width } = await page.locator('#toile').boundingBox();
+  const arrivee = [2 * gauche + width - x, y - 14];
+  await glisser(page, [[x, y]], [arrivee]);
+  return arrivee;
+}
+
+export const bonhomme = [
+  {
+    avant: (tournage) =>
+      preparer(tournage, 'rieuse', {
+        fond: 'Village des lutins',
+        accessoires: ['Serre-tête de houx', 'Grosse écharpe rouge'],
+      }),
+    async jouer({ page }) {
+      await onglet(page, 'decorations');
+      await essayer(page, 'decorations', ['Bonhomme au chapeau noir'], 700);
+      const [x, y] = await changerDeCote(page);
+      const ecarter = (rayon) => [
+        [x - rayon, y + rayon],
+        [x + rayon, y - rayon],
+      ];
+      await glisser(page, ecarter(24), ecarter(34));
+      await page.waitForTimeout(500);
+      await essayer(page, 'decorations', ["Bonhomme de pain d'épices"], 700);
+      await changerDeCote(page);
+      await page.waitForTimeout(1500);
+    },
+  },
+];
+
+export const paysage = [
+  {
+    avant: (tournage) => preparer(tournage, 'collegues', { fond: 'Marché de Noël' }),
+    async jouer({ page }) {
+      await page.waitForTimeout(400);
+      await essayer(page, 'fonds', ['Carrousel', 'Pain d'], 1600);
+      await onglet(page, 'accessoires');
+      await essayer(page, 'accessoires', ['Serre-tête de houx', 'Nœud de velours'], 1100);
+      await onglet(page, 'decorations');
+      await essayer(page, 'decorations', ["Bonhomme de pain d'épices"], 1800);
+    },
+  },
+];
+
+/** Les quatre façons de montrer les photos, d'une touche. */
+export const ecran = [
+  {
+    avant: ({ ecran: page }) => page.waitForTimeout(3000),
+    async jouer({ ecran: page }) {
+      await page.waitForTimeout(2500);
+      for (const touche of ['m', 's', 'b']) {
+        await page.keyboard.press(touche);
+        await page.waitForTimeout(4800);
+      }
+    },
+  },
+];
