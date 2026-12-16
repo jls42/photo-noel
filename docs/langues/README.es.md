@@ -159,7 +159,7 @@ Para un PC sin Internet, con una memoria USB o simplemente si lo prefieres.
 
 **Windows**
 
-1. Descarga [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), unos 110 MB.
+1. Descarga [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), unos 135 MB.
 2. Haz clic derecho en el ZIP, **Propiedades**, marca **Desbloquear** en la parte inferior de la ventana y pulsa **Aceptar**. Sin esto, Windows 11 puede
    bloquear los siguientes pasos: «Control inteligente de aplicaciones ha bloqueado un archivo potencialmente peligroso».
 3. Haz clic derecho de nuevo y después en **Extraer todo**. Para otro PC, copia la carpeta resultante en la memoria USB.
@@ -167,7 +167,7 @@ Para un PC sin Internet, con una memoria USB o simplemente si lo prefieres.
 
 **Linux**
 
-1. Descarga [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), unos 125 MB.
+1. Descarga [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), unos 145 MB.
    Para otro PC, copia este archivo tal cual en la memoria USB, sin extraerlo: al copiar un programa en una memoria USB, a menudo se pierde el permiso de ejecución.
 2. En el PC, haz clic derecho en el archivo y después en **Extraer aquí**.
 3. Abre un terminal en la carpeta donde lo has extraído y ejecuta `bash Trombine/installer.sh`. `curl` ya debe estar instalado.
@@ -184,7 +184,7 @@ Para un PC sin Internet, con una memoria USB o simplemente si lo prefieres.
 | Salir                     | tecla E                                                    | tecla E                                                                          |
 | Actualizar                | menú Inicio, `Mettre à jour Trombine`, o la misma línea    | menú, `Mettre à jour Trombine`, o la misma línea                                 |
 | Desinstalar               | Configuración, «Aplicaciones instaladas»                   | menú, `Désinstaller Trombine`                                                    |
-| Dónde va el programa      | `C:\Program Files\Trombine`, 215 MB                        | `~/.local/share/trombine`, 235 MB                                                |
+| Dónde va el programa      | `C:\Program Files\Trombine`, 240 MB                        | `~/.local/share/trombine`, 260 MB                                                |
 | Para quién                | todas las cuentas del PC                                   | solo tu cuenta                                                                   |
 | Permisos de administrador | un «Sí», para esta carpeta y el cortafuegos                | ninguno, salvo para `curl` y el cortafuegos                                      |
 | Cortafuegos               | una regla, que se añade y se elimina junto con el programa | no se modifica: tú ejecutas el comando                                           |

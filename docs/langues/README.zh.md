@@ -159,7 +159,7 @@ Trombine 免费且开源。如果你喜欢它，想支持一下，可以请我�
 
 **Windows**
 
-1. 下载 [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip)，约 110 MB。
+1. 下载 [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip)，约 135 MB。
 2. 右键点击 ZIP 文件，选择**属性**，勾选窗口底部的**解除锁定**，然后点击**确定**。否则，Windows 11 可能会
    阻止后续操作：“智能应用控制已阻止一个可能有危险的文件”。
 3. 再次右键点击，然后选择**全部解压缩**。如果要用于另一台电脑，将解压后的文件夹复制到优盘。
@@ -167,7 +167,7 @@ Trombine 免费且开源。如果你喜欢它，想支持一下，可以请我�
 
 **Linux**
 
-1. 下载 [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz)，约 125 MB。
+1. 下载 [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz)，约 145 MB。
    如果要用于另一台电脑，将文件原样复制到优盘，不要解压：优盘往往会丢失程序的执行权限。
 2. 在电脑上右键点击该文件，然后选择**在此处解压**。
 3. 在解压所在文件夹中打开终端，运行 `bash Trombine/installer.sh`。系统中必须已安装 `curl`。
@@ -184,7 +184,7 @@ Trombine 免费且开源。如果你喜欢它，想支持一下，可以请我�
 | 退出         | E 键                                                    | E 键                                                       |
 | 更新         | 开始菜单中的 `Mettre à jour Trombine`，或使用同一行命令 | 菜单中的 `Mettre à jour Trombine`，或使用同一行命令        |
 | 卸载         | 设置中的“已安装的应用”                                  | 菜单中的 `Désinstaller Trombine`                           |
-| 程序安装位置 | `C:\Program Files\Trombine`，215 MB                     | `~/.local/share/trombine`，235 MB                          |
+| 程序安装位置 | `C:\Program Files\Trombine`，240 MB                     | `~/.local/share/trombine`，260 MB                          |
 | 适用账户     | 电脑上的所有账户                                        | 仅你的账户                                                 |
 | 管理员权限   | 为此文件夹和防火墙确认一次“是”                          | 不需要，`curl` 和防火墙除外                                |
 | 防火墙       | 随程序安装添加一条规则，卸载时移除                      | 不做改动：由你运行命令                                     |

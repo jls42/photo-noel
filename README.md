@@ -157,7 +157,7 @@ Pour un PC sans Internet, avec une clé USB, ou simplement si tu préfères.
 
 **Windows**
 
-1. Télécharge [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), environ 110 Mo.
+1. Télécharge [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), environ 135 Mo.
 2. Clic droit sur le ZIP, **Propriétés**, coche **Débloquer** en bas de la fenêtre, puis **OK**. Sans cela, Windows 11 peut
    bloquer la suite : « Contrôle intelligent des applications a bloqué un fichier potentiellement dangereux ».
 3. Clic droit encore, puis **Extraire tout**. Pour un autre PC, copie le dossier obtenu sur la clé.
@@ -165,7 +165,7 @@ Pour un PC sans Internet, avec une clé USB, ou simplement si tu préfères.
 
 **Linux**
 
-1. Télécharge [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), environ 125 Mo.
+1. Télécharge [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), environ 145 Mo.
    Pour un autre PC, copie ce fichier tel quel sur la clé, sans l'extraire : une clé USB perd souvent le droit de lancer un programme.
 2. Sur le PC, clic droit sur le fichier, puis **Extraire ici**.
 3. Ouvre un terminal dans le dossier où tu l'as extrait, et lance `bash Trombine/installer.sh`. `curl` doit déjà y être.
@@ -182,7 +182,7 @@ Pour un PC sans Internet, avec une clé USB, ou simplement si tu préfères.
 | Quitter                 | touche E                                                    | touche E                                                                            |
 | Mettre à jour           | menu Démarrer, « Mettre à jour Trombine », ou la même ligne | menu, « Mettre à jour Trombine », ou la même ligne                                  |
 | Désinstaller            | Paramètres, « Applications installées »                     | menu, « Désinstaller Trombine »                                                     |
-| Où va le programme      | `C:\Program Files\Trombine`, 215 Mo                         | `~/.local/share/trombine`, 235 Mo                                                   |
+| Où va le programme      | `C:\Program Files\Trombine`, 240 Mo                         | `~/.local/share/trombine`, 260 Mo                                                   |
 | Pour qui                | tous les comptes du PC                                      | ton compte seulement                                                                |
 | Droits d'administrateur | un « Oui », pour ce dossier et le pare-feu                  | aucun, sauf pour `curl` et le pare-feu                                              |
 | Pare-feu                | une règle, posée puis enlevée avec le programme             | pas touché : c'est toi qui lances la commande                                       |

@@ -159,7 +159,7 @@ För en dator utan Internet, med ett USB-minne, eller helt enkelt om du föredra
 
 **Windows**
 
-1. Ladda ner [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), cirka 110 MB.
+1. Ladda ner [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), cirka 135 MB.
 2. Högerklicka på ZIP-filen, välj **Egenskaper**, markera **Avblockera** längst ner i fönstret och sedan **OK**. Annars kan Windows 11
    blockera fortsättningen: ”Smart appkontroll har blockerat en potentiellt farlig fil”.
 3. Högerklicka igen och välj **Extrahera alla**. För en annan dator kopierar du den skapade mappen till USB-minnet.
@@ -167,7 +167,7 @@ För en dator utan Internet, med ett USB-minne, eller helt enkelt om du föredra
 
 **Linux**
 
-1. Ladda ner [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), cirka 125 MB.
+1. Ladda ner [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), cirka 145 MB.
    För en annan dator kopierar du filen som den är till USB-minnet, utan att packa upp den: på ett USB-minne försvinner ofta behörigheten att köra ett program.
 2. Högerklicka på filen på datorn och välj **Extrahera här**.
 3. Öppna en terminal i mappen där du packade upp den och kör `bash Trombine/installer.sh`. `curl` måste redan finnas där.
@@ -184,7 +184,7 @@ För en dator utan Internet, med ett USB-minne, eller helt enkelt om du föredra
 | Avsluta                   | tangenten E                                                     | tangenten E                                                                          |
 | Uppdatera                 | Start-menyn, `Mettre à jour Trombine`, eller samma rad          | menyn, `Mettre à jour Trombine`, eller samma rad                                     |
 | Avinstallera              | Inställningar, ”Installerade appar”                             | menyn, `Désinstaller Trombine`                                                       |
-| Var programmet hamnar     | `C:\Program Files\Trombine`, 215 MB                             | `~/.local/share/trombine`, 235 MB                                                    |
+| Var programmet hamnar     | `C:\Program Files\Trombine`, 240 MB                             | `~/.local/share/trombine`, 260 MB                                                    |
 | För vem                   | alla konton på datorn                                           | bara ditt konto                                                                      |
 | Administratörsrättigheter | ett ”Ja”, för den här mappen och brandväggen                    | inga, förutom för `curl` och brandväggen                                             |
 | Brandvägg                 | en regel som läggs till och tas bort tillsammans med programmet | lämnas orörd: du kör kommandot själv                                                 |

@@ -159,7 +159,7 @@ Na komputer bez Internetu, z użyciem pendrive’a, albo po prostu jeśli tak wo
 
 **Windows**
 
-1. Pobierz [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), około 110 MB.
+1. Pobierz [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), około 135 MB.
 2. Kliknij plik ZIP prawym przyciskiem myszy, wybierz **Właściwości**, zaznacz **Odblokuj** na dole okna, a następnie **OK**. Bez tego Windows 11 może
    zablokować dalsze kroki: „Inteligentna kontrola aplikacji zablokowała potencjalnie niebezpieczny plik”.
 3. Ponownie kliknij prawym przyciskiem myszy, a następnie wybierz **Wyodrębnij wszystkie**. W przypadku innego komputera skopiuj otrzymany folder na pendrive.
@@ -167,7 +167,7 @@ Na komputer bez Internetu, z użyciem pendrive’a, albo po prostu jeśli tak wo
 
 **Linux**
 
-1. Pobierz [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), około 125 MB.
+1. Pobierz [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), około 145 MB.
    W przypadku innego komputera skopiuj ten plik bezpośrednio na pendrive, bez rozpakowywania: na pendrivie często ginie uprawnienie do uruchamiania programu.
 2. Na komputerze kliknij plik prawym przyciskiem myszy, a następnie wybierz **Rozpakuj tutaj**.
 3. Otwórz terminal w katalogu, do którego rozpakowano plik, i uruchom `bash Trombine/installer.sh`. `curl` musi być już dostępny.
@@ -184,7 +184,7 @@ Na komputer bez Internetu, z użyciem pendrive’a, albo po prostu jeśli tak wo
 | Zamykanie                  | klawisz E                                               | klawisz E                                                                      |
 | Aktualizacja               | menu Start, `Mettre à jour Trombine` lub ten sam wiersz | menu, `Mettre à jour Trombine` lub ten sam wiersz                              |
 | Odinstalowanie             | Ustawienia, „Zainstalowane aplikacje”                   | menu, `Désinstaller Trombine`                                                  |
-| Lokalizacja programu       | `C:\Program Files\Trombine`, 215 MB                     | `~/.local/share/trombine`, 235 MB                                              |
+| Lokalizacja programu       | `C:\Program Files\Trombine`, 240 MB                     | `~/.local/share/trombine`, 260 MB                                              |
 | Dla kogo                   | wszystkie konta na komputerze                           | tylko twoje konto                                                              |
 | Uprawnienia administratora | jedno „Tak” dla tego folderu i zapory sieciowej         | brak, z wyjątkiem `curl` i zapory sieciowej                                    |
 | Zapora sieciowa            | jedna reguła, dodawana i usuwana razem z programem      | bez zmian: polecenie uruchamiasz samodzielnie                                  |

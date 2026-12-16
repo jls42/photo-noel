@@ -159,7 +159,7 @@ Pentru un PC fără internet, cu un stick USB, sau pur și simplu dacă preferi 
 
 **Windows**
 
-1. Descarcă [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), aproximativ 110 MB.
+1. Descarcă [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), aproximativ 135 MB.
 2. Clic dreapta pe ZIP, **Proprietăți**, bifează **Deblocare** în partea de jos a ferestrei, apoi **OK**. Fără acest pas, Windows 11 poate
    bloca continuarea: „Controlul inteligent al aplicațiilor a blocat un fișier potențial periculos”.
 3. Din nou clic dreapta, apoi **Extragere totală**. Pentru un alt PC, copiază dosarul obținut pe stick.
@@ -167,7 +167,7 @@ Pentru un PC fără internet, cu un stick USB, sau pur și simplu dacă preferi 
 
 **Linux**
 
-1. Descarcă [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), aproximativ 125 MB.
+1. Descarcă [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), aproximativ 145 MB.
    Pentru un alt PC, copiază acest fișier ca atare pe stick, fără să îl extragi: pe un stick USB se pierde adesea dreptul de a executa un program.
 2. Pe PC, clic dreapta pe fișier, apoi **Extrage aici**.
 3. Deschide un terminal în dosarul în care l-ai extras și rulează `bash Trombine/installer.sh`. `curl` trebuie să fie deja acolo.
@@ -184,7 +184,7 @@ Pentru un PC fără internet, cu un stick USB, sau pur și simplu dacă preferi 
 | Ieșire                    | tasta E                                                  | tasta E                                                                         |
 | Actualizare               | meniul Start, `Mettre à jour Trombine` sau aceeași linie | meniu, `Mettre à jour Trombine` sau aceeași linie                               |
 | Dezinstalare              | Setări, „Aplicații instalate”                            | meniu, `Désinstaller Trombine`                                                  |
-| Unde ajunge programul     | `C:\Program Files\Trombine`, 215 MB                      | `~/.local/share/trombine`, 235 MB                                               |
+| Unde ajunge programul     | `C:\Program Files\Trombine`, 240 MB                      | `~/.local/share/trombine`, 260 MB                                               |
 | Pentru cine               | toate conturile de pe PC                                 | doar contul tău                                                                 |
 | Drepturi de administrator | un „Da”, pentru acest dosar și firewall                  | niciunul, cu excepția `curl` și a firewall-ului                                 |
 | Firewall                  | o regulă, adăugată și apoi eliminată odată cu programul  | nemodificat: tu rulezi comanda                                                  |
