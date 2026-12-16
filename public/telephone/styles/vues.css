@@ -37,6 +37,16 @@
 .envoi > :last-child {
   margin-bottom: auto;
 }
+/* La corde et le titre de la fête. Avant de la connaître, rien : celle de Noël passerait un instant, même en janvier. */
+html[data-fete='noel'] {
+  --corde-image: url('/images/corde.webp');
+}
+html[data-fete='jour-de-l-an'] {
+  --corde-image: url('/images/corde-jour-de-l-an.webp');
+}
+html:not([data-fete]) #titre-accueil {
+  visibility: hidden;
+}
 /*
  * Les accessoires attendent sur leur corde, qui se répète sur un écran large : ses deux bouts se rejoignent. Le bouton
  * garde sa place, même quand la liste s'allonge dessous.
@@ -44,7 +54,7 @@
 .accueil {
   --corde: min(max(100vw, 29rem) * 0.315, 27dvh);
   padding-top: calc(1.9rem + env(safe-area-inset-top) + var(--corde));
-  background: url('/images/corde.webp') local repeat-x center calc(1.5rem + env(safe-area-inset-top)) / auto
+  background: var(--corde-image, none) local repeat-x center calc(1.5rem + env(safe-area-inset-top)) / auto
     var(--corde);
 }
 @media (max-height: 30rem) {

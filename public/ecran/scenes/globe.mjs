@@ -1,6 +1,7 @@
 // La boule à neige : une photo sous verre. La neige tourbillonne, puis retombe.
 
 import { $ } from '../../commun/dom.mjs';
+import { plaque } from '../../commun/fetes.mjs';
 
 import { etat } from '../etat.mjs';
 import { medaillon } from '../medaillon.mjs';
@@ -32,7 +33,7 @@ export async function montrer({ id }) {
   const photo = await medaillon(etat.photos.get(id), cote);
   photo.dataset.photo = id;
   $('globe-photo').replaceChildren(photo);
-  $('globe-annee').textContent = `Noël ${new Date().getFullYear()}`;
+  $('globe-annee').textContent = plaque(etat.reglages.fete);
   secouer(cote);
 }
 

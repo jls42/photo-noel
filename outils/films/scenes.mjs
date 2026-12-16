@@ -8,7 +8,7 @@ import { personnes } from './album-photos.mjs';
 import { glisser, toucher } from './doigt.mjs';
 import { choisir, essayer, onglet, preparer } from './mains.mjs';
 
-/** La photo toute simple, puis la même au pays de Noël. On ne filme qu'elle, sans les boutons. */
+/** La photo toute simple, puis la même dans son décor de fête. On ne filme qu'elle, sans les boutons. */
 const avantApres = (nom, fond, accessoires, compagnon) => ({
   async avant(tournage) {
     const { page } = tournage;
@@ -33,6 +33,13 @@ export const magie = [
   avantApres('equipe', 'Pain d', ['Serre-tête de houx', 'Écharpe écossaise'], "Bonhomme de pain d'épices"),
   avantApres('groupe', 'Traîneau devant la lune', ['Bois de renne'], 'Renne au harnais'),
   avantApres('grands-parents', 'Aurore boréale', ['Serre-tête de houx'], 'Bonhomme au chapeau noir'),
+];
+
+export const nouvelAn = [
+  avantApres('trois-amis', 'Paris', ['Serre-tête à plumes'], 'Coupes de champagne'),
+  avantApres('copains', 'Bal des pingouins', ['Smoking'], 'Trois vieux amis'),
+  avantApres('equipe', 'Sur la Lune', ['Nœud papillon noir'], 'Pingouin en smoking'),
+  avantApres('collegues', 'Londres', ['Lunettes à paillettes'], 'Deux bières qui trinquent'),
 ];
 
 /** Touche « Prendre la photo » : l'appareil du téléphone rend aussitôt la photo inventée. */

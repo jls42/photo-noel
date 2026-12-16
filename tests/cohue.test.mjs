@@ -11,6 +11,20 @@ import { ECRAN, Soiree, nouvelleCle } from './aides.mjs';
 
 const PHOTOS = 250;
 
+/**
+ * Trop d'appels à la fois : Windows en refuse avant même que le programme les voie. Un téléphone rappelle, l'essai aussi.
+ * Toute autre erreur est un vrai échec.
+ */
+async function insister(appeler) {
+  try {
+    return await appeler();
+  } catch (error) {
+    if (error.cause?.code !== 'ECONNREFUSED') throw error;
+    await new Promise((ok) => setTimeout(ok, 30));
+    return insister(appeler);
+  }
+}
+
 /** Une photo vit sa vie : envoyée une ou deux fois, parfois acceptée, parfois retirée, n'importe quand. */
 async function vivre(soiree, tirage) {
   const { code, codeInvite } = soiree.application.reglages;
@@ -20,17 +34,18 @@ async function vivre(soiree, tirage) {
   // Comme la page du téléphone : « plus tard » n'est pas un refus, elle renvoie la même photo.
   const envoyer = async () => {
     await attendre();
-    const reponse = await soiree.envoyer({ cle, code: codeInvite });
+    const reponse = await insister(() => soiree.envoyer({ cle, code: codeInvite }));
     return reponse.status === 503 ? envoyer() : reponse;
   };
   const envois = Promise.all([envoyer(), ...(tirage() < 0.3 ? [envoyer()] : [])]);
-  const retrait = suite.retiree && attendre().then(() => soiree.retirer(cle, codeInvite));
+  const retrait = suite.retiree && attendre().then(() => insister(() => soiree.retirer(cle, codeInvite)));
   const [reponse] = await envois;
   const { id } = await reponse.json();
-  if (id && suite.acceptee) await soiree.ailleurs(`/api/t/${code}/attente/${id}`, { method: 'POST' });
+  if (id && suite.acceptee)
+    await insister(() => soiree.ailleurs(`/api/t/${code}/attente/${id}`, { method: 'POST' }));
   if (id && tirage() < 0.1) {
     suite.parLePC = true;
-    await soiree.pc(`/api/ecran/photos/${id}`, { method: 'DELETE', headers: ECRAN });
+    await insister(() => soiree.pc(`/api/ecran/photos/${id}`, { method: 'DELETE', headers: ECRAN }));
   }
   await retrait;
   return suite;
@@ -43,6 +58,7 @@ test('dans la cohue, aucune photo perdue, en double, ni revenue après un retrai
   await soiree.regler('invites', true);
   const tirage = hasard(20261214);
   const lister = setInterval(() => soiree.liste().catch(() => {}), 15);
+  essai.after(() => clearInterval(lister)); // même en échec : sinon, il tournerait sans fin
   const vies = await Promise.all(Array.from({ length: PHOTOS }, () => vivre(soiree, tirage)));
   clearInterval(lister);
   await soiree.liste();

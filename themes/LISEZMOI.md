@@ -25,17 +25,18 @@ sans gêner les autres.
 
 ## theme.json
 
-| Rubrique   | Contenu                                                                                                                                  |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `nom`      | le nom affiché sur le téléphone                                                                                                          |
-| `ordre`    | sa place dans la liste, un nombre différent pour chaque thème                                                                            |
-| `style`    | `vrai` ou `dessin` : on choisit sur le PC ce que les téléphones proposent. Absent : toujours proposé                                     |
-| `icone`    | facultatif : l'image du personnage qui représente le thème dans la liste                                                                 |
-| `fonds`    | les fonds qui lui vont, par leur identifiant : « Surprise » y puise                                                                      |
-| `pereNoel` | `true` si le père Noël y apparaît, même par son bonnet : « Sans père Noël » retire alors ce thème                                        |
-| `images`   | chaque image, avec ses **points d'accroche** en pixels ; un personnage a aussi un `nom`, et `humain` s'il ressemble à une vraie personne |
-| `tenues`   | ce qu'une personne peut porter : un nom, une `icone`, et des `calques` du fond vers l'avant                                              |
-| `decor`    | les éléments `derriere` et `devant` les personnes                                                                                        |
+| Rubrique   | Contenu                                                                                                                                                                                   |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `nom`      | le nom affiché sur le téléphone                                                                                                                                                           |
+| `ordre`    | sa place dans la liste, un nombre différent pour chaque thème                                                                                                                             |
+| `style`    | `vrai` ou `dessin` : on choisit sur le PC ce que les téléphones proposent. Absent : toujours proposé                                                                                      |
+| `icone`    | facultatif : l'image du personnage qui représente le thème dans la liste                                                                                                                  |
+| `fonds`    | les fonds qui lui vont, par leur identifiant : « Surprise » y puise                                                                                                                       |
+| `fetes`    | les fêtes où on le propose, par leur identifiant dans `public/commun/fetes.mjs` ; absent : Noël seulement                                                                                 |
+| `pereNoel` | `true` si le père Noël y apparaît, même par son bonnet : « Sans père Noël » retire alors ce thème                                                                                         |
+| `images`   | chaque image, avec ses **points d'accroche** en pixels ; un personnage a aussi un `nom`, `humain` s'il ressemble à une vraie personne, et `alcool` si on y voit un verre ou une bouteille |
+| `tenues`   | ce qu'une personne peut porter : un nom, une `icone`, et des `calques` du fond vers l'avant                                                                                               |
+| `decor`    | les éléments `derriere` et `devant` les personnes                                                                                                                                         |
 
 ## Les fonds
 
@@ -91,6 +92,14 @@ la roue des couleurs) pour la seconde.
 
 Un personnage indique de quel côté il regarde (`"regard": "gauche"`), pour toujours se tourner vers les gens. Avec
 `"grandeur": 1.5`, il arrive plus grand : une reine n'a pas la taille d'un lutin.
+
+## Ajouter une fête
+
+1. Une entrée dans `public/commun/fetes.mjs` : son nom, son souhait, et les titres des pages.
+2. Des thèmes et des fonds avec `"fetes": ["mon-carnaval"]`. Un fond peut servir à plusieurs fêtes : `["noel", "jour-de-l-an"]`.
+3. Sa corde à linge, dans `outils/corde.mjs`, et sa couleur dans `vues.css` (téléphone) et `accueil.css` (grand écran).
+
+La personne qui anime choisit la fête sur le PC, dans les réglages. `npm test` vérifie qu'elle a de quoi faire une photo.
 
 ## Quelques principes
 

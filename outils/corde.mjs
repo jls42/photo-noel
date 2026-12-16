@@ -37,9 +37,26 @@ const LONGUE = [
   ['banquise/bonnet-pompon', 172, -4],
 ];
 
+const NOUVEL_AN = [
+  ['reveillon-dore/serre-tete-etoiles', 190, -3, 0.5],
+  ['minuit-en-fete/loup-dore', 186, 4, 0.2],
+  ['reveillon-dore/echarpe-paillettes', 160, 2, 0.05, [-0.3, 0.3]],
+  ['tour-du-monde/serre-tete-plumes', 186, 3, 0.4],
+  ['reveillon-dore/noeud-dore', 170, -5, 0.3],
+  ['minuit-en-fete/couronne-ballons', 180, 4, 0.3],
+];
+
 const DESSINS = [
   { nom: 'corde', largeur: 1180, hauteur: 372, creux: 64, pose: COURTE },
   { nom: 'corde-large', largeur: 2360, hauteur: 420, creux: 92, pose: LONGUE },
+  { nom: 'corde-jour-de-l-an', largeur: 1180, hauteur: 372, creux: 64, pose: NOUVEL_AN },
+  {
+    nom: 'corde-large-jour-de-l-an',
+    largeur: 2360,
+    hauteur: 420,
+    creux: 92,
+    pose: [...NOUVEL_AN, ...NOUVEL_AN],
+  },
 ];
 
 const PINCE = `<path d="M-7 -23h14l-2 49h-10z" fill="#d7a567"/><path d="M0 -23h7l-2 49h-5z" fill="#b67c40"/>

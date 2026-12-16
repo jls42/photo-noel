@@ -63,6 +63,20 @@
           "couleur": "255, 226, 150"
         }
       ]
+    },
+    "paillettes": {
+      "devant": [
+        {
+          "element": "message",
+          "texte": "Bonne année",
+          "couleur": "#8a5a12"
+        },
+        {
+          "element": "flocons",
+          "nombre": 70,
+          "couleur": "255, 214, 120"
+        }
+      ]
     }
   },
   "fonds": [
@@ -100,7 +114,8 @@
       "id": "aurore-boreale",
       "nom": "Aurore boréale",
       "style": "vrai",
-      "decor": "nuit"
+      "decor": "nuit",
+      "fetes": ["noel", "jour-de-l-an"]
     },
     {
       "id": "reine-des-neiges",
@@ -118,7 +133,8 @@
       "id": "carrousel",
       "nom": "Carrousel",
       "style": "vrai",
-      "decor": "neige"
+      "decor": "neige",
+      "fetes": ["noel", "jour-de-l-an"]
     },
     {
       "id": "pole-nord",
@@ -166,7 +182,8 @@
       "id": "allee-de-lumieres",
       "nom": "Allée de lumières",
       "style": "vrai",
-      "decor": "or"
+      "decor": "or",
+      "fetes": ["noel", "jour-de-l-an"]
     },
     {
       "id": "traineau-au-village",
@@ -178,7 +195,8 @@
       "id": "patinoire",
       "nom": "Patinoire",
       "style": "vrai",
-      "decor": "neige"
+      "decor": "neige",
+      "fetes": ["noel", "jour-de-l-an"]
     },
     {
       "id": "coin-du-feu",
@@ -202,7 +220,8 @@
       "id": "foret-aux-lanternes",
       "nom": "Forêt aux lanternes",
       "style": "vrai",
-      "decor": "neige"
+      "decor": "neige",
+      "fetes": ["noel", "jour-de-l-an"]
     },
     {
       "id": "parc-aux-boules",
@@ -272,13 +291,15 @@
       "id": "nuit-feerique",
       "nom": "Nuit féerique",
       "style": "dessin",
-      "decor": "nuit"
+      "decor": "nuit",
+      "fetes": ["noel", "jour-de-l-an"]
     },
     {
       "id": "palais-de-cristal",
       "nom": "Palais de cristal",
       "style": "dessin",
-      "decor": "neige"
+      "decor": "neige",
+      "fetes": ["noel", "jour-de-l-an"]
     },
     {
       "id": "atelier-en-couleurs",
@@ -290,7 +311,8 @@
       "id": "fete-foraine",
       "nom": "Fête foraine",
       "style": "dessin",
-      "decor": "neige"
+      "decor": "neige",
+      "fetes": ["noel", "jour-de-l-an"]
     },
     {
       "id": "village-en-couleurs",
@@ -338,13 +360,15 @@
       "id": "tunnel-de-lumieres",
       "nom": "Tunnel de lumières",
       "style": "dessin",
-      "decor": "or"
+      "decor": "or",
+      "fetes": ["noel", "jour-de-l-an"]
     },
     {
       "id": "patinoire-en-fete",
       "nom": "Patinoire en fête",
       "style": "dessin",
-      "decor": "neige"
+      "decor": "neige",
+      "fetes": ["noel", "jour-de-l-an"]
     },
     {
       "id": "salon-en-fete",
@@ -363,6 +387,169 @@
       "nom": "Pays des bonbons",
       "style": "dessin",
       "decor": "interieur"
+    },
+    {
+      "id": "feu-d-artifice-fleuve",
+      "nom": "Feu d'artifice",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "ciel-de-fete",
+      "nom": "Balcon des étoiles",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "escalier-dore",
+      "nom": "Grand escalier",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "lanternes-volantes",
+      "nom": "Lanternes volantes",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "jardin-d-hiver",
+      "nom": "Jardin d'hiver",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "paris-tour-eiffel",
+      "nom": "Paris",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "londres-big-ben",
+      "nom": "Londres",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "rome-colisee",
+      "nom": "Rome",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "berlin-brandebourg",
+      "nom": "Berlin",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "le-caire-pyramides",
+      "nom": "Le Caire",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "tokyo-lanternes",
+      "nom": "Tokyo",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "new-york-toits",
+      "nom": "New York",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "prague-pont",
+      "nom": "Prague",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "lisbonne-tramway",
+      "nom": "Lisbonne",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "budapest-danube",
+      "nom": "Budapest",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "sur-la-lune",
+      "nom": "Sur la Lune",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "derriere-l-horloge",
+      "nom": "Derrière l'horloge",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "banquise-en-smoking",
+      "nom": "Bal des pingouins",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "nacelle-de-montgolfiere",
+      "nom": "En montgolfière",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "salon-sous-la-mer",
+      "nom": "Salon sous la mer",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "cabine-de-grande-roue",
+      "nom": "Grande roue",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "table-des-geants",
+      "nom": "Table des géants",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"],
+      "alcool": true
+    },
+    {
+      "id": "salle-de-bal",
+      "nom": "Salle de bal",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "piste-de-danse",
+      "nom": "Piste de danse",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "pluie-de-confettis",
+      "nom": "Pluie de confettis",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "toits-sous-les-etoiles",
+      "nom": "Sur les toits",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "chalet-feu-d-artifice",
+      "nom": "Chalets en fête",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
     }
   ]
 }

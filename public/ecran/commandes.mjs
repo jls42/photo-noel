@@ -10,6 +10,7 @@ import { ouvrirReglages } from './panneaux/reglages.mjs';
 import { basculerPause, suivrePause } from './pause.mjs';
 import { basculerQR } from './relier/relier.mjs';
 import { brancherRetrait, retirer } from './retrait.mjs';
+import { basculerTele } from './tele.mjs';
 
 function basculerPleinEcran() {
   const plein = document.fullscreenElement;
@@ -29,6 +30,7 @@ const COMMANDES = [
   ['b-retirer', 'delete', retirer],
   ['b-reglages', 'r', ouvrirReglages],
   ['b-plein', 'f', basculerPleinEcran],
+  ['b-tele', 't', basculerTele],
   ['b-fin', 'e', ouvrirFin],
   ['b-aide', 'a', ouvrirAide],
 ];

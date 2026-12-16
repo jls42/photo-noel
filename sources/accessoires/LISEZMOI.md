@@ -35,7 +35,8 @@ Images à fond transparent, telles que Codex les a rendues en décembre 2026 : d
 
 Avec Python, Pillow, numpy et scipy, dans ce dossier :
 
-1. Convertir l'image reçue, à fond transparent, sans perdre sa transparence :
+1. Image reçue sur un fond magenta uni, sans transparence : `python3 detourer.py lutine.jpg lutine.webp`, puis passer à l'étape 2.
+   Sinon, la convertir sans perdre sa transparence :
 
        python3 -c "from PIL import Image; Image.open('lutine.png').save('lutine.webp', quality=97, method=6, alpha_quality=100, exact=True)"
 

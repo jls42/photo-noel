@@ -1,0 +1,66 @@
+{
+  "nom": "Réveillon doré",
+  "ordre": 30,
+  "fetes": ["jour-de-l-an"],
+  "icone": "ours-fete",
+  "fonds": ["escalier-dore", "salle-de-bal", "ciel-de-fete", "jardin-d-hiver", "toits-sous-les-etoiles"],
+  "images": {
+    "serre-tete-etoiles": {
+      "fichier": "serre-tete-etoiles.webp",
+      "gauche": [168, 487],
+      "droite": [635, 487]
+    },
+    "diademe-etoiles": { "fichier": "diademe-etoiles.webp", "gauche": [32, 335], "droite": [700, 335] },
+    "echarpe-paillettes": { "fichier": "echarpe-paillettes.webp", "gauche": [90, 46], "droite": [500, 47] },
+    "noeud-dore": { "fichier": "noeud-dore.webp", "gauche": [0, 240], "droite": [899, 251] },
+    "ballons": { "nom": "Bouquet de ballons", "fichier": "ballons.webp", "grandeur": 1.3 },
+    "ours-fete": { "nom": "Ourson en fête", "fichier": "ours-fete.webp" },
+    "coupes-de-champagne": {
+      "nom": "Coupes de champagne",
+      "fichier": "coupes-de-champagne.webp",
+      "alcool": true
+    },
+    "seau-a-champagne": { "nom": "Seau à champagne", "fichier": "seau-a-champagne.webp", "alcool": true }
+  },
+  "tenues": {
+    "etoiles": {
+      "nom": "Serre-tête étoilé",
+      "icone": "serre-tete-etoiles",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "serre-tete-etoiles", "largeur": 1.08, "y": -0.07 }
+      ]
+    },
+    "diademe": {
+      "nom": "Diadème d'étoiles",
+      "icone": "diademe-etoiles",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "diademe-etoiles", "largeur": 1.06, "y": -0.16 }
+      ]
+    },
+    "echarpe": {
+      "nom": "Étole étoilée",
+      "icone": "echarpe-paillettes",
+      "calques": [
+        { "pose": "cou", "image": "echarpe-paillettes", "largeur": 1.16, "y": 0.83 },
+        { "pose": "joues" }
+      ]
+    },
+    "noeud": {
+      "nom": "Nœud doré",
+      "icone": "noeud-dore",
+      "calques": [{ "pose": "cou", "image": "noeud-dore", "largeur": 0.66, "y": 0.95 }, { "pose": "joues" }]
+    }
+  },
+  "decor": {
+    "devant": [
+      {
+        "element": "personnage",
+        "images": ["ballons", "ours-fete", "coupes-de-champagne", "seau-a-champagne"]
+      },
+      { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },
+      { "element": "flocons", "nombre": 70, "couleur": "255, 214, 120" }
+    ]
+  }
+}

@@ -205,3 +205,12 @@
 .interrupteur:checked::before {
   translate: 1.6rem 0;
 }
+
+/* La page envoyée à une télé : les photos, et rien pour les commander. */
+.tele .barre,
+.tele .legende {
+  display: none;
+}
+.tele body {
+  cursor: none;
+}

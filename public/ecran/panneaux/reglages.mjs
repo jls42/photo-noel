@@ -24,7 +24,7 @@ function actualiser() {
   for (const [cle, valeur] of Object.entries(etat.reglages)) {
     const champ = $(`reglage-${cle}`);
     if (champ?.type === 'checkbox') champ.checked = valeur;
-    if (champ?.type === 'select-one') champ.value = valeur;
+    if (['select-one', 'text'].includes(champ?.type)) champ.value = valeur;
   }
   // Un réglage qui dépend d'un autre ne s'affiche que si celui-ci est actif.
   for (const ligne of document.querySelectorAll('[data-si]')) ligne.hidden = !etat.reglages[ligne.dataset.si];
