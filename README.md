@@ -270,8 +270,8 @@ règles, les commandes et le plan du code sont dans [CLAUDE.md](CLAUDE.md). `nod
 | « Selfie multiclass », le modèle qui sépare les gens du mur (Google)                                   |           | Apache 2.0  |
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                     | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One), la police des titres                       |           | SIL OFL 1.1 |
-| Node.js, ajouté à l'assemblage                                                                         | 24.23.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared), pour « Par Internet », ajouté à l'assemblage | 2026.12.0 | Apache 2.0  |
+| Node.js, ajouté à l'assemblage                                                                         | 24.24.0   | MIT         |
+| [cloudflared](https://github.com/cloudflare/cloudflared), pour « Par Internet », ajouté à l'assemblage | 2026.12.1 | Apache 2.0  |
 
 Les textes de ces licences accompagnent les fichiers. Les accessoires, les personnages et les lieux ont été générés par IA ; les prompts sont dans `themes/PROMPTS.txt`.
 

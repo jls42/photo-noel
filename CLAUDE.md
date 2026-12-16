@@ -33,6 +33,8 @@ première fête est Noël ; les suivantes ne demanderont que des images.
 - **La page envoyée à une télé** (`ecran/tele-recue.mjs`) ne décide de rien : elle montre ce que montre le PC.
 - Cloudflare publie parfois l'adresse du tunnel avec vingt minutes de retard : pas de QR code avant (`lib/gardien/publication.mjs`).
 - `@mediapipe/tasks-vision` est figé en 1.2.3.
+- **Avant de publier une version** : prendre les dernières versions de Node.js 24 et de cloudflared dans `construire.sh`, avec leurs
+  empreintes officielles. Ce que l'on fabrique ou télécharge pour l'occasion tourne dans un conteneur ou une VM, pas sur le poste.
 
 ## Norme du code
 
