@@ -197,9 +197,10 @@ Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le
 
 ## Ce qu'on peut faire
 
-- **Choisir la fête**, dans les réglages du PC : Noël, ou **le jour de l'an**. Les lieux, les accessoires, les titres et le petit mot la
-  suivent. Pour le Nouvel An : Paris, Londres, Tokyo, la Lune ou le bal des pingouins, du smoking au loup doré, avec du champagne ou
-  une bière trouble. Une case enlève tout alcool.
+- **Choisir la fête** dès l'accueil, d'un clic : Noël, ou **le jour de l'an**. Les lieux, les accessoires, les titres et le petit mot la
+  suivent. Pour le Nouvel An, huit univers et plus de soixante lieux : Paris, Rio, le dos d'une baleine, une soirée disco, les années
+  folles ou une plage au soleil. Avec des lunettes ananas, une langue de belle-mère, un panda DJ, du champagne et des bières à
+  l'unité. Une case enlève tout alcool.
 - **Changer de lieu** : atelier des lutins, aurore boréale, mur de cadeaux, traîneau devant la lune… Le téléphone détache les
   gens du mur de la salle, fauteuil compris, et les y emmène. **Ou sans fond** : la photo reste entière, avec ses bonnets, quand la
   salle est déjà décorée. Cela se choisit avant la photo comme après.
