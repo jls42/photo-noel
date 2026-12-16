@@ -3,7 +3,8 @@
 ; Il ne sait rien faire lui-même. Il contient le dossier Trombine, le même que dans le ZIP, et lance installation.ps1, comme
 ; INSTALLER.cmd. Mettre à jour et désinstaller ne changent donc pas, d'où que vienne l'installation.
 ;
-; construire.sh l'assemble avec NSIS : makensis -DVERSION=0.5.0 -DKIT=…/Trombine -DSORTIE=…/Installer-Trombine.exe
+; construire.sh l'assemble avec NSIS : makensis -DVERSION=0.5.0 -DKIT=…/Trombine -DIMAGE=….bmp
+; -DSORTIE=…/Installer-Trombine.exe
 ; Sans fenêtre, pour les essais : Installer-Trombine.exe /S
 Unicode true
 ManifestDPIAware true
@@ -20,6 +21,8 @@ BrandingText "Trombine ${VERSION}, gratuit et open source"
 ShowInstDetails show
 
 !define MUI_ICON "${KIT}/programme/icone.ico"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "${IMAGE}"
+!define MUI_WELCOMEFINISHPAGE_BITMAP_STRETCH AspectFitHeight
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Bienvenue dans Trombine"
 !define MUI_WELCOMEPAGE_TEXT "On prend les gens en photo au téléphone, et les voilà sur le grand écran, dans un décor de fête.$\r$\n$\r$\nL'installation prend une minute. Elle copie le programme, laisse les téléphones de ton réseau joindre ce PC, et pose deux icônes sur le bureau.$\r$\n$\r$\nTu as déjà Trombine ? Tes photos et tes réglages sont gardés."
@@ -59,6 +62,7 @@ Section
   SetOutPath "$PLUGINSDIR\Trombine"
   File /r "${KIT}/*"
   SetDetailsPrint both
+  DetailPrint "Installation..."
   ; Cet installeur est un programme 32 bits : « sysnative » lui ouvre le vrai PowerShell, celui de 64 bits.
   nsExec::ExecToLog /OEM '"$WINDIR\sysnative\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\Trombine\programme\installation.ps1"'
   Pop $0

@@ -83,8 +83,12 @@ done
 for fichier in borne.ps1 borne.cs; do en_crlf "borne/$fichier" "$PROGRAMME/borne/$fichier"; done
 cp windows/CLAUDE.md GUIDE.pdf AFFICHETTE.pdf "$WINDOWS/"
 (cd dist && zip -qr Trombine.zip Trombine)
+# L'image de côté : nos amis de l'hiver, qui ne font peur à personne.
+convert \( themes/_fonds/foret-aux-lanternes.webp -resize x628 -gravity center -extent 328x628 \) \
+  \( public/images/amis.webp -resize 316x \) -gravity south -geometry +0+14 -composite BMP3:"$ATELIER/cote.bmp"
 NSISDIR="$ATELIER/usr/share/nsis" "$ATELIER/usr/bin/makensis" -V2 -WX -INPUTCHARSET UTF8 \
-  -DVERSION="$VERSION" -DKIT="$PWD/$WINDOWS" -DSORTIE="$PWD/dist/Installer-Trombine.exe" windows/installeur.nsi
+  -DVERSION="$VERSION" -DKIT="$PWD/$WINDOWS" -DIMAGE="$ATELIER/cote.bmp" \
+  -DSORTIE="$PWD/dist/Installer-Trombine.exe" windows/installeur.nsi
 
 # --- Linux
 PROGRAMME="$LINUX/programme"
