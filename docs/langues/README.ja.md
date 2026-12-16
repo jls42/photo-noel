@@ -159,7 +159,7 @@ Windows 10または11が必要です。Windowsが許可を求めたときに「�
 
 **Windows**
 
-1. [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip)をダウンロードします。約110 MBです。
+1. [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip)をダウンロードします。約135 MBです。
 2. ZIPを右クリックして**プロパティ**を開き、ウィンドウ下部の**許可する**にチェックを入れて、**OK**を押します。この操作をしないと、Windows 11で
    「スマートアプリコントロールが安全でない可能性のあるファイルをブロックしました」と表示され、その先に進めないことがあります。
 3. もう一度右クリックし、**すべて展開**を選びます。別のPCで使う場合は、展開したフォルダーをUSBメモリーにコピーします。
@@ -167,7 +167,7 @@ Windows 10または11が必要です。Windowsが許可を求めたときに「�
 
 **Linux**
 
-1. [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz)をダウンロードします。約125 MBです。
+1. [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz)をダウンロードします。約145 MBです。
    別のPCで使う場合は、展開せずファイルをそのままUSBメモリーにコピーします。USBメモリーでは、プログラムの実行権限が失われることがよくあります。
 2. PCでファイルを右クリックし、**ここに展開**を選びます。
 3. 展開先のフォルダーで端末を開き、`bash Trombine/installer.sh`を実行します。`curl`があらかじめインストールされている必要があります。
@@ -184,7 +184,7 @@ Windows 10または11が必要です。Windowsが許可を求めたときに「�
 | 終了               | Eキー                                                          | Eキー                                                                 |
 | 更新               | スタートメニューの`Mettre à jour Trombine`、または同じコマンド | メニューの`Mettre à jour Trombine`、または同じコマンド                |
 | アンインストール   | 設定の「インストールされているアプリ」                         | メニューの`Désinstaller Trombine`                                     |
-| プログラムの保存先 | `C:\Program Files\Trombine`、215 MB                            | `~/.local/share/trombine`、235 MB                                     |
+| プログラムの保存先 | `C:\Program Files\Trombine`、240 MB                            | `~/.local/share/trombine`、260 MB                                     |
 | 利用できるユーザー | PCのすべてのアカウント                                         | 自分のアカウントのみ                                                  |
 | 管理者権限         | このフォルダーとファイアウォールのために一度「はい」を選択     | `curl`とファイアウォールを除いて不要                                  |
 | ファイアウォール   | プログラムとともに規則を追加し、削除                           | 変更なし。自分でコマンドを実行                                        |

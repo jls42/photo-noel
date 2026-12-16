@@ -159,7 +159,7 @@ Para um PC sem Internet, com uma pen USB, ou simplesmente se preferires.
 
 **Windows**
 
-1. Descarrega [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), cerca de 110 MB.
+1. Descarrega [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), cerca de 135 MB.
 2. Clica com o botão direito no ZIP, escolhe **Propriedades**, seleciona **Desbloquear** na parte inferior da janela e, depois, **OK**. Sem isso, o Windows 11 pode
    bloquear o passo seguinte: «O Controlo Inteligente de Aplicações bloqueou um ficheiro potencialmente perigoso».
 3. Clica novamente com o botão direito e escolhe **Extrair Tudo**. Para outro PC, copia a pasta obtida para a pen.
@@ -167,7 +167,7 @@ Para um PC sem Internet, com uma pen USB, ou simplesmente se preferires.
 
 **Linux**
 
-1. Descarrega [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), cerca de 125 MB.
+1. Descarrega [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), cerca de 145 MB.
    Para outro PC, copia este ficheiro tal como está para a pen, sem o extrair: numa pen USB, a permissão para executar um programa perde-se muitas vezes.
 2. No PC, clica com o botão direito no ficheiro e escolhe **Extrair aqui**.
 3. Abre um terminal na pasta onde o extraíste e executa `bash Trombine/installer.sh`. `curl` já deve estar instalado.
@@ -184,7 +184,7 @@ Para um PC sem Internet, com uma pen USB, ou simplesmente se preferires.
 | Sair                         | tecla E                                                  | tecla E                                                                                 |
 | Atualizar                    | menu Iniciar, `Mettre à jour Trombine`, ou a mesma linha | menu, `Mettre à jour Trombine`, ou a mesma linha                                        |
 | Desinstalar                  | Definições, «Aplicações instaladas»                      | menu, `Désinstaller Trombine`                                                           |
-| Onde fica o programa         | `C:\Program Files\Trombine`, 215 MB                      | `~/.local/share/trombine`, 235 MB                                                       |
+| Onde fica o programa         | `C:\Program Files\Trombine`, 240 MB                      | `~/.local/share/trombine`, 260 MB                                                       |
 | Para quem                    | todas as contas do PC                                    | apenas a tua conta                                                                      |
 | Privilégios de administrador | um «Sim», para esta pasta e para a firewall              | nenhuns, exceto para `curl` e para a firewall                                           |
 | Firewall                     | uma regra, adicionada e depois removida com o programa   | sem alterações: és tu que executas o comando                                            |

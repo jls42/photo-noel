@@ -159,7 +159,7 @@ Für einen PC ohne Internet, mit einem USB-Stick oder einfach, wenn dir das lieb
 
 **Windows**
 
-1. Lade [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip) herunter, etwa 110 MB.
+1. Lade [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip) herunter, etwa 135 MB.
 2. Rechtsklick auf die ZIP-Datei, **Eigenschaften**, unten im Fenster **Zulassen** aktivieren und dann **OK**. Andernfalls kann Windows 11
    den nächsten Schritt blockieren: „Smart App Control hat eine potenziell gefährliche Datei blockiert“.
 3. Erneut rechtsklicken und dann **Alle extrahieren** wählen. Für einen anderen PC kopierst du den entstandenen Ordner auf den Stick.
@@ -167,7 +167,7 @@ Für einen PC ohne Internet, mit einem USB-Stick oder einfach, wenn dir das lieb
 
 **Linux**
 
-1. Lade [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz) herunter, etwa 125 MB.
+1. Lade [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz) herunter, etwa 145 MB.
    Für einen anderen PC kopierst du diese Datei unverändert auf den Stick, ohne sie zu entpacken: Auf einem USB-Stick geht die Berechtigung zum Ausführen eines Programms häufig verloren.
 2. Klicke auf dem PC mit der rechten Maustaste auf die Datei und wähle **Hier entpacken**.
 3. Öffne ein Terminal in dem Ordner, in den du sie entpackt hast, und führe `bash Trombine/installer.sh` aus. `curl` muss dort bereits vorhanden sein.
@@ -184,7 +184,7 @@ Für einen PC ohne Internet, mit einem USB-Stick oder einfach, wenn dir das lieb
 | Beenden                   | Taste E                                                                | Taste E                                                                      |
 | Aktualisieren             | Startmenü, `Mettre à jour Trombine` oder dieselbe Zeile                | Menü, `Mettre à jour Trombine` oder dieselbe Zeile                           |
 | Deinstallieren            | Einstellungen, „Installierte Apps“                                     | Menü, `Désinstaller Trombine`                                                |
-| Speicherort des Programms | `C:\Program Files\Trombine`, 215 MB                                    | `~/.local/share/trombine`, 235 MB                                            |
+| Speicherort des Programms | `C:\Program Files\Trombine`, 240 MB                                    | `~/.local/share/trombine`, 260 MB                                            |
 | Für wen                   | alle Konten auf dem PC                                                 | nur dein Konto                                                               |
 | Administratorrechte       | einmal „Ja“ für diesen Ordner und die Firewall                         | keine, außer für `curl` und die Firewall                                     |
 | Firewall                  | eine Regel, die mit dem Programm eingerichtet und wieder entfernt wird | bleibt unverändert: Du führst den Befehl selbst aus                          |

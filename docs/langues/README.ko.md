@@ -159,7 +159,7 @@ Windows 10 또는 11이 필요합니다. Windows가 권한을 요청할 때 「�
 
 **Windows**
 
-1. [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip)를 다운로드하세요. 약 110 MB입니다.
+1. [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip)를 다운로드하세요. 약 135 MB입니다.
 2. ZIP 파일을 마우스 오른쪽 버튼으로 클릭하고 **속성**을 선택한 뒤, 창 아래쪽의 **차단 해제**를 선택하고 **확인**을 누르세요. 이 과정을 생략하면 Windows 11이
    「스마트 앱 컨트롤이 잠재적으로 위험한 파일을 차단했습니다」라는 메시지와 함께 다음 단계를 차단할 수 있습니다.
 3. 다시 마우스 오른쪽 버튼을 클릭하고 **압축 풀기**를 선택하세요. 다른 PC에서 사용할 경우 압축을 푼 폴더를 USB 메모리에 복사하세요.
@@ -167,7 +167,7 @@ Windows 10 또는 11이 필요합니다. Windows가 권한을 요청할 때 「�
 
 **Linux**
 
-1. [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz)를 다운로드하세요. 약 125 MB입니다.
+1. [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz)를 다운로드하세요. 약 145 MB입니다.
    다른 PC에서 사용할 경우 압축을 풀지 않고 파일 그대로 USB 메모리에 복사하세요. USB 메모리로 복사하면 프로그램 실행 권한이 사라지는 경우가 많습니다.
 2. PC에서 파일을 마우스 오른쪽 버튼으로 클릭하고 **여기에 압축 풀기**를 선택하세요.
 3. 압축을 푼 폴더에서 터미널을 열고 `bash Trombine/installer.sh`를 실행하세요. `curl`가 이미 설치되어 있어야 합니다.
@@ -184,7 +184,7 @@ Windows 10 또는 11이 필요합니다. Windows가 권한을 요청할 때 「�
 | 종료               | E 키                                                  | E 키                                                                            |
 | 업데이트           | 시작 메뉴의 `Mettre à jour Trombine` 또는 같은 명령줄 | 메뉴의 `Mettre à jour Trombine` 또는 같은 명령줄                                |
 | 제거               | 설정의 「설치된 앱」                                  | 메뉴의 `Désinstaller Trombine`                                                  |
-| 프로그램 설치 위치 | `C:\Program Files\Trombine`, 215 MB                   | `~/.local/share/trombine`, 235 MB                                               |
+| 프로그램 설치 위치 | `C:\Program Files\Trombine`, 240 MB                   | `~/.local/share/trombine`, 260 MB                                               |
 | 사용 가능한 계정   | PC의 모든 계정                                        | 본인 계정만                                                                     |
 | 관리자 권한        | 설치 폴더와 방화벽을 위해 한 번 「예」 선택           | `curl`와 방화벽을 제외하면 필요 없음                                            |
 | 방화벽             | 프로그램 설치 시 규칙 추가, 제거 시 삭제              | 변경하지 않음. 사용자가 직접 명령 실행                                          |

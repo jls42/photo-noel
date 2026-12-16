@@ -159,7 +159,7 @@ For a PC without Internet, using a USB drive, or simply if you prefer.
 
 **Windows**
 
-1. Download [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), about 110 MB.
+1. Download [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), about 135 MB.
 2. Right-click the ZIP, select **Properties**, check **Unblock** at the bottom of the window, then **OK**. Without this, Windows 11 may
    block the next steps: “Smart App Control has blocked a potentially dangerous file”.
 3. Right-click again, then **Extract All**. For another PC, copy the resulting folder to the USB drive.
@@ -167,7 +167,7 @@ For a PC without Internet, using a USB drive, or simply if you prefer.
 
 **Linux**
 
-1. Download [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), about 125 MB.
+1. Download [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), about 145 MB.
    For another PC, copy this file as is to the USB drive without extracting it: USB drives often lose permission to run programs.
 2. On the PC, right-click the file, then **Extract Here**.
 3. Open a terminal in the folder where you extracted it and run `bash Trombine/installer.sh`. `curl` must already be installed.
@@ -184,7 +184,7 @@ For a PC without Internet, using a USB drive, or simply if you prefer.
 | Quit                     | E key                                                   | E key                                                                            |
 | Update                   | Start menu, `Mettre à jour Trombine`, or the same line  | menu, `Mettre à jour Trombine`, or the same line                                 |
 | Uninstall                | Settings, “Installed apps”                              | menu, `Désinstaller Trombine`                                                    |
-| Where the program goes   | `C:\Program Files\Trombine`, 215 MB                     | `~/.local/share/trombine`, 235 MB                                                |
+| Where the program goes   | `C:\Program Files\Trombine`, 240 MB                     | `~/.local/share/trombine`, 260 MB                                                |
 | Who it's for             | all accounts on the PC                                  | your account only                                                                |
 | Administrator privileges | one “Yes”, for this folder and the firewall             | none, except for `curl` and the firewall                                         |
 | Firewall                 | one rule, added and then removed along with the program | untouched: you run the command yourself                                          |

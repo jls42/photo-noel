@@ -159,7 +159,7 @@ Voor een PC zonder internet, met een USB-stick, of gewoon als je daar de voorkeu
 
 **Windows**
 
-1. Download [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), ongeveer 110 MB.
+1. Download [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), ongeveer 135 MB.
 2. Klik met de rechtermuisknop op het ZIP-bestand, kies **Eigenschappen**, vink onderaan het venster **Blokkering opheffen** aan en klik op **OK**. Anders kan Windows 11
    de volgende stappen blokkeren: ‘Slim app-beheer heeft een mogelijk gevaarlijk bestand geblokkeerd’.
 3. Klik nogmaals met de rechtermuisknop en kies **Alles uitpakken**. Voor een andere PC kopieer je de uitgepakte map naar de USB-stick.
@@ -167,7 +167,7 @@ Voor een PC zonder internet, met een USB-stick, of gewoon als je daar de voorkeu
 
 **Linux**
 
-1. Download [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), ongeveer 125 MB.
+1. Download [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), ongeveer 145 MB.
    Voor een andere PC kopieer je dit bestand ongewijzigd naar de USB-stick, zonder het uit te pakken: op een USB-stick gaat het recht om een programma uit te voeren vaak verloren.
 2. Klik op de PC met de rechtermuisknop op het bestand en kies **Hier uitpakken**.
 3. Open een terminal in de map waarin je het hebt uitgepakt en voer `bash Trombine/installer.sh` uit. `curl` moet al aanwezig zijn.
@@ -184,7 +184,7 @@ Voor een PC zonder internet, met een USB-stick, of gewoon als je daar de voorkeu
 | Afsluiten               | toets E                                                               | toets E                                                                        |
 | Bijwerken               | menu Start, `Mettre à jour Trombine`, of dezelfde regel               | menu, `Mettre à jour Trombine`, of dezelfde regel                              |
 | Verwijderen             | Instellingen, ‘Geïnstalleerde apps’                                   | menu, `Désinstaller Trombine`                                                  |
-| Waar het programma komt | `C:\Program Files\Trombine`, 215 MB                                   | `~/.local/share/trombine`, 235 MB                                              |
+| Waar het programma komt | `C:\Program Files\Trombine`, 240 MB                                   | `~/.local/share/trombine`, 260 MB                                              |
 | Voor wie                | alle accounts op de PC                                                | alleen jouw account                                                            |
 | Beheerdersrechten       | één keer ‘Ja’, voor deze map en de firewall                           | geen, behalve voor `curl` en de firewall                                       |
 | Firewall                | één regel, die samen met het programma wordt toegevoegd en verwijderd | blijft onaangeroerd: je voert zelf de opdracht uit                             |

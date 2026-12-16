@@ -159,7 +159,7 @@ Windows 10 या 11। Windows के अनुमति माँगने प
 
 **Windows**
 
-1. [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip) डाउनलोड करो, लगभग 110 MB।
+1. [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip) डाउनलोड करो, लगभग 135 MB।
 2. ZIP पर दायाँ क्लिक करो, **गुण** चुनो, विंडो के नीचे **अवरोध हटाएँ** पर निशान लगाओ, फिर **ठीक है**। इसके बिना Windows 11
    आगे की प्रक्रिया रोक सकता है: « स्मार्ट ऐप नियंत्रण ने संभावित रूप से ख़तरनाक फ़ाइल को रोक दिया है »।
 3. फिर से दायाँ क्लिक करो, फिर **सभी निकालें** चुनो। दूसरे PC के लिए, निकाले गए फ़ोल्डर को ड्राइव पर कॉपी करो।
@@ -167,7 +167,7 @@ Windows 10 या 11। Windows के अनुमति माँगने प
 
 **Linux**
 
-1. [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz) डाउनलोड करो, लगभग 125 MB।
+1. [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz) डाउनलोड करो, लगभग 145 MB।
    दूसरे PC के लिए, इस फ़ाइल को बिना निकाले ज्यों का त्यों ड्राइव पर कॉपी करो: USB ड्राइव पर प्रोग्राम चलाने की अनुमति अक्सर खो जाती है।
 2. PC पर फ़ाइल पर दायाँ क्लिक करो, फिर **यहाँ निकालें** चुनो।
 3. जिस फ़ोल्डर में फ़ाइल निकाली है, उसमें टर्मिनल खोलो और `bash Trombine/installer.sh` चलाओ। `curl` वहाँ पहले से होना चाहिए।
@@ -184,7 +184,7 @@ Windows 10 या 11। Windows के अनुमति माँगने प
 | बंद करना            | E कुंजी                                            | E कुंजी                                                                  |
 | अपडेट करना          | प्रारंभ मेन्यू, `Mettre à jour Trombine`, या वही पंक्ति | मेन्यू, `Mettre à jour Trombine`, या वही पंक्ति                             |
 | अनइंस्टॉल करना       | सेटिंग, « इंस्टॉल किए गए ऐप्लिकेशन »                   | मेन्यू, `Désinstaller Trombine`                                           |
-| प्रोग्राम कहाँ जाता है | `C:\Program Files\Trombine`, 215 MB              | `~/.local/share/trombine`, 235 MB                                      |
+| प्रोग्राम कहाँ जाता है | `C:\Program Files\Trombine`, 240 MB              | `~/.local/share/trombine`, 260 MB                                      |
 | किसके लिए           | PC के सभी खाते                                     | सिर्फ़ तुम्हारा खाता                                                       |
 | प्रशासक अधिकार      | इस फ़ोल्डर और फ़ायरवॉल के लिए एक बार « हाँ »          | कोई नहीं, सिवाय `curl` और फ़ायरवॉल के लिए                                 |
 | फ़ायरवॉल            | एक नियम, जो प्रोग्राम के साथ जोड़ा और हटाया जाता है   | बदला नहीं जाता: कमांड तुम चलाते हो                                         |

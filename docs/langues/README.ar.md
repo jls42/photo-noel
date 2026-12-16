@@ -159,7 +159,7 @@ Windows 10 أو 11. يجب أن تتمكن من الإجابة بـ«نعم» ع
 
 **Windows**
 
-1. نزّل [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip)، بحجم نحو 110 MB.
+1. نزّل [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip)، بحجم نحو 135 MB.
 2. انقر بزر الفأرة الأيمن على ملف ZIP، ثم **خصائص**، وحدّد **إلغاء الحظر** أسفل النافذة، ثم **موافق**. من دون ذلك، قد
    يمنع Windows 11 المتابعة: «حظر التحكم الذكي في التطبيقات ملفًا يُحتمل أن يكون خطيرًا».
 3. انقر بزر الفأرة الأيمن مجددًا، ثم **استخراج الكل**. ولحاسوب آخر، انسخ المجلد الناتج إلى الذاكرة.
@@ -167,7 +167,7 @@ Windows 10 أو 11. يجب أن تتمكن من الإجابة بـ«نعم» ع
 
 **Linux**
 
-1. نزّل [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz)، بحجم نحو 125 MB.
+1. نزّل [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz)، بحجم نحو 145 MB.
    ولحاسوب آخر، انسخ هذا الملف كما هو إلى الذاكرة دون استخراجه: غالبًا ما تفقد صلاحية تشغيل البرنامج عند نسخه إلى ذاكرة USB.
 2. على الحاسوب، انقر بزر الفأرة الأيمن على الملف، ثم **استخراج هنا**.
 3. افتح طرفية في المجلد الذي استخرجته فيه، وشغّل `bash Trombine/installer.sh`. يجب أن يكون `curl` موجودًا فيه بالفعل.
@@ -184,7 +184,7 @@ Windows 10 أو 11. يجب أن تتمكن من الإجابة بـ«نعم» ع
 | الخروج           | مفتاح E                                             | مفتاح E                                                              |
 | التحديث          | قائمة ابدأ، `Mettre à jour Trombine`، أو السطر نفسه | القائمة، `Mettre à jour Trombine`، أو السطر نفسه                     |
 | إلغاء التثبيت    | الإعدادات، «التطبيقات المثبتة»                      | القائمة، `Désinstaller Trombine`                                     |
-| مكان البرنامج    | `C:\Program Files\Trombine`، 215 MB                 | `~/.local/share/trombine`، 235 MB                                    |
+| مكان البرنامج    | `C:\Program Files\Trombine`، 240 MB                 | `~/.local/share/trombine`، 260 MB                                    |
 | لمن              | جميع حسابات الحاسوب                                 | حسابك فقط                                                            |
 | صلاحيات المسؤول  | إجابة بـ«نعم»، لهذا المجلد ولجدار الحماية           | لا حاجة إليها، إلا من أجل `curl` وجدار الحماية                       |
 | جدار الحماية     | قاعدة تُضاف مع البرنامج وتُزال معه                    | لا يُعدّل: أنت من ينفّذ الأمر                                           |
