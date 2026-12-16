@@ -6,14 +6,18 @@ const RACINE = path.join(import.meta.dirname, '..', '..');
 const ESSAIS = ['duo', 'groupe', 'portrait']; // elles servent aussi aux essais
 
 export const GENS = [
+  'equipe',
   'amoureux',
   'groupe',
-  'grands-parents',
-  'rieuse',
-  'trois-amis',
-  'collegues',
+  'voisines',
   'portrait',
+  'trois-amis',
+  'couple',
   'duo',
+  'grands-parents',
+  'copains',
+  'rieuse',
+  'collegues',
   'barbu',
 ];
 export const LIEUX = [

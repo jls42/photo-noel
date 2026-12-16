@@ -18,23 +18,25 @@ photos restent chez toi. Il te faut un téléphone, un PC sous Windows ou Linux,
 **Du téléphone au grand écran** : une photo, un décor, une couronne de houx, un petit lutin, et c'est affiché.
 
 <p align="center">
-  <img src="docs/films/fete.webp" width="960" alt="Film : sur le téléphone, trois amis pris en photo se retrouvent dans un village de lutins, avec des couronnes de houx et des écharpes ; la photo part, et s'affiche en grand sur l'écran de la salle" />
+  <img src="docs/films/fete.webp" width="960" alt="Film : sur le téléphone, quatre amis pris en photo se retrouvent dans un village de lutins, avec des couronnes de houx et des nœuds papillon ; un appui sur Envoyer, et la même photo arrive en grand sur l'écran de la salle" />
 </p>
 
 - **Changer de décor** : un appui, et tout le monde change de lieu.
 - **Habiller les gens** : couronne de houx, bois de renne, écharpe, cache-oreilles ou bonnet, pour tous ou pour une seule personne.
 - **Inviter un petit personnage** : bonhomme de neige, pain d'épices, lutin ou renard. Il se déplace au doigt, et s'agrandit à deux doigts.
 
+En haut de chaque film, le grand écran : la photo y arrive dès qu'on l'envoie.
+
 <p align="center">
-  <img src="docs/films/decor.webp" width="270" alt="Film : un couple passe du coin du feu à une forêt gelée, une aurore boréale, une nuit de pleine lune, puis un village de lutins" />
-  <img src="docs/films/accessoires.webp" width="270" alt="Film : deux amies portent des couronnes de houx, puis des bois de renne ; l'une essaie ensuite un cache-oreilles" />
-  <img src="docs/films/bonhomme.webp" width="270" alt="Film : un bonhomme de neige se déplace au doigt et s'agrandit à deux doigts, puis un bonhomme de pain d'épices le rejoint" />
+  <img src="docs/films/decor.webp" width="270" alt="Film : un couple passe du coin du feu à une forêt gelée, une aurore boréale, puis une nuit de pleine lune ; la photo envoyée arrive sur le grand écran" />
+  <img src="docs/films/accessoires.webp" width="270" alt="Film : deux amies portent des couronnes de houx, puis des bois de renne ; l'une essaie un cache-oreilles, et la photo envoyée arrive sur le grand écran" />
+  <img src="docs/films/bonhomme.webp" width="270" alt="Film : un bonhomme de neige se déplace au doigt et s'agrandit à deux doigts, un bonhomme de pain d'épices le rejoint, et la photo envoyée arrive sur le grand écran" />
 </p>
 
 **Le téléphone se tient debout ou couché**, comme on veut :
 
 <p align="center">
-  <img src="docs/films/paysage.webp" width="800" alt="Film : le téléphone couché, quatre collègues passent d'une fête foraine à un village de pain d'épices, avec des couronnes de houx et des nœuds papillon" />
+  <img src="docs/films/paysage.webp" width="800" alt="Film : le téléphone couché, quatre collègues passent d'un marché de Noël à une fête foraine, avec des couronnes étoilées et des nœuds papillon ; la photo envoyée arrive sur le grand écran" />
 </p>
 
 **Sur le grand écran**, les photos passent une par une, en mur, dans un sapin ou dans une boule à neige :

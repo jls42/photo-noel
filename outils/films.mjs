@@ -21,10 +21,15 @@ import * as scenes from './films/scenes.mjs';
 const ATELIER = path.join(os.tmpdir(), 'trombine-films');
 const FILMS = path.join(import.meta.dirname, '..', 'docs', 'films');
 
+/** Le téléphone, et au-dessus le grand écran : on voit arriver ce qu'on envoie. */
 const DEBOUT = {
   largeur: 340,
-  hauteur: 676,
-  vues: [{ qui: 'page', sorte: 'tel', x: 8, y: 8, l: 324, h: 660 }],
+  hauteur: 868,
+  affichage: 'mur',
+  vues: [
+    { qui: 'ecran', sorte: 'ecran petit', x: 12, y: 10, l: 316, h: 182 },
+    { qui: 'page', sorte: 'tel', x: 8, y: 202, l: 324, h: 658 },
+  ],
 };
 const COUCHE = devices['Pixel 7 landscape'];
 /** Un téléphone géant, pour que la photo seule remplisse l'image sans flou. */
@@ -40,12 +45,13 @@ const PLANS = {
     vues: [{ qui: 'page', sorte: 'plein', cible: '#toile', x: 0, y: 0, l: 900, h: 600 }],
   },
   fete: {
-    largeur: 960,
-    hauteur: 560,
-    qualite: 55,
+    largeur: 1000,
+    hauteur: 612,
+    qualite: 58,
+    affichage: 'mur',
     vues: [
-      { qui: 'ecran', sorte: 'ecran', x: 236, y: 64, l: 708, h: 406 },
-      { qui: 'page', sorte: 'tel', x: 16, y: 14, l: 261, h: 532 },
+      { qui: 'ecran', sorte: 'ecran', x: 270, y: 96, l: 718, h: 412 },
+      { qui: 'page', sorte: 'tel', x: 14, y: 12, l: 289, h: 588 },
     ],
   },
   decor: DEBOUT,
@@ -53,9 +59,14 @@ const PLANS = {
   bonhomme: DEBOUT,
   paysage: {
     largeur: 800,
-    hauteur: 400,
+    hauteur: 800,
+    qualite: 62,
+    affichage: 'mur',
     appareil: COUCHE,
-    vues: [{ qui: 'page', sorte: 'tel', x: 10, y: 10, l: 780, h: 380 }],
+    vues: [
+      { qui: 'ecran', sorte: 'ecran', x: 50, y: 14, l: 700, h: 402 },
+      { qui: 'page', sorte: 'tel', x: 30, y: 430, l: 740, h: 360 },
+    ],
   },
   ecran: {
     largeur: 800,
@@ -99,7 +110,7 @@ async function filmer(nom) {
   const parcours = await Parcours.ouvrir();
   try {
     await parcours.soiree.regler('sansPereNoel', true); // quelqu'un peut en avoir très peur
-    await parcours.soiree.regler('affichage', 'une');
+    await parcours.soiree.regler('affichage', plan.affichage ?? 'une');
     await parcours.soiree.regler('ecartes', ECARTES);
     await remplirLAlbum(parcours, path.join(ATELIER, 'album'));
     const tournage = await ouvrirLesPages(parcours, plan.appareil);

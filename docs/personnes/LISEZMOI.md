@@ -8,10 +8,14 @@ dans ce dépôt. Elles s'ajoutent à celles de [`tests/photos`](../../tests/phot
 | `amoureux.jpg`       | un couple de jeunes gens, en format debout                    |
 | `barbu.jpg`          | un homme seul, barbu, en format debout                        |
 | `collegues.jpg`      | quatre collègues côte à côte                                  |
+| `copains.jpg`        | quatre amis qui rient                                         |
+| `couple.jpg`         | un couple tempe contre tempe, en format debout                |
+| `equipe.jpg`         | cinq adultes côte à côte                                      |
 | `grande-tablee.jpg`  | six adultes debout, de vingt à soixante-dix ans               |
 | `grands-parents.jpg` | un couple âgé, elle avec des lunettes, lui avec une moustache |
 | `rieuse.jpg`         | une femme seule qui rit, en format debout                     |
 | `trois-amis.jpg`     | trois amis qui rient                                          |
+| `voisines.jpg`       | deux amies hilares, en format debout                          |
 
 Outil : `image_gen` (OpenAI), par le CLI Codex, skill genere-image, option `--moteur codex`, le 16 décembre 2026. Puis réduction à 1600 pixels,
 JPEG de qualité 85, sans métadonnées.
