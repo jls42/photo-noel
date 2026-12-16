@@ -32,6 +32,8 @@ ligne. Coupe cette sauvegarde avant la fête, et regarde la galerie à la fin.
   et ne garde rien des visages, sauf leur place dans l'image, pour bien cadrer la photo sur l'écran.
 - **La photo envoyée est redessinée** : ni position GPS, ni modèle du téléphone. Son nom dit seulement le jour et l'heure de l'envoi.
 - **Le grand écran et les photos ne s'ouvrent que sur le PC.** Un téléphone entre avec le code secret du QR code.
+- **Le bouton « Télé », si tu t'en sers**, envoie l'image de l'écran à la télé que tu choisis, par ton réseau. C'est le navigateur qui
+  s'en charge.
 - **Les pages n'ont pas le droit d'appeler Internet** : le navigateur le leur interdit. Seules l'installation et la mise à jour
   vont sur GitHub, quand tu les demandes.
 

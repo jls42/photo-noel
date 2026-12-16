@@ -74,6 +74,12 @@ En haut de chaque film, le grand écran : la photo y arrive dès qu'on l'envoie.
   <img src="docs/films/ecran.webp" width="800" alt="Film : le grand écran montre une photo, puis un mur de vingt photos, un sapin dont les boules sont les photos, et une boule à neige" />
 </p>
 
+**Et pour le jour de l'an**, on change de fête d'un clic :
+
+<p align="center">
+  <img src="docs/films/nouvel-an.webp" width="900" alt="Film, avant et après : quatre groupes photographiés dans une salle toute simple se retrouvent devant la tour Eiffel, au bal des pingouins, sur la Lune, puis devant Big Ben, en smoking ou avec des plumes, sous les feux d'artifice" />
+</p>
+
 C'est la vraie appli, filmée en marche. Les personnes, elles, n'existent pas : elles ont été inventées par une IA.
 
 ## ☕ Soutenir le projet
@@ -91,7 +97,7 @@ chocolat chaud. Ou une bière !
 - **Réseau** : le partage de connexion du téléphone suffit. Sinon, le PC crée son propre Wi-Fi, ou passe par Internet :
   on choisit en haut de l'écran.
 
-Noël est la première fête. Pour un mariage, un anniversaire ou Halloween, il suffit d'ajouter des images :
+Noël et le jour de l'an sont prêts. Pour un mariage, un anniversaire ou Halloween, il suffit d'ajouter des images :
 voir [« Créer un thème »](#créer-un-thème-ajouter-un-fond).
 
 ## Installer
@@ -191,12 +197,15 @@ Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le
 
 ## Ce qu'on peut faire
 
+- **Choisir la fête**, dans les réglages du PC : Noël, ou **le jour de l'an**. Les lieux, les accessoires, les titres et le petit mot la
+  suivent. Pour le Nouvel An : Paris, Londres, Tokyo, la Lune ou le bal des pingouins, du smoking au loup doré, avec du champagne ou
+  une bière trouble. Une case enlève tout alcool.
 - **Changer de lieu** : atelier des lutins, aurore boréale, mur de cadeaux, traîneau devant la lune… Le téléphone détache les
   gens du mur de la salle, fauteuil compris, et les y emmène. **Ou sans fond** : la photo reste entière, avec ses bonnets, quand la
   salle est déjà décorée. Cela se choisit avant la photo comme après.
 - **Porter un bonnet, des bois de renne ou une couronne**, et inviter des lutins, des rennes ou un renard. Tout se déplace au
   doigt, se réduit et s'agrandit. Un accessoire peut aller à tout le monde, ou à une seule personne, et un bonnet se porte avec une écharpe.
-- **Deux familles d'images, au choix** : _comme en vrai_, avec 29 lieux, 23 accessoires et 27 personnages qui ressemblent à de vraies
+- **Pour Noël, deux familles d'images** : _comme en vrai_, avec 29 lieux, 23 accessoires et 27 personnages qui ressemblent à de vraies
   photos, ou _en dessin_, avec 20 lieux, 49 accessoires et 40 personnages. Ou les deux ensemble.
 - **« Surprise »** tire tout au sort, à chaque photo.
 - **On choisit sur le PC** ce que les téléphones proposent, case par case. Une seule retire toute trace du père Noël, si quelqu'un
@@ -204,6 +213,8 @@ Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le
 - **Un photomaton** : le téléphone sur un support, le filtre en direct et un minuteur de trois secondes.
 - **Quatre façons de montrer les photos** : une par une, en mur, en sapin dont les boules sont les photos, ou
   dans une boule à neige. Ou un peu de tout.
+- **Sur une télé** aussi : la touche T envoie l'écran vers un Chromecast, une télé compatible ou un second écran, depuis Chrome ou
+  Edge.
 - **Les invités** peuvent aussi prendre des photos, avec leur propre téléphone. Elles attendent l'accord du
   téléphone principal avant de s'afficher.
 - **Chacun décide** : l'aperçu se montre avant l'envoi, et « Retirer » efface vraiment la photo.

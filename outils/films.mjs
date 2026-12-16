@@ -1,6 +1,6 @@
 // Tourne les films du README : la vraie appli, dans un vrai Chrome, avec des personnes inventées.
 //
-//   node outils/films.mjs [magie fete decor accessoires bonhomme paysage ecran]
+//   node outils/films.mjs [magie nouvelAn fete decor accessoires bonhomme paysage ecran]
 
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -35,15 +35,19 @@ const COUCHE = devices['Pixel 7 landscape'];
 /** Un téléphone géant, pour que la photo seule remplisse l'image sans flou. */
 const GEANT = { ...devices['Pixel 7'], viewport: { width: 1000, height: 1500 }, deviceScaleFactor: 1 };
 
+/** La photo seule, en grand, sans les boutons. */
+const AVANT_APRES = {
+  largeur: 900,
+  hauteur: 600,
+  qualite: 74,
+  appareil: GEANT,
+  vues: [{ qui: 'page', sorte: 'plein', cible: '#toile', x: 0, y: 0, l: 900, h: 600 }],
+};
+
 /** Chaque film : sa taille, ce qu'on y voit, et l'appareil s'il n'est pas tenu debout. */
 const PLANS = {
-  magie: {
-    largeur: 900,
-    hauteur: 600,
-    qualite: 74,
-    appareil: GEANT,
-    vues: [{ qui: 'page', sorte: 'plein', cible: '#toile', x: 0, y: 0, l: 900, h: 600 }],
-  },
+  magie: AVANT_APRES,
+  nouvelAn: { ...AVANT_APRES, fete: 'jour-de-l-an', fichier: 'nouvel-an' },
   fete: {
     largeur: 1000,
     hauteur: 612,
@@ -113,13 +117,14 @@ async function filmer(nom) {
     await parcours.soiree.regler('affichage', plan.affichage ?? 'une');
     await parcours.soiree.regler('ecartes', ECARTES);
     await remplirLAlbum(parcours, path.join(ATELIER, 'album'));
+    await parcours.soiree.regler('fete', plan.fete ?? 'noel');
     const tournage = await ouvrirLesPages(parcours, plan.appareil);
     const prises = [];
     await enSuite([...scenes[nom].entries()], async ([rang, scene]) => {
       prises.push(await tourner(tournage, scene, plan.vues, `${atelier}-${rang}`));
     });
     const { secondes, octets } = await monter(parcours.navigateur, plan, prises, atelier);
-    await fs.copyFile(`${atelier}.webp`, path.join(FILMS, `${nom}.webp`));
+    await fs.copyFile(`${atelier}.webp`, path.join(FILMS, `${plan.fichier ?? nom}.webp`));
     console.log(`${nom} : ${secondes} s, ${Math.round(octets / 1000)} Ko`);
   } finally {
     await parcours.finir();
