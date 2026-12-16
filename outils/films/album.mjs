@@ -14,16 +14,19 @@ const tour = (liste, rang) => liste[rang % liste.length];
 
 async function photographierToutLeMonde(parcours) {
   const page = await parcours.telephone();
-  await enSuite([...Array(NOMBRE).keys()], async (rang) => {
-    const tenue = {
-      fond: tour(LIEUX, rang),
-      accessoires: tour(TENUES, rang),
-      decorations: [tour(COMPAGNONS, rang)],
-    };
-    await preparer({ parcours, page }, tour(GENS, rang), tenue);
-    await page.click('#envoyer');
-    await attendreResultat(page);
-  });
+  await enSuite(
+    Array.from({ length: NOMBRE }, (_, rang) => rang),
+    async (rang) => {
+      const tenue = {
+        fond: tour(LIEUX, rang),
+        accessoires: tour(TENUES, rang),
+        decorations: [tour(COMPAGNONS, rang)],
+      };
+      await preparer({ parcours, page }, tour(GENS, rang), tenue);
+      await page.click('#envoyer');
+      await attendreResultat(page);
+    },
+  );
   await page.context().close();
 }
 

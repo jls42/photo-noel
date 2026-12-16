@@ -1,5 +1,16 @@
 # Trombine
 
+<!-- langues -->
+
+<details>
+<summary>🌍 Langues · Languages</summary>
+
+**Français** · [English](docs/langues/README.en.md) · [Español](docs/langues/README.es.md) · [Português](docs/langues/README.pt.md) · [Deutsch](docs/langues/README.de.md) · [Italiano](docs/langues/README.it.md) · [Nederlands](docs/langues/README.nl.md) · [Svenska](docs/langues/README.sv.md) · [Polski](docs/langues/README.pl.md) · [Română](docs/langues/README.ro.md) · [العربية](docs/langues/README.ar.md) · [हिन्दी](docs/langues/README.hi.md) · [中文](docs/langues/README.zh.md) · [日本語](docs/langues/README.ja.md) · [한국어](docs/langues/README.ko.md)
+
+</details>
+
+<!-- /langues -->
+
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
 ![Licence : AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)

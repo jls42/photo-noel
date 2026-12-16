@@ -54,7 +54,12 @@ export default [
   },
   {
     // Un essai raconte une soirée du début à la fin dans un vrai navigateur : il est plus long, et il attend.
-    files: ['tests/**', 'guide/**', 'outils/{demo,captures,corde,films}.mjs', 'outils/films/**'],
+    files: [
+      'tests/**',
+      'guide/**',
+      'outils/{demo,captures,corde,films,langues}.mjs',
+      'outils/{films,langues}/**',
+    ],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
     rules: {
       'max-lines-per-function': ['error', { max: 60, skipBlankLines: true, skipComments: true }],
