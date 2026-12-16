@@ -1,0 +1,34 @@
+{
+  "nom": "Minuit en fête",
+  "ordre": 31,
+  "fetes": ["jour-de-l-an"],
+  "icone": "boule-facettes",
+  "fonds": ["feu-d-artifice-fleuve", "lanternes-volantes", "allee-de-lumieres", "tunnel-de-lumieres"],
+  "images": {
+    "couronne-ballons": { "fichier": "couronne-ballons.webp", "gauche": [85, 410], "droite": [640, 410] },
+    "guirlande-cou": { "fichier": "guirlande-cou.webp", "gauche": [1, 230], "droite": [809, 228] },
+    "boule-facettes": { "nom": "Boule à facettes", "fichier": "boule-facettes.webp" }
+  },
+  "tenues": {
+    "ballons": {
+      "nom": "Serre-tête de ballons",
+      "icone": "couronne-ballons",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "couronne-ballons", "largeur": 1.1, "y": -0.07 }
+      ]
+    },
+    "collier": {
+      "nom": "Collier d'étoiles",
+      "icone": "guirlande-cou",
+      "calques": [{ "pose": "cou", "image": "guirlande-cou", "largeur": 1.12, "y": 0.8 }, { "pose": "joues" }]
+    }
+  },
+  "decor": {
+    "devant": [
+      { "element": "personnage", "images": ["boule-facettes"] },
+      { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },
+      { "element": "flocons", "nombre": 70, "couleur": "255, 214, 120" }
+    ]
+  }
+}

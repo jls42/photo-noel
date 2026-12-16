@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, test } from 'node:test';
 
+import { proposer } from '../lib/themes/offre.mjs';
 import { estDe, FETES, feteDe, plaque, PREMIERE } from '../public/commun/fetes.mjs';
 import { Soiree } from './aides.mjs';
 
@@ -73,4 +74,20 @@ test('changer de fête prévient les téléphones, et change le petit mot si per
 test('une fête inconnue est refusée, et un ancien réglage sans fête reste à Noël', async () => {
   assert.equal((await soiree.regler('fete', 'carnaval-de-mars')).status, 400);
   assert.equal(soiree.application.reglages.valeurs.fete, 'noel');
+});
+
+test('« Sans alcool » : plus un verre, ni à poser ni dans les lieux, et le reste ne bouge pas', () => {
+  const images = { verre: { fichier: 'verre.webp', alcool: true }, ballons: { fichier: 'ballons.webp' } };
+  const decor = { devant: [{ element: 'personnage', images: ['verre', 'ballons'] }] };
+  const catalogue = {
+    themes: [{ id: 'minuit', images, tenues: {}, decor }],
+    fonds: [{ id: 'bar', alcool: true }, { id: 'place' }],
+  };
+  const reglages = { fete: 'noel', style: 'tout', ecartes: [] };
+  const montre = ({ themes, fonds }) => [themes[0].decor.devant[0].images, fonds.map(({ id }) => id)];
+  assert.deepEqual(montre(proposer(catalogue, reglages)), [
+    ['verre', 'ballons'],
+    ['bar', 'place'],
+  ]);
+  assert.deepEqual(montre(proposer(catalogue, { ...reglages, sansAlcool: true })), [['ballons'], ['place']]);
 });

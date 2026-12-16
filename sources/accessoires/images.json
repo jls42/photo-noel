@@ -193,5 +193,32 @@
   "barbe-vraie": { "themes": ["vrai-pere-noel"], "accroche": "barbe" },
   "bonnet-pere-noel-vrai": { "themes": ["vrai-pere-noel"], "accroche": "bord" },
   "pere-noel-vrai": { "themes": ["vrai-pere-noel"], "accroche": "aucune" },
-  "mere-noel-vraie": { "themes": ["vrai-pere-noel"], "accroche": "aucune" }
+  "mere-noel-vraie": { "themes": ["vrai-pere-noel"], "accroche": "aucune" },
+  "serre-tete-etoiles": {
+    "themes": ["reveillon-dore"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 400],
+    "estompe": [0, 0.12]
+  },
+  "diademe-etoiles": {
+    "themes": ["reveillon-dore"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 400],
+    "estompe": [0, 0.12]
+  },
+  "echarpe-paillettes": {
+    "themes": ["reveillon-dore"],
+    "accroche": "col",
+    "coupe": [0, 240, 0, 0],
+    "estompe": [0.06, 0]
+  },
+  "ballons": { "themes": ["reveillon-dore"], "accroche": "aucune" },
+  "couronne-ballons": {
+    "themes": ["minuit-en-fete"],
+    "accroche": "bouts",
+    "coupe": [0, 0, 0, 420],
+    "estompe": [0, 0.12]
+  },
+  "guirlande-cou": { "themes": ["minuit-en-fete"], "accroche": "col", "estompe": [0.06, 0] },
+  "boule-facettes": { "themes": ["minuit-en-fete"], "accroche": "aucune" }
 }
