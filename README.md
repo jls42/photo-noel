@@ -1,5 +1,20 @@
 # Trombine
 
+![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
+![Licence : AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
+[![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/91d450c2990f4f2a9bbd2d45dafb5ce4)](https://app.codacy.com/gh/jls42/trombine/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=bugs)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+[![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
+
 **Toutes les trombines sur le grand écran !** Tu prends les gens en photo avec ton téléphone. Deux secondes plus tard, les voilà
 au pays de Noël, et toute la salle les voit sur le grand écran.
 
@@ -11,7 +26,10 @@ Comme un filtre Snapchat, mais **sur place** : aucune appli à installer sur les
 photos restent chez toi. Il te faut un téléphone, un PC sous Windows ou Linux, et un projecteur ou une télé.
 
 [![Installer](https://img.shields.io/badge/Installer-2_minutes-a3161f?style=for-the-badge)](#installer)
-[![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/jls)
+[![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-7b3f00?style=for-the-badge)](https://paypal.me/jls)
+
+Un projet de **[jls42.org](https://jls42.org)**, mon blog sur le cloud et l'intelligence artificielle. Une question, une idée ?
+Écrivez-moi : [contact@jls42.org](mailto:contact@jls42.org).
 
 ## En images
 
@@ -52,7 +70,7 @@ C'est la vraie appli, filmée en marche. Les personnes, elles, n'existent pas : 
 Trombine est gratuit et open source. Si ça vous plaît et que vous voulez donner un coup de pouce, vous pouvez m'offrir un
 chocolat chaud. Ou une bière !
 
-[![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/jls)
+[![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 ## Comment ça marche
 
@@ -219,24 +237,6 @@ expliqué dans [themes/LISEZMOI.md](themes/LISEZMOI.md).
 
 Node 24 ou plus, et Chrome pour les essais. `npm install`, `npm start`, puis <http://localhost:8420/ecran>. Les
 règles, les commandes et le plan du code sont dans [CLAUDE.md](CLAUDE.md). `node outils/films.mjs` refait les films de cette page.
-
-![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
-![Licence : AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
-
-[![CodeFactor](https://www.codefactor.io/repository/github/jls42/trombine/badge)](https://www.codefactor.io/repository/github/jls42/trombine)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/91d450c2990f4f2a9bbd2d45dafb5ce4)](https://app.codacy.com/gh/jls42/trombine/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=bugs)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
-[![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
 
 ## Ce qui vient d'ailleurs
 
