@@ -4,7 +4,7 @@
 #   powershell -ExecutionPolicy Bypass -File outils\essai-protection.ps1 -Kit <dossier Trombine>
 #
 # Pour l'intégration continue : la politique reste, la machine doit être jetable.
-param([Parameter(Mandatory)][string]$Kit, [string]$Installeur)
+param([Parameter(Mandatory)][string]$Kit)
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '..\windows\dire.ps1')
@@ -58,18 +58,6 @@ Verifier 'le Wi-Fi répond toujours pareil' ((Reponse) -eq $avant)
 foreach ($outil in 'node.exe', 'cloudflared.exe') {
     $version = & (Join-Path $programme $outil) --version
     Verifier "$outil est accepté ($version)" ($LASTEXITCODE -eq 0)
-}
-# L'installeur, lui, n'est pas signé : sous cette protection, il n'aboutit pas, et le README donne alors l'autre chemin. Si ce
-# n'est plus vrai un jour, tant mieux : il faudra le dire dans le README. Il est lancé directement, et non comme d'un double-clic :
-# un refus de Windows revient alors en erreur, au lieu d'ouvrir une fenêtre qui attend une réponse.
-if ($Installeur) {
-    $demande = New-Object Diagnostics.ProcessStartInfo (Resolve-Path $Installeur).Path, '/S'
-    $demande.UseShellExecute = $false
-    $passage = try { [Diagnostics.Process]::Start($demande) } catch { Dire "  Windows répond : $($_.Exception.GetBaseException().Message)" }
-    $abouti = $passage -and $passage.WaitForExit(90000) -and $passage.ExitCode -eq 0
-    if ($passage -and $passage.HasExited) { Dire "  code de fin : $($passage.ExitCode)" }
-    if ($passage -and -not $passage.HasExited) { $passage.Kill() }
-    Dire "  Installer-Trombine.exe sous cette protection : $(if ($abouti) { 'il aboutit, le README peut le dire' } else { 'il n''aboutit pas' })" 'Yellow'
 }
 cmd /c "`"$(Join-Path $env:ProgramFiles 'Trombine\DESINSTALLER.cmd')`" -SansQuestion <nul" | Out-Null
 Verifier 'la désinstallation va au bout' (-not (Test-Path (Join-Path $env:ProgramFiles 'Trombine')))

@@ -111,23 +111,6 @@ Ensuite, l'écran, les touches et les téléphones sont les mêmes.
 
 Windows 10 ou 11. Il faut pouvoir répondre « Oui » quand Windows demande une autorisation.
 
-[![Télécharger pour Windows](https://img.shields.io/badge/T%C3%A9l%C3%A9charger_pour_Windows-a3161f?style=for-the-badge)](https://github.com/jls42/trombine/releases/latest/download/Installer-Trombine.exe)
-
-1. Clique sur ce bouton : il donne un seul fichier, **Installer-Trombine.exe**, environ 130 Mo, toujours dans la dernière version.
-2. Ouvre-le. Windows ne connaît pas encore Trombine, et se méfie la première fois :
-   - le navigateur hésite à le garder ? Dans ses téléchargements, choisis **Conserver** ;
-   - « Windows a protégé votre ordinateur » ? **Informations complémentaires**, puis **Exécuter quand même** ;
-   - il demande une autorisation : **Oui**.
-3. Touche **Installer**, puis **Fermer** : Trombine s'ouvre. La prochaine fois, son icône est sur le bureau.
-
-**Pourquoi cet avertissement ?** Windows le montre pour tout programme sans signature, et une signature se paie. Trombine est gratuit, et
-tout son code est ici.
-
-#### Windows refuse, sans proposer de continuer ?
-
-Certains Windows 11 ont un « Contrôle intelligent des applications » qui n'accepte que les programmes signés. Une ligne à coller fait
-la même installation, sans ce barrage :
-
 1. Ouvre le menu **Démarrer**, tape `powershell`, puis clique sur **Windows PowerShell**.
 2. Copie cette ligne avec le bouton à sa droite, colle-la dans la fenêtre d'un clic droit, puis **Entrée** :
 
@@ -191,25 +174,25 @@ Pour un PC sans Internet, avec une clé USB, ou simplement si tu préfères.
 
 ### Windows et Linux, côte à côte
 
-|                         | Windows                                                       | Linux                                                                               |
-| ----------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Ouvrir                  | « Trombine », sur le bureau                                   | « Trombine », dans le menu des applications                                         |
-| Le grand écran          | dans Edge, en plein écran                                     | dans Chrome, Edge ou Chromium, en plein écran ; sinon dans ton navigateur, touche F |
-| Le projecteur           | Windows + P, puis « Dupliquer »                               | les réglages d'affichage, ou souvent Windows + P                                    |
-| Retrouver les photos    | « Photos de Trombine », sur le bureau                         | « Photos de Trombine », dans le menu                                                |
-| Leur dossier            | `Trombine\photos`, dans ton dossier personnel                 | `~/Trombine/photos`                                                                 |
-| Quitter                 | touche E                                                      | touche E                                                                            |
-| Mettre à jour           | menu Démarrer, « Mettre à jour Trombine », ou le même fichier | menu, « Mettre à jour Trombine », ou la même ligne                                  |
-| Désinstaller            | Paramètres, « Applications installées »                       | menu, « Désinstaller Trombine »                                                     |
-| Où va le programme      | `C:\Program Files\Trombine`, 260 Mo                           | `~/.local/share/trombine`, 280 Mo                                                   |
-| Pour qui                | tous les comptes du PC                                        | ton compte seulement                                                                |
-| Droits d'administrateur | un « Oui », pour ce dossier et le pare-feu                    | aucun, sauf pour `curl` et le pare-feu                                              |
-| Pare-feu                | une règle, posée puis enlevée avec le programme               | pas touché : c'est toi qui lances la commande                                       |
+|                         | Windows                                                     | Linux                                                                               |
+| ----------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Ouvrir                  | « Trombine », sur le bureau                                 | « Trombine », dans le menu des applications                                         |
+| Le grand écran          | dans Edge, en plein écran                                   | dans Chrome, Edge ou Chromium, en plein écran ; sinon dans ton navigateur, touche F |
+| Le projecteur           | Windows + P, puis « Dupliquer »                             | les réglages d'affichage, ou souvent Windows + P                                    |
+| Retrouver les photos    | « Photos de Trombine », sur le bureau                       | « Photos de Trombine », dans le menu                                                |
+| Leur dossier            | `Trombine\photos`, dans ton dossier personnel               | `~/Trombine/photos`                                                                 |
+| Quitter                 | touche E                                                    | touche E                                                                            |
+| Mettre à jour           | menu Démarrer, « Mettre à jour Trombine », ou la même ligne | menu, « Mettre à jour Trombine », ou la même ligne                                  |
+| Désinstaller            | Paramètres, « Applications installées »                     | menu, « Désinstaller Trombine »                                                     |
+| Où va le programme      | `C:\Program Files\Trombine`, 260 Mo                         | `~/.local/share/trombine`, 280 Mo                                                   |
+| Pour qui                | tous les comptes du PC                                      | ton compte seulement                                                                |
+| Droits d'administrateur | un « Oui », pour ce dossier et le pare-feu                  | aucun, sauf pour `curl` et le pare-feu                                              |
+| Pare-feu                | une règle, posée puis enlevée avec le programme             | pas touché : c'est toi qui lances la commande                                       |
 
 Rien ne démarre avec le PC. Mettre à jour garde tes photos et tes réglages ; désinstaller aussi, sauf si tu demandes de les effacer.
 
-**Envie de savoir ce que cela fait sur ton PC ?** [INSTALLATION.md](INSTALLATION.md) l'explique pas à pas, pour
-[Windows](INSTALLATION.md#sous-windows) et pour [Linux](INSTALLATION.md#sous-linux).
+**Envie de savoir ce que fait la ligne avant de la coller ?** [INSTALLATION.md](INSTALLATION.md) l'explique mot à mot, pour
+[Windows](INSTALLATION.md#la-ligne-à-coller-mot-à-mot) et pour [Linux](INSTALLATION.md#sous-linux).
 
 Le [mode d'emploi](GUIDE.pdf) tient sur une page recto verso, et s'ouvre aussi dans le programme avec la touche A. Il est écrit pour
 Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le reste est pareil.

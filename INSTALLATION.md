@@ -1,6 +1,6 @@
 # Ce que l'installation fait sur ton PC
 
-Ouvrir un fichier ou coller une ligne venus d'Internet demande de la confiance. Voici tout ce qui se passe, et comment le vérifier. La page commence par
+Coller une ligne dans un terminal demande de la confiance. Voici tout ce qui se passe, et comment le vérifier. La page commence par
 Windows ; [Linux](#sous-linux) vient ensuite, avec les mêmes questions.
 
 ## En bref
@@ -16,18 +16,6 @@ démarre avec elle, ses variables, ses certificats et le réglage de sécurité 
 tournait, il n'a ouvert aucune connexion vers l'extérieur.
 
 ## Sous Windows
-
-### Le fichier à ouvrir, Installer-Trombine.exe
-
-C'est le dossier `Trombine`, le même que dans le ZIP, dans une enveloppe qui s'ouvre d'un double-clic. Il demande les droits
-d'administrateur, se déplie dans un dossier temporaire qu'il efface ensuite, et lance [`installation.ps1`](windows/installation.ps1) :
-les étapes 4 à 9 ci-dessous, et rien d'autre. Sa recette est [dans ce dépôt](windows/installeur.nsi), assemblée avec
-[NSIS](https://nsis.sourceforge.io), un outil libre.
-
-**Il n'est pas signé** : une signature se paie. Windows prévient donc la première fois, et la protection « Smart App Control » de certains
-Windows 11 le refuse. La ligne qui suit fait alors la même installation.
-
-À chaque changement, une machine Windows neuve de GitHub l'ouvre, touche ses boutons, et vérifie que Trombine répond.
 
 ### La ligne à coller, mot à mot
 

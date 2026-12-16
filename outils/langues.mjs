@@ -41,12 +41,8 @@ const LIBELLES = [
   'Par Internet',
   'Le Wi-Fi de ce PC',
 ];
-/** Les deux boutons de l'installeur Windows, en gras dans le texte. */
-const BOUTONS = ['Installer', 'Fermer'];
-const garderLesLibelles = (texte) => {
-  const sansGuillemets = LIBELLES.reduce((reste, nom) => reste.replaceAll(`« ${nom} »`, `\`${nom}\``), texte);
-  return BOUTONS.reduce((reste, nom) => reste.replaceAll(`**${nom}**`, `**\`${nom}\`**`), sansGuillemets);
-};
+const garderLesLibelles = (texte) =>
+  LIBELLES.reduce((reste, nom) => reste.replaceAll(`« ${nom} »`, `\`${nom}\``), texte);
 
 /** Ce que reçoit le traducteur : sans la barre, avec des liens qui partent de docs/langues. */
 const preparer = (francais) =>

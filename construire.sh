@@ -1,21 +1,17 @@
 #!/usr/bin/env bash
 # Assemble tout ce qui se publie, dans dist/ :
 #
-#   Installer-Trombine.exe        pour Windows, à ouvrir d'un double-clic
-#   Trombine/, Trombine.zip       pour Windows aussi ; le dossier se copie sur une clé USB
+#   Trombine/, Trombine.zip       pour Windows ; le dossier se copie aussi sur une clé USB
 #   Trombine-linux.tar.gz         pour Linux
 #   installer.ps1, installer.sh   l'installation en une ligne, pour l'un et pour l'autre
 #
-# La première fois, télécharge Node.js, cloudflared (le passage par Internet) et NSIS, qui fabrique l'installeur, et vérifie
-# leurs empreintes.
+# La première fois, télécharge Node.js et cloudflared (le passage par Internet), et vérifie leurs empreintes.
 set -euo pipefail
 
 cd "$(dirname "$0")"
 VERSION=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json)
 NODE="v24.24.0"
 TUNNEL="2026.12.1"
-# Celui de Debian, et non celui de ce système : avant la 3.11, un installeur se laissait piéger (CVE-2025-43715).
-NSIS="3.13-1"
 CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/trombine"
 WINDOWS="dist/Trombine"
 LINUX="dist/linux/Trombine"
@@ -52,14 +48,6 @@ telecharger "$CLOUDFLARED-windows-amd64.exe" "cloudflared-$TUNNEL.exe" \
 telecharger "$CLOUDFLARED-linux-amd64" "cloudflared-$TUNNEL-linux" \
   0b11d07d65a43a66da5f9a883a8defe8aa5da0d69b4cfcf461601cd32cbf7657
 
-DEBIAN="https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/n/nsis"
-telecharger "$DEBIAN/nsis_${NSIS}_amd64.deb" "nsis-$NSIS/programme.deb" \
-  12a93aea3d2ee7f54c6c6449cc0b72ed7fbf7de8f53b639974a0a983175c5f06
-telecharger "$DEBIAN/nsis-common_${NSIS}_all.deb" "nsis-$NSIS/commun.deb" \
-  5d66cf54a09214dd7874a038a94af42894066d1fb136d662619528b0c7ed1c8c
-ATELIER="$CACHE/nsis-$NSIS"
-for paquet in programme commun; do dpkg-deb -x "$ATELIER/$paquet.deb" "$ATELIER"; done
-
 rm -rf dist
 
 # --- Windows : des fins de ligne CRLF
@@ -82,12 +70,6 @@ done
 for fichier in borne.ps1 borne.cs; do en_crlf "borne/$fichier" "$PROGRAMME/borne/$fichier"; done
 cp windows/CLAUDE.md GUIDE.pdf AFFICHETTE.pdf "$WINDOWS/"
 (cd dist && zip -qr Trombine.zip Trombine)
-# L'image de côté : nos amis de l'hiver, qui ne font peur à personne.
-convert \( themes/_fonds/foret-aux-lanternes.webp -resize x628 -gravity center -extent 328x628 \) \
-  \( public/images/amis.webp -resize 316x \) -gravity south -geometry +0+14 -composite BMP3:"$ATELIER/cote.bmp"
-NSISDIR="$ATELIER/usr/share/nsis" "$ATELIER/usr/bin/makensis" -V2 -WX -INPUTCHARSET UTF8 \
-  -DVERSION="$VERSION" -DKIT="$PWD/$WINDOWS" -DIMAGE="$ATELIER/cote.bmp" \
-  -DSORTIE="$PWD/dist/Installer-Trombine.exe" windows/installeur.nsi
 
 # --- Linux
 PROGRAMME="$LINUX/programme"
@@ -105,4 +87,4 @@ rm -r dist/linux
 en_crlf windows/installer.ps1 dist/installer.ps1
 cp linux/installer.sh GUIDE.pdf AFFICHETTE.pdf dist/
 echo "$VERSION" > dist/version.txt
-du -sh "$WINDOWS" dist/Trombine.zip dist/Installer-Trombine.exe dist/Trombine-linux.tar.gz
+du -sh "$WINDOWS" dist/Trombine.zip dist/Trombine-linux.tar.gz

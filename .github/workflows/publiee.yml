@@ -33,26 +33,6 @@ jobs:
           }
           throw 'Le programme publié ne répond pas.'
 
-  installeur:
-    name: Le bouton du README, sous Windows
-    runs-on: windows-latest
-    timeout-minutes: 10
-    steps:
-      - name: Installation, puis lancement
-        shell: powershell
-        run: |
-          curl.exe --fail --location --silent --show-error --output Installer-Trombine.exe https://github.com/jls42/trombine/releases/latest/download/Installer-Trombine.exe
-          $passage = Start-Process .\Installer-Trombine.exe '/S' -Wait -PassThru
-          if ($passage.ExitCode) { throw "L'installeur a rendu $($passage.ExitCode)." }
-          $fiche = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
-          "Version installée : $((Get-ItemProperty $fiche).DisplayVersion)"
-          cmd /c "`"$env:ProgramFiles\Trombine\DEMARRER.cmd`""
-          foreach ($seconde in 1..30) {
-            if ((curl.exe -s --max-time 1 http://localhost:8420/sante) -eq 'trombine') { 'Le programme répond.'; exit 0 }
-            Start-Sleep 1
-          }
-          throw 'Le programme publié ne répond pas.'
-
   linux:
     name: La ligne du README, sous Linux
     runs-on: ubuntu-latest
