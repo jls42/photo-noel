@@ -88,13 +88,13 @@ $code = EnSilence
 Verifier "la mise à jour aboutit ($code)" { $code -eq 0 -and -not (NotreNode) }
 
 Dire 'Quand quelque chose coince'
-$retenu = [IO.File]::Open((Join-Path $installe 'programme\icone.ico'), 'Open', 'Read', 'None')
-Remove-Item $fiche -Recurse
-(Get-Item (Join-Path $installe 'programme\version.txt')).LastWriteTime = '2001-01-01'
+# Un fichier à remplacer, mais qu'un autre programme retient : la copie ne peut pas aboutir.
+$version_posee = Join-Path $installe 'programme\version.txt'
+Set-Content $version_posee 'une vieille version'
+$retenu = [IO.File]::Open($version_posee, 'Open', 'Read', 'None')
 $code = EnSilence
 $retenu.Dispose()
-Dire "  fichier retenu : l'installeur rend $code, déclaré : $(Test-Path $fiche)"
-Verifier 'il ne dit pas que c''est prêt quand ce ne l''est pas' { ($code -eq 0) -eq (Test-Path $fiche) }
+Verifier "il ne dit pas que c'est prêt quand ce ne l'est pas ($code)" { $code -eq 3 }
 
 $code = EnSilence
 Verifier 'et on peut recommencer' { $code -eq 0 -and (Test-Path $fiche) }

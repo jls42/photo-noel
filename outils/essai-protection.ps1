@@ -59,12 +59,14 @@ foreach ($outil in 'node.exe', 'cloudflared.exe') {
     $version = & (Join-Path $programme $outil) --version
     Verifier "$outil est accepté ($version)" ($LASTEXITCODE -eq 0)
 }
-# L'installeur, lui, n'est pas signé : cette protection le refuse, et le README donne alors l'autre chemin. Si ce n'est plus
-# vrai un jour, tant mieux : il faudra le dire dans le README.
+# L'installeur, lui, n'est pas signé : sous cette protection, il n'aboutit pas, et le README donne alors l'autre chemin. Si ce
+# n'est plus vrai un jour, tant mieux : il faudra le dire dans le README.
 if ($Installeur) {
     Set-Content $Installeur -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3" # comme venu du navigateur
-    $refus = try { $null = Start-Process $Installeur '/S' -Wait -PassThru; 'aucun' } catch { $_.Exception.Message }
-    Dire "  Installer-Trombine.exe, refus : $refus" 'Yellow'
+    $passage = try { Start-Process $Installeur '/S' -PassThru } catch { Dire "  $($_.Exception.Message)" }
+    $abouti = $passage -and $passage.WaitForExit(90000) -and $passage.ExitCode -eq 0
+    if ($passage -and -not $passage.HasExited) { $passage.Kill() }
+    Dire "  Installer-Trombine.exe sous cette protection : $(if ($abouti) { 'il aboutit, le README peut le dire' } else { 'il n''aboutit pas' })" 'Yellow'
 }
 cmd /c "`"$(Join-Path $env:ProgramFiles 'Trombine\DESINSTALLER.cmd')`" -SansQuestion <nul" | Out-Null
 Verifier 'la désinstallation va au bout' (-not (Test-Path (Join-Path $env:ProgramFiles 'Trombine')))
