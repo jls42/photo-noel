@@ -29,6 +29,23 @@
       "fichier": "pyramide-de-champagne.webp",
       "alcool": true,
       "grandeur": 0.9
+    },
+    "bouteille-de-champagne": {
+      "nom": "Bouteille de champagne",
+      "fichier": "bouteille-de-champagne.webp",
+      "alcool": true
+    },
+    "flute-de-champagne": {
+      "nom": "Flûte de champagne",
+      "fichier": "flute-de-champagne.webp",
+      "alcool": true,
+      "grandeur": 0.85
+    },
+    "bouteille-qui-saute": {
+      "nom": "Bouchon qui saute",
+      "fichier": "bouteille-qui-saute.webp",
+      "alcool": true,
+      "grandeur": 1.15
     }
   },
   "tenues": {
@@ -79,6 +96,9 @@
           "ours-fete",
           "coupes-de-champagne",
           "seau-a-champagne",
+          "bouteille-qui-saute",
+          "bouteille-de-champagne",
+          "flute-de-champagne",
           "branche-de-gui",
           "gateau-de-minuit",
           "pyramide-de-champagne"

@@ -27,6 +27,18 @@
       "fichier": "pyramide-de-champagne.webp",
       "alcool": true,
       "grandeur": 0.9
+    },
+    "flute-de-champagne": {
+      "nom": "Flûte de champagne",
+      "fichier": "flute-de-champagne.webp",
+      "alcool": true,
+      "grandeur": 0.85
+    },
+    "coupe-qui-deborde": {
+      "nom": "Coupe de champagne",
+      "fichier": "coupe-qui-deborde.webp",
+      "alcool": true,
+      "grandeur": 0.85
     }
   },
   "tenues": {
@@ -78,7 +90,9 @@
           "suricate-saxophone",
           "gramophone",
           "voiture-ancienne",
-          "pyramide-de-champagne"
+          "pyramide-de-champagne",
+          "flute-de-champagne",
+          "coupe-qui-deborde"
         ]
       },
       { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },

@@ -57,7 +57,7 @@ export default [
     files: [
       'tests/**',
       'guide/**',
-      'outils/{demo,captures,corde,films,langues}.mjs',
+      'outils/{demo,captures,corde,pancartes,en-webp,films,langues}.mjs',
       'outils/{films,langues}/**',
     ],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },

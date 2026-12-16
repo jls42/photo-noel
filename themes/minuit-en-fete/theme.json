@@ -32,7 +32,62 @@
     },
     "herissons-danseurs": { "nom": "Hérissons danseurs", "fichier": "herissons-danseurs.webp" },
     "horloge-minuit": { "nom": "Horloge de minuit", "fichier": "horloge-minuit.webp" },
-    "cotillons": { "nom": "Confettis", "fichier": "cotillons.webp" }
+    "cotillons": { "nom": "Confettis", "fichier": "cotillons.webp" },
+    "bouteille-qui-saute": {
+      "nom": "Bouchon qui saute",
+      "fichier": "bouteille-qui-saute.webp",
+      "alcool": true,
+      "grandeur": 1.15
+    },
+    "coupe-qui-deborde": {
+      "nom": "Coupe de champagne",
+      "fichier": "coupe-qui-deborde.webp",
+      "alcool": true,
+      "grandeur": 0.85
+    },
+    "langue-de-belle-mere": {
+      "fichier": "langue-de-belle-mere.webp",
+      "bouche": [0, 0],
+      "gauche": [1, 90],
+      "droite": [896, 32]
+    },
+    "pancarte-bonne-annee": {
+      "nom": "Pancarte « Bonne année ! »",
+      "fichier": "pancarte-bonne-annee.webp",
+      "regard": "face",
+      "grandeur": 0.8
+    },
+    "pancarte-bonne-sante": {
+      "nom": "Pancarte « Et surtout, la santé ! »",
+      "fichier": "pancarte-bonne-sante.webp",
+      "regard": "face",
+      "grandeur": 0.8
+    },
+    "pancarte-bisous": {
+      "nom": "Pancarte « Bisous ! »",
+      "fichier": "pancarte-bisous.webp",
+      "regard": "face",
+      "grandeur": 0.6
+    },
+    "pancarte-chenille": {
+      "nom": "Pancarte « En avant la chenille ! »",
+      "fichier": "pancarte-chenille.webp",
+      "regard": "face",
+      "grandeur": 0.8
+    },
+    "pancarte-minuit": {
+      "nom": "Pancarte « Minuit, déjà ? »",
+      "fichier": "pancarte-minuit.webp",
+      "regard": "face",
+      "grandeur": 0.8
+    },
+    "pancarte-coupe": {
+      "nom": "Pancarte « Encore une coupe ! »",
+      "fichier": "pancarte-coupe.webp",
+      "regard": "face",
+      "grandeur": 0.8,
+      "alcool": true
+    }
   },
   "tenues": {
     "ballons": {
@@ -60,6 +115,14 @@
       "nom": "Collier d'étoiles",
       "icone": "guirlande-cou",
       "calques": [{ "pose": "cou", "image": "guirlande-cou", "largeur": 1.12, "y": 0.8 }, { "pose": "joues" }]
+    },
+    "langue": {
+      "nom": "Langue de belle-mère",
+      "icone": "langue-de-belle-mere",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "bouche", "image": "langue-de-belle-mere", "largeur": 0.9, "y": 0.02 }
+      ]
     }
   },
   "decor": {
@@ -71,10 +134,18 @@
           "renard-noeud",
           "lapin-danseur",
           "chouette-doree",
+          "bouteille-qui-saute",
+          "coupe-qui-deborde",
           "raton-confettis",
           "herissons-danseurs",
           "horloge-minuit",
-          "cotillons"
+          "cotillons",
+          "pancarte-bonne-annee",
+          "pancarte-bonne-sante",
+          "pancarte-bisous",
+          "pancarte-chenille",
+          "pancarte-minuit",
+          "pancarte-coupe"
         ]
       },
       { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },

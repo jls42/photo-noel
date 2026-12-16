@@ -95,6 +95,9 @@ la roue des couleurs) pour la seconde.
 Un personnage indique de quel côté il regarde (`"regard": "gauche"`), pour toujours se tourner vers les gens. Avec
 `"grandeur": 1.5`, il arrive plus grand : une reine n'a pas la taille d'un lutin.
 
+Une pancarte, ou toute image où l'on lit quelque chose, est vue de face : `"regard": "face"`, pour ne jamais s'afficher à l'envers. Si
+elle porte une année, `"annee": 2027` la retire dès qu'on en fête une autre.
+
 ## Ajouter une fête
 
 1. Une entrée dans `public/commun/fetes.mjs` : son nom, son souhait, et les titres des pages.

@@ -91,3 +91,15 @@ test('« Sans alcool » : plus un verre, ni à poser ni dans les lieux, et le re
   ]);
   assert.deepEqual(montre(proposer(catalogue, { ...reglages, sansAlcool: true })), [['ballons'], ['place']]);
 });
+
+test('une image qui porte une année ne se propose que pour celle-là', () => {
+  const images = { ballons: { fichier: 'ballons-2027.webp', annee: 2027 }, gui: { fichier: 'gui.webp' } };
+  const decor = { devant: [{ element: 'personnage', images: ['ballons', 'gui'] }] };
+  const catalogue = { themes: [{ id: 'minuit', images, tenues: {}, decor }], fonds: [] };
+  const le = (annee, mois, jour) =>
+    proposer(catalogue, { fete: 'noel', style: 'tout', ecartes: [] }, new Date(annee, mois, jour)).themes[0]
+      .decor.devant[0].images;
+  assert.deepEqual(le(2026, 11, 31), ['ballons', 'gui']);
+  assert.deepEqual(le(2027, 0, 1), ['ballons', 'gui']);
+  assert.deepEqual(le(2027, 11, 31), ['gui']);
+});

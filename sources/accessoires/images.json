@@ -329,5 +329,19 @@
   "branche-de-gui": { "themes": ["reveillon-dore"], "accroche": "aucune" },
   "gateau-de-minuit": { "themes": ["reveillon-dore"], "accroche": "aucune" },
   "pyramide-de-champagne": { "themes": ["reveillon-dore", "annees-folles"], "accroche": "aucune" },
-  "planche-de-bieres": { "themes": ["tour-du-monde"], "accroche": "aucune" }
+  "planche-de-bieres": { "themes": ["tour-du-monde"], "accroche": "aucune" },
+  "bouteille-de-champagne": { "themes": ["reveillon-dore", "tour-du-monde"], "accroche": "aucune" },
+  "flute-de-champagne": { "themes": ["reveillon-dore", "annees-folles"], "accroche": "aucune" },
+  "bouteille-qui-saute": { "themes": ["minuit-en-fete", "reveillon-dore"], "accroche": "aucune" },
+  "coupe-qui-deborde": { "themes": ["annees-folles", "minuit-en-fete"], "accroche": "aucune" },
+  "biere-blonde": { "themes": ["tour-du-monde"], "accroche": "aucune" },
+  "biere-rousse": { "themes": ["tour-du-monde"], "accroche": "aucune" },
+  "biere-noire": { "themes": ["tour-du-monde"], "accroche": "aucune" },
+  "langue-de-belle-mere": { "themes": ["minuit-en-fete"], "accroche": "cotes" },
+  "pancarte-bonne-annee": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
+  "pancarte-bonne-sante": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
+  "pancarte-bisous": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
+  "pancarte-chenille": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
+  "pancarte-minuit": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
+  "pancarte-coupe": { "themes": ["minuit-en-fete"], "accroche": "aucune" }
 }

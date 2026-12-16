@@ -53,7 +53,25 @@
       "fichier": "planche-de-bieres.webp",
       "alcool": true,
       "grandeur": 0.55
-    }
+    },
+    "bouteille-de-champagne": {
+      "nom": "Bouteille de champagne",
+      "fichier": "bouteille-de-champagne.webp",
+      "alcool": true
+    },
+    "biere-blonde": {
+      "nom": "Bière blonde",
+      "fichier": "biere-blonde.webp",
+      "alcool": true,
+      "grandeur": 0.85
+    },
+    "biere-rousse": {
+      "nom": "Bière rousse",
+      "fichier": "biere-rousse.webp",
+      "alcool": true,
+      "grandeur": 0.85
+    },
+    "biere-noire": { "nom": "Bière noire", "fichier": "biere-noire.webp", "alcool": true, "grandeur": 0.85 }
   },
   "tenues": {
     "plumes": {
@@ -106,7 +124,11 @@
           "deux-bieres",
           "coupes-de-champagne",
           "ballons",
+          "biere-blonde",
+          "biere-rousse",
+          "biere-noire",
           "planche-de-bieres",
+          "bouteille-de-champagne",
           "globe-voyageur"
         ]
       },
