@@ -6,9 +6,13 @@ const panneauOuvert = () => document.querySelector('dialog[open]') !== null;
 const avecModificateur = ({ ctrlKey, altKey, metaKey }) => ctrlKey || altKey || metaKey;
 
 /** Espace sur un bouton déjà choisi, ou les flèches dans une liste : c'est lui, ou elle, qui répond. */
-const SES_TOUCHES = { ' ': 'button, select', ArrowLeft: 'select', ArrowRight: 'select' };
+const SES_TOUCHES = new Map([
+  [' ', 'button, select'],
+  ['ArrowLeft', 'select'],
+  ['ArrowRight', 'select'],
+]);
 const pourUnChamp = ({ key, target }) =>
-  Object.hasOwn(SES_TOUCHES, key) && Boolean(target.closest?.(SES_TOUCHES[key]));
+  SES_TOUCHES.has(key) && Boolean(target.closest?.(SES_TOUCHES.get(key)));
 
 const aIgnorer = (evenement) =>
   evenement.repeat ||

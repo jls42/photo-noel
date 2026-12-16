@@ -77,7 +77,7 @@ En haut de chaque film, le grand écran : la photo y arrive dès qu'on l'envoie.
 **Et pour le jour de l'an**, on change de fête d'un clic :
 
 <p align="center">
-  <img src="docs/films/nouvel-an.webp" width="900" alt="Film, avant et après : quatre groupes photographiés dans une salle toute simple se retrouvent devant la tour Eiffel, au bal des pingouins, sur la Lune, puis devant Big Ben, en smoking ou avec des plumes, sous les feux d'artifice" />
+  <img src="docs/films/nouvel-an.webp" width="900" alt="Film, avant et après : cinq groupes photographiés dans une salle toute simple se retrouvent dans un club disco avec un panda DJ, sur une plage au soleil couchant en lunettes ananas, dans un grand hôtel en haut-de-forme doré, dans une station spatiale, puis devant la tour Eiffel sous les feux d'artifice" />
 </p>
 
 C'est la vraie appli, filmée en marche. Les personnes, elles, n'existent pas : elles ont été inventées par une IA.
@@ -157,7 +157,7 @@ Pour un PC sans Internet, avec une clé USB, ou simplement si tu préfères.
 
 **Windows**
 
-1. Télécharge [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), environ 135 Mo.
+1. Télécharge [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), environ 155 Mo.
 2. Clic droit sur le ZIP, **Propriétés**, coche **Débloquer** en bas de la fenêtre, puis **OK**. Sans cela, Windows 11 peut
    bloquer la suite : « Contrôle intelligent des applications a bloqué un fichier potentiellement dangereux ».
 3. Clic droit encore, puis **Extraire tout**. Pour un autre PC, copie le dossier obtenu sur la clé.
@@ -165,7 +165,7 @@ Pour un PC sans Internet, avec une clé USB, ou simplement si tu préfères.
 
 **Linux**
 
-1. Télécharge [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), environ 145 Mo.
+1. Télécharge [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), environ 165 Mo.
    Pour un autre PC, copie ce fichier tel quel sur la clé, sans l'extraire : une clé USB perd souvent le droit de lancer un programme.
 2. Sur le PC, clic droit sur le fichier, puis **Extraire ici**.
 3. Ouvre un terminal dans le dossier où tu l'as extrait, et lance `bash Trombine/installer.sh`. `curl` doit déjà y être.
@@ -182,7 +182,7 @@ Pour un PC sans Internet, avec une clé USB, ou simplement si tu préfères.
 | Quitter                 | touche E                                                    | touche E                                                                            |
 | Mettre à jour           | menu Démarrer, « Mettre à jour Trombine », ou la même ligne | menu, « Mettre à jour Trombine », ou la même ligne                                  |
 | Désinstaller            | Paramètres, « Applications installées »                     | menu, « Désinstaller Trombine »                                                     |
-| Où va le programme      | `C:\Program Files\Trombine`, 240 Mo                         | `~/.local/share/trombine`, 260 Mo                                                   |
+| Où va le programme      | `C:\Program Files\Trombine`, 260 Mo                         | `~/.local/share/trombine`, 280 Mo                                                   |
 | Pour qui                | tous les comptes du PC                                      | ton compte seulement                                                                |
 | Droits d'administrateur | un « Oui », pour ce dossier et le pare-feu                  | aucun, sauf pour `curl` et le pare-feu                                              |
 | Pare-feu                | une règle, posée puis enlevée avec le programme             | pas touché : c'est toi qui lances la commande                                       |
@@ -198,7 +198,7 @@ Windows ; sous Linux, sers-toi du tableau pour les icônes et le projecteur : le
 ## Ce qu'on peut faire
 
 - **Choisir la fête** dès l'accueil, d'un clic : Noël, ou **le jour de l'an**. Les lieux, les accessoires, les titres et le petit mot la
-  suivent. Pour le Nouvel An, huit univers et plus de soixante lieux : Paris, Rio, le dos d'une baleine, une soirée disco, les années
+  suivent. Pour le Nouvel An, huit univers et près de soixante lieux : Paris, Rio, le dos d'une baleine, une soirée disco, les années
   folles ou une plage au soleil. Avec des lunettes ananas, une langue de belle-mère, un panda DJ, du champagne et des bières à
   l'unité. Une case enlève tout alcool.
 - **Changer de lieu** : atelier des lutins, aurore boréale, mur de cadeaux, traîneau devant la lune… Le téléphone détache les
@@ -235,9 +235,9 @@ La troisième passe par un tunnel [Cloudflare](https://developers.cloudflare.com
 compte : les photos passent alors par ses serveurs ([ce que ça change](CONFIDENTIALITE.md#le-rôle-de-cloudflare)). Elle est coupée au départ, et se ferme
 avec le programme.
 
-La première ouverture de la page pèse une trentaine de Mo par téléphone, 45 avec les deux familles d'images, et c'est le PC qui
-les envoie : en Wi-Fi, quelques secondes, pendant qu'on cadre la première photo. Par Internet, elle se contente de 25 Mo ; sur une
-connexion faible, mieux vaut faire scanner les invités les uns après les autres.
+La première ouverture de la page pèse une quarantaine de Mo par téléphone, soixante avec les deux familles d'images, et c'est le PC
+qui les envoie : en Wi-Fi, quelques secondes, pendant qu'on cadre la première photo. Par Internet, elle se contente d'une trentaine
+de Mo ; sur une connexion faible, mieux vaut faire scanner les invités les uns après les autres.
 
 ## Vie privée et sécurité
 

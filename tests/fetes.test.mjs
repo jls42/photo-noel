@@ -81,6 +81,17 @@ test('un réglage propre à une fête en nomme une vraie', () => {
   for (const [cle, { fete }] of propres) assert.ok(Object.hasOwn(FETES, fete), cle);
 });
 
+test('« Sans père Noël » ne se propose qu’à Noël : ailleurs, il n’est nulle part', () => {
+  const { themes, fonds } = soiree.application.catalogue;
+  const egares = [...themes, ...fonds].filter(
+    ({ fetes = [PREMIERE], pereNoel }) => pereNoel && fetes.some((fete) => fete !== SCHEMA.sansPereNoel.fete),
+  );
+  assert.deepEqual(
+    egares.map(({ id }) => id),
+    [],
+  );
+});
+
 test('une fête inconnue est refusée, et un ancien réglage sans fête reste à Noël', async () => {
   assert.equal((await soiree.regler('fete', 'carnaval-de-mars')).status, 400);
   assert.equal(soiree.application.reglages.valeurs.fete, 'noel');

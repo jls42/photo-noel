@@ -37,7 +37,7 @@ irm https://github.com/jls42/trombine/releases/latest/download/installer.ps1 | i
 
 D'abord avec tes droits ordinaires :
 
-1. Il télécharge `Trombine.zip` depuis GitHub, environ 135 Mo.
+1. Il télécharge `Trombine.zip` depuis GitHub, environ 155 Mo.
 2. Il l'extrait dans tes Téléchargements, dossier `Trombine`.
 3. Il ouvre `INSTALLER`, et Windows te demande l'autorisation de continuer.
 
@@ -65,7 +65,7 @@ Ces scripts sont lancés avec l'option `-ExecutionPolicy Bypass`. Elle ne vaut q
 
 | Où                                  | Quoi                                                                                            | À la désinstallation                    |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `C:\Program Files\Trombine`         | le programme, environ 240 Mo                                                                    | enlevé                                  |
+| `C:\Program Files\Trombine`         | le programme, environ 260 Mo                                                                    | enlevé                                  |
 | Pare-feu, règle « Trombine »        | les ports 8420 et 8421, pour ce programme seulement, et depuis le réseau local seulement        | enlevée                                 |
 | Bureau                              | « Trombine » et « Photos de Trombine »                                                          | enlevés                                 |
 | Menu Démarrer, dossier « Trombine » | lancer, mettre à jour, désinstaller                                                             | enlevé                                  |
@@ -80,7 +80,7 @@ Ces scripts sont lancés avec l'option `-ExecutionPolicy Bypass`. Elle ne vaut q
 | ----------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `node.exe`        | 87 Mo         | [Node.js 24.23.0](https://nodejs.org/dist/v24.23.0/), l'original, signé par la fondation OpenJS. Il fait tourner notre code                                                    |
 | `cloudflared.exe` | 54 Mo         | [cloudflared 2026.12.0](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.0), l'original, signé par Cloudflare. Il ne sert qu'à « Par Internet »                  |
-| `themes`          | 39 Mo         | les images                                                                                                                                                                     |
+| `themes`          | 72 Mo         | les images                                                                                                                                                                     |
 | `public`          | 33 Mo         | les pages du téléphone et du grand écran, surtout [MediaPipe](https://www.npmjs.com/package/@mediapipe/tasks-vision), de Google : il trouve les visages dans le téléphone même |
 | le reste          | moins de 1 Mo | notre code, les scripts d'installation, les licences                                                                                                                           |
 
@@ -176,7 +176,7 @@ curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.
 ### Ce que fait le script
 
 1. Il vérifie que c'est bien un Linux 64 bits.
-2. Il télécharge `Trombine-linux.tar.gz` depuis GitHub, environ 145 Mo, dans un dossier temporaire qu'il efface à la fin. Lancé depuis un
+2. Il télécharge `Trombine-linux.tar.gz` depuis GitHub, environ 165 Mo, dans un dossier temporaire qu'il efface à la fin. Lancé depuis un
    dossier déjà extrait, il ne télécharge rien.
 3. Il arrête Trombine s'il tourne déjà, et aucun autre programme.
 4. Il copie le programme dans `~/.local/share/trombine`.
@@ -188,7 +188,7 @@ curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.
 
 | Où                                  | Quoi                                                                                            | À la désinstallation                    |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `~/.local/share/trombine`           | le programme, environ 260 Mo, et un profil de navigateur à part, pour ne pas toucher au tien    | enlevé                                  |
+| `~/.local/share/trombine`           | le programme, environ 280 Mo, et un profil de navigateur à part, pour ne pas toucher au tien    | enlevé                                  |
 | `~/.local/share/applications`       | quatre icônes : ouvrir, voir les photos, mettre à jour, désinstaller                            | enlevées                                |
 | `~/.local/share/icons/trombine.png` | leur image                                                                                      | enlevée                                 |
 | `~/.local/bin/trombine`             | la commande `trombine`, un simple lien                                                          | enlevée                                 |

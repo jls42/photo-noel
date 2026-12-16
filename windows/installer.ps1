@@ -41,7 +41,7 @@
         Dire
         Dire (Fr 'Trombine') 'Green'
         Dire (Fr 'Tout ce que fait ce script : https://github.com/jls42/trombine/blob/main/INSTALLATION.md')
-        Dire (Fr '1/3  T\u00e9l\u00e9chargement, 100 Mo...')
+        Dire (Fr '1/3  T\u00e9l\u00e9chargement, 155 Mo...')
         # curl.exe est livre avec Windows : il montre ou il en est, et reessaie si le reseau hesite.
         curl.exe --fail --location --retry 3 --progress-bar --output $zip "$source/Trombine.zip"
         if ($LASTEXITCODE -ne 0) { throw (Fr 'le t\u00e9l\u00e9chargement n''a pas abouti. V\u00e9rifie que ce PC a Internet, puis recommence.') }
