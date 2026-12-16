@@ -26,8 +26,11 @@ def vignettes_du_theme(dossier):
 
 def vignette_du_fond(dossier, identifiant):
     image = Image.open(dossier / f'{identifiant}.webp').convert('RGB')
-    largeur, hauteur = image.size
-    partie = image.crop((0, round(hauteur * CIEL), largeur, round(hauteur * SOL)))
+    hauteur = image.height
+    haut, bas = round(hauteur * CIEL), round(hauteur * SOL)
+    largeur = min(image.width, round((bas - haut) * FOND[0] / FOND[1]))  # un fond plus large que haut ne s'écrase pas
+    gauche = (image.width - largeur) // 2
+    partie = image.crop((gauche, haut, gauche + largeur, bas))
     partie.resize(FOND, Image.LANCZOS).save(dossier / f'{identifiant}-petit.webp', quality=72, method=6)
 
 
