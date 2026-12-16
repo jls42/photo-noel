@@ -3,7 +3,7 @@
 import path from 'node:path';
 
 const RACINE = path.join(import.meta.dirname, '..', '..');
-const ESSAIS = ['duo', 'groupe', 'portrait']; // elles servent aussi aux essais
+const ESSAIS = new Set(['duo', 'groupe', 'portrait']); // elles servent aussi aux essais
 
 export const GENS = [
   'equipe',
@@ -70,4 +70,4 @@ export const ECARTES = [
 
 /** La photo inventée qui porte ce nom. */
 export const personnes = (nom) =>
-  path.join(RACINE, ESSAIS.includes(nom) ? 'tests/photos' : 'docs/personnes', `${nom}.jpg`);
+  path.join(RACINE, ESSAIS.has(nom) ? 'tests/photos' : 'docs/personnes', `${nom}.jpg`);
