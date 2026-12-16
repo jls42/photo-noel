@@ -1,0 +1,77 @@
+{
+  "nom": "Réveillon au soleil",
+  "ordre": 36,
+  "fetes": ["jour-de-l-an"],
+  "icone": "toucan-noeud",
+  "fonds": ["plage-de-minuit", "terrasse-sur-pilotis", "rio-baie", "sydney-port", "savane-kilimandjaro"],
+  "images": {
+    "couronne-tropicale": {
+      "fichier": "couronne-tropicale.webp",
+      "gauche": [119, 447],
+      "droite": [795, 448]
+    },
+    "collier-fleurs": { "fichier": "collier-fleurs.webp", "gauche": [0, 146], "droite": [899, 171] },
+    "lunettes-ananas": { "fichier": "lunettes-ananas.webp", "gauche": [212, 451], "droite": [686, 451] },
+    "noeud-tropical": { "fichier": "noeud-tropical.webp", "gauche": [1, 264], "droite": [899, 270] },
+    "toucan-noeud": { "nom": "Toucan élégant", "fichier": "toucan-noeud.webp", "regard": "gauche" },
+    "paresseux-endormi": { "nom": "Paresseux endormi", "fichier": "paresseux-endormi.webp" },
+    "tortue-fete": { "nom": "Tortue étoilée", "fichier": "tortue-fete.webp", "regard": "gauche" },
+    "capybara-chic": { "nom": "Capybara chic", "fichier": "capybara-chic.webp", "regard": "gauche" },
+    "cocktail-de-fete": {
+      "nom": "Cocktail",
+      "fichier": "cocktail-de-fete.webp",
+      "alcool": true,
+      "grandeur": 0.85
+    }
+  },
+  "tenues": {
+    "couronne": {
+      "nom": "Couronne tropicale",
+      "icone": "couronne-tropicale",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "couronne-tropicale", "largeur": 1.1, "y": -0.07 }
+      ]
+    },
+    "collier": {
+      "nom": "Collier de fleurs",
+      "icone": "collier-fleurs",
+      "calques": [
+        { "pose": "cou", "image": "collier-fleurs", "largeur": 1.0, "y": 0.86 },
+        { "pose": "joues" }
+      ]
+    },
+    "lunettes": {
+      "nom": "Lunettes ananas",
+      "icone": "lunettes-ananas",
+      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "lunettes-ananas", "largeur": 0.44 }]
+    },
+    "noeud": {
+      "nom": "Nœud des îles",
+      "icone": "noeud-tropical",
+      "calques": [
+        { "pose": "cou", "image": "noeud-tropical", "largeur": 0.66, "y": 0.95 },
+        { "pose": "joues" }
+      ]
+    },
+    "sous-les-palmes": {
+      "nom": "Sous les palmes",
+      "icone": "couronne-tropicale",
+      "calques": [
+        { "pose": "cou", "image": "collier-fleurs", "largeur": 1.0, "y": 0.86 },
+        { "pose": "joues" },
+        { "pose": "tete", "image": "couronne-tropicale", "largeur": 1.1, "y": -0.07 }
+      ]
+    }
+  },
+  "decor": {
+    "devant": [
+      {
+        "element": "personnage",
+        "images": ["toucan-noeud", "paresseux-endormi", "tortue-fete", "capybara-chic", "cocktail-de-fete"]
+      },
+      { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },
+      { "element": "flocons", "nombre": 70, "couleur": "255, 214, 120" }
+    ]
+  }
+}

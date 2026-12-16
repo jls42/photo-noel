@@ -31,11 +31,13 @@ export const estDe =
   ({ fetes = [PREMIERE] }) =>
     fetes.includes(fete);
 
+/** L'année que l'on se souhaite : en décembre, c'est déjà la suivante. */
+export const anneeSouhaitee = (date = new Date()) => date.getFullYear() + (date.getMonth() === 11 ? 1 : 0);
+
 /** « Noël 2026 », « Bonne année 2027 ». */
 export function plaque(id, date = new Date()) {
   const { plaque: mots, anneeNouvelle } = feteDe(id);
-  const decembre = date.getMonth() === 11;
-  return `${mots} ${date.getFullYear() + (anneeNouvelle && decembre ? 1 : 0)}`;
+  return `${mots} ${anneeNouvelle ? anneeSouhaitee(date) : date.getFullYear()}`;
 }
 
 /** La page prend les couleurs de la fête : voir `data-fete` dans les feuilles de style. */

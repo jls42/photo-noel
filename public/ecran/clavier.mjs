@@ -5,13 +5,19 @@ import { estVerrouille } from './verrou.mjs';
 const panneauOuvert = () => document.querySelector('dialog[open]') !== null;
 const avecModificateur = ({ ctrlKey, altKey, metaKey }) => ctrlKey || altKey || metaKey;
 
-/** Espace sur un bouton déjà choisi : c'est le bouton qui répond. */
-const pourUnBouton = ({ key, target }) => key === ' ' && Boolean(target.closest?.('button'));
+/** Espace sur un bouton déjà choisi, ou les flèches dans une liste : c'est lui, ou elle, qui répond. */
+const SES_TOUCHES = new Map([
+  [' ', 'button, select'],
+  ['ArrowLeft', 'select'],
+  ['ArrowRight', 'select'],
+]);
+const pourUnChamp = ({ key, target }) =>
+  SES_TOUCHES.has(key) && Boolean(target.closest?.(SES_TOUCHES.get(key)));
 
 const aIgnorer = (evenement) =>
   evenement.repeat ||
   avecModificateur(evenement) ||
-  pourUnBouton(evenement) ||
+  pourUnChamp(evenement) ||
   estVerrouille() ||
   panneauOuvert();
 

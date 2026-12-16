@@ -4,6 +4,7 @@ import { $, creer } from '../../commun/dom.mjs';
 import { prendre } from '../../commun/prendre.mjs';
 
 import { ecouter, etat } from '../etat.mjs';
+import { accorderALaFete } from '../fete.mjs';
 import { lire } from '../pc.mjs';
 import { regler, retenir } from '../regler.mjs';
 import { champLogo } from './champ-logo.mjs';
@@ -28,6 +29,7 @@ function actualiser() {
   }
   // Un réglage qui dépend d'un autre ne s'affiche que si celui-ci est actif.
   for (const ligne of document.querySelectorAll('[data-si]')) ligne.hidden = !etat.reglages[ligne.dataset.si];
+  accorderALaFete();
 }
 
 function ligne([cle, description], valeur) {
@@ -49,6 +51,7 @@ function ligne([cle, description], valeur) {
   if (description.aide) texte.append(creer('p', { textContent: description.aide }));
   const rangee = creer('div', { className: 'reglage' }, texte, champ);
   if (description.si) rangee.dataset.si = description.si;
+  if (description.fete) rangee.dataset.fete = description.fete;
   return rangee;
 }
 

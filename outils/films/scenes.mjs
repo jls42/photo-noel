@@ -36,10 +36,11 @@ export const magie = [
 ];
 
 export const nouvelAn = [
-  avantApres('trois-amis', 'Paris', ['Serre-tête à plumes'], 'Coupes de champagne'),
-  avantApres('copains', 'Bal des pingouins', ['Smoking'], 'Trois vieux amis'),
-  avantApres('equipe', 'Sur la Lune', ['Nœud papillon noir'], 'Pingouin en smoking'),
-  avantApres('collegues', 'Londres', ['Lunettes à paillettes'], 'Deux bières qui trinquent'),
+  avantApres('copains', 'Club disco', ['Serre-tête disco'], 'Panda DJ'),
+  avantApres('trois-amis', 'Plage de minuit', ['Lunettes ananas'], 'Toucan élégant'),
+  avantApres('grands-parents', 'Grand hôtel', ['Haut-de-forme doré'], 'Bouchon qui saute'),
+  avantApres('equipe', 'Station spatiale', ['Serre-tête des planètes'], 'Chien astronaute'),
+  avantApres('collegues', 'Paris', ['Langue de belle-mère'], 'Ballons 2027'),
 ];
 
 /** Touche « Prendre la photo » : l'appareil du téléphone rend aussitôt la photo inventée. */

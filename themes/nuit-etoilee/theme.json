@@ -11,21 +11,9 @@
     "allee-de-lumieres"
   ],
   "images": {
-    "couronne": {
-      "fichier": "couronne-etoiles.webp",
-      "gauche": [16, 733],
-      "droite": [862, 732]
-    },
-    "lunettes": {
-      "fichier": "lunettes-etoiles.webp",
-      "gauche": [1, 213],
-      "droite": [898, 213]
-    },
-    "noeud": {
-      "fichier": "noeud-papillon.webp",
-      "gauche": [1, 238],
-      "droite": [899, 236]
-    },
+    "couronne": { "fichier": "couronne-etoiles.webp", "gauche": [16, 733], "droite": [862, 732] },
+    "lunettes": { "fichier": "lunettes-etoiles.webp", "gauche": [223, 249], "droite": [672, 249] },
+    "noeud": { "fichier": "noeud-papillon.webp", "gauche": [1, 238], "droite": [899, 236] },
     "allumeuse": {
       "nom": "Fée des étoiles",
       "humain": true,
@@ -43,88 +31,36 @@
     "couronne": {
       "nom": "Couronne d'étoiles",
       "icone": "couronne",
-      "calques": [
-        {
-          "pose": "joues"
-        },
-        {
-          "pose": "tete",
-          "image": "couronne",
-          "largeur": 1.04,
-          "y": -0.13
-        }
-      ]
+      "calques": [{ "pose": "joues" }, { "pose": "tete", "image": "couronne", "largeur": 1.04, "y": -0.13 }]
     },
     "lunettes": {
       "nom": "Lunettes étoiles",
       "icone": "lunettes",
       "calques": [
-        {
-          "pose": "yeux",
-          "image": "lunettes",
-          "largeur": 0.98,
-          "y": 0.02
-        },
-        {
-          "pose": "cou",
-          "image": "noeud",
-          "largeur": 0.62,
-          "y": 0.93
-        }
+        { "pose": "yeux", "image": "lunettes", "largeur": 0.44 },
+        { "pose": "cou", "image": "noeud", "largeur": 0.62, "y": 0.93 }
       ]
     },
     "gala": {
       "nom": "Soirée de gala",
       "icone": "noeud",
       "calques": [
-        {
-          "pose": "joues"
-        },
-        {
-          "pose": "cou",
-          "image": "noeud",
-          "largeur": 0.62,
-          "y": 0.93
-        },
-        {
-          "pose": "tete",
-          "image": "couronne",
-          "largeur": 1.04,
-          "y": -0.13
-        }
+        { "pose": "joues" },
+        { "pose": "cou", "image": "noeud", "largeur": 0.62, "y": 0.93 },
+        { "pose": "tete", "image": "couronne", "largeur": 1.04, "y": -0.13 }
       ]
     }
   },
   "decor": {
     "derriere": [
-      {
-        "element": "aurore",
-        "couleurs": ["255, 214, 130", "120, 150, 240", "90, 80, 200"]
-      },
-      {
-        "element": "etoiles",
-        "nombre": 50
-      }
+      { "element": "aurore", "couleurs": ["255, 214, 130", "120, 150, 240", "90, 80, 200"] },
+      { "element": "etoiles", "nombre": 50 }
     ],
     "devant": [
-      {
-        "element": "neige-au-sol",
-        "couleurs": ["#2c3c80", "#141c48"]
-      },
-      {
-        "element": "personnage",
-        "images": ["allumeuse", "lutine-etoile"]
-      },
-      {
-        "element": "message",
-        "texte": "Joyeux Noël",
-        "couleur": "#f6cf6b"
-      },
-      {
-        "element": "flocons",
-        "nombre": 50,
-        "couleur": "255, 226, 150"
-      }
+      { "element": "neige-au-sol", "couleurs": ["#2c3c80", "#141c48"] },
+      { "element": "personnage", "images": ["allumeuse", "lutine-etoile"] },
+      { "element": "message", "texte": "Joyeux Noël", "couleur": "#f6cf6b" },
+      { "element": "flocons", "nombre": 50, "couleur": "255, 226, 150" }
     ]
   }
 }

@@ -1,0 +1,102 @@
+{
+  "nom": "Années folles",
+  "ordre": 35,
+  "fetes": ["jour-de-l-an"],
+  "icone": "chat-perles",
+  "fonds": ["hall-art-deco", "train-de-luxe", "cabaret-jazz", "pont-de-paquebot", "salle-de-bal"],
+  "images": {
+    "bandeau-perles": { "fichier": "bandeau-perles.webp", "gauche": [34, 584], "droite": [866, 584] },
+    "sautoir-perles": { "fichier": "sautoir-perles.webp", "gauche": [1, 91], "droite": [898, 91] },
+    "boa-plumes": { "fichier": "boa-plumes.webp", "gauche": [2, 144], "droite": [898, 204] },
+    "moustache-doree": {
+      "fichier": "moustache-doree.webp",
+      "bouche": [450, 243],
+      "gauche": [0, 125],
+      "droite": [899, 125]
+    },
+    "chat-perles": { "nom": "Chat de gala", "fichier": "chat-perles.webp" },
+    "suricate-saxophone": {
+      "nom": "Suricate au saxophone",
+      "fichier": "suricate-saxophone.webp",
+      "regard": "gauche"
+    },
+    "gramophone": { "nom": "Gramophone", "fichier": "gramophone.webp" },
+    "voiture-ancienne": { "nom": "Belle voiture", "fichier": "voiture-ancienne.webp", "grandeur": 1.5 },
+    "pyramide-de-champagne": {
+      "nom": "Pyramide de champagne",
+      "fichier": "pyramide-de-champagne.webp",
+      "alcool": true,
+      "grandeur": 0.9
+    },
+    "flute-de-champagne": {
+      "nom": "Flûte de champagne",
+      "fichier": "flute-de-champagne.webp",
+      "alcool": true,
+      "grandeur": 0.85
+    },
+    "coupe-qui-deborde": {
+      "nom": "Coupe de champagne",
+      "fichier": "coupe-qui-deborde.webp",
+      "alcool": true,
+      "grandeur": 0.85
+    }
+  },
+  "tenues": {
+    "bandeau": {
+      "nom": "Bandeau de perles",
+      "icone": "bandeau-perles",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "bandeau-perles", "largeur": 1.08, "y": -0.07 }
+      ]
+    },
+    "sautoir": {
+      "nom": "Sautoir de perles",
+      "icone": "sautoir-perles",
+      "calques": [
+        { "pose": "cou", "image": "sautoir-perles", "largeur": 0.84, "y": 0.86 },
+        { "pose": "joues" }
+      ]
+    },
+    "boa": {
+      "nom": "Boa de plumes",
+      "icone": "boa-plumes",
+      "calques": [{ "pose": "cou", "image": "boa-plumes", "largeur": 1.16, "y": 0.86 }, { "pose": "joues" }]
+    },
+    "moustache": {
+      "nom": "Moustache dorée",
+      "icone": "moustache-doree",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "bouche", "image": "moustache-doree", "largeur": 0.6, "y": -0.05 }
+      ]
+    },
+    "soiree-1925": {
+      "nom": "Soirée 1925",
+      "icone": "bandeau-perles",
+      "calques": [
+        { "pose": "cou", "image": "sautoir-perles", "largeur": 0.84, "y": 0.86 },
+        { "pose": "joues" },
+        { "pose": "tete", "image": "bandeau-perles", "largeur": 1.08, "y": -0.07 }
+      ]
+    }
+  },
+  "decor": {
+    "devant": [
+      {
+        "element": "personnage",
+        "images": [
+          "chat-perles",
+          "suricate-saxophone",
+          "gramophone",
+          "voiture-ancienne",
+          "pyramide-de-champagne",
+          "flute-de-champagne",
+          "coupe-qui-deborde"
+        ]
+      },
+      { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },
+      { "element": "flocons", "nombre": 70, "couleur": "255, 214, 120" }
+    ]
+  }
+}

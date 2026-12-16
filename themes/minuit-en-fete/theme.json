@@ -9,21 +9,108 @@
     "pluie-de-confettis",
     "lanternes-volantes",
     "chalet-feu-d-artifice",
-    "tunnel-de-lumieres"
+    "tunnel-de-lumieres",
+    "club-disco",
+    "champs-elysees"
   ],
   "images": {
     "couronne-ballons": { "fichier": "couronne-ballons.webp", "gauche": [85, 410], "droite": [640, 410] },
     "guirlande-cou": { "fichier": "guirlande-cou.webp", "gauche": [1, 230], "droite": [809, 228] },
     "lunettes-paillettes": {
       "fichier": "lunettes-paillettes.webp",
-      "gauche": [0, 218],
-      "droite": [899, 216]
+      "gauche": [209, 217],
+      "droite": [691, 217]
     },
-    "loup-dore": { "fichier": "loup-dore.webp", "gauche": [0, 274], "droite": [899, 274] },
+    "loup-dore": { "fichier": "loup-dore.webp", "gauche": [236, 339], "droite": [664, 339] },
     "boule-facettes": { "nom": "Boule à facettes", "fichier": "boule-facettes.webp", "grandeur": 0.8 },
     "renard-noeud": { "nom": "Renard élégant", "fichier": "renard-noeud.webp", "regard": "gauche" },
     "lapin-danseur": { "nom": "Lapin danseur", "fichier": "lapin-danseur.webp", "regard": "gauche" },
-    "chouette-doree": { "nom": "Chouette de minuit", "fichier": "chouette-doree.webp" }
+    "chouette-doree": { "nom": "Chouette de minuit", "fichier": "chouette-doree.webp" },
+    "raton-confettis": {
+      "nom": "Raton aux confettis",
+      "fichier": "raton-confettis.webp",
+      "regard": "gauche"
+    },
+    "herissons-danseurs": { "nom": "Hérissons danseurs", "fichier": "herissons-danseurs.webp" },
+    "horloge-minuit": { "nom": "Horloge de minuit", "fichier": "horloge-minuit.webp" },
+    "cotillons": { "nom": "Confettis", "fichier": "cotillons.webp" },
+    "bouteille-qui-saute": {
+      "nom": "Bouchon qui saute",
+      "fichier": "bouteille-qui-saute.webp",
+      "alcool": true,
+      "grandeur": 1.15
+    },
+    "coupe-qui-deborde": {
+      "nom": "Coupe de champagne",
+      "fichier": "coupe-qui-deborde.webp",
+      "alcool": true,
+      "grandeur": 0.85
+    },
+    "langue-de-belle-mere": {
+      "fichier": "langue-de-belle-mere.webp",
+      "bouche": [14, 90],
+      "gauche": [0, 90],
+      "droite": [899, 90]
+    },
+    "chenille-des-animaux": {
+      "nom": "La chenille",
+      "fichier": "chenille-des-animaux.webp",
+      "regard": "gauche",
+      "grandeur": 0.75
+    },
+    "chapeau-pointu": { "fichier": "chapeau-pointu.webp", "gauche": [95, 807], "droite": [457, 807] },
+    "levres-paillettes": {
+      "fichier": "levres-paillettes.webp",
+      "bouche": [450, 227],
+      "gauche": [0, 237],
+      "droite": [899, 237]
+    },
+    "ballons-2027": {
+      "nom": "Ballons 2027",
+      "fichier": "ballons-2027.webp",
+      "regard": "face",
+      "annee": 2027,
+      "grandeur": 0.6
+    },
+    "cierges-magiques": { "nom": "Cierges magiques", "fichier": "cierges-magiques.webp" },
+    "panier-de-cotillons": { "nom": "Panier de cotillons", "fichier": "panier-de-cotillons.webp" },
+    "pancarte-bonne-annee": {
+      "nom": "Pancarte « Bonne année ! »",
+      "fichier": "pancarte-bonne-annee.webp",
+      "regard": "face",
+      "grandeur": 0.8
+    },
+    "pancarte-bonne-sante": {
+      "nom": "Pancarte « Et surtout, la santé ! »",
+      "fichier": "pancarte-bonne-sante.webp",
+      "regard": "face",
+      "grandeur": 0.8
+    },
+    "pancarte-bisous": {
+      "nom": "Pancarte « Bisous ! »",
+      "fichier": "pancarte-bisous.webp",
+      "regard": "face",
+      "grandeur": 0.6
+    },
+    "pancarte-chenille": {
+      "nom": "Pancarte « En avant la chenille ! »",
+      "fichier": "pancarte-chenille.webp",
+      "regard": "face",
+      "grandeur": 0.8
+    },
+    "pancarte-minuit": {
+      "nom": "Pancarte « Minuit, déjà ? »",
+      "fichier": "pancarte-minuit.webp",
+      "regard": "face",
+      "grandeur": 0.8
+    },
+    "pancarte-coupe": {
+      "nom": "Pancarte « Encore une coupe ! »",
+      "fichier": "pancarte-coupe.webp",
+      "regard": "face",
+      "grandeur": 0.8,
+      "alcool": true
+    }
   },
   "tenues": {
     "ballons": {
@@ -37,27 +124,69 @@
     "lunettes": {
       "nom": "Lunettes à paillettes",
       "icone": "lunettes-paillettes",
-      "calques": [
-        { "pose": "joues" },
-        { "pose": "yeux", "image": "lunettes-paillettes", "largeur": 1.02, "y": 0.02 }
-      ]
+      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "lunettes-paillettes", "largeur": 0.44 }]
     },
     "loup": {
       "nom": "Loup doré",
       "icone": "loup-dore",
-      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "loup-dore", "largeur": 1.14, "y": 0 }]
+      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "loup-dore", "largeur": 0.44 }]
     },
     "collier": {
       "nom": "Collier d'étoiles",
       "icone": "guirlande-cou",
       "calques": [{ "pose": "cou", "image": "guirlande-cou", "largeur": 1.12, "y": 0.8 }, { "pose": "joues" }]
+    },
+    "langue": {
+      "nom": "Langue de belle-mère",
+      "icone": "langue-de-belle-mere",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "bouche", "image": "langue-de-belle-mere", "largeur": 0.9, "y": 0.02 }
+      ]
+    },
+    "chapeau-pointu": {
+      "nom": "Chapeau pointu",
+      "icone": "chapeau-pointu",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "chapeau-pointu", "largeur": 0.62, "y": -0.42 }
+      ]
+    },
+    "levres": {
+      "nom": "Lèvres à paillettes",
+      "icone": "levres-paillettes",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "bouche", "image": "levres-paillettes", "largeur": 0.52, "y": 0.01 }
+      ]
     }
   },
   "decor": {
     "devant": [
       {
         "element": "personnage",
-        "images": ["boule-facettes", "renard-noeud", "lapin-danseur", "chouette-doree"]
+        "images": [
+          "boule-facettes",
+          "renard-noeud",
+          "lapin-danseur",
+          "chouette-doree",
+          "ballons-2027",
+          "bouteille-qui-saute",
+          "coupe-qui-deborde",
+          "raton-confettis",
+          "herissons-danseurs",
+          "chenille-des-animaux",
+          "horloge-minuit",
+          "cotillons",
+          "panier-de-cotillons",
+          "cierges-magiques",
+          "pancarte-bonne-annee",
+          "pancarte-bonne-sante",
+          "pancarte-bisous",
+          "pancarte-chenille",
+          "pancarte-minuit",
+          "pancarte-coupe"
+        ]
       },
       { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },
       { "element": "flocons", "nombre": 70, "couleur": "255, 214, 120" }

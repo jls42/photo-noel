@@ -1,0 +1,71 @@
+{
+  "nom": "Voyage extraordinaire",
+  "ordre": 37,
+  "fetes": ["jour-de-l-an"],
+  "icone": "chien-astronaute",
+  "fonds": [
+    "station-spatiale",
+    "igloo-de-verre",
+    "ile-flottante",
+    "bibliotheque-enchantee",
+    "dos-de-baleine",
+    "gateau-geant",
+    "sur-la-lune",
+    "nacelle-de-montgolfiere"
+  ],
+  "images": {
+    "serre-tete-planetes": {
+      "fichier": "serre-tete-planetes.webp",
+      "gauche": [91, 625],
+      "droite": [803, 626]
+    },
+    "lunettes-aviateur": { "fichier": "lunettes-aviateur.webp", "gauche": [218, 230], "droite": [678, 230] },
+    "foulard-aviateur": { "fichier": "foulard-aviateur.webp", "gauche": [55, 160], "droite": [451, 158] },
+    "chien-astronaute": { "nom": "Chien astronaute", "fichier": "chien-astronaute.webp", "regard": "gauche" },
+    "robot-gateau": { "nom": "Robot pâtissier", "fichier": "robot-gateau.webp", "regard": "droite" },
+    "fusee-doree": { "nom": "Fusée dorée", "fichier": "fusee-doree.webp", "grandeur": 1.2 },
+    "globe-voyageur": { "nom": "Globe voyageur", "fichier": "globe-voyageur.webp" }
+  },
+  "tenues": {
+    "planetes": {
+      "nom": "Serre-tête des planètes",
+      "icone": "serre-tete-planetes",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "serre-tete-planetes", "largeur": 1.08, "y": -0.07 }
+      ]
+    },
+    "lunettes": {
+      "nom": "Lunettes d'aviateur",
+      "icone": "lunettes-aviateur",
+      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "lunettes-aviateur", "largeur": 0.44 }]
+    },
+    "foulard": {
+      "nom": "Écharpe d'aviateur",
+      "icone": "foulard-aviateur",
+      "calques": [
+        { "pose": "cou", "image": "foulard-aviateur", "largeur": 0.86, "y": 0.88 },
+        { "pose": "joues" }
+      ]
+    },
+    "aviateur": {
+      "nom": "En plein vol",
+      "icone": "lunettes-aviateur",
+      "calques": [
+        { "pose": "cou", "image": "foulard-aviateur", "largeur": 0.86, "y": 0.88 },
+        { "pose": "joues" },
+        { "pose": "yeux", "image": "lunettes-aviateur", "largeur": 0.44 }
+      ]
+    }
+  },
+  "decor": {
+    "devant": [
+      {
+        "element": "personnage",
+        "images": ["chien-astronaute", "robot-gateau", "fusee-doree", "globe-voyageur"]
+      },
+      { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },
+      { "element": "flocons", "nombre": 70, "couleur": "255, 214, 120" }
+    ]
+  }
+}

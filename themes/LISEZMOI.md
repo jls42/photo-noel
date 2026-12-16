@@ -13,7 +13,7 @@ themes/
     petit/            facultatif : les mêmes en petit, faites par sources/vignettes.py
   _fonds/             les lieux où l'on emmène les gens, communs à tous les thèmes
     fonds.json
-    pole-nord.webp    carré, 1500 px, 420 Ko au plus
+    pole-nord.webp    carré de préférence, 1500 px, 420 Ko au plus
     pole-nord-petit.webp
 ```
 
@@ -52,6 +52,8 @@ Une image dans `_fonds/`, et une ligne dans `fonds.json` :
 Un bon fond ressemble à une vraie photo, prise à hauteur des yeux, avec un sol simple et dégagé dans le tiers du bas : les
 gens y sont posés debout ou assis. L'essentiel est en haut et sur les côtés, car ils cachent le milieu.
 
+Sur une photo en portrait, seul le milieu d'un fond plus large que haut se voit : ce qui compte doit tenir dans sa moitié centrale.
+
 ## Porter un accessoire
 
 Les mesures sont en **largeurs de visage**. `x` va vers la droite, `y` vers le bas, zéro est entre les yeux.
@@ -59,7 +61,7 @@ Les mesures sont en **largeurs de visage**. `x` va vers la droite, `y` vers le b
 | `pose`      | Pour                                  | Points d'accroche de l'image                      | Réglages                             |
 | ----------- | ------------------------------------- | ------------------------------------------------- | ------------------------------------ |
 | `tete`      | bonnet, serre-tête, couronne          | `gauche`, `droite` : les deux bouts du bord       | `largeur`, `y` (négatif = plus haut) |
-| `yeux`      | lunettes                              | `gauche`, `droite` : les charnières               | `largeur`, `y`                       |
+| `yeux`      | lunettes, masque                      | `gauche`, `droite` : le centre des deux verres    | `largeur` : 0.44, l'écart des yeux   |
 | `nez`       | carotte                               | `attache` : là où elle touche le visage           | `largeur`                            |
 | `bouche`    | barbe, moustache                      | `bouche`, `gauche`, `droite`                      | `largeur`, `y`                       |
 | `oreilles`  | oreilles pointues, dessinées à droite | `attache` : le milieu du bord qui tient à la tête | `hauteur`                            |
@@ -92,6 +94,9 @@ la roue des couleurs) pour la seconde.
 
 Un personnage indique de quel côté il regarde (`"regard": "gauche"`), pour toujours se tourner vers les gens. Avec
 `"grandeur": 1.5`, il arrive plus grand : une reine n'a pas la taille d'un lutin.
+
+Une pancarte, ou toute image où l'on lit quelque chose, est vue de face : `"regard": "face"`, pour ne jamais s'afficher à l'envers. Si
+elle porte une année, `"annee": 2027` la retire dès qu'on en fête une autre.
 
 ## Ajouter une fête
 

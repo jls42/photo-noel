@@ -56,7 +56,7 @@ def bouts(plein):
 
 
 def cotes(plein):
-    """Lunettes, masque, nœud papillon : les extrémités gauche et droite, au milieu de leur hauteur."""
+    """Nœud papillon, chapeau : les extrémités gauche et droite, au milieu de leur hauteur."""
     colonnes = np.nonzero(plein.any(0))[0]
     frange = max(2, len(colonnes) // 60)
     milieu = lambda bande: np.nonzero(plein[:, bande].any(1))[0][[0, -1]].mean()
@@ -81,12 +81,26 @@ def boules(plein):
     return points
 
 
-def barbe(plein):
-    """Le centre de l'ouverture de la bouche, et le haut des favoris."""
+def trous(plein):
+    """Les ouvertures de l'image, numérotées, et la taille de chacune."""
     vides, nombre = ndimage.label(~plein)
     tailles = np.bincount(vides.ravel(), minlength=nombre + 1)
     tailles[np.concatenate([vides[0], vides[-1], vides[:, 0], vides[:, -1]])] = 0  # le dehors
-    tailles[0] = 0  # la barbe elle-même
+    tailles[0] = 0  # l'objet lui-même
+    return vides, tailles
+
+
+def verres(plein):
+    """Lunettes, loup : le centre de chaque verre, là où tombe l'œil. Le bord de la monture ne dit rien des verres."""
+    vides, tailles = trous(plein)
+    centres = ndimage.center_of_mass(vides > 0, vides, np.argsort(tailles)[-2:])
+    (y_gauche, x_gauche), (y_droite, x_droite) = sorted(centres, key=lambda centre: centre[1])
+    return {'gauche': point(x_gauche, y_gauche), 'droite': point(x_droite, y_droite)}
+
+
+def barbe(plein):
+    """Le centre de l'ouverture de la bouche, et le haut des favoris."""
+    vides, tailles = trous(plein)
     y, x = np.nonzero(vides == tailles.argmax())
     points = {'bouche': point(x.mean(), y.mean())}
     for nom, moitie, decalage in moities(plein):
@@ -119,6 +133,7 @@ ACCROCHES = {
     'bord-ouvert': bord_ouvert,
     'bouts': bouts,
     'cotes': cotes,
+    'verres': verres,
     'col': col,
     'boules': boules,
     'barbe': barbe,

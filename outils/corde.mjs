@@ -9,6 +9,7 @@ import path from 'node:path';
 import { chromium } from 'playwright-core';
 
 import { enSuite } from '../public/commun/suite.mjs';
+import { enWebp } from './en-webp.mjs';
 
 const RACINE = path.join(import.meta.dirname, '..');
 const QUALITE = 0.82;
@@ -96,22 +97,7 @@ await enSuite(DESSINS, async (dessin) => {
   await page.setViewportSize({ width: dessin.largeur, height: dessin.hauteur });
   await page.setContent(`<style>body{margin:0}svg{display:block}</style>${await dessiner(dessin)}`);
   await page.waitForFunction(() => [...document.images].every((image) => image.complete));
-  const png = (await page.screenshot({ omitBackground: true })).toString('base64');
-  const webp = await page.evaluate(
-    async ([image, qualite]) => {
-      const source = await createImageBitmap(await (await fetch(`data:image/png;base64,${image}`)).blob());
-      const toile = Object.assign(document.createElement('canvas'), {
-        width: source.width,
-        height: source.height,
-      });
-      toile.getContext('2d').drawImage(source, 0, 0);
-      return toile.toDataURL('image/webp', qualite).split(',')[1];
-    },
-    [png, QUALITE],
-  );
-  await fs.writeFile(
-    path.join(RACINE, 'public', 'images', `${dessin.nom}.webp`),
-    Buffer.from(webp, 'base64'),
-  );
+  const webp = await enWebp(page, await page.screenshot({ omitBackground: true }), QUALITE);
+  await fs.writeFile(path.join(RACINE, 'public', 'images', `${dessin.nom}.webp`), webp);
 });
 await navigateur.close();

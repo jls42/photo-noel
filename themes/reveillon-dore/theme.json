@@ -20,7 +20,45 @@
       "fichier": "coupes-de-champagne.webp",
       "alcool": true
     },
-    "seau-a-champagne": { "nom": "Seau à champagne", "fichier": "seau-a-champagne.webp", "alcool": true }
+    "seau-a-champagne": { "nom": "Seau à champagne", "fichier": "seau-a-champagne.webp", "alcool": true },
+    "cravate-sequins": { "fichier": "cravate-sequins.webp", "gauche": [0, 88], "droite": [347, 86] },
+    "branche-de-gui": { "nom": "Branche de gui", "fichier": "branche-de-gui.webp", "grandeur": 0.8 },
+    "gateau-de-minuit": { "nom": "Gâteau de minuit", "fichier": "gateau-de-minuit.webp" },
+    "pyramide-de-champagne": {
+      "nom": "Pyramide de champagne",
+      "fichier": "pyramide-de-champagne.webp",
+      "alcool": true,
+      "grandeur": 0.9
+    },
+    "bouteille-de-champagne": {
+      "nom": "Bouteille de champagne",
+      "fichier": "bouteille-de-champagne.webp",
+      "alcool": true
+    },
+    "flute-de-champagne": {
+      "nom": "Flûte de champagne",
+      "fichier": "flute-de-champagne.webp",
+      "alcool": true,
+      "grandeur": 0.85
+    },
+    "bouteille-qui-saute": {
+      "nom": "Bouchon qui saute",
+      "fichier": "bouteille-qui-saute.webp",
+      "alcool": true,
+      "grandeur": 1.15
+    },
+    "plateau-d-huitres": { "nom": "Plateau d'huîtres", "fichier": "plateau-d-huitres.webp", "grandeur": 0.8 },
+    "haut-de-forme-dore": { "fichier": "haut-de-forme-dore.webp", "gauche": [1, 536], "droite": [840, 534] },
+    "ballons-2027": {
+      "nom": "Ballons 2027",
+      "fichier": "ballons-2027.webp",
+      "regard": "face",
+      "annee": 2027,
+      "grandeur": 0.6
+    },
+    "cierges-magiques": { "nom": "Cierges magiques", "fichier": "cierges-magiques.webp" },
+    "pyramide-de-macarons": { "nom": "Pyramide de macarons", "fichier": "pyramide-de-macarons.webp" },
+    "chats-sous-le-gui": { "nom": "Bisou sous le gui", "fichier": "chats-sous-le-gui.webp" }
   },
   "tenues": {
     "etoiles": {
@@ -51,13 +89,45 @@
       "nom": "Nœud doré",
       "icone": "noeud-dore",
       "calques": [{ "pose": "cou", "image": "noeud-dore", "largeur": 0.66, "y": 0.95 }, { "pose": "joues" }]
+    },
+    "cravate": {
+      "nom": "Cravate à sequins",
+      "icone": "cravate-sequins",
+      "calques": [
+        { "pose": "cou", "image": "cravate-sequins", "largeur": 0.5, "y": 0.9 },
+        { "pose": "joues" }
+      ]
+    },
+    "haut-de-forme": {
+      "nom": "Haut-de-forme doré",
+      "icone": "haut-de-forme-dore",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "haut-de-forme-dore", "largeur": 1.36, "y": -0.3 }
+      ]
     }
   },
   "decor": {
     "devant": [
       {
         "element": "personnage",
-        "images": ["ballons", "ours-fete", "coupes-de-champagne", "seau-a-champagne"]
+        "images": [
+          "ballons",
+          "ours-fete",
+          "coupes-de-champagne",
+          "seau-a-champagne",
+          "bouteille-qui-saute",
+          "bouteille-de-champagne",
+          "flute-de-champagne",
+          "ballons-2027",
+          "branche-de-gui",
+          "chats-sous-le-gui",
+          "gateau-de-minuit",
+          "pyramide-de-champagne",
+          "plateau-d-huitres",
+          "pyramide-de-macarons",
+          "cierges-magiques"
+        ]
       },
       { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },
       { "element": "flocons", "nombre": 70, "couleur": "255, 214, 120" }

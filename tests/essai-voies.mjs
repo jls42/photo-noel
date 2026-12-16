@@ -7,13 +7,8 @@ import assert from 'node:assert/strict';
 
 import { JPEG } from './aides.mjs';
 import { Parcours } from './parcours.mjs';
+import { verifierLaPlace } from './place.mjs';
 
-const PROJECTEURS = [
-  [800, 600],
-  [1024, 768],
-  [1280, 720],
-  [1920, 1080],
-];
 const NOM_PUBLIC = 'quatre-mots-au-hasard.trycloudflare.com';
 const OUVERTES = { borne: '192.168.137.1', internet: NOM_PUBLIC };
 
@@ -28,33 +23,6 @@ const raconter = (voie, etat, details) => voies.recevoir({ voie, etat, ...detail
 
 const contenu = (page, code) => page.locator(code).getAttribute('data-texte');
 
-/** Rien ne déborde, rien ne se recouvre, et un téléphone peut lire chaque code depuis la salle. */
-async function verifierLaPlace(page, vue) {
-  for (const [width, height] of PROJECTEURS) {
-    await page.setViewportSize({ width, height });
-    await page.waitForTimeout(150);
-    const place = await page.evaluate(() => {
-      const visibles = (choix) => [...document.querySelectorAll(choix)].filter((e) => e.checkVisibility());
-      const bas = Math.max(
-        ...visibles('.relier .carte, #fermer-qr').map((e) => e.getBoundingClientRect().bottom),
-      );
-      return {
-        libre: document.querySelector('#legende').getBoundingClientRect().top - bas,
-        codes: visibles('.relier canvas').map((e) => e.getBoundingClientRect().width / innerHeight),
-        dedans: visibles('.relier *').every((e) => e.getBoundingClientRect().right <= innerWidth),
-      };
-    });
-    const ou = `${vue} en ${width} × ${height} : ${JSON.stringify(place)}`;
-    assert.ok(place.libre >= 0 && place.dedans, ou);
-    assert.ok(
-      place.codes.every((part) => part > 0.25),
-      `code trop petit, ${ou}`,
-    );
-  }
-  await page.setViewportSize({ width: 1280, height: 720 });
-  await parcours.capturer(page, vue);
-}
-
 async function choisir(page, voie) {
   await page.click(`[data-voie=${voie}]`);
   await page.waitForSelector('#carte-page', { state: 'hidden' });
@@ -64,18 +32,18 @@ async function choisir(page, voie) {
 
 async function passerParLesTroisVoies(page) {
   await page.waitForSelector('#carte-page:not([hidden])');
-  await verifierLaPlace(page, 'commun');
+  await verifierLaPlace(parcours, page, 'commun');
 
   await choisir(page, 'internet');
   assert.equal(await contenu(page, '#qr'), `https://${NOM_PUBLIC}/t/${reglages.code}/`);
   assert.match(await page.textContent('#note-voie'), /service extérieur/);
-  await verifierLaPlace(page, 'internet');
+  await verifierLaPlace(parcours, page, 'internet');
 
   await choisir(page, 'borne');
   const { nom, cle } = voies.wifi;
   assert.equal(await contenu(page, '#qr-borne'), `WIFI:T:WPA;S:${nom};P:${cle};;`);
   assert.match(await contenu(page, '#qr'), /^http:\/\/192\.168\.137\.1:/);
-  await verifierLaPlace(page, 'borne');
+  await verifierLaPlace(parcours, page, 'borne');
   console.log('bon : trois voies, à toutes les tailles');
 }
 

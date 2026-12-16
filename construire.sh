@@ -10,8 +10,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 VERSION=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json)
-NODE="v24.23.0"
-TUNNEL="2026.12.0"
+NODE="v24.24.0"
+TUNNEL="2026.12.1"
 CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/trombine"
 WINDOWS="dist/Trombine"
 LINUX="dist/linux/Trombine"
@@ -39,14 +39,14 @@ copier_le_programme() {
 }
 
 telecharger "https://nodejs.org/dist/$NODE/win-x64/node.exe" "$NODE/node.exe" \
-  1a86b01b32f129527aaf4226c334a8f75a0d318fd021c9f05112f3b8bac08c25
+  48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e
 telecharger "https://nodejs.org/dist/$NODE/node-$NODE-linux-x64.tar.xz" "$NODE/linux.tar.xz" \
-  2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369
+  e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17
 CLOUDFLARED="https://github.com/cloudflare/cloudflared/releases/download/$TUNNEL/cloudflared"
 telecharger "$CLOUDFLARED-windows-amd64.exe" "cloudflared-$TUNNEL.exe" \
-  d0e5ea55d46d0d28e5b55029f5a960b08751594634eb75e43652aeeb0082bcba
+  a2d069c637a199e208a83fc38247ae7cccd128d90d2335ed74f31224cb83db3b
 telecharger "$CLOUDFLARED-linux-amd64" "cloudflared-$TUNNEL-linux" \
-  55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef
+  0b11d07d65a43a66da5f9a883a8defe8aa5da0d69b4cfcf461601cd32cbf7657
 
 rm -rf dist
 

@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, test } from 'node:test';
 
+import { SCHEMA } from '../lib/reglages/schema.mjs';
 import { proposer } from '../lib/themes/offre.mjs';
 import { estDe, FETES, feteDe, plaque, PREMIERE } from '../public/commun/fetes.mjs';
 import { Soiree } from './aides.mjs';
@@ -71,6 +72,26 @@ test('changer de fête prévient les téléphones, et change le petit mot si per
   assert.equal((await telephone('/etat')).marque.message, 'Vive nous !');
 });
 
+test('un réglage propre à une fête en nomme une vraie', () => {
+  const propres = Object.entries(SCHEMA).filter(([, { fete }]) => fete);
+  assert.deepEqual(
+    propres.map(([cle]) => cle),
+    ['sansPereNoel', 'sansAlcool'],
+  );
+  for (const [cle, { fete }] of propres) assert.ok(Object.hasOwn(FETES, fete), cle);
+});
+
+test('« Sans père Noël » ne se propose qu’à Noël : ailleurs, il n’est nulle part', () => {
+  const { themes, fonds } = soiree.application.catalogue;
+  const egares = [...themes, ...fonds].filter(
+    ({ fetes = [PREMIERE], pereNoel }) => pereNoel && fetes.some((fete) => fete !== SCHEMA.sansPereNoel.fete),
+  );
+  assert.deepEqual(
+    egares.map(({ id }) => id),
+    [],
+  );
+});
+
 test('une fête inconnue est refusée, et un ancien réglage sans fête reste à Noël', async () => {
   assert.equal((await soiree.regler('fete', 'carnaval-de-mars')).status, 400);
   assert.equal(soiree.application.reglages.valeurs.fete, 'noel');
@@ -90,4 +111,16 @@ test('« Sans alcool » : plus un verre, ni à poser ni dans les lieux, et le re
     ['bar', 'place'],
   ]);
   assert.deepEqual(montre(proposer(catalogue, { ...reglages, sansAlcool: true })), [['ballons'], ['place']]);
+});
+
+test('une image qui porte une année ne se propose que pour celle-là', () => {
+  const images = { ballons: { fichier: 'ballons-2027.webp', annee: 2027 }, gui: { fichier: 'gui.webp' } };
+  const decor = { devant: [{ element: 'personnage', images: ['ballons', 'gui'] }] };
+  const catalogue = { themes: [{ id: 'minuit', images, tenues: {}, decor }], fonds: [] };
+  const le = (annee, mois, jour) =>
+    proposer(catalogue, { fete: 'noel', style: 'tout', ecartes: [] }, new Date(annee, mois, jour)).themes[0]
+      .decor.devant[0].images;
+  assert.deepEqual(le(2026, 11, 31), ['ballons', 'gui']);
+  assert.deepEqual(le(2027, 0, 1), ['ballons', 'gui']);
+  assert.deepEqual(le(2027, 11, 31), ['gui']);
 });

@@ -1,0 +1,68 @@
+{
+  "nom": "Soirée disco",
+  "ordre": 34,
+  "fetes": ["jour-de-l-an"],
+  "icone": "panda-dj",
+  "fonds": ["club-disco", "patins-a-roulettes", "piste-de-danse"],
+  "images": {
+    "serre-tete-disco": { "fichier": "serre-tete-disco.webp", "gauche": [54, 679], "droite": [839, 680] },
+    "lunettes-disco": { "fichier": "lunettes-disco.webp", "gauche": [217, 244], "droite": [682, 244] },
+    "noeud-argent": { "fichier": "noeud-argent.webp", "gauche": [0, 254], "droite": [899, 268] },
+    "boucle-disco": { "fichier": "boucle-disco.webp", "attache": [158, 0] },
+    "panda-dj": { "nom": "Panda DJ", "fichier": "panda-dj.webp", "grandeur": 1.15 },
+    "loutre-patins": { "nom": "Loutre à roulettes", "fichier": "loutre-patins.webp" },
+    "lama-lunettes": {
+      "nom": "Lama star",
+      "fichier": "lama-lunettes.webp",
+      "regard": "gauche",
+      "grandeur": 1.2
+    },
+    "jukebox": { "nom": "Jukebox", "fichier": "jukebox.webp", "grandeur": 1.15 },
+    "micro-dore": { "nom": "Micro doré", "fichier": "micro-dore.webp", "grandeur": 0.85 }
+  },
+  "tenues": {
+    "serre-tete": {
+      "nom": "Serre-tête disco",
+      "icone": "serre-tete-disco",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "serre-tete-disco", "largeur": 1.08, "y": -0.07 }
+      ]
+    },
+    "lunettes": {
+      "nom": "Lunettes étoiles",
+      "icone": "lunettes-disco",
+      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "lunettes-disco", "largeur": 0.44 }]
+    },
+    "noeud": {
+      "nom": "Nœud d'argent",
+      "icone": "noeud-argent",
+      "calques": [{ "pose": "cou", "image": "noeud-argent", "largeur": 0.66, "y": 0.95 }, { "pose": "joues" }]
+    },
+    "boucles": {
+      "nom": "Boucles d'oreilles",
+      "icone": "boucle-disco",
+      "calques": [{ "pose": "joues" }, { "pose": "pendants", "image": "boucle-disco", "hauteur": 0.32 }]
+    },
+    "grand-soir": {
+      "nom": "Grand soir",
+      "icone": "lunettes-disco",
+      "calques": [
+        { "pose": "cou", "image": "noeud-argent", "largeur": 0.66, "y": 0.95 },
+        { "pose": "joues" },
+        { "pose": "yeux", "image": "lunettes-disco", "largeur": 0.44 },
+        { "pose": "pendants", "image": "boucle-disco", "hauteur": 0.32 }
+      ]
+    }
+  },
+  "decor": {
+    "devant": [
+      {
+        "element": "personnage",
+        "images": ["panda-dj", "loutre-patins", "lama-lunettes", "jukebox", "micro-dore"]
+      },
+      { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },
+      { "element": "flocons", "nombre": 70, "couleur": "255, 214, 120" }
+    ]
+  }
+}

@@ -550,6 +550,156 @@
       "nom": "Chalets en fête",
       "decor": "paillettes",
       "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "club-disco",
+      "nom": "Club disco",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "patins-a-roulettes",
+      "nom": "Patins à roulettes",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "hall-art-deco",
+      "nom": "Grand hôtel",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "train-de-luxe",
+      "nom": "Train de luxe",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "cabaret-jazz",
+      "nom": "Cabaret de jazz",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "pont-de-paquebot",
+      "nom": "Sur le paquebot",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "plage-de-minuit",
+      "nom": "Plage de minuit",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "terrasse-sur-pilotis",
+      "nom": "Sous les palmes",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "station-spatiale",
+      "nom": "Station spatiale",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "igloo-de-verre",
+      "nom": "Igloo de verre",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "ile-flottante",
+      "nom": "Île flottante",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "bibliotheque-enchantee",
+      "nom": "Bibliothèque enchantée",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "dos-de-baleine",
+      "nom": "À dos de baleine",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "gateau-geant",
+      "nom": "Gâteau géant",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "venise-grand-canal",
+      "nom": "Venise",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "istanbul-bosphore",
+      "nom": "Istanbul",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "rio-baie",
+      "nom": "Rio de Janeiro",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "sydney-port",
+      "nom": "Sydney",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "marrakech-palais",
+      "nom": "Marrakech",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "quebec-neige",
+      "nom": "Québec",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "mont-saint-michel",
+      "nom": "Mont-Saint-Michel",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "savane-kilimandjaro",
+      "nom": "Kilimandjaro",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "grande-muraille",
+      "nom": "Grande Muraille",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "phare-breton",
+      "nom": "Phare breton",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "champs-elysees",
+      "nom": "Champs-Élysées",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
     }
   ]
 }
