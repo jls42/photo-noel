@@ -55,7 +55,10 @@
       "regard": "face",
       "annee": 2027,
       "grandeur": 0.6
-    }
+    },
+    "cierges-magiques": { "nom": "Cierges magiques", "fichier": "cierges-magiques.webp" },
+    "pyramide-de-macarons": { "nom": "Pyramide de macarons", "fichier": "pyramide-de-macarons.webp" },
+    "chats-sous-le-gui": { "nom": "Bisou sous le gui", "fichier": "chats-sous-le-gui.webp" }
   },
   "tenues": {
     "etoiles": {
@@ -118,9 +121,12 @@
           "flute-de-champagne",
           "ballons-2027",
           "branche-de-gui",
+          "chats-sous-le-gui",
           "gateau-de-minuit",
           "pyramide-de-champagne",
-          "plateau-d-huitres"
+          "plateau-d-huitres",
+          "pyramide-de-macarons",
+          "cierges-magiques"
         ]
       },
       { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },

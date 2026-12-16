@@ -694,6 +694,12 @@
       "nom": "Phare breton",
       "decor": "paillettes",
       "fetes": ["jour-de-l-an"]
+    },
+    {
+      "id": "champs-elysees",
+      "nom": "Champs-Élysées",
+      "decor": "paillettes",
+      "fetes": ["jour-de-l-an"]
     }
   ]
 }

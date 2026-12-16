@@ -342,7 +342,18 @@
   "chenille-des-animaux": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
   "haut-de-forme-dore": { "themes": ["reveillon-dore"], "accroche": "cotes" },
   "chapeau-pointu": { "themes": ["minuit-en-fete"], "accroche": "bord" },
+  "levres-paillettes": {
+    "themes": ["minuit-en-fete"],
+    "accroche": "aucune",
+    "points": { "bouche": [450, 227], "gauche": [0, 237], "droite": [899, 237] }
+  },
   "ballons-2027": { "themes": ["minuit-en-fete", "reveillon-dore"], "accroche": "aucune" },
+  "micro-dore": { "themes": ["soiree-disco"], "accroche": "aucune" },
+  "cierges-magiques": { "themes": ["reveillon-dore", "minuit-en-fete"], "accroche": "aucune" },
+  "panier-de-cotillons": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
+  "cocktail-de-fete": { "themes": ["reveillon-au-soleil"], "accroche": "aucune" },
+  "pyramide-de-macarons": { "themes": ["reveillon-dore"], "accroche": "aucune" },
+  "chats-sous-le-gui": { "themes": ["reveillon-dore"], "accroche": "aucune" },
   "pancarte-bonne-annee": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
   "pancarte-bonne-sante": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
   "pancarte-bisous": { "themes": ["minuit-en-fete"], "accroche": "aucune" },

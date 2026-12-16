@@ -16,7 +16,13 @@
     "toucan-noeud": { "nom": "Toucan élégant", "fichier": "toucan-noeud.webp", "regard": "gauche" },
     "paresseux-endormi": { "nom": "Paresseux endormi", "fichier": "paresseux-endormi.webp" },
     "tortue-fete": { "nom": "Tortue étoilée", "fichier": "tortue-fete.webp", "regard": "gauche" },
-    "capybara-chic": { "nom": "Capybara chic", "fichier": "capybara-chic.webp", "regard": "gauche" }
+    "capybara-chic": { "nom": "Capybara chic", "fichier": "capybara-chic.webp", "regard": "gauche" },
+    "cocktail-de-fete": {
+      "nom": "Cocktail",
+      "fichier": "cocktail-de-fete.webp",
+      "alcool": true,
+      "grandeur": 0.85
+    }
   },
   "tenues": {
     "couronne": {
@@ -62,7 +68,7 @@
     "devant": [
       {
         "element": "personnage",
-        "images": ["toucan-noeud", "paresseux-endormi", "tortue-fete", "capybara-chic"]
+        "images": ["toucan-noeud", "paresseux-endormi", "tortue-fete", "capybara-chic", "cocktail-de-fete"]
       },
       { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },
       { "element": "flocons", "nombre": 70, "couleur": "255, 214, 120" }

@@ -10,7 +10,8 @@
     "lanternes-volantes",
     "chalet-feu-d-artifice",
     "tunnel-de-lumieres",
-    "club-disco"
+    "club-disco",
+    "champs-elysees"
   ],
   "images": {
     "couronne-ballons": { "fichier": "couronne-ballons.webp", "gauche": [85, 410], "droite": [640, 410] },
@@ -58,6 +59,12 @@
       "grandeur": 0.75
     },
     "chapeau-pointu": { "fichier": "chapeau-pointu.webp", "gauche": [95, 807], "droite": [457, 807] },
+    "levres-paillettes": {
+      "fichier": "levres-paillettes.webp",
+      "bouche": [450, 227],
+      "gauche": [0, 237],
+      "droite": [899, 237]
+    },
     "ballons-2027": {
       "nom": "Ballons 2027",
       "fichier": "ballons-2027.webp",
@@ -65,6 +72,8 @@
       "annee": 2027,
       "grandeur": 0.6
     },
+    "cierges-magiques": { "nom": "Cierges magiques", "fichier": "cierges-magiques.webp" },
+    "panier-de-cotillons": { "nom": "Panier de cotillons", "fichier": "panier-de-cotillons.webp" },
     "pancarte-bonne-annee": {
       "nom": "Pancarte « Bonne année ! »",
       "fichier": "pancarte-bonne-annee.webp",
@@ -142,6 +151,14 @@
         { "pose": "joues" },
         { "pose": "tete", "image": "chapeau-pointu", "largeur": 0.62, "y": -0.42 }
       ]
+    },
+    "levres": {
+      "nom": "Lèvres à paillettes",
+      "icone": "levres-paillettes",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "bouche", "image": "levres-paillettes", "largeur": 0.52, "y": 0.01 }
+      ]
     }
   },
   "decor": {
@@ -161,6 +178,8 @@
           "chenille-des-animaux",
           "horloge-minuit",
           "cotillons",
+          "panier-de-cotillons",
+          "cierges-magiques",
           "pancarte-bonne-annee",
           "pancarte-bonne-sante",
           "pancarte-bisous",
