@@ -2,7 +2,7 @@
 // réglages restent dans le panneau, pour en changer pendant la soirée.
 
 import { $, creer } from '../../commun/dom.mjs';
-import { FETES, feteDe } from '../../commun/fetes.mjs';
+import { FETES } from '../../commun/fetes.mjs';
 import { prendre } from '../../commun/prendre.mjs';
 
 import { ecouter, etat } from '../etat.mjs';
@@ -18,9 +18,7 @@ let enCours = false; // la liste, relue chaque seconde, ne doit pas faire reveni
 
 function montrer() {
   if (enCours) return;
-  const choisie = feteDe(etat.reglages.fete);
-  for (const bouton of $('fetes').children)
-    bouton.setAttribute('aria-pressed', String(feteDe(bouton.dataset.choix) === choisie));
+  $('fete').value = etat.reglages.fete;
   for (const [id, cle] of CASES) $(id).checked = Boolean(prendre(etat.reglages, cle));
 }
 
@@ -31,15 +29,16 @@ async function changer(cle, valeur) {
   montrer(); // en panne, tout redit ce qui vaut vraiment
 }
 
-function boutonDe([id, { nom }]) {
-  const bouton = creer('button', { type: 'button', textContent: nom });
-  bouton.dataset.choix = id;
-  bouton.addEventListener('click', () => changer('fete', id));
-  return bouton;
-}
-
 export function brancherRapides() {
-  $('fetes').replaceChildren(...Object.entries(FETES).map(boutonDe));
+  const liste = $('fete');
+  // Une liste et non des boutons : il y aura d'autres fêtes.
+  liste.replaceChildren(
+    ...Object.entries(FETES).map(([value, { nom }]) => creer('option', { value, textContent: nom })),
+  );
+  liste.addEventListener('change', () => {
+    liste.blur(); // sinon les flèches, qui changent de photo, changeraient de fête
+    void changer('fete', liste.value);
+  });
   for (const [id, cle] of CASES) $(id).addEventListener('change', () => changer(cle, $(id).checked));
   for (const evenement of ['liste', 'reglages']) ecouter(evenement, montrer);
   montrer();

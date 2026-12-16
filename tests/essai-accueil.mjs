@@ -37,9 +37,11 @@ async function choisirLaFete(page, tele) {
   const NOUVEL_AN = { pereNoel: false, alcool: true };
   assert.deepEqual([await options(page), await optionsDuPanneau(page)], [NOEL, NOEL]);
 
-  await page.click('#fetes [data-choix="jour-de-l-an"]');
+  await page.selectOption('#fete', 'jour-de-l-an');
   await page.waitForSelector('#titre-relier:text-is("Photos du Nouvel An")');
   await retenu(page, 'fete', 'jour-de-l-an');
+  await page.keyboard.press('ArrowLeft'); // c'est la photo d'avant, pas la fête d'avant
+  assert.equal(await page.inputValue('#fete'), 'jour-de-l-an');
   assert.deepEqual([await options(page), await optionsDuPanneau(page)], [NOUVEL_AN, NOUVEL_AN]);
   await tele.waitForFunction(() => document.querySelector('#titre-attente').textContent === 'Bonne année');
   console.log('bon : la fête se choisit dès l’accueil ; ses options, le panneau et la télé suivent');
@@ -56,7 +58,7 @@ async function regler(page) {
     assert.equal(await page.isChecked(`#${id}`), true, id);
   }
   await verifierLaPlace(parcours, page, 'jour-de-l-an');
-  await page.click('#fetes [data-choix="noel"]');
+  await page.selectOption('#fete', 'noel');
   await page.waitForSelector('#titre-relier:text-is("Photos de Noël")');
   await page.click('#sans-pere-noel');
   await retenu(page, 'sansPereNoel', true);
