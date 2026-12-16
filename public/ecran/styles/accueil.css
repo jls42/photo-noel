@@ -164,17 +164,19 @@ body:has(#relier:not([hidden])) #neige {
   }
 }
 
-/* Hors de Noël : ni bonnets sur leur corde, ni petits amis de l'hiver, ni case du père Noël. */
+/* Hors de Noël : une autre corde, ni petits amis de l'hiver, ni case du père Noël. */
 html[data-fete='jour-de-l-an'] .attente {
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  background: none;
+  background-image: url('/images/corde-large-jour-de-l-an.webp');
 }
 html[data-fete='jour-de-l-an'] .attente div {
-  margin-bottom: 0;
+  margin-bottom: 30vh;
+  text-align: center;
 }
 html[data-fete='jour-de-l-an'] .attente img,
 html[data-fete='jour-de-l-an'] .option:has(#sans-pere-noel) {
   display: none;
+}
+/* Un nom de fête plus long que « Noël » tient quand même sur une ligne. */
+html[data-fete]:not([data-fete='noel']) .relier h1 {
+  font-size: min(4.6vw, 11vh);
 }
