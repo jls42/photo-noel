@@ -1,10 +1,11 @@
 name: Version publiée
 
 # Installe la dernière version publiée comme le dit le README, comme n'importe qui : sans compte, et sans rien préparer.
+# Au moment où une version devient la dernière, et non quand elle est déposée en retrait : les liens donnent encore l'ancienne.
 # Relancé à la main, il faut choisir l'étiquette de cette version, et non la branche principale.
 on:
   release:
-    types: [published]
+    types: [released]
   workflow_dispatch:
 
 permissions:
