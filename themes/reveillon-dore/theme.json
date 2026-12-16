@@ -46,6 +46,15 @@
       "fichier": "bouteille-qui-saute.webp",
       "alcool": true,
       "grandeur": 1.15
+    },
+    "plateau-d-huitres": { "nom": "Plateau d'huîtres", "fichier": "plateau-d-huitres.webp", "grandeur": 0.8 },
+    "haut-de-forme-dore": { "fichier": "haut-de-forme-dore.webp", "gauche": [1, 536], "droite": [840, 534] },
+    "ballons-2027": {
+      "nom": "Ballons 2027",
+      "fichier": "ballons-2027.webp",
+      "regard": "face",
+      "annee": 2027,
+      "grandeur": 0.6
     }
   },
   "tenues": {
@@ -85,6 +94,14 @@
         { "pose": "cou", "image": "cravate-sequins", "largeur": 0.5, "y": 0.9 },
         { "pose": "joues" }
       ]
+    },
+    "haut-de-forme": {
+      "nom": "Haut-de-forme doré",
+      "icone": "haut-de-forme-dore",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "haut-de-forme-dore", "largeur": 1.36, "y": -0.3 }
+      ]
     }
   },
   "decor": {
@@ -99,9 +116,11 @@
           "bouteille-qui-saute",
           "bouteille-de-champagne",
           "flute-de-champagne",
+          "ballons-2027",
           "branche-de-gui",
           "gateau-de-minuit",
-          "pyramide-de-champagne"
+          "pyramide-de-champagne",
+          "plateau-d-huitres"
         ]
       },
       { "element": "message", "texte": "Bonne année", "couleur": "#8a5a12" },

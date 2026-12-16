@@ -17,10 +17,10 @@
     "guirlande-cou": { "fichier": "guirlande-cou.webp", "gauche": [1, 230], "droite": [809, 228] },
     "lunettes-paillettes": {
       "fichier": "lunettes-paillettes.webp",
-      "gauche": [0, 218],
-      "droite": [899, 216]
+      "gauche": [209, 217],
+      "droite": [691, 217]
     },
-    "loup-dore": { "fichier": "loup-dore.webp", "gauche": [0, 274], "droite": [899, 274] },
+    "loup-dore": { "fichier": "loup-dore.webp", "gauche": [236, 339], "droite": [664, 339] },
     "boule-facettes": { "nom": "Boule à facettes", "fichier": "boule-facettes.webp", "grandeur": 0.8 },
     "renard-noeud": { "nom": "Renard élégant", "fichier": "renard-noeud.webp", "regard": "gauche" },
     "lapin-danseur": { "nom": "Lapin danseur", "fichier": "lapin-danseur.webp", "regard": "gauche" },
@@ -47,9 +47,23 @@
     },
     "langue-de-belle-mere": {
       "fichier": "langue-de-belle-mere.webp",
-      "bouche": [0, 0],
-      "gauche": [1, 90],
-      "droite": [896, 32]
+      "bouche": [14, 90],
+      "gauche": [0, 90],
+      "droite": [899, 90]
+    },
+    "chenille-des-animaux": {
+      "nom": "La chenille",
+      "fichier": "chenille-des-animaux.webp",
+      "regard": "gauche",
+      "grandeur": 0.75
+    },
+    "chapeau-pointu": { "fichier": "chapeau-pointu.webp", "gauche": [95, 807], "droite": [457, 807] },
+    "ballons-2027": {
+      "nom": "Ballons 2027",
+      "fichier": "ballons-2027.webp",
+      "regard": "face",
+      "annee": 2027,
+      "grandeur": 0.6
     },
     "pancarte-bonne-annee": {
       "nom": "Pancarte « Bonne année ! »",
@@ -101,15 +115,12 @@
     "lunettes": {
       "nom": "Lunettes à paillettes",
       "icone": "lunettes-paillettes",
-      "calques": [
-        { "pose": "joues" },
-        { "pose": "yeux", "image": "lunettes-paillettes", "largeur": 1.02, "y": 0.02 }
-      ]
+      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "lunettes-paillettes", "largeur": 0.44 }]
     },
     "loup": {
       "nom": "Loup doré",
       "icone": "loup-dore",
-      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "loup-dore", "largeur": 1.14, "y": 0 }]
+      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "loup-dore", "largeur": 0.44 }]
     },
     "collier": {
       "nom": "Collier d'étoiles",
@@ -123,6 +134,14 @@
         { "pose": "joues" },
         { "pose": "bouche", "image": "langue-de-belle-mere", "largeur": 0.9, "y": 0.02 }
       ]
+    },
+    "chapeau-pointu": {
+      "nom": "Chapeau pointu",
+      "icone": "chapeau-pointu",
+      "calques": [
+        { "pose": "joues" },
+        { "pose": "tete", "image": "chapeau-pointu", "largeur": 0.62, "y": -0.42 }
+      ]
     }
   },
   "decor": {
@@ -134,10 +153,12 @@
           "renard-noeud",
           "lapin-danseur",
           "chouette-doree",
+          "ballons-2027",
           "bouteille-qui-saute",
           "coupe-qui-deborde",
           "raton-confettis",
           "herissons-danseurs",
+          "chenille-des-animaux",
           "horloge-minuit",
           "cotillons",
           "pancarte-bonne-annee",

@@ -5,16 +5,8 @@
   "icone": "lutins-dansent",
   "fonds": ["carrousel", "marche-de-noel", "allee-de-lumieres", "train-des-cadeaux"],
   "images": {
-    "lunettes-or": {
-      "fichier": "lunettes-or.webp",
-      "gauche": [0, 168],
-      "droite": [899, 168]
-    },
-    "beret-etoiles": {
-      "fichier": "beret-etoiles.webp",
-      "gauche": [27, 880],
-      "droite": [727, 880]
-    },
+    "lunettes-or": { "fichier": "lunettes-or.webp", "gauche": [231, 233], "droite": [668, 233] },
+    "beret-etoiles": { "fichier": "beret-etoiles.webp", "gauche": [27, 880], "droite": [727, 880] },
     "fee-noel": {
       "nom": "Fée de Noël",
       "fichier": "fee-noel.webp",
@@ -33,76 +25,32 @@
     "lunettes": {
       "nom": "Étoiles dorées",
       "icone": "lunettes-or",
-      "calques": [
-        {
-          "pose": "joues"
-        },
-        {
-          "pose": "yeux",
-          "image": "lunettes-or",
-          "largeur": 1.0,
-          "y": 0.02
-        }
-      ]
+      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "lunettes-or", "largeur": 0.44 }]
     },
     "etoiles": {
       "nom": "Bonnet étoilé",
       "icone": "beret-etoiles",
       "calques": [
-        {
-          "pose": "joues"
-        },
-        {
-          "pose": "tete",
-          "image": "beret-etoiles",
-          "largeur": 1.26,
-          "y": -0.2
-        }
+        { "pose": "joues" },
+        { "pose": "tete", "image": "beret-etoiles", "largeur": 1.26, "y": -0.2 }
       ]
     },
     "fete": {
       "nom": "Toute la fête",
       "icone": "lunettes-or",
       "calques": [
-        {
-          "pose": "yeux",
-          "image": "lunettes-or",
-          "largeur": 1.0,
-          "y": 0.02
-        },
-        {
-          "pose": "tete",
-          "image": "beret-etoiles",
-          "largeur": 1.26,
-          "y": -0.2
-        }
+        { "pose": "yeux", "image": "lunettes-or", "largeur": 0.44 },
+        { "pose": "tete", "image": "beret-etoiles", "largeur": 1.26, "y": -0.2 }
       ]
     }
   },
   "decor": {
-    "derriere": [
-      {
-        "element": "ampoules"
-      }
-    ],
+    "derriere": [{ "element": "ampoules" }],
     "devant": [
-      {
-        "element": "neige-au-sol"
-      },
-      {
-        "element": "personnage",
-        "images": ["fee-noel", "lutins-dansent"]
-      },
-      {
-        "element": "message",
-        "texte": "Joyeux Noël",
-        "couleur": "#a3161f"
-      },
-      {
-        "element": "flocons",
-        "nombre": 70,
-        "couleur": "246, 207, 107"
-      }
+      { "element": "neige-au-sol" },
+      { "element": "personnage", "images": ["fee-noel", "lutins-dansent"] },
+      { "element": "message", "texte": "Joyeux Noël", "couleur": "#a3161f" },
+      { "element": "flocons", "nombre": 70, "couleur": "246, 207, 107" }
     ]
   }
 }

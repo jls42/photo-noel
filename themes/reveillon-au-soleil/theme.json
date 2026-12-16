@@ -11,7 +11,7 @@
       "droite": [795, 448]
     },
     "collier-fleurs": { "fichier": "collier-fleurs.webp", "gauche": [0, 146], "droite": [899, 171] },
-    "lunettes-ananas": { "fichier": "lunettes-ananas.webp", "gauche": [0, 450], "droite": [899, 449] },
+    "lunettes-ananas": { "fichier": "lunettes-ananas.webp", "gauche": [212, 451], "droite": [686, 451] },
     "noeud-tropical": { "fichier": "noeud-tropical.webp", "gauche": [1, 264], "droite": [899, 270] },
     "toucan-noeud": { "nom": "Toucan élégant", "fichier": "toucan-noeud.webp", "regard": "gauche" },
     "paresseux-endormi": { "nom": "Paresseux endormi", "fichier": "paresseux-endormi.webp" },
@@ -38,10 +38,7 @@
     "lunettes": {
       "nom": "Lunettes ananas",
       "icone": "lunettes-ananas",
-      "calques": [
-        { "pose": "joues" },
-        { "pose": "yeux", "image": "lunettes-ananas", "largeur": 1.02, "y": 0.02 }
-      ]
+      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "lunettes-ananas", "largeur": 0.44 }]
     },
     "noeud": {
       "nom": "Nœud des îles",

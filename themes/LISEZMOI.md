@@ -61,7 +61,7 @@ Les mesures sont en **largeurs de visage**. `x` va vers la droite, `y` vers le b
 | `pose`      | Pour                                  | Points d'accroche de l'image                      | Réglages                             |
 | ----------- | ------------------------------------- | ------------------------------------------------- | ------------------------------------ |
 | `tete`      | bonnet, serre-tête, couronne          | `gauche`, `droite` : les deux bouts du bord       | `largeur`, `y` (négatif = plus haut) |
-| `yeux`      | lunettes                              | `gauche`, `droite` : les charnières               | `largeur`, `y`                       |
+| `yeux`      | lunettes, masque                      | `gauche`, `droite` : le centre des deux verres    | `largeur` : 0.44, l'écart des yeux   |
 | `nez`       | carotte                               | `attache` : là où elle touche le visage           | `largeur`                            |
 | `bouche`    | barbe, moustache                      | `bouche`, `gauche`, `droite`                      | `largeur`, `y`                       |
 | `oreilles`  | oreilles pointues, dessinées à droite | `attache` : le milieu du bord qui tient à la tête | `hauteur`                            |

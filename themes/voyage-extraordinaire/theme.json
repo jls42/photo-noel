@@ -19,7 +19,7 @@
       "gauche": [91, 625],
       "droite": [803, 626]
     },
-    "lunettes-aviateur": { "fichier": "lunettes-aviateur.webp", "gauche": [0, 231], "droite": [899, 231] },
+    "lunettes-aviateur": { "fichier": "lunettes-aviateur.webp", "gauche": [218, 230], "droite": [678, 230] },
     "foulard-aviateur": { "fichier": "foulard-aviateur.webp", "gauche": [55, 160], "droite": [451, 158] },
     "chien-astronaute": { "nom": "Chien astronaute", "fichier": "chien-astronaute.webp", "regard": "gauche" },
     "robot-gateau": { "nom": "Robot pâtissier", "fichier": "robot-gateau.webp", "regard": "droite" },
@@ -38,10 +38,7 @@
     "lunettes": {
       "nom": "Lunettes d'aviateur",
       "icone": "lunettes-aviateur",
-      "calques": [
-        { "pose": "joues" },
-        { "pose": "yeux", "image": "lunettes-aviateur", "largeur": 1.04, "y": 0.02 }
-      ]
+      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "lunettes-aviateur", "largeur": 0.44 }]
     },
     "foulard": {
       "nom": "Écharpe d'aviateur",
@@ -57,7 +54,7 @@
       "calques": [
         { "pose": "cou", "image": "foulard-aviateur", "largeur": 0.86, "y": 0.88 },
         { "pose": "joues" },
-        { "pose": "yeux", "image": "lunettes-aviateur", "largeur": 1.04, "y": 0.02 }
+        { "pose": "yeux", "image": "lunettes-aviateur", "largeur": 0.44 }
       ]
     }
   },

@@ -29,7 +29,7 @@
   "bonnet-tresses": { "themes": ["atelier-des-lutins"], "accroche": "bord-ouvert" },
   "pere-noel": { "themes": ["chez-les-noel"], "accroche": "aucune" },
   "mere-noel": { "themes": ["chez-les-noel"], "accroche": "aucune" },
-  "lunettes-dorees": { "themes": ["chez-les-noel"], "accroche": "cotes" },
+  "lunettes-dorees": { "themes": ["chez-les-noel"], "accroche": "verres" },
   "charlotte-mere-noel": { "themes": ["chez-les-noel"], "accroche": "bord-ouvert" },
   "renne": { "themes": ["foret-des-rennes"], "accroche": "aucune" },
   "echarpe-grelots": { "themes": ["foret-des-rennes", "foret-enchantee"], "accroche": "cotes" },
@@ -63,16 +63,12 @@
   "flocon": { "themes": ["reine-des-glaces"], "accroche": "aucune" },
   "allumeuse-d-etoiles": { "themes": ["nuit-etoilee"], "accroche": "aucune" },
   "couronne-etoiles": { "themes": ["nuit-etoilee", "grand-traineau"], "accroche": "bouts" },
-  "lunettes-etoiles": { "themes": ["nuit-etoilee"], "accroche": "cotes" },
+  "lunettes-etoiles": { "themes": ["nuit-etoilee"], "accroche": "verres" },
   "noeud-papillon": { "themes": ["nuit-etoilee"], "accroche": "cotes" },
   "sapin-souriant": { "themes": ["sapin-de-fete"], "accroche": "aucune" },
   "chapeau-sapin": { "themes": ["sapin-de-fete"], "accroche": "bord" },
   "boule-oreille": { "themes": ["sapin-de-fete"], "accroche": "crochet" },
-  "lunettes-fete": {
-    "themes": ["sapin-de-fete"],
-    "accroche": "cotes",
-    "points": { "gauche": [7, 323], "droite": [888, 324] }
-  },
+  "lunettes-fete": { "themes": ["sapin-de-fete"], "accroche": "verres" },
   "bonnet-raye": { "themes": ["grand-traineau", "lutins-farceurs", "banquise"], "accroche": "bord" },
   "collerette-grelots": { "themes": ["lutins-farceurs"], "accroche": "cotes" },
   "lutine-farine": { "themes": ["lutins-farceurs"], "accroche": "aucune" },
@@ -186,7 +182,7 @@
   "bonnet-jacquard-laine": { "themes": ["vrai-bonhomme"], "accroche": "bord" },
   "bonhomme-vrai": { "themes": ["vrai-bonhomme"], "accroche": "aucune" },
   "pingouin-vrai": { "themes": ["vrai-bonhomme"], "accroche": "aucune" },
-  "lunettes-or": { "themes": ["vraie-fete"], "accroche": "cotes" },
+  "lunettes-or": { "themes": ["vraie-fete"], "accroche": "verres" },
   "beret-etoiles": { "themes": ["vraie-fete"], "accroche": "bord" },
   "fee-noel": { "themes": ["vraie-fete"], "accroche": "aucune" },
   "lutins-dansent": { "themes": ["vraie-fete"], "accroche": "aucune" },
@@ -224,8 +220,8 @@
     "estompe": [0, 0.12]
   },
   "guirlande-cou": { "themes": ["minuit-en-fete"], "accroche": "col", "estompe": [0.06, 0] },
-  "lunettes-paillettes": { "themes": ["minuit-en-fete"], "accroche": "cotes" },
-  "loup-dore": { "themes": ["minuit-en-fete"], "accroche": "cotes" },
+  "lunettes-paillettes": { "themes": ["minuit-en-fete"], "accroche": "verres" },
+  "loup-dore": { "themes": ["minuit-en-fete"], "accroche": "verres" },
   "boule-facettes": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
   "renard-noeud": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
   "lapin-danseur": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
@@ -253,7 +249,7 @@
     "coupe": [0, 0, 0, 500],
     "estompe": [0, 0.12]
   },
-  "lunettes-disco": { "themes": ["soiree-disco"], "accroche": "cotes" },
+  "lunettes-disco": { "themes": ["soiree-disco"], "accroche": "verres" },
   "noeud-argent": { "themes": ["soiree-disco"], "accroche": "cotes" },
   "boucle-disco": { "themes": ["soiree-disco"], "accroche": "crochet", "coupe": [0, 405, 0, 0] },
   "cravate-sequins": { "themes": ["reveillon-dore"], "accroche": "col" },
@@ -288,7 +284,7 @@
     "estompe": [0.16, 0],
     "coupe": [0, 150, 0, 0]
   },
-  "lunettes-ananas": { "themes": ["reveillon-au-soleil"], "accroche": "cotes" },
+  "lunettes-ananas": { "themes": ["reveillon-au-soleil"], "accroche": "verres" },
   "noeud-tropical": { "themes": ["reveillon-au-soleil"], "accroche": "cotes" },
   "serre-tete-planetes": {
     "themes": ["voyage-extraordinaire"],
@@ -296,7 +292,7 @@
     "coupe": [0, 0, 0, 505],
     "estompe": [0, 0.12]
   },
-  "lunettes-aviateur": { "themes": ["voyage-extraordinaire"], "accroche": "cotes" },
+  "lunettes-aviateur": { "themes": ["voyage-extraordinaire"], "accroche": "verres" },
   "foulard-aviateur": { "themes": ["voyage-extraordinaire"], "accroche": "col", "estompe": [0.06, 0] },
   "serre-tete-monuments": {
     "themes": ["tour-du-monde"],
@@ -337,7 +333,16 @@
   "biere-blonde": { "themes": ["tour-du-monde"], "accroche": "aucune" },
   "biere-rousse": { "themes": ["tour-du-monde"], "accroche": "aucune" },
   "biere-noire": { "themes": ["tour-du-monde"], "accroche": "aucune" },
-  "langue-de-belle-mere": { "themes": ["minuit-en-fete"], "accroche": "cotes" },
+  "langue-de-belle-mere": {
+    "themes": ["minuit-en-fete"],
+    "accroche": "aucune",
+    "points": { "bouche": [14, 90], "gauche": [0, 90], "droite": [899, 90] }
+  },
+  "plateau-d-huitres": { "themes": ["reveillon-dore"], "accroche": "aucune" },
+  "chenille-des-animaux": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
+  "haut-de-forme-dore": { "themes": ["reveillon-dore"], "accroche": "cotes" },
+  "chapeau-pointu": { "themes": ["minuit-en-fete"], "accroche": "bord" },
+  "ballons-2027": { "themes": ["minuit-en-fete", "reveillon-dore"], "accroche": "aucune" },
   "pancarte-bonne-annee": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
   "pancarte-bonne-sante": { "themes": ["minuit-en-fete"], "accroche": "aucune" },
   "pancarte-bisous": { "themes": ["minuit-en-fete"], "accroche": "aucune" },

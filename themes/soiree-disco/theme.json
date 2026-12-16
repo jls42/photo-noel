@@ -6,7 +6,7 @@
   "fonds": ["club-disco", "patins-a-roulettes", "piste-de-danse"],
   "images": {
     "serre-tete-disco": { "fichier": "serre-tete-disco.webp", "gauche": [54, 679], "droite": [839, 680] },
-    "lunettes-disco": { "fichier": "lunettes-disco.webp", "gauche": [0, 181], "droite": [899, 181] },
+    "lunettes-disco": { "fichier": "lunettes-disco.webp", "gauche": [217, 244], "droite": [682, 244] },
     "noeud-argent": { "fichier": "noeud-argent.webp", "gauche": [0, 254], "droite": [899, 268] },
     "boucle-disco": { "fichier": "boucle-disco.webp", "attache": [158, 0] },
     "panda-dj": { "nom": "Panda DJ", "fichier": "panda-dj.webp", "grandeur": 1.15 },
@@ -31,10 +31,7 @@
     "lunettes": {
       "nom": "Lunettes étoiles",
       "icone": "lunettes-disco",
-      "calques": [
-        { "pose": "joues" },
-        { "pose": "yeux", "image": "lunettes-disco", "largeur": 1.06, "y": 0.02 }
-      ]
+      "calques": [{ "pose": "joues" }, { "pose": "yeux", "image": "lunettes-disco", "largeur": 0.44 }]
     },
     "noeud": {
       "nom": "Nœud d'argent",
@@ -52,7 +49,7 @@
       "calques": [
         { "pose": "cou", "image": "noeud-argent", "largeur": 0.66, "y": 0.95 },
         { "pose": "joues" },
-        { "pose": "yeux", "image": "lunettes-disco", "largeur": 1.06, "y": 0.02 },
+        { "pose": "yeux", "image": "lunettes-disco", "largeur": 0.44 },
         { "pose": "pendants", "image": "boucle-disco", "hauteur": 0.32 }
       ]
     }

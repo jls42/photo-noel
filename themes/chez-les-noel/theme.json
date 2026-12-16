@@ -14,7 +14,7 @@
       "droite": [696, 5]
     },
     "guirlande": { "fichier": "guirlande.webp" },
-    "lunettes": { "fichier": "lunettes-dorees.webp", "gauche": [0, 177], "droite": [899, 177] },
+    "lunettes": { "fichier": "lunettes-dorees.webp", "gauche": [201, 180], "droite": [696, 182] },
     "charlotte": { "fichier": "charlotte-mere-noel.webp", "gauche": [29, 486], "droite": [879, 486] },
     "pere-noel": { "nom": "Père Noël", "humain": true, "fichier": "pere-noel.webp", "regard": "gauche" },
     "mere-noel": { "nom": "Mère Noël", "humain": true, "fichier": "mere-noel.webp", "regard": "droite" },
@@ -40,7 +40,7 @@
       "icone": "charlotte",
       "calques": [
         { "pose": "joues" },
-        { "pose": "yeux", "image": "lunettes", "largeur": 0.76, "y": 0.03 },
+        { "pose": "yeux", "image": "lunettes", "largeur": 0.44 },
         { "pose": "tete", "image": "charlotte", "largeur": 1.35, "y": -0.25 }
       ]
     },

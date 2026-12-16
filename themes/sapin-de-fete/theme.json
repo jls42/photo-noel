@@ -12,25 +12,10 @@
     "parc-aux-boules"
   ],
   "images": {
-    "chapeau": {
-      "fichier": "chapeau-sapin.webp",
-      "gauche": [10, 890],
-      "droite": [729, 890]
-    },
-    "boule": {
-      "fichier": "boule-oreille.webp",
-      "attache": [221, 1]
-    },
-    "lunettes": {
-      "fichier": "lunettes-fete.webp",
-      "gauche": [7, 323],
-      "droite": [888, 324]
-    },
-    "sapin": {
-      "nom": "Sapin",
-      "fichier": "sapin-souriant.webp",
-      "regard": "gauche"
-    },
+    "chapeau": { "fichier": "chapeau-sapin.webp", "gauche": [10, 890], "droite": [729, 890] },
+    "boule": { "fichier": "boule-oreille.webp", "attache": [221, 1] },
+    "lunettes": { "fichier": "lunettes-fete.webp", "gauche": [224, 335], "droite": [670, 336] },
+    "sapin": { "nom": "Sapin", "fichier": "sapin-souriant.webp", "regard": "gauche" },
     "lutin-guirlande": {
       "nom": "Lutin guirlande",
       "humain": true,
@@ -54,81 +39,33 @@
     "chapeau": {
       "nom": "Chapeau sapin",
       "icone": "chapeau",
-      "calques": [
-        {
-          "pose": "joues"
-        },
-        {
-          "pose": "tete",
-          "image": "chapeau",
-          "largeur": 1.2,
-          "y": -0.3
-        }
-      ]
+      "calques": [{ "pose": "joues" }, { "pose": "tete", "image": "chapeau", "largeur": 1.2, "y": -0.3 }]
     },
     "lunettes": {
       "nom": "Lunettes de fête",
       "icone": "lunettes",
       "calques": [
-        {
-          "pose": "pendants",
-          "image": "boule",
-          "hauteur": 0.42
-        },
-        {
-          "pose": "yeux",
-          "image": "lunettes",
-          "largeur": 0.95,
-          "y": 0.03
-        }
+        { "pose": "pendants", "image": "boule", "hauteur": 0.42 },
+        { "pose": "yeux", "image": "lunettes", "largeur": 0.44 }
       ]
     },
     "grande-fete": {
       "nom": "Grande fête",
       "icone": "boule",
       "calques": [
-        {
-          "pose": "pendants",
-          "image": "boule",
-          "hauteur": 0.42
-        },
-        {
-          "pose": "yeux",
-          "image": "lunettes",
-          "largeur": 0.95,
-          "y": 0.03
-        },
-        {
-          "pose": "tete",
-          "image": "chapeau",
-          "largeur": 1.2,
-          "y": -0.3
-        }
+        { "pose": "pendants", "image": "boule", "hauteur": 0.42 },
+        { "pose": "yeux", "image": "lunettes", "largeur": 0.44 },
+        { "pose": "tete", "image": "chapeau", "largeur": 1.2, "y": -0.3 }
       ]
     }
   },
   "decor": {
-    "derriere": [
-      {
-        "element": "ampoules"
-      }
-    ],
+    "derriere": [{ "element": "ampoules" }],
     "devant": [
-      {
-        "element": "neige-au-sol"
-      },
-      {
-        "element": "personnage",
-        "images": ["sapin", "lutin-guirlande", "lutine-danse", "lutin-cloche"]
-      },
-      {
-        "element": "message",
-        "texte": "Joyeux Noël",
-        "couleur": "#14643a"
-      },
-      {
-        "element": "flocons"
-      }
+      { "element": "neige-au-sol" },
+      { "element": "personnage", "images": ["sapin", "lutin-guirlande", "lutine-danse", "lutin-cloche"] },
+      { "element": "message", "texte": "Joyeux Noël", "couleur": "#14643a" },
+      { "element": "flocons" }
     ]
   }
 }

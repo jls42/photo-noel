@@ -54,6 +54,17 @@ for (const { id, theme, defauts } of examines) {
   });
 }
 
+// Les yeux sont à 0,2 largeur de visage du milieu : des lunettes s'accrochent par le centre de leurs verres.
+test('toutes les lunettes tombent sur les yeux', () => {
+  const calques = examines.flatMap(({ theme }) =>
+    Object.values(theme.tenues).flatMap((tenue) => tenue.calques),
+  );
+  const lunettes = calques.filter(({ pose }) => pose === 'yeux');
+  assert.ok(lunettes.length > 0);
+  for (const { image, largeur, y = 0 } of lunettes)
+    assert.ok(largeur > 0.38 && largeur < 0.48 && Math.abs(y) < 0.03, `${image} : à côté des yeux`);
+});
+
 test('un thème mal rempli est écarté et signalé, les autres restent', async () => {
   const racine = await fs.mkdtemp(path.join(os.tmpdir(), 'themes-'));
   const bon = { nom: 'Bon', images: {}, tenues: { a: { nom: 'A', calques: [] } }, decor: {} };
