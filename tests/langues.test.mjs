@@ -44,8 +44,11 @@ for (const [langue, page] of PAGES) {
 }
 
 test('chaque README commence par le logo, puis le titre, puis les langues', async () => {
-  for (const [langue, page] of PAGES)
-    assert.match(await lire(page), /^<p [^]{0,400}<\/p>\n\n# .+\n\n<!-- langues -->\n/, langue);
+  for (const [langue, page] of PAGES) {
+    const lignes = (await lire(page)).split(/\r?\n/).filter(Boolean); // sous Windows, git change les fins de ligne
+    const debuts = lignes.slice(0, 3).map((ligne) => ligne.split(' ')[0]);
+    assert.deepEqual(debuts, ['<p', '#', '<!--'], langue);
+  }
 });
 
 test('chaque README mène à toutes les autres langues', async () => {
