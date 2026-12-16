@@ -22,7 +22,7 @@ export const fichierDe = (langue) => `README.${langue}.md`;
 
 const DEBUT = '<!-- langues -->';
 const FIN = '<!-- /langues -->';
-const ANCIENNE = new RegExp(`${DEBUT}[^]*?${FIN}\\n\\n`);
+const ANCIENNE = new RegExp(String.raw`${DEBUT}[^]*?${FIN}\n\n`);
 
 /** @param {string | null} ici la langue de la page ; null pour le README français, à la racine */
 function barre(ici) {

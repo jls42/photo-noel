@@ -9,7 +9,7 @@ const adresses = (texte) =>
   [...sansCommandes(texte).matchAll(/(?:\]\(|src=")([^)"#]+)/g)]
     .map(([, adresse]) => adresse)
     .filter((adresse) => !adresse.includes('img.shields.io'))
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
 const lignes = (texte) => tous(texte, /^\|.*\|$/gm).map((ligne) => ligne.split(/(?<!\\)\|/).length);
 
 const MESURES = { titres: niveaux, commandes, adresses, tableaux: lignes };

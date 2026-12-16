@@ -82,7 +82,7 @@ async function tout(langues) {
   const equipe = Array.from({ length: ENSEMBLE }, async () => {
     while (reste.length > 0) {
       const langue = reste.shift();
-      await traduire(langue).catch((erreur) => console.log(`${langue} : RATÉE (${erreur.message})`));
+      await traduire(langue).catch((error) => console.log(`${langue} : RATÉE (${error.message})`));
     }
   });
   await Promise.all(equipe);
