@@ -45,15 +45,11 @@ photos restent chez toi. Il te faut un téléphone, un PC sous Windows ou Linux,
 
 C'est la vraie appli, filmée en marche. Les personnes, elles, n'existent pas : elles ont été inventées par une IA.
 
-## Offrir un chocolat chaud
+## Un chocolat chaud ?
 
-**« Tu devrais le vendre ! »** On me l'a dit après une vraie fête. Trombine est gratuit, sans pub ni version payante, et je le fais
-sur mon temps libre. Alors si toi aussi tu l'aurais acheté, offre-moi plutôt un chocolat chaud, à 4 ou 5 € (une bière marche
-aussi) : c'est ce qui me donne l'élan de préparer la prochaine fête.
+Trombine est gratuit. Mais si ça vous a fait marrer, payez-moi un chocolat chaud ! Ou une bière, je ne suis pas difficile.
 
 [![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/jls)
-
-Le lien ouvre ma page PayPal, et tu choisis le montant.
 
 ## Comment ça marche
 
