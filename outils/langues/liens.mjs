@@ -31,9 +31,14 @@ export function suivreLesTitres(traduit, francais) {
   });
 }
 
+/** Ces écritures lient leurs lettres : le grand style de bouton, qui les espace, les rendrait illisibles. */
+const LIEES = new Set(['ar', 'hi']);
+
 /** Le bouton est une image : son texte se lit dans son adresse. On y met celui de la traduction. */
-export const traduireLesBoutons = (texte) =>
+export const traduireLesBoutons = (texte, langue) =>
   texte.replace(BOUTON, (_, nom, suite) => {
     const gauche = encodeURIComponent(nom.replaceAll('-', '--').replaceAll('_', '__').replaceAll(' ', '_'));
-    return `![${nom}](https://img.shields.io/badge/${gauche}-${suite.replace('2_minutes', '2_min')})`;
+    const droite = suite.replace('2_minutes', '2_min');
+    const style = LIEES.has(langue) ? droite.replace('for-the-badge', 'flat-square') : droite;
+    return `![${nom}](https://img.shields.io/badge/${gauche}-${style})`;
   });

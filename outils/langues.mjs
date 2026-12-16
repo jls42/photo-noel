@@ -64,7 +64,7 @@ async function demander(source, langue) {
 async function traduire(langue) {
   const source = preparer(await lire(README));
   const brut = await demander(source, langue);
-  const texte = traduireLesBoutons(suivreLesTitres(brut, source));
+  const texte = traduireLesBoutons(suivreLesTitres(brut, source), langue);
   const defauts = comparer(texte, source);
   await ecrire(destination(langue), avecBarre(texte, langue));
   console.log(langue, ':', defauts.length > 0 ? `À REVOIR (${defauts.join(', ')})` : 'bon');
