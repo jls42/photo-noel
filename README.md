@@ -47,7 +47,7 @@ C'est la vraie appli, filmée en marche. Les personnes, elles, n'existent pas : 
 
 ## Un chocolat chaud ?
 
-Trombine est gratuit. Mais si ça vous a fait marrer, payez-moi un chocolat chaud ! Ou une bière, je ne suis pas difficile.
+Trombine est gratuit et open source. Si ça vous plaît, vous pouvez toujours me payer un chocolat chaud. Ou une bière !
 
 [![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/jls)
 
