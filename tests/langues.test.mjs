@@ -43,6 +43,11 @@ for (const [langue, page] of PAGES) {
   });
 }
 
+test('chaque README commence par le logo, puis le titre, puis les langues', async () => {
+  for (const [langue, page] of PAGES)
+    assert.match(await lire(page), /^<p [^]{0,400}<\/p>\n\n# .+\n\n<!-- langues -->\n/, langue);
+});
+
 test('chaque README mène à toutes les autres langues', async () => {
   for (const [langue, page] of PAGES) {
     const texte = await lire(page);
