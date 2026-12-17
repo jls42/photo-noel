@@ -20,7 +20,7 @@ $Kit = (Resolve-Path $Kit).ProviderPath
 $installe = Join-Path $env:LOCALAPPDATA 'Programs\Trombine'
 $donnees = Join-Path $env:USERPROFILE 'Trombine'
 $node = Join-Path $installe 'programme\node.exe'
-$bureau = [Environment]::GetFolderPath('Desktop')
+$bureau = [Environment]::GetFolderPath('Desktop', 'Create') # il suit USERPROFILE, changé ci-dessus
 $menu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Trombine'
 $fiche = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
 

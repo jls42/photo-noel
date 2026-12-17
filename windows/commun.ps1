@@ -10,7 +10,7 @@ $programme = Join-Path $cible 'programme'
 $node = Join-Path $programme 'node.exe'
 $tunnel = Join-Path $programme 'cloudflared.exe'
 $arret = Join-Path $programme 'arret'
-$bureau = [Environment]::GetFolderPath('Desktop') # OneDrive l'a parfois déplacé
+$bureau = [Environment]::GetFolderPath('Desktop', 'Create') # OneDrive l'a parfois déplacé
 $menu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Trombine'
 $pareFeu = Join-Path $programme 'borne\pare-feu.ps1'
 # Ce que Windows montre dans « Applications installées ».
