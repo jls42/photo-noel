@@ -43,33 +43,33 @@ i julens värld, och hela lokalen ser dem på storbildsskärmen.
 Som ett Snapchat-filter, men **på plats**: ingen app att installera på telefonerna, inget konto, ingen reklam, och
 bilderna stannar hos dig. Du behöver en telefon, en PC med Windows eller Linux och en projektor eller TV.
 
-Ett projekt av **[jls42.org](https://jls42.org)**, min blogg om molnet och artificiell intelligens. En fråga eller en idé?
+Ett projekt från **[jls42.org](https://jls42.org)**, min blogg om molnet och artificiell intelligens. En fråga eller en idé?
 Skriv till mig: [contact@jls42.org](mailto:contact@jls42.org).
 
 ## I bilder
 
-**Från telefonen till storbildsskärmen**: ett foto, en bakgrund, en järnekskrans, en liten nisse, och bilden visas.
+**Från telefonen till storbildsskärmen**: ett foto, en bakgrund, en järnekskrans, en liten tomtenisse, och så visas bilden.
 
 <p align="center">
-  <img src="../../docs/films/fete.webp" width="960" alt="Film: på telefonen hamnar fyra fotograferade vänner i en nisseby, med järnekskransar och flugor; ett tryck på Skicka, och samma bild visas stort på lokalens skärm" />
+  <img src="../../docs/films/fete.webp" width="960" alt="Film: på telefonen hamnar fyra fotograferade vänner i en tomteby, med järnekskransar och flugor; ett tryck på Skicka, och samma foto visas stort på lokalens skärm" />
 </p>
 
 - **Byt bakgrund**: ett tryck, och alla byter plats.
-- **Klä personerna**: järnekskrans, renhorn, halsduk, öronmuffar eller mössa, till alla eller till en enda person.
-- **Bjud in en liten figur**: snögubbe, pepparkaksgubbe, nisse eller räv. Flytta den med ett finger och förstora den med två.
+- **Klä på folk**: järnekskrans, renhorn, halsduk, öronmuffar eller mössa, till alla eller till en enda person.
+- **Bjud in en liten figur**: snögubbe, pepparkaksgubbe, tomtenisse eller räv. Flytta den med ett finger och förstora den med två.
 
-Överst i varje film syns storbildsskärmen: bilden dyker upp där så fort den skickas.
+Överst i varje film syns storbildsskärmen: fotot dyker upp där så snart det skickas.
 
 <p align="center">
-  <img src="../../docs/films/decor.webp" width="270" alt="Film: ett par går från en öppen spis till en frusen skog, ett norrsken och sedan en fullmånenatt; den skickade bilden visas på storbildsskärmen" />
-  <img src="../../docs/films/accessoires.webp" width="270" alt="Film: två väninnor bär järnekskransar och sedan renhorn; den ena provar öronmuffar, och den skickade bilden visas på storbildsskärmen" />
-  <img src="../../docs/films/bonhomme.webp" width="270" alt="Film: en snögubbe flyttas med ett finger och förstoras med två, en pepparkaksgubbe gör den sällskap, och den skickade bilden visas på storbildsskärmen" />
+  <img src="../../docs/films/decor.webp" width="270" alt="Film: ett par flyttas från den öppna spisen till en frusen skog, ett norrsken och sedan en fullmånenatt; det skickade fotot visas på storbildsskärmen" />
+  <img src="../../docs/films/accessoires.webp" width="270" alt="Film: två väninnor bär järnekskransar och sedan renhorn; en av dem provar öronmuffar, och det skickade fotot visas på storbildsskärmen" />
+  <img src="../../docs/films/bonhomme.webp" width="270" alt="Film: en snögubbe flyttas med ett finger och förstoras med två, en pepparkaksgubbe gör den sällskap, och det skickade fotot visas på storbildsskärmen" />
 </p>
 
-**Telefonen kan hållas stående eller liggande**, som du vill:
+**Telefonen kan hållas stående eller liggande**, som man vill:
 
 <p align="center">
-  <img src="../../docs/films/paysage.webp" width="800" alt="Film: med telefonen liggande går fyra kollegor från en julmarknad till ett tivoli, med stjärnkronor och flugor; den skickade bilden visas på storbildsskärmen" />
+  <img src="../../docs/films/paysage.webp" width="800" alt="Film: med telefonen liggande flyttas fyra kollegor från en julmarknad till ett tivoli, med stjärnkronor och flugor; det skickade fotot visas på storbildsskärmen" />
 </p>
 
 **På storbildsskärmen** visas bilderna en i taget, som en bildvägg, i en julgran eller i en snöglob:
@@ -78,13 +78,13 @@ Skriv till mig: [contact@jls42.org](mailto:contact@jls42.org).
   <img src="../../docs/films/ecran.webp" width="800" alt="Film: storbildsskärmen visar ett foto, sedan en vägg med tjugo foton, en julgran där kulorna är foton och en snöglob" />
 </p>
 
-**Och till nyår** byter du fest med ett klick:
+**Och till nyår** byter man firande med ett klick:
 
 <p align="center">
-  <img src="../../docs/films/nouvel-an.webp" width="900" alt="Film, före och efter: fem grupper som fotograferats i en enkel lokal hamnar på ett diskotek med en panda som DJ, på en strand i solnedgången med ananasglasögon, på ett storslaget hotell med gyllene höga hattar, på en rymdstation och sedan framför Eiffeltornet under fyrverkerier" />
+  <img src="../../docs/films/nouvel-an.webp" width="900" alt="Film, före och efter: fem grupper som fotograferats i en enkel lokal hamnar på ett diskotek med en panda som DJ, på en strand i solnedgången med ananasglasögon, på ett storslaget hotell med gyllene höga hattar, på en rymdstation och sedan framför Eiffeltornet under fyrverkerierna" />
 </p>
 
-Det här är den riktiga appen, filmad medan den används. Personerna finns däremot inte: de har skapats av en AI.
+Det är den riktiga appen, filmad medan den används. Personerna finns däremot inte: de har skapats av en AI.
 
 ## ☕ Stöd projektet
 
@@ -101,37 +101,20 @@ varm choklad. Eller en öl!
 - **Nätverk**: telefonens internetdelning räcker. Annars skapar datorn ett eget Wi-Fi eller ansluter via Internet:
   du väljer högst upp på skärmen.
 
-Jul och nyår är färdiga att använda. För ett bröllop, en födelsedag eller Halloween räcker det att lägga till bilder:
+Jul och nyår är klara att använda. För ett bröllop, en födelsedag eller Halloween räcker det att lägga till bilder:
 se [”Skapa ett tema”](#skapa-ett-tema-lägg-till-en-bakgrund).
 
 ## Installera
 
-Två minuter, en enda gång per PC, med Internet. Gå till ditt system: [Windows](#på-windows) eller [Linux](#på-linux).
-Sedan är skärmen, tangenterna och telefonerna desamma.
+Två minuter, en enda gång per dator, med Internet. Gå till ditt system: [Windows](#på-windows) eller [Linux](#på-linux).
+Sedan är skärmen, tangenterna och telefonerna likadana.
 
 ### På Windows
 
-Windows 10 eller 11. Du måste kunna svara ”Ja” när Windows ber om tillåtelse.
-
-[![Ladda ner för Windows](https://img.shields.io/badge/Ladda_ner_f%C3%B6r_Windows-a3161f?style=for-the-badge)](https://github.com/jls42/trombine/releases/latest/download/Installer-Trombine.exe)
-
-1. Klicka på den här knappen: den ger dig en enda fil, **Installer-Trombine.exe**, cirka 130 MB, alltid i den senaste versionen.
-2. Öppna den. Windows känner ännu inte till Trombine och är misstänksamt första gången:
-   - tvekar webbläsaren att behålla den? Välj **Behåll** bland hämtade filer;
-   - ”Windows har skyddat datorn”? **Mer information**, sedan **Kör ändå**;
-   - ber den om tillåtelse: **Ja**.
-3. Tryck på **`Installer`** och sedan **`Fermer`**: Trombine öppnas. Nästa gång finns ikonen på skrivbordet.
-
-**Varför den här varningen?** Windows visar den för alla program utan signatur, och en signatur kostar pengar. Trombine är gratis, och
-all kod finns här.
-
-#### Vägrar Windows utan att låta dig fortsätta?
-
-Vissa Windows 11 har ”Smart appkontroll”, som bara godkänner signerade program. En rad att klistra in utför
-samma installation utan det hindret:
+Windows 10 eller 11. Allt hamnar i ditt konto: Windows ber inte om några behörigheter.
 
 1. Öppna **Start**-menyn, skriv `powershell` och klicka sedan på **Windows PowerShell**.
-2. Kopiera den här raden med knappen till höger, klistra in den i fönstret med ett högerklick och tryck sedan på **Enter**:
+2. Kopiera den här raden med knappen till höger om den, klistra in den i fönstret med ett högerklick och tryck sedan på **Retur**:
 
    ```powershell
    irm https://github.com/jls42/trombine/releases/latest/download/installer.ps1 | iex
@@ -139,142 +122,147 @@ samma installation utan det hindret:
 
    ”irm känns inte igen”? Då är det det andra svarta fönstret, kommandotolken: det rätta visar `PS` i början av raden.
 
-3. Windows ber om tillåtelse: **Ja**.
-4. När fönstret säger `C'est prêt` öppnar du ikonen **Trombine** på skrivbordet.
+3. När fönstret visar `C'est prêt` öppnar du ikonen **Trombine** på skrivbordet.
 
 ### På Linux
 
-En 64-bitars PC (x86-64). Inga administratörsrättigheter behövs för själva Trombine: allt hamnar i din hemkatalog.
+En 64-bitars dator (x86-64). Allt hamnar i din hemkatalog: inget lösenord behövs.
 
 1. Öppna en **terminal** från programmenyn.
-2. Trombine använder `curl`, som Ubuntu inte har från början. På Ubuntu eller Debian lägger den här raden till det om det saknas:
-
-   ```bash
-   sudo apt install curl
-   ```
-
-3. Kopiera den här raden med knappen till höger, klistra in den med **Ctrl + Skift + V** och tryck sedan på **Enter**:
+2. Kopiera den här raden med knappen till höger om den, klistra in den med **Ctrl + Skift + V** och tryck sedan på **Retur**:
 
    ```bash
    curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
    ```
 
-4. När terminalen säger `C'est prêt` öppnar du **Trombine** i programmenyn.
-5. **Bara om din brandvägg är på**: den skulle blockera telefonerna. På Ubuntu är den avstängd från början; `sudo ufw status`
-   visar statusen. Om den är aktiv släpper den här raden igenom enheterna i ditt nätverk, och bara dem:
+   ”curl: kommandot hittades inte”? Det är vanligt på Ubuntu. Den här gör samma sak:
 
    ```bash
-   for r in 192.168.0.0/16 10.0.0.0/8 172.16.0.0/12; do sudo ufw allow proto tcp from $r to any port 8420,8421; done
+   wget -qO- https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
    ```
 
-   På Fedora Workstation behöver du inte göra något, utom för `Le Wi-Fi de ce PC`: [kommandot finns här](../../INSTALLATION.md#le-pare-feu).
+3. När terminalen visar `C'est prêt` öppnar du **Trombine** i programmenyn.
 
 Installerat och startat på nyinstallerade system den 14 december 2026: Ubuntu 22.04, 24.04 och 26.04, Debian 12 och 13, Fedora 45, openSUSE Leap
 15.6 och Arch.
 
+### Måste man vara administratör?
+
+**Nej, varken för att installera det eller för att använda det med `Par Internet`.** För de två sätten att ansluta telefonerna via Wi-Fi måste
+datorn släppa in dem, och det beror på brandväggen:
+
+| Telefonerna ansluter      | På Windows                                | På Linux                                                                     |
+| ------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------- |
+| via Internet              | inget att godkänna                        | inget att godkänna                                                           |
+| via samma Wi-Fi           | ett ”Ja”, en enda gång, när du väljer det | inget på Ubuntu och Fedora med standardinställningarna                       |
+| via den här datorns Wi-Fi | samma ”Ja”: det gäller för båda           | inget på Ubuntu; [ett kommando](../../INSTALLATION.md#le-pare-feu) på Fedora |
+
+Skärmen erbjuder det vid rätt tillfälle och förklarar varför. På en jobbdator där du inte har den behörigheten väljer du `Par Internet`.
+Om du själv har aktiverat `ufw` på Linux finns [kommandot här](../../INSTALLATION.md#le-pare-feu).
+
 ### Manuellt eller utan Internet
 
-För en PC utan Internet, med ett USB-minne, eller helt enkelt om du föredrar det.
+För en dator utan Internet, med ett USB-minne, eller helt enkelt om du föredrar det.
 
 **Windows**
 
-1. Ladda ner [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), cirka 155 MB.
-2. Högerklicka på ZIP-filen, välj **Egenskaper**, markera **Avblockera** längst ner i fönstret och sedan **OK**. Annars kan Windows 11
-   blockera fortsättningen: ”Smart appkontroll har blockerat en potentiellt farlig fil”.
-3. Högerklicka igen och välj **Extrahera alla**. För en annan PC kopierar du den skapade mappen till USB-minnet.
-4. Öppna mappen `Trombine` och sedan mappen med samma namn inuti den. Dubbelklicka på **INSTALLER** och sedan på **Ja**.
+1. Ladda ner [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), ungefär 155 MB.
+2. Högerklicka på ZIP-filen, välj **Egenskaper**, markera **Avblockera** längst ner i fönstret och klicka sedan på **OK**. Annars kan Windows 11
+   blockera nästa steg: ”Smart appkontroll har blockerat en potentiellt farlig fil”.
+3. Högerklicka igen och välj **Extrahera alla**. För en annan dator kopierar du den skapade mappen till USB-minnet.
+4. Öppna mappen `Trombine` och sedan mappen med samma namn inuti den. Dubbelklicka på **INSTALLER**.
 
 **Linux**
 
-1. Ladda ner [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), cirka 165 MB.
-   För en annan PC kopierar du filen som den är till USB-minnet, utan att packa upp den: på ett USB-minne försvinner ofta körbehörigheten för program.
-2. På datorn högerklickar du på filen och väljer **Packa upp här**.
-3. Öppna en terminal i mappen där du packade upp den och kör `bash Trombine/installer.sh`. `curl` måste redan finnas där.
+1. Ladda ner [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), ungefär 165 MB.
+   För en annan dator kopierar du filen som den är till USB-minnet, utan att packa upp den: på ett USB-minne går behörigheten att köra program ofta förlorad.
+2. Högerklicka på filen på datorn och välj **Extrahera här**.
+3. Öppna en terminal i mappen där du packade upp den och kör `bash Trombine/installer.sh`.
 
 ### Windows och Linux, sida vid sida
 
-|                           | Windows                                                         | Linux                                                                                    |
-| ------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Öppna                     | ”Trombine”, på skrivbordet                                      | ”Trombine”, i programmenyn                                                               |
-| Storbildsskärmen          | i Edge, i helskärmsläge                                         | i Chrome, Edge eller Chromium, i helskärmsläge; annars i din webbläsare, med tangenten F |
-| Projektorn                | Windows + P, sedan ”Duplicera”                                  | bildskärmsinställningarna, eller ofta Windows + P                                        |
-| Hitta bilderna            | `Photos de Trombine`, på skrivbordet                            | `Photos de Trombine`, i menyn                                                            |
-| Deras mapp                | `Trombine\photos`, i din hemkatalog                             | `~/Trombine/photos`                                                                      |
-| Avsluta                   | tangenten E                                                     | tangenten E                                                                              |
-| Uppdatera                 | Start-menyn, `Mettre à jour Trombine`, eller samma fil          | menyn, `Mettre à jour Trombine`, eller samma rad                                         |
-| Avinstallera              | Inställningar, ”Installerade appar”                             | menyn, `Désinstaller Trombine`                                                           |
-| Var programmet hamnar     | `C:\Program Files\Trombine`, 260 MB                             | `~/.local/share/trombine`, 280 MB                                                        |
-| För vem                   | alla konton på datorn                                           | bara ditt konto                                                                          |
-| Administratörsrättigheter | ett ”Ja”, för den här mappen och brandväggen                    | inga, utom för `curl` och brandväggen                                                    |
-| Brandvägg                 | en regel som läggs till och tas bort tillsammans med programmet | lämnas orörd: du kör kommandot själv                                                     |
+|                          | Windows                                                     | Linux                                                                              |
+| ------------------------ | ----------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Öppna                    | ”Trombine”, på skrivbordet                                  | ”Trombine”, i programmenyn                                                         |
+| Storbildsskärmen         | i Edge, i helskärm                                          | i Chrome, Edge eller Chromium, i helskärm; annars i din webbläsare med tangenten F |
+| Projektorn               | Windows + P, sedan ”Duplicera”                              | bildskärmsinställningarna, eller ofta Windows + P                                  |
+| Hitta bilderna           | `Photos de Trombine`, på skrivbordet                        | `Photos de Trombine`, i menyn                                                      |
+| Deras mapp               | `Trombine\photos`, i din hemkatalog                         | `~/Trombine/photos`                                                                |
+| Avsluta                  | tangenten E                                                 | tangenten E                                                                        |
+| Uppdatera                | Start-menyn, `Mettre à jour Trombine`, eller samma rad      | menyn, `Mettre à jour Trombine`, eller samma rad                                   |
+| Avinstallera             | Inställningar, ”Installerade appar”                         | menyn, `Désinstaller Trombine`                                                     |
+| Var programmet hamnar    | `AppData\Local\Programs\Trombine`, i din hemkatalog, 260 MB | `~/.local/share/trombine`, 280 MB                                                  |
+| För vem                  | bara ditt konto                                             | bara ditt konto                                                                    |
+| Administratörsbehörighet | ingen, utom för att ansluta telefonerna via Wi-Fi           | ingen, utom om en brandvägg är aktiverad                                           |
+| Brandvägg                | en regel, om du godkänner den, som tas bort med programmet  | ändras inte: du kör själv kommandot                                                |
 
-Inget startar med datorn. Uppdatering behåller dina bilder och inställningar; det gör även avinstallation, om du inte ber om att radera dem.
+Inget startar med datorn. Uppdateringar behåller dina bilder och inställningar; det gör även avinstallation, om du inte ber om att de ska raderas.
 
-**Vill du veta vad detta gör på din PC?** [INSTALLATION.md](../../INSTALLATION.md) förklarar det steg för steg, för
-[Windows](../../INSTALLATION.md#sous-windows) och för [Linux](../../INSTALLATION.md#sous-linux).
+**Vill du veta vad raden gör innan du klistrar in den?** [INSTALLATION.md](../../INSTALLATION.md) förklarar den ord för ord, för
+[Windows](../../INSTALLATION.md#la-ligne-à-coller-mot-à-mot) och för [Linux](../../INSTALLATION.md#sous-linux).
 
 [Bruksanvisningen](../../GUIDE.pdf) ryms på ett dubbelsidigt blad och kan också öppnas i programmet med tangenten A. Den är skriven för
 Windows; på Linux använder du tabellen för ikonerna och projektorn: resten är likadant.
 
-## Vad du kan göra
+## Vad man kan göra
 
-- **Välj fest** direkt på startsidan med ett klick: jul eller **nyår**. Platserna, tillbehören, rubrikerna och den lilla hälsningen
-  anpassas efter valet. Till nyår finns åtta världar och nästan sextio platser: Paris, Rio, ryggen på en val, en diskokväll, det glada
-  tjugotalet eller en solig strand. Med ananasglasögon, partytutor, en panda som DJ, champagne och öl som kan läggas till
-  en i taget. En kryssruta tar bort all alkohol.
-- **Byt plats**: nissarnas verkstad, norrsken, en vägg av julklappar, en släde framför månen… Telefonen frilägger
-  personerna från lokalens vägg, inklusive fåtöljen, och tar dem dit. **Eller utan bakgrund**: bilden behålls hel, med mössorna, när
+- **Välj firande** direkt på startsidan med ett klick: jul eller **nyår**. Platserna, tillbehören, rubrikerna och den lilla hälsningen
+  följer med. Till nyår finns åtta världar och nästan sextio platser: Paris, Rio, ryggen på en val, en diskokväll, det glada
+  tjugotalet eller en solig strand. Med ananasglasögon, en partytuta, en panda som DJ, champagne och enstaka
+  öl. En kryssruta tar bort all alkohol.
+- **Byt plats**: tomtarnas verkstad, norrsken, en vägg av julklappar, en släde framför månen… Telefonen skiljer
+  personerna från lokalens vägg, inklusive fåtöljen, och tar med dem dit. **Eller utan bakgrund**: hela fotot behålls, med mössorna, när
   lokalen redan är dekorerad. Det kan väljas både före och efter fotograferingen.
-- **Bär mössa, renhorn eller en krans**, och bjud in nissar, renar eller en räv. Allt kan flyttas med
-  fingret, förminskas och förstoras. Ett tillbehör kan läggas på alla eller på en enda person, och en mössa kan bäras tillsammans med en halsduk.
-- **Till jul finns två bildstilar**: _verklighetstroget_, med 29 platser, 23 tillbehör och 27 figurer som ser ut som riktiga
+- **Bär en mössa, renhorn eller en krans**, och bjud in tomtenissar, renar eller en räv. Allt kan flyttas med
+  fingret, förminskas och förstoras. Ett tillbehör kan användas av alla eller av en enda person, och en mössa kan bäras med en halsduk.
+- **Till jul finns två bildstilar**: _som på riktigt_, med 29 platser, 23 tillbehör och 27 figurer som ser ut som riktiga
   foton, eller _tecknat_, med 20 platser, 49 tillbehör och 40 figurer. Eller båda tillsammans.
 - **`Surprise`** slumpar fram allt vid varje foto.
-- **På datorn väljer du** vad telefonerna erbjuder, kryssruta för kryssruta. En enda tar bort alla spår av jultomten om någon
-  är rädd för honom; en annan tar bort människor och nissar som liknar dem.
+- **På datorn väljer man** vad telefonerna erbjuder, kryssruta för kryssruta. En enda tar bort alla spår av jultomten om någon
+  är rädd för honom; en annan tar bort människorna och tomtenissarna som liknar dem.
 - **En fotoautomat**: telefonen på ett stativ, filtret i realtid och en timer på tre sekunder.
-- **Fyra sätt att visa bilderna**: en i taget, som en bildvägg, i en julgran där kulorna är foton eller
+- **Fyra sätt att visa bilderna**: en i taget, som en bildvägg, som en julgran där kulorna är foton eller
   i en snöglob. Eller lite av varje.
-- **Även på en TV**: tangenten T skickar skärmen till en Chromecast, en kompatibel TV eller en andra skärm, från Chrome eller
+- **På en TV** också: tangenten T skickar skärmen till en Chromecast, en kompatibel TV eller en andra skärm, från Chrome eller
   Edge.
 - **Gästerna** kan också ta bilder med sina egna telefoner. Bilderna väntar på godkännande från
   huvudtelefonen innan de visas.
-- **Var och en bestämmer**: en förhandsvisning visas innan bilden skickas, och `Retirer` raderar verkligen bilden.
+- **Var och en bestämmer**: förhandsvisningen visas innan bilden skickas, och `Retirer` raderar verkligen fotot.
 
 Gästerna, godkännandet, den lilla hälsningen och logotypen som läggs på bilderna ställs in på datorn med tangenten R. Den fullständiga
 bruksanvisningen öppnas med tangenten A.
 
-## Anslut telefonerna, var som helst
+## Anslut telefonerna överallt
 
-| Anslutningssätt       | När                                                             | Vad som behövs                                      |
-| --------------------- | --------------------------------------------------------------- | --------------------------------------------------- |
-| Samma Wi-Fi           | en bredbandsbox, en router eller internetdelning från telefonen | inget mer                                           |
-| Den här datorns Wi-Fi | ett rum utan något nätverk                                      | ett modernt Wi-Fi-kort; under Linux, NetworkManager |
-| Via Internet          | ett Wi-Fi som isolerar enheterna, eller alla på 4G              | Internet på datorn                                  |
+| Anslutning            | När                                                   | Vad som behövs                                   |
+| --------------------- | ----------------------------------------------------- | ------------------------------------------------ |
+| Samma Wi-Fi           | ett modem, en router eller telefonens internetdelning | inget mer                                        |
+| Den här datorns Wi-Fi | en lokal utan något nätverk                           | ett modernt Wi-Fi-kort; på Linux, NetworkManager |
+| Via Internet          | ett Wi-Fi som isolerar enheterna, eller alla på 4G    | Internet på datorn                               |
 
 Det tredje alternativet går genom en [Cloudflare](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)-tunnel, utan
-konto: då passerar bilderna deras servrar ([vad det innebär](../../CONFIDENTIALITE.md#le-rôle-de-cloudflare)). Den är avstängd från början och stängs
+konto: bilderna passerar då deras servrar ([vad det innebär](../../CONFIDENTIALITE.md#le-rôle-de-cloudflare)). Det är avstängt från början och stängs
 med programmet.
 
-Första gången sidan öppnas överförs omkring fyrtio MB per telefon, sextio med båda bildgrupperna, och det är datorn
-som skickar dem: via Wi-Fi tar det några sekunder, medan man komponerar den första bilden. Via Internet räcker det med omkring trettio
-MB; med en svag anslutning är det bäst att låta gästerna skanna en i taget.
+Första gången sidan öppnas överförs ungefär fyrtio MB per telefon, sextio med båda bildstilarna, och det är datorn
+som skickar dem: med Wi-Fi tar det några sekunder, medan man komponerar den första bilden. Via Internet räcker det med ungefär trettio
+MB; med en långsam anslutning är det bäst att låta gästerna skanna en i taget.
 
 ## Integritet och säkerhet
 
-Bilderna stannar på datorn och telefonen, och `Retirer` raderar dem på riktigt. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) beskriver vart
-allt tar vägen och vad man bör tänka på som arrangör. En [utskrivbar informationsskylt](../../AFFICHETTE.pdf) informerar deltagarna.
+Bilderna stannar på datorn och telefonen, och `Retirer` raderar dem på riktigt. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) beskriver var
+allt hamnar och vad man bör tänka på som arrangör. En [affisch att skriva ut](../../AFFICHETTE.pdf) informerar deltagarna.
 
-- Den stora skärmen och bilderna kan bara öppnas på datorn. En telefon får tillgång med den hemliga koden i sin QR-kod.
-- Programmet som kommunicerar med nätverket är inlåst av Node: det kan bara läsa sina egna filer, bara skriva i mappen
-  för kvällen och inte starta några program.
+- Den stora skärmen och bilderna öppnas bara på datorn. En telefon ansluter med den hemliga koden i sin QR-kod.
+- Programmet som kommunicerar med nätverket är isolerat av Node: det läser bara sina egna filer, skriver bara i mappen
+  för kvällen och kan inte starta några program.
 - Tunneln exponerar bara det programmet, aldrig resten av datorn.
 
-Rapportera en sårbarhet: [SECURITY.md](../../SECURITY.md).
+Rapportera en säkerhetsbrist: [SECURITY.md](../../SECURITY.md).
 
 ## Skapa ett tema, lägg till en bakgrund
 
-Ett tema är en mapp: bilder och en `theme.json`-fil. En bakgrund är en bild och en rad. Ingen kod behöver skrivas: allt
+Ett tema är en mapp med bilder och en fil som heter `theme.json`. En bakgrund är en bild och en rad. Ingen kod behöver skrivas: allt
 förklaras i [themes/LISEZMOI.md](../../themes/LISEZMOI.md).
 
 ## Utveckla
@@ -294,9 +282,9 @@ Reglerna, kommandona och kodens struktur finns i [CLAUDE.md](../../CLAUDE.md). `
 | Node.js, inkluderat i paketet                                                                       | 24.24.0   | MIT         |
 | [cloudflared](https://github.com/cloudflare/cloudflared), för `Par Internet`, inkluderat i paketet  | 2026.12.1 | Apache 2.0  |
 
-Licenstexterna följer med filerna. Tillbehören, figurerna och platserna har genererats med AI; promptarna finns i `themes/PROMPTS.txt`.
+Licenstexterna följer med filerna. Rekvisitan, figurerna och platserna har genererats med AI; promptarna finns i `themes/PROMPTS.txt`.
 
 ## Licens
 
 [AGPL-3.0 eller senare](../../LICENSE), inklusive bilderna. Alla får använda, ändra och dela det; en ändrad version
-som erbjuds till andra förblir öppen på samma sätt.
+som erbjuds till andra förblir öppen på samma villkor.
