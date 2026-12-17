@@ -16,6 +16,7 @@
 > Trombine vorbește franceză: butoanele, mesajele și instrucțiunile sale nu sunt încă traduse.
 
 [![Instalează](https://img.shields.io/badge/Instaleaz%C4%83-2_min-a3161f?style=for-the-badge)](#instalare)
+[![Vezi site-ul](https://img.shields.io/badge/Vezi_site--ul-1f6b45?style=for-the-badge)](https://trombine.jls42.org/en/)
 [![☕ Oferă o ciocolată caldă](https://img.shields.io/badge/%E2%98%95_Ofer%C4%83_o_ciocolat%C4%83_cald%C4%83-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)

@@ -16,6 +16,7 @@
 > Trombine spreekt Frans: de knoppen, berichten en handleiding zijn nog niet vertaald.
 
 [![Installeren](https://img.shields.io/badge/Installeren-2_min-a3161f?style=for-the-badge)](#installeren)
+[![Bekijk de website](https://img.shields.io/badge/Bekijk_de_website-1f6b45?style=for-the-badge)](https://trombine.jls42.org/en/)
 [![☕ Trakteer op warme chocolademelk](https://img.shields.io/badge/%E2%98%95_Trakteer_op_warme_chocolademelk-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)

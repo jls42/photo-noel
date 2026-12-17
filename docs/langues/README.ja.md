@@ -16,6 +16,7 @@
 > Trombineはフランス語で動作します。ボタン、メッセージ、使い方ガイドはまだ翻訳されていません。
 
 [![インストール](https://img.shields.io/badge/%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB-2_min-a3161f?style=for-the-badge)](#インストール)
+[![サイトを見る](https://img.shields.io/badge/%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E8%A6%8B%E3%82%8B-1f6b45?style=for-the-badge)](https://trombine.jls42.org/en/)
 [![☕ ホットチョコレートをおごる](https://img.shields.io/badge/%E2%98%95_%E3%83%9B%E3%83%83%E3%83%88%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88%E3%82%92%E3%81%8A%E3%81%94%E3%82%8B-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 ![継続的インテグレーション](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)

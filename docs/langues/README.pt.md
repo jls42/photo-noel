@@ -16,6 +16,7 @@
 > O Trombine fala francês: os seus botões, as suas mensagens e o seu manual de utilização ainda não estão traduzidos.
 
 [![Instalar](https://img.shields.io/badge/Instalar-2_min-a3161f?style=for-the-badge)](#instalar)
+[![Ver o site](https://img.shields.io/badge/Ver_o_site-1f6b45?style=for-the-badge)](https://trombine.jls42.org/en/)
 [![☕ Oferecer um chocolate quente](https://img.shields.io/badge/%E2%98%95_Oferecer_um_chocolate_quente-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)

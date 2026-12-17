@@ -16,6 +16,7 @@
 > Trombine talar franska: knapparna, meddelandena och bruksanvisningen är ännu inte översatta.
 
 [![Installera](https://img.shields.io/badge/Installera-2_min-a3161f?style=for-the-badge)](#installera)
+[![Besök webbplatsen](https://img.shields.io/badge/Bes%C3%B6k_webbplatsen-1f6b45?style=for-the-badge)](https://trombine.jls42.org/en/)
 [![☕ Bjud på varm choklad](https://img.shields.io/badge/%E2%98%95_Bjud_p%C3%A5_varm_choklad-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
