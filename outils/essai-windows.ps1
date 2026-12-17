@@ -131,7 +131,7 @@ if ($MachineJetable) {
 }
 
 Dire "Lancement par l'icône"
-cmd /c "`"$installe\DEMARRER.cmd`""
+cmd /c call "$installe\DEMARRER.cmd"
 Verifier 'le programme répond sur ce PC' { Repond 'localhost' }
 Verifier 'il est enfermé' { (LeProgramme).CommandLine -like '*--permission*' }
 # Pas Get-NetIPConfiguration : elle plante sur un PC dont deux cartes portent le même numéro.
@@ -224,14 +224,14 @@ if ($MachineJetable) {
 }
 
 Dire "Second double-clic sur l'icône"
-cmd /c "`"$installe\DEMARRER.cmd`""
+cmd /c call "$installe\DEMARRER.cmd"
 Verifier 'un seul programme tourne' { @(NotreNode).Count -eq 2 -and @(LeProgramme).Count -eq 1 -and (Repond 'localhost') }
 
 Dire 'Mise à jour'
 Installer
 Verifier 'la photo est toujours là' { Test-Path "$donnees\photos\essai à la main.jpg" }
 Verifier "l'ancien programme est bien arrêté" { -not (NotreNode) }
-cmd /c "`"$installe\DEMARRER.cmd`""
+cmd /c call "$installe\DEMARRER.cmd"
 Verifier 'la nouvelle version répond' { Repond 'localhost' }
 Verifier 'et retrouve la photo' { (Compter) -eq ($avant + 1) }
 
@@ -243,9 +243,19 @@ Start-Sleep -Seconds 6
 Verifier 'le programme est arrêté et ne repart pas' { -not (NotreNode) -and -not (Tunnels) }
 
 Dire 'Désinstallation'
-cmd /c "`"$installe\DEMARRER.cmd`""
+cmd /c call "$installe\DEMARRER.cmd"
 Verifier 'le programme tourne encore quand on le désinstalle' { Repond 'localhost' }
-$sortie = cmd /c "`"$installe\DESINSTALLER.cmd`" -SansQuestion <nul"
+Verifier 'la commande retenue par les Paramètres de Windows est la bonne' {
+    $retenue = (Get-ItemProperty $fiche).UninstallString
+    # Windows la lance telle quelle. Ici, la même, avec de quoi ne rien demander.
+    $retenue -eq "cmd.exe /c `"`"$installe\DESINSTALLER.cmd`"`""
+}
+$demande = New-Object Diagnostics.ProcessStartInfo 'cmd.exe', "/c `"`"$installe\DESINSTALLER.cmd`" -SansQuestion <nul`""
+$demande.UseShellExecute = $false
+$demande.RedirectStandardOutput = $true
+$passage = [Diagnostics.Process]::Start($demande)
+$sortie = $passage.StandardOutput.ReadToEnd() -split '\r?\n'
+$passage.WaitForExit()
 $sortie | ForEach-Object { Dire $_ }
 Verifier 'il n''en reste rien' {
     $restes = @(

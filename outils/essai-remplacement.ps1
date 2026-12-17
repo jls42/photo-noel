@@ -26,7 +26,7 @@ $zip = Join-Path $env:TEMP 'Trombine-0.5.0.zip'
 curl.exe --fail --location --silent --show-error --output $zip https://github.com/jls42/trombine/releases/download/v0.5.0/Trombine.zip
 Expand-Archive $zip (Join-Path $env:TEMP 'trombine-0.5.0') -Force
 cmd /c "`"$(Join-Path $env:TEMP 'trombine-0.5.0\Trombine\INSTALLER.cmd')`" <nul" | Out-Null
-cmd /c "`"$ancienne\DEMARRER.cmd`""
+cmd /c call "$ancienne\DEMARRER.cmd"
 Verifier 'la 0.5.0 est installée pour tout le PC, et tourne' { (Repond) -and (NotreNode $ancienne) }
 New-Item -ItemType Directory -Force $photos | Out-Null
 Set-Content (Join-Path $photos 'souvenir.txt') 'gardé'
@@ -49,7 +49,7 @@ Verifier 'une seule règle de pare-feu, pour la nouvelle' {
     $regles.Count -eq 1 -and ($regles | Get-NetFirewallApplicationFilter).Program -eq (Join-Path $installe 'programme\node.exe')
 }
 Verifier 'les photos sont toujours là' { Test-Path (Join-Path $photos 'souvenir.txt') }
-cmd /c "`"$installe\DEMARRER.cmd`""
+cmd /c call "$installe\DEMARRER.cmd"
 Verifier 'elle se lance, déjà autorisée : rien à redemander' {
     (Repond) -and (Invoke-RestMethod 'http://localhost:8420/api/ecran/adresse').etat -eq 'ouverte'
 }

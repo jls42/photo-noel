@@ -39,7 +39,8 @@ function Declarer {
         Publisher       = 'jls42'
         DisplayIcon     = Join-Path $programme 'icone.ico'
         InstallLocation = $cible
-        UninstallString = 'cmd.exe /c "{0}"' -f (Join-Path $cible 'DESINSTALLER.cmd')
+        # Deux guillemets : cmd en retire un, et sans l'autre, un compte « Anne & Luc » couperait le chemin en deux.
+        UninstallString = 'cmd.exe /c ""{0}""' -f (Join-Path $cible 'DESINSTALLER.cmd')
         URLInfoAbout    = 'https://github.com/jls42/trombine'
     }
     foreach ($nom in $textes.Keys) { Set-ItemProperty $fiche $nom $textes[$nom] }
