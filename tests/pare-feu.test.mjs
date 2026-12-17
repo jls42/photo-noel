@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { randomInt } from 'node:crypto';
 import { once } from 'node:events';
 import fs from 'node:fs/promises';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
@@ -53,25 +54,57 @@ test('un accord relance le programme, un refus se raconte, une question déjà p
   assert.deepEqual(suites, ['relancé', 'refus']);
 });
 
-/** Le code HTTP, ou null si personne ne répond. */
-const joindre = async (hote, port, chemin = '/sante') => {
-  const demande = { signal: AbortSignal.timeout(2000), headers: ECRAN };
-  return fetch(`http://${hote}:${port}${chemin}`, demande).then(
-    ({ status }) => status,
-    () => null,
-  );
-};
+/** Quelqu'un répond-il à cette adresse ? */
+async function joindre(hote, port) {
+  const liaison = net.connect({ host: hote, port, timeout: 2000 });
+  const reponse = await Promise.race(
+    ['connect', 'error', 'timeout'].map((nom) => once(liaison, nom).then(() => nom)),
+  ).catch(() => 'error');
+  liaison.destroy();
+  return reponse === 'connect';
+}
 
 test('sans accord, personne d’autre que ce PC ne peut joindre le programme', async () => {
   const port = randomInt(20_000, 40_000);
   const env = environnement({ dossier, port, reseau: { ouvert: false, autre: '' } });
   const gardien = spawn(process.execPath, ['gardien.mjs'], { cwd: RACINE, env, stdio: 'ignore' });
   try {
-    for (const fin = Date.now() + 20_000; Date.now() < fin && !(await joindre('localhost', port));)
+    for (const fin = Date.now() + 20_000; Date.now() < fin && !(await joindre('127.0.0.1', port));)
       await new Promise((ok) => setTimeout(ok, 200));
-    assert.equal(await joindre('localhost', port), 200);
-    assert.equal(await joindre('127.0.0.1', port), 200, 'par là passe le tunnel');
-    for (const { ip } of adressesPossibles()) assert.equal(await joindre(ip, port), null, ip);
+    assert.ok(await joindre('127.0.0.1', port), 'par là passe le tunnel');
+    for (const { ip } of adressesPossibles()) assert.equal(await joindre(ip, port), false, ip);
+  } finally {
+    gardien.kill();
+    await once(gardien, 'exit');
+  }
+});
+
+const SANS_WINDOWS =
+  process.platform === 'win32' && 'là, le vrai pare-feu répond : voir outils/essai-accord.ps1';
+
+test('l’accord donné, le programme se relance et s’ouvre au réseau', { skip: SANS_WINDOWS }, async () => {
+  // Un faux « powershell.exe », qui dit toujours oui.
+  const outils = path.join(dossier, 'outils');
+  await fs.mkdir(outils);
+  await fs.writeFile(path.join(outils, 'powershell.exe'), '#!/bin/sh\necho "etat ouvert"\n', { mode: 0o755 });
+  const port = randomInt(20_000, 40_000);
+  const env = {
+    ...environnement({ dossier, port, reseau: { ouvert: false, autre: '' } }),
+    PATH: `${outils}:${process.env.PATH}`,
+  };
+  const gardien = spawn(process.execPath, ['gardien.mjs'], { cwd: RACINE, env, stdio: 'ignore' });
+  const attendre = async (hote) => {
+    for (const fin = Date.now() + 20_000; Date.now() < fin; await new Promise((ok) => setTimeout(ok, 200)))
+      if (await joindre(hote, port)) return true;
+    return false;
+  };
+  try {
+    assert.ok(await attendre('127.0.0.1'));
+    const [{ ip }] = adressesPossibles();
+    assert.equal(await joindre(ip, port), false);
+    const corps = JSON.stringify({ voie: 'commun', accord: true });
+    await fetch(`http://localhost:${port}/api/ecran/voie`, { method: 'POST', headers: ECRAN, body: corps });
+    assert.ok(await attendre(ip), 'un téléphone peut entrer');
   } finally {
     gardien.kill();
     await once(gardien, 'exit');

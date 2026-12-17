@@ -31,7 +31,8 @@ function HorsDuCompte {
 New-Item -ItemType Directory -Force $atelier | Out-Null
 Copy-Item $Kit (Join-Path $atelier 'kit') -Recurse
 # Le mot de passe ne sert qu'à ouvrir ce compte, le temps de l'essai.
-$secret = ConvertTo-SecureString ([guid]::NewGuid().ToString() + 'aA1!') -AsPlainText -Force
+$secret = New-Object Security.SecureString
+foreach ($lettre in "aA1!$([guid]::NewGuid())".ToCharArray()) { $secret.AppendChar($lettre) }
 New-LocalUser $nom -Password $secret | Out-Null
 Add-LocalGroupMember -SID 'S-1-5-32-545' -Member $nom -ErrorAction SilentlyContinue
 icacls $atelier /grant "${nom}:(OI)(CI)M" | Out-Null

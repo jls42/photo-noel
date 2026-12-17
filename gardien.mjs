@@ -24,7 +24,8 @@ let refus = 0;
 let programme = null;
 let relance;
 let arret = false;
-const pareFeu = new PareFeu({ programme: ICI, reseau });
+const installe = process.env.TROMBINE_INSTALLE === 'windows'; // voir windows/lancer.cmd
+const pareFeu = new PareFeu({ programme: ICI, reseau, installe });
 const services = new Services({
   dossier,
   programme: ICI,
@@ -65,7 +66,7 @@ function lancer() {
     else relance = setTimeout(lancer, delai);
   });
 }
-await pareFeu.verifier(process.env.TROMBINE_INSTALLE === 'windows'); // voir windows/lancer.cmd
+await pareFeu.verifier();
 lancer();
 
 // SIGHUP : la fenêtre noire vient d'être fermée. Le tunnel, qui n'y est pas attaché, resterait ouvert.
