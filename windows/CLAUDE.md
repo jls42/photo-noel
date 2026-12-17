@@ -19,8 +19,8 @@ https://github.com/jls42/trombine`. Son `CLAUDE.md` dit comment il est fait et c
 3. **Le Wi-Fi créé par ce PC**, deux minutes, un téléphone à la main, Trombine installé, depuis le dépôt aussi :
    `powershell -ExecutionPolicy Bypass -File outils\essai-wifi.ps1`
    Compte rendu dans `%USERPROFILE%\Trombine\essai-wifi.txt`.
-4. **L'icône « Trombine »** : Edge doit s'ouvrir en plein écran, et proposer d'« Autoriser les téléphones ». Une petite fenêtre
-   prévient, puis Windows pose sa question : **les deux doivent passer devant le plein écran**. Essayer « Non », puis « Oui ».
+4. **L'icône « Trombine »** : Edge doit s'ouvrir en plein écran, et proposer « Par Internet » ou « Par le Wi-Fi ». Pour le Wi-Fi, une
+   petite fenêtre prévient, puis Windows pose sa question : **les deux doivent passer devant le plein écran**. Essayer « Non », puis « Oui ».
    L'intégration continue ne peut pas voir la question de Windows : c'est ici que ça se vérifie.
 5. Les trois façons de relier le téléphone, en haut de l'écran. Pour chacune : scanner, prendre, envoyer, retirer, couper et
    rallumer le réseau. Un antivirus qui a son propre pare-feu est signalé sur l'écran : y autoriser « Node.js ».

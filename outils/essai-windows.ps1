@@ -204,7 +204,7 @@ $null = Relier 'commun'
 if ($MachineJetable) {
     & (Join-Path $PSScriptRoot 'essai-accord.ps1') -Installe $installe -Ip $ip -Captures $Captures
     Verifier 'le journal donne la bonne adresse' { (Get-Content "$donnees\journal.log" -Encoding utf8) -match [regex]::Escape($ip) }
-} else { Dire "  à faire à la main : « Autoriser les téléphones », sur l'écran" 'Yellow' }
+} else { Dire "  à faire à la main : « Par le Wi-Fi », sur l'écran" 'Yellow' }
 
 Dire 'Wi-Fi de ce PC'
 $null = Relier 'borne'
