@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '..\windows\dire.ps1')
 $installe = Join-Path $env:LOCALAPPDATA 'Programs\Trombine'
 $programme = Join-Path $installe 'programme'
-$dll = Join-Path $programme 'borne\borne.dll'
+$inconnue = Join-Path $env:TEMP 'inconnue.dll'
 $rapport = Join-Path $env:USERPROFILE 'Trombine\essai-wifi.txt'
 
 function Verifier([string]$Quoi, [bool]$Resultat) {
@@ -46,20 +46,34 @@ function Refusee([string]$Fichier) {
     $LASTEXITCODE -eq 1
 }
 
-Installer
-$avant = Reponse
-Verifier 'sans la protection, borne.dll est acceptée' (-not (Refusee $dll))
-Proteger
-Verifier 'avec elle, borne.dll est refusée (le contrôle est donc réel)' (Refusee $dll)
-Verifier "le Wi-Fi répond pourtant pareil ($("$avant".Trim()))" ((Reponse) -eq $avant)
+# Chaque refus s'écrit dans ce journal, et la personne le voit passer dans un message de « Sécurité Windows ».
+function Refus {
+    @(Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-CodeIntegrity/Operational'; Id = 3077 } -ErrorAction SilentlyContinue).Count
+}
 
 Installer
-Verifier 'une nouvelle installation se passe de borne.dll' (-not (Test-Path $dll))
-Verifier 'le Wi-Fi répond toujours pareil' ((Reponse) -eq $avant)
+$avant = Reponse
+Add-Type -TypeDefinition 'public class Inconnue { }' -OutputAssembly $inconnue
+Verifier 'sans la protection, un programme inconnu est accepté' (-not (Refusee $inconnue))
+Proteger
+$refusAvant = Refus
+Verifier 'avec elle, il est refusé, et Windows le note (le contrôle est donc réel)' ((Refusee $inconnue) -and (Refus) -gt $refusAvant)
+
+$refusAvant = Refus
+Installer
+Verifier "le Wi-Fi répond pareil ($("$avant".Trim()))" ((Reponse) -eq $avant)
 foreach ($outil in 'node.exe', 'cloudflared.exe') {
     $version = & (Join-Path $programme $outil) --version
     Verifier "$outil est accepté ($version)" ($LASTEXITCODE -eq 0)
 }
+cmd /c call "$installe\DEMARRER.cmd"
+Verifier 'Trombine se lance' ((curl.exe -s --max-time 5 http://localhost:8420/sante) -eq 'trombine')
 cmd /c "`"$(Join-Path $installe 'DESINSTALLER.cmd')`" -SansQuestion <nul" | Out-Null
 Verifier 'la désinstallation va au bout' (-not (Test-Path $installe))
+$nouveaux = (Refus) - $refusAvant
+if ($nouveaux) {
+    Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-CodeIntegrity/Operational'; Id = 3077 } -MaxEvents $nouveaux |
+        ForEach-Object { Dire "    $($_.Message -split '\r?\n' | Select-Object -First 1)" }
+}
+Verifier 'du début à la fin, Windows n''a rien refusé : aucun message n''inquiète la personne' ($nouveaux -eq 0)
 Dire 'Tout marche avec Smart App Control.' 'Green'

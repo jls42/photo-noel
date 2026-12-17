@@ -44,10 +44,8 @@ Tout se fait avec tes droits ordinaires :
 3. Il arrête Trombine s'il tourne déjà, et aucun autre programme.
 4. Il le copie dans `AppData\Local\Programs\Trombine`, dans ton dossier personnel. De cette copie seulement, il retire la marque
    « téléchargé d'Internet », qui pourrait la faire bloquer par Windows.
-5. Il prépare « Le Wi-Fi de ce PC » : l'outil fourni avec Windows transforme [`borne.cs`](borne/borne.cs), que tu peux lire, en un
-   petit fichier `borne.dll`.
-6. Il pose les icônes de ton bureau et de ton menu Démarrer.
-7. Il s'inscrit dans tes « Applications installées », pour que tu puisses l'enlever.
+5. Il pose les icônes de ton bureau et de ton menu Démarrer.
+6. Il s'inscrit dans tes « Applications installées », pour que tu puisses l'enlever.
 
 **Tu avais la 0.5.0, ou une version d'avant ?** Elle était installée pour tout le PC, dans `C:\Program Files`. Windows demande alors une
 dernière autorisation, pour l'enlever. Tes photos, tes réglages et l'accord donné au pare-feu sont gardés.
@@ -107,7 +105,9 @@ Ces scripts sont lancés avec l'option `-ExecutionPolicy Bypass`. Elle ne vaut q
   est [enfermé](lib/gardien/droits.mjs) : il ne lit que ses fichiers, n'écrit que dans ton dossier `Trombine`, et ne peut lancer
   aucun programme.
 - **Edge** montre le grand écran, dans son profil à part.
-- **`cloudflared.exe`** ne tourne que si tu choisis « Par Internet », et **`powershell.exe`** que si tu choisis « Le Wi-Fi de ce PC ».
+- **`cloudflared.exe`** ne tourne que si tu choisis « Par Internet ».
+- **`powershell.exe`** lit le pare-feu à l'ouverture, et ouvre « Le Wi-Fi de ce PC » si tu le choisis. L'outil fourni avec Windows
+  prépare alors en mémoire [`borne.cs`](borne/borne.cs), que tu peux lire.
 
 « Quitter », touche E, arrête tout cela.
 

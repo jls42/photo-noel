@@ -84,10 +84,6 @@ Verifier 'et rien d''autre de la clé' {
 Verifier 'aucun script d''essai : un antivirus les prend pour des virus' {
     -not (Get-ChildItem $Kit, $installe -Recurse -Filter 'essai*')
 }
-Verifier 'le Wi-Fi de ce PC est prêt à s''ouvrir' {
-    powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $installe 'programme\borne\borne.ps1') -Preparer
-    $LASTEXITCODE -eq 0
-}
 Verifier 'icônes sur le bureau' {
     (Test-Path (Join-Path $bureau 'Trombine.lnk')) -and (Test-Path (Join-Path $bureau 'Photos de Trombine.lnk'))
 }

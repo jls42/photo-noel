@@ -79,13 +79,6 @@ try {
         Etape "programme installé dans $cible"
     }
 
-    # Le Wi-Fi que ce PC peut créer lui-même, pour une salle sans réseau. Toutes les cartes ne savent pas le faire.
-    $borne = Join-Path $programme 'borne'
-    powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $borne 'borne.ps1') -Preparer 2>&1 | Out-Null
-    if ($LASTEXITCODE -eq 0 -and -not (Test-Path (Join-Path $borne 'borne.dll'))) {
-        Etape 'Windows a pu annoncer un fichier bloqué : sans conséquence, le programme s''en passe'
-    }
-
     Poser $bureau 'Trombine' 'DEMARRER.cmd'
     Poser $bureau 'Photos de Trombine' 'DOSSIER.cmd'
     Etape 'deux icônes posées sur le bureau'
