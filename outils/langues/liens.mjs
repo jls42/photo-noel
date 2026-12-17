@@ -31,6 +31,10 @@ export function suivreLesTitres(traduit, francais) {
   });
 }
 
+/** Le site parle français et anglais : les autres langues mènent à sa page anglaise. */
+export const menerAuSiteAnglais = (texte) =>
+  texte.replaceAll('](https://trombine.jls42.org)', '](https://trombine.jls42.org/en/)');
+
 /** Ces écritures lient leurs lettres : le grand style de bouton, qui les espace, les rendrait illisibles. */
 const LIEES = new Set(['ar', 'hi']);
 

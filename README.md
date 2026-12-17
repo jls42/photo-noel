@@ -14,6 +14,7 @@
 <!-- /langues -->
 
 [![Installer](https://img.shields.io/badge/Installer-2_minutes-a3161f?style=for-the-badge)](#installer)
+[![Voir le site](https://img.shields.io/badge/Voir_le_site-1f6b45?style=for-the-badge)](https://trombine.jls42.org)
 [![☕ Offrir un chocolat chaud](https://img.shields.io/badge/%E2%98%95_Offrir_un_chocolat_chaud-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)

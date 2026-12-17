@@ -71,6 +71,13 @@ test('chaque README fait télécharger les mêmes fichiers que le français', as
   for (const [langue, page] of PAGES) assert.deepEqual(await telecharges(page), attendus, langue);
 });
 
+test('chaque README mène au site, le français en français, les autres en anglais', async () => {
+  for (const [langue, page] of PAGES) {
+    const site = langue === 'fr' ? 'https://trombine.jls42.org' : 'https://trombine.jls42.org/en/';
+    assert.ok((await lire(page)).includes(`](${site})`), langue);
+  }
+});
+
 test('chaque README dit que « Par Internet » fait exception, en haut et dans « Vie privée »', async () => {
   for (const [langue, page] of PAGES) {
     const parties = (await lire(page)).split(/^## /m);

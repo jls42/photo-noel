@@ -16,6 +16,7 @@
 > يتحدث Trombine الفرنسية: أزراره ورسائله ودليل استخدامه لم تُترجم بعد.
 
 [![تثبيت](https://img.shields.io/badge/%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA-2_min-a3161f?style=flat-square)](#التثبيت)
+[![زيارة الموقع](https://img.shields.io/badge/%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-1f6b45?style=flat-square)](https://trombine.jls42.org/en/)
 [![☕ إهداء كوب من الشوكولاتة الساخنة](https://img.shields.io/badge/%E2%98%95_%D8%A5%D9%87%D8%AF%D8%A7%D8%A1_%D9%83%D9%88%D8%A8_%D9%85%D9%86_%D8%A7%D9%84%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9_%D8%A7%D9%84%D8%B3%D8%A7%D8%AE%D9%86%D8%A9-7b3f00?style=flat-square)](https://paypal.me/jls)
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)

@@ -16,6 +16,7 @@
 > Trombine फ़्रांसीसी भाषा में है: इसके बटन, संदेश और उपयोग निर्देशों का अभी अनुवाद नहीं हुआ है।
 
 [![इंस्टॉल करें](https://img.shields.io/badge/%E0%A4%87%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%89%E0%A4%B2_%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82-2_min-a3161f?style=flat-square)](#इंस्टॉल-करें)
+[![वेबसाइट देखें](https://img.shields.io/badge/%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F_%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A5%87%E0%A4%82-1f6b45?style=flat-square)](https://trombine.jls42.org/en/)
 [![☕ एक हॉट चॉकलेट पिलाएँ](https://img.shields.io/badge/%E2%98%95_%E0%A4%8F%E0%A4%95_%E0%A4%B9%E0%A5%89%E0%A4%9F_%E0%A4%9A%E0%A5%89%E0%A4%95%E0%A4%B2%E0%A5%87%E0%A4%9F_%E0%A4%AA%E0%A4%BF%E0%A4%B2%E0%A4%BE%E0%A4%8F%E0%A4%81-7b3f00?style=flat-square)](https://paypal.me/jls)
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)

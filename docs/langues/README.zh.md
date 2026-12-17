@@ -16,6 +16,7 @@
 > Trombine 使用法语：按钮、提示信息和使用说明尚未翻译。
 
 [![安装](https://img.shields.io/badge/%E5%AE%89%E8%A3%85-2_min-a3161f?style=for-the-badge)](#安装)
+[![访问网站](https://img.shields.io/badge/%E8%AE%BF%E9%97%AE%E7%BD%91%E7%AB%99-1f6b45?style=for-the-badge)](https://trombine.jls42.org/en/)
 [![☕ 请我喝杯热巧克力](https://img.shields.io/badge/%E2%98%95_%E8%AF%B7%E6%88%91%E5%96%9D%E6%9D%AF%E7%83%AD%E5%B7%A7%E5%85%8B%E5%8A%9B-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 ![持续集成](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)

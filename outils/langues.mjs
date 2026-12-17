@@ -12,7 +12,7 @@ import { promisify } from 'node:util';
 import prettier from 'prettier';
 
 import { comparer } from './langues/controle.mjs';
-import { remonter, suivreLesTitres, traduireLesBoutons } from './langues/liens.mjs';
+import { menerAuSiteAnglais, remonter, suivreLesTitres, traduireLesBoutons } from './langues/liens.mjs';
 import { avecBarre, DOSSIER, fichierDe, LANGUES, sansBarre, sousLeTitre } from './langues/liste.mjs';
 
 const lancer = promisify(execFile);
@@ -67,7 +67,7 @@ async function traduire(langue) {
   const brut = await demander(source, langue);
   const texte = traduireLesBoutons(suivreLesTitres(brut, source), langue);
   const defauts = comparer(texte, source);
-  await ecrire(destination(langue), avecBarre(texte, langue));
+  await ecrire(destination(langue), avecBarre(menerAuSiteAnglais(texte), langue));
   console.log(langue, ':', defauts.length > 0 ? `À REVOIR (${defauts.join(', ')})` : 'bon');
 }
 

@@ -16,6 +16,7 @@
 > Trombine은 프랑스어로 제공됩니다. 버튼, 메시지, 사용 설명서는 아직 번역되지 않았습니다.
 
 [![설치하기](https://img.shields.io/badge/%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0-2_min-a3161f?style=for-the-badge)](#설치하기)
+[![웹사이트 보기](https://img.shields.io/badge/%EC%9B%B9%EC%82%AC%EC%9D%B4%ED%8A%B8_%EB%B3%B4%EA%B8%B0-1f6b45?style=for-the-badge)](https://trombine.jls42.org/en/)
 [![☕ 따뜻한 초콜릿 한 잔 선물하기](https://img.shields.io/badge/%E2%98%95_%EB%94%B0%EB%9C%BB%ED%95%9C_%EC%B4%88%EC%BD%9C%EB%A6%BF_%ED%95%9C_%EC%9E%94_%EC%84%A0%EB%AC%BC%ED%95%98%EA%B8%B0-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
