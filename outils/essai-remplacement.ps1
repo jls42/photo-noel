@@ -31,7 +31,19 @@ Verifier 'la 0.5.0 est installée pour tout le PC, et tourne' { (Repond) -and (N
 New-Item -ItemType Directory -Force $photos | Out-Null
 Set-Content (Join-Path $photos 'souvenir.txt') 'gardé'
 
-$sortie = cmd /c "`"$(Join-Path $Kit 'INSTALLER.cmd')`" <nul"
+# « Mettre à jour Trombine », dans le menu Démarrer : c'est l'ancienne version qui va chercher la nouvelle. Ici, elle la trouve sur
+# cette machine, et non sur GitHub : on essaie ce qui va être publié.
+$publie = Join-Path $env:TEMP 'publie-remplacement'
+New-Item -ItemType Directory -Force "$publie\Trombine" | Out-Null
+Copy-Item "$Kit\*" "$publie\Trombine" -Recurse -Force
+tar.exe -a -c -f "$publie\Trombine.zip" -C $publie Trombine
+Copy-Item (Join-Path $PSScriptRoot '..\windows\installer.ps1'), (Join-Path $Kit 'programme\version.txt') $publie
+$serveur = Start-Process python "-m http.server 8429 --bind 127.0.0.1 --directory `"$publie`"" -WindowStyle Hidden -PassThru
+Verifier 'la nouvelle version est servie' { (curl.exe -s --max-time 2 http://127.0.0.1:8429/version.txt) -match '^\d' }
+$env:TROMBINE_SOURCE = 'http://127.0.0.1:8429'
+$sortie = cmd /c "`"$ancienne\METTRE-A-JOUR.cmd`" <nul"
+Remove-Item Env:\TROMBINE_SOURCE
+Stop-Process -Id $serveur.Id -Force
 $sortie | ForEach-Object { Dire "    $_" }
 Verifier 'la nouvelle est dans le compte' { Test-Path (Join-Path $installe 'programme\node.exe') }
 Verifier 'il ne reste rien de l''ancienne' {
