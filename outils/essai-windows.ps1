@@ -1,21 +1,28 @@
 ﻿# Installe, lance, arrête et met à jour le programme sous Windows, comme le ferait la personne.
 #
-# Sur un vrai PC, dans un PowerShell administrateur ouvert dans le dépôt, avec le chemin du dossier Trombine extrait :
+# Sur un vrai PC, dans un PowerShell ouvert dans le dépôt, avec le chemin du dossier Trombine extrait :
 #   powershell -ExecutionPolicy Bypass -File outils\essai-windows.ps1 -Kit <dossier Trombine>
 # Il coupe, relance et désinstalle : un antivirus peut le prendre pour un virus. Il ne fait donc pas partie du kit.
 #
 # L'intégration continue s'en sert aussi. Les photos déjà présentes ne sont pas touchées.
-# -MachineJetable : un compte au nom difficile, et un second appareil qui traverse le pare-feu. Change ses réglages.
+# -MachineJetable : un compte au nom difficile, la question du pare-feu, et un second appareil qui le traverse. Change ses réglages.
 param([Parameter(Mandatory)][string]$Kit, [string]$Captures = $env:TEMP, [switch]$MachineJetable)
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '..\windows\dire.ps1')
-if ($MachineJetable) { $env:USERPROFILE = New-Item -ItemType Directory -Force (Join-Path $env:TEMP "Noëlle d'Été & co") }
+if ($MachineJetable) {
+    # Le programme vit maintenant sous le nom du compte : s'il est difficile, tous ses chemins le sont.
+    $env:USERPROFILE = New-Item -ItemType Directory -Force (Join-Path $env:SystemDrive "essai\Noëlle d'Été & co")
+    $env:LOCALAPPDATA = New-Item -ItemType Directory -Force (Join-Path $env:USERPROFILE 'AppData\Local')
+    $env:APPDATA = New-Item -ItemType Directory -Force (Join-Path $env:USERPROFILE 'AppData\Roaming')
+}
 $Kit = (Resolve-Path $Kit).ProviderPath
-$installe = Join-Path $env:ProgramFiles 'Trombine'
+$installe = Join-Path $env:LOCALAPPDATA 'Programs\Trombine'
 $donnees = Join-Path $env:USERPROFILE 'Trombine'
 $node = Join-Path $installe 'programme\node.exe'
-$bureau = Join-Path $env:PUBLIC 'Desktop'
+$bureau = [Environment]::GetFolderPath('Desktop', 'Create') # il suit USERPROFILE, changé ci-dessus
+$menu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Trombine'
+$fiche = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
 
 # Attend qu'une condition devienne vraie, 40 secondes au plus.
 function Verifier([string]$Quoi, [scriptblock]$Controle) {
@@ -60,20 +67,7 @@ function Relier([string]$Voie) {
 
 function Adresse { Invoke-RestMethod 'http://localhost:8420/api/ecran/adresse' }
 
-Remove-Item (Join-Path $env:TEMP 'droits'), (Join-Path $env:TEMP 'cle-usb') -Recurse -Force -ErrorAction SilentlyContinue
-
-Dire 'Demande de droits'
-# Cette machine est déjà administrateur : dans la copie essayée, le premier passage fait comme si elle ne l'était pas.
-foreach ($nom in 'Trombine (1)', "Fête de l'asso & co") {
-    $copie = Join-Path $env:TEMP "droits\$nom"
-    New-Item -ItemType Directory -Force "$copie\programme" | Out-Null
-    $texte = Get-Content -Raw (Join-Path $Kit 'INSTALLER.cmd')
-    $texte = $texte.Replace('fltmc >nul 2>&1', 'if "%~1"=="eleve" (ver >nul) else (cmd /c exit 1)').Replace('pause', 'rem')
-    Set-Content "$copie\INSTALLER.cmd" $texte -Encoding ascii
-    Set-Content "$copie\programme\installation.ps1" 'Set-Content (Join-Path $PSScriptRoot passe) oui'
-    Start-Process "$copie\INSTALLER.cmd"
-    Verifier "elle aboutit depuis « $nom »" { Test-Path "$copie\programme\passe" }
-}
+Remove-Item (Join-Path $env:TEMP 'cle-usb') -Recurse -Force -ErrorAction SilentlyContinue
 
 Dire 'Installation, depuis la racine d''une clé USB'
 $cle = Join-Path $env:TEMP 'cle-usb'
@@ -90,23 +84,15 @@ Verifier 'et rien d''autre de la clé' {
 Verifier 'aucun script d''essai : un antivirus les prend pour des virus' {
     -not (Get-ChildItem $Kit, $installe -Recurse -Filter 'essai*')
 }
-Verifier 'le Wi-Fi de ce PC est prêt à s''ouvrir' {
-    powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $installe 'programme\borne\borne.ps1') -Preparer
-    $LASTEXITCODE -eq 0
-}
 Verifier 'icônes sur le bureau' {
     (Test-Path (Join-Path $bureau 'Trombine.lnk')) -and (Test-Path (Join-Path $bureau 'Photos de Trombine.lnk'))
 }
 Verifier 'dans les applications de Windows et dans le menu Démarrer' {
-    $fiche = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
-    $fiche.DisplayVersion -eq (Get-Content (Join-Path $Kit 'programme\version.txt')).Trim() -and
-        @(Get-ChildItem (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Trombine') -Filter *.lnk).Count -eq 3
+    (Get-ItemProperty $fiche).DisplayVersion -eq (Get-Content (Join-Path $Kit 'programme\version.txt')).Trim() -and
+        @(Get-ChildItem $menu -Filter *.lnk).Count -eq 3
 }
-Verifier 'règle de pare-feu active, réseau local seulement' {
-    $regle = Get-NetFirewallRule -DisplayName 'Trombine'
-    $adresse = ($regle | Get-NetFirewallAddressFilter).RemoteAddress
-    $ports = ($regle | Get-NetFirewallPortFilter).LocalPort
-    $regle.Enabled -eq 'True' -and $regle.Action -eq 'Allow' -and $adresse -eq 'LocalSubnet' -and $ports -contains '8420'
+Verifier 'l''icône du bureau mène au programme' {
+    (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $bureau 'Trombine.lnk')).TargetPath -eq (Join-Path $installe 'DEMARRER.cmd')
 }
 # Ce que promet INSTALLATION.md : rien d'autre ne change sur ce PC.
 function AuDemarrage {
@@ -141,13 +127,12 @@ if ($MachineJetable) {
 }
 
 Dire "Lancement par l'icône"
-cmd /c "`"$installe\DEMARRER.cmd`""
+cmd /c call "$installe\DEMARRER.cmd"
 Verifier 'le programme répond sur ce PC' { Repond 'localhost' }
 Verifier 'il est enfermé' { (LeProgramme).CommandLine -like '*--permission*' }
 # Pas Get-NetIPConfiguration : elle plante sur un PC dont deux cartes portent le même numéro.
 $route = Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Sort-Object RouteMetric | Select-Object -First 1
 $ip = (Get-NetIPAddress -InterfaceIndex $route.ifIndex -AddressFamily IPv4 | Select-Object -First 1).IPAddress
-Verifier "le programme répond à l'adresse du réseau ($ip)" { Repond $ip }
 Verifier 'la page sécurisée répond, avec le certificat de ce PC' {
     (curl.exe -sk --max-time 3 https://localhost:8421/sante) -eq 'trombine' -and (Test-Path "$donnees\certificat.json")
 }
@@ -159,7 +144,6 @@ Verifier "il ne se connecte à personne en dehors de ce PC" {
     -not (Get-NetTCPConnection -OwningProcess (NotreNode).Id -ErrorAction SilentlyContinue |
         Where-Object { $_.State -ne 'Listen' -and ($_.RemoteAddress -replace '^::ffff:') -notin $ici })
 }
-Verifier 'le journal donne la bonne adresse' { (Get-Content "$donnees\journal.log" -Encoding utf8) -match [regex]::Escape($ip) }
 
 $edge = @("${env:ProgramFiles(x86)}", $env:ProgramFiles) | ForEach-Object { "$_\Microsoft\Edge\Application\msedge.exe" } |
     Where-Object { Test-Path $_ } | Select-Object -First 1
@@ -215,10 +199,17 @@ else {
     Verifier 'par Internet encore : la dernière voie choisie se rouvre' { (Adresse).voie -eq 'internet' }
 }
 
+Dire 'Accord du pare-feu'
+$null = Relier 'commun'
+if ($MachineJetable) {
+    & (Join-Path $PSScriptRoot 'essai-accord.ps1') -Installe $installe -Ip $ip -Captures $Captures
+    Verifier 'le journal donne la bonne adresse' { (Get-Content "$donnees\journal.log" -Encoding utf8) -match [regex]::Escape($ip) }
+} else { Dire "  à faire à la main : « Autoriser les téléphones », sur l'écran" 'Yellow' }
+
 Dire 'Wi-Fi de ce PC'
 $null = Relier 'borne'
 Verifier 'le tunnel s''est fermé' { -not (Tunnels) }
-Verifier 'une réponse claire' { (Adresse).etat -eq 'ouverte' }
+Verifier 'une réponse claire' { (Adresse).etat -in 'ouverte', 'interdite' }
 $borne = Adresse
 if ($borne.voie -eq 'borne') { Dire "  OUVERT sur $($borne.url), Wi-Fi « $($borne.wifi.nom) »" 'Green' }
 else { Dire "  impossible ici : $($borne.message)" 'Yellow' }
@@ -229,14 +220,14 @@ if ($MachineJetable) {
 }
 
 Dire "Second double-clic sur l'icône"
-cmd /c "`"$installe\DEMARRER.cmd`""
+cmd /c call "$installe\DEMARRER.cmd"
 Verifier 'un seul programme tourne' { @(NotreNode).Count -eq 2 -and @(LeProgramme).Count -eq 1 -and (Repond 'localhost') }
 
 Dire 'Mise à jour'
 Installer
 Verifier 'la photo est toujours là' { Test-Path "$donnees\photos\essai à la main.jpg" }
 Verifier "l'ancien programme est bien arrêté" { -not (NotreNode) }
-cmd /c "`"$installe\DEMARRER.cmd`""
+cmd /c call "$installe\DEMARRER.cmd"
 Verifier 'la nouvelle version répond' { Repond 'localhost' }
 Verifier 'et retrouve la photo' { (Compter) -eq ($avant + 1) }
 
@@ -248,16 +239,26 @@ Start-Sleep -Seconds 6
 Verifier 'le programme est arrêté et ne repart pas' { -not (NotreNode) -and -not (Tunnels) }
 
 Dire 'Désinstallation'
-cmd /c "`"$installe\DEMARRER.cmd`""
+cmd /c call "$installe\DEMARRER.cmd"
 Verifier 'le programme tourne encore quand on le désinstalle' { Repond 'localhost' }
-$sortie = cmd /c "`"$installe\DESINSTALLER.cmd`" -SansQuestion <nul"
+Verifier 'la commande retenue par les Paramètres de Windows est la bonne' {
+    $retenue = (Get-ItemProperty $fiche).UninstallString
+    # Windows la lance telle quelle. Ici, la même, avec de quoi ne rien demander.
+    $retenue -eq "cmd.exe /c `"`"$installe\DESINSTALLER.cmd`"`""
+}
+$demande = New-Object Diagnostics.ProcessStartInfo 'cmd.exe', "/c `"`"$installe\DESINSTALLER.cmd`" -SansQuestion <nul`""
+$demande.UseShellExecute = $false
+$demande.RedirectStandardOutput = $true
+$passage = [Diagnostics.Process]::Start($demande)
+$sortie = $passage.StandardOutput.ReadToEnd() -split '\r?\n'
+$passage.WaitForExit()
 $sortie | ForEach-Object { Dire $_ }
 Verifier 'il n''en reste rien' {
     $restes = @(
         $installe
         (Join-Path $env:LOCALAPPDATA 'Trombine')
-        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
-        (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Trombine')
+        $fiche
+        $menu
         (Join-Path $bureau 'Trombine.lnk')
         (Join-Path $bureau 'Photos de Trombine.lnk')
     ) | Where-Object { Test-Path $_ }
@@ -290,7 +291,7 @@ if ($MachineJetable) {
     & ([scriptblock]::Create((Get-Content -Raw (Join-Path $PSScriptRoot '..\windows\installer.ps1'))))
     Remove-Item Env:\TROMBINE_SOURCE
     Verifier 'elle télécharge, extrait et installe' {
-        (Test-Path "$telecharge\INSTALLER.cmd") -and (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine')
+        (Test-Path "$telecharge\INSTALLER.cmd") -and (Test-Path $fiche)
     }
     Verifier 'sans rien garder de la version d''avant' { -not (Test-Path "$telecharge\programme\essai.ps1") }
     Stop-Process -Id $occupant.Id -Force

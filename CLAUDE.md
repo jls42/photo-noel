@@ -125,10 +125,14 @@ du fichier.
   La route `tout-effacer` les change tous les deux ; plus aucun bouton ne l'appelle depuis la 0.3.6.
 - **Le direct** a besoin d'une page sécurisée, sur le port 8421. Le programme fabrique lui-même le certificat
   de chaque PC (`lib/certificat/`), et Chrome affiche un avertissement à passer une fois.
-- **Windows** : `INSTALLER.cmd` (une fois, administrateur) installe le programme dans `Program Files`, où les
-  comptes ordinaires ne peuvent rien remplacer, et le déclare dans les applications de Windows. `DESINSTALLER.cmd` ne laisse
-  que les photos. Photos, réglages et journal vont dans
-  `%USERPROFILE%\Trombine`, hors de OneDrive et invisible pour les autres comptes.
+- **Windows** : tout va dans le compte de la personne, sans droits d'administrateur. Le programme dans
+  `%LOCALAPPDATA%\Programs\Trombine`, photos, réglages et journal dans `%USERPROFILE%\Trombine`, hors de OneDrive et invisible
+  pour les autres comptes. `DESINSTALLER.cmd` ne laisse que les photos. Pas d'installeur `.exe` : sans signature, « Smart App
+  Control » le refuse, sans bouton pour continuer ; la ligne PowerShell, elle, passe.
+- **Le pare-feu de Windows** (`borne/pare-feu.ps1`, `lib/gardien/pare-feu.mjs`) est la seule chose qui demande un administrateur, et
+  seulement pour les deux voies Wi-Fi. Sans cet accord, le programme n'écoute que `127.0.0.1` et `::1` (`lib/ecoute.mjs`) : écouter
+  le réseau ferait surgir une alerte de Windows, qui bloque le programme quoi qu'on réponde depuis un compte ordinaire. L'écran montre
+  « Autoriser les téléphones » à la place du code. Pour l'essayer sous Linux : `TROMBINE_RESEAU=ferme npm start`.
 
 ## Intégration continue
 

@@ -15,6 +15,8 @@ le menu des applications, suffit pour l'avoir.
   que des photos : il ne peut pas lire celles des autres, sauf le téléphone qui anime, pour valider celles des invités.
 - **La partie qui parle au réseau est enfermée** par Node (`--permission`) : elle ne lit que ses propres fichiers, n'écrit que dans
   le dossier de la soirée, et ne peut lancer aucun programme. Même trompée, elle n'a pas accès au reste du PC.
+- **Sous Windows, aucun droit d'administrateur** pour l'installer. Tant que tu n'as pas laissé entrer les téléphones du Wi-Fi, le
+  programme n'écoute que ce PC. Ton accord passe par `netsh`, l'outil de Windows : Trombine n'a jamais ces droits.
 - **Le pare-feu n'est ouvert qu'au réseau local**, sur deux ports. Sur un Wi-Fi partagé avec des inconnus, ils verraient une page qui
   demande un code.
 - **Le tunnel « Par Internet » est coupé au départ**, ne montre que ce programme, et se ferme avec lui. Son adresse change à chaque

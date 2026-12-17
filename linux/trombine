@@ -13,13 +13,20 @@ DONNEES="$HOME/Trombine"
 PAGE="http://localhost:8420/ecran"
 PUBLIEE="${TROMBINE_SOURCE:-https://github.com/jls42/trombine/releases/latest/download}"
 
+# lire <adresse> <secondes au plus> : la page, avec curl ou wget, selon ce que ce système a déjà.
+lire() {
+  local adresse=$1 patience=$2
+  if command -v curl > /dev/null; then curl -fsSL --max-time "$patience" "$adresse"
+  else wget -qO- --tries=1 --timeout="$patience" "$adresse"; fi
+}
+
 case "${1:-}" in
   --dossier)
     mkdir -p "$DONNEES/photos"
     exec xdg-open "$DONNEES/photos"
     ;;
   --mettre-a-jour)
-    curl -fsSL "$PUBLIEE/installer.sh" | bash
+    lire "$PUBLIEE/installer.sh" 60 | bash
     exit
     ;;
   --arreter)
@@ -32,7 +39,7 @@ case "${1:-}" in
   --desinstaller) exec bash "$ICI/desinstaller.sh" ;;
 esac
 
-repond() { curl -fsS --max-time 1 http://localhost:8420/sante > /dev/null 2>&1; }
+repond() { lire http://localhost:8420/sante 1 > /dev/null 2>&1; }
 
 if ! repond; then
   # Dans son propre groupe : fermer le terminal ne l'arrête pas.

@@ -153,3 +153,38 @@ test('un téléphone venu par le tunnel n’est pas pris pour un réseau qui a c
   soiree.application.liaison.controlerMaintenant();
   assert.equal((await soiree.liste()).reseauChange, true);
 });
+
+test('sans l’accord du pare-feu, les voies Wi-Fi attendent ; par Internet, rien à demander', async () => {
+  await soiree.arreter();
+  soiree.reseau = { ouvert: false, autre: '' };
+  await soiree.demarrer();
+  const etat = async () => (({ voie, etat: ou, url }) => [voie, ou, url])(await adresse());
+  assert.deepEqual(await etat(), ['commun', 'interdite', null]);
+
+  await choisir('internet');
+  assert.deepEqual(demandes.splice(0), [{ service: 'ouvrir-voie', voie: 'internet' }]);
+  // Elle échoue : on retombe sur une voie qui attend toujours son accord, et non sur un code qui ne mène nulle part.
+  raconter({ voie: 'internet', etat: 'echec', raison: 'SansInternet' });
+  assert.deepEqual(await etat(), ['commun', 'interdite', null]);
+
+  await choisir('borne');
+  assert.deepEqual(demandes.splice(0), [{ service: 'fermer-voie' }], 'choisir ne demande encore rien');
+  const avecAccord = {
+    method: 'POST',
+    headers: ECRAN,
+    body: JSON.stringify({ voie: 'borne', accord: true }),
+  };
+  await soiree.pc('/api/ecran/voie', avecAccord);
+  assert.deepEqual(demandes.splice(0), [{ service: 'fermer-voie' }, { service: 'autoriser-reseau' }]);
+  assert.deepEqual(await etat(), ['borne', 'demandee', null]);
+  raconter({ etat: 'refus' });
+  assert.deepEqual(await etat(), ['borne', 'interdite', null]);
+  assert.match((await adresse()).message, /Réessaie/);
+});
+
+test('un refus qui arrive après un changement de voie ne la dérange pas', async () => {
+  await choisir('internet');
+  raconter({ voie: 'internet', etat: 'ouverte', adresse: PUBLIC });
+  raconter({ etat: 'refus' });
+  assert.equal((await adresse()).etat, 'ouverte');
+});

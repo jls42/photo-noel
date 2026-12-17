@@ -56,12 +56,49 @@ body:has(#relier:not([hidden])) #neige {
   user-select: text;
 }
 /* Pendant qu'une voie s'ouvre, un carton vide garde la place du code. */
-.relier:has(#carte-page[hidden]) .codes::before {
-  content: '';
+.relier:has(#carte-page[hidden]):has(#accord[hidden]) .codes::before,
+.accord {
   width: calc(min(64vh, 40vw) + 4.8vh);
   aspect-ratio: 1;
   border: 0.4vh dashed rgb(251 244 230 / 0.35);
   border-radius: 2vh;
+}
+.codes::before {
+  content: none;
+}
+.relier:has(#carte-page[hidden]):has(#accord[hidden]) .codes::before {
+  content: '';
+}
+/* Là où on cherche le code : ce qui manque pour l'avoir. */
+.accord:not([hidden]) {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1em;
+  padding: 2.4vw;
+  border-color: var(--or);
+  text-align: center;
+  text-wrap: balance;
+}
+.accord h2,
+.accord p {
+  margin: 0;
+}
+.accord h2 {
+  font-size: 1.5em;
+  line-height: 1.2;
+}
+.accord button {
+  align-self: center;
+  font-size: 1.15em;
+}
+#etapes[hidden] ~ #note-voie {
+  margin-top: 1.8vh;
+}
+.accord p:last-child {
+  color: var(--creme-doux);
+  font-size: 0.92em;
 }
 .voies {
   display: flex;
@@ -185,6 +222,16 @@ body:has(#relier:not([hidden])) #neige {
     font-size: 0.92em;
   }
   .relier:not(:has(#carte-page[hidden])) #adresse {
+    display: none;
+  }
+}
+/* Deux codes, deux longues étapes, et une remarque en plus : l'adresse écrite lui laisse la place. Un projecteur en 720 lignes, où
+   les lettres peuvent être larges, n'a pas non plus la place du rappel. */
+.relier.deux-codes:has(#note-voie:not(:empty)) #adresse {
+  display: none;
+}
+@media (max-height: 820px) {
+  .relier.deux-codes:has(#note-voie:not(:empty)) #reserve-code {
     display: none;
   }
 }

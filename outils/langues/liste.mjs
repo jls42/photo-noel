@@ -37,5 +37,8 @@ function barre(ici) {
 
 export const sansBarre = (texte) => texte.replace(ANCIENNE, '');
 
+/** Le logo passe avant le titre : c'est le titre qu'il faut viser, et non le premier paragraphe. */
+export const sousLeTitre = (texte, ajout) => texte.replace(/^# .+\n\n/m, (titre) => `${titre}${ajout}`);
+
 /** Pose la barre juste sous le titre, à la place de l'ancienne. */
-export const avecBarre = (texte, ici = null) => sansBarre(texte).replace('\n\n', () => `\n\n${barre(ici)}`);
+export const avecBarre = (texte, ici = null) => sousLeTitre(sansBarre(texte), barre(ici));

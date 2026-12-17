@@ -8,8 +8,9 @@ param([Parameter(Mandatory)][string]$Kit)
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '..\windows\dire.ps1')
-$programme = Join-Path $env:ProgramFiles 'Trombine\programme'
-$dll = Join-Path $programme 'borne\borne.dll'
+$installe = Join-Path $env:LOCALAPPDATA 'Programs\Trombine'
+$programme = Join-Path $installe 'programme'
+$inconnue = Join-Path $env:TEMP 'inconnue.dll'
 $rapport = Join-Path $env:USERPROFILE 'Trombine\essai-wifi.txt'
 
 function Verifier([string]$Quoi, [bool]$Resultat) {
@@ -45,20 +46,43 @@ function Refusee([string]$Fichier) {
     $LASTEXITCODE -eq 1
 }
 
-Installer
-$avant = Reponse
-Verifier 'sans la protection, borne.dll est acceptée' (-not (Refusee $dll))
-Proteger
-Verifier 'avec elle, borne.dll est refusée (le contrôle est donc réel)' (Refusee $dll)
-Verifier "le Wi-Fi répond pourtant pareil ($("$avant".Trim()))" ((Reponse) -eq $avant)
+# Windows note chaque refus, et la personne le voit passer dans un message de « Sécurité Windows ». Ici, ceux qui nous regardent.
+$journaux = 'Microsoft-Windows-CodeIntegrity/Operational', 'Microsoft-Windows-AppLocker/MSI and Script', 'Microsoft-Windows-AppLocker/EXE and DLL'
+function Refus([datetime]$Depuis, [string]$Motif) {
+    Start-Sleep -Seconds 3 # il les écrit un peu après
+    foreach ($journal in $journaux) {
+        Get-WinEvent -FilterHashtable @{ LogName = $journal; StartTime = $Depuis } -ErrorAction SilentlyContinue |
+            Where-Object { $_.Level -in 2, 3 -and $_.Message -match $Motif } |
+            ForEach-Object { "$($_.Id) $(($_.Message -split '\r?\n' | Where-Object { $_ } | Select-Object -First 1))" }
+    }
+}
 
 Installer
-Verifier 'une nouvelle installation se passe de borne.dll' (-not (Test-Path $dll))
-Verifier 'le Wi-Fi répond toujours pareil' ((Reponse) -eq $avant)
+$avant = Reponse
+Add-Type -TypeDefinition 'public class Inconnue { }' -OutputAssembly $inconnue
+Verifier 'sans la protection, un programme inconnu est accepté' (-not (Refusee $inconnue))
+Proteger
+$depuis = Get-Date
+Verifier 'avec elle, il est refusé' (Refusee $inconnue)
+$temoins = @(Refus $depuis 'inconnue\.dll')
+$temoins | Select-Object -First 3 | ForEach-Object { Dire "    $_" }
+Verifier 'et Windows le note (le contrôle est donc réel)' ($temoins.Count -gt 0)
+
+$depuis = Get-Date
+Installer
+Verifier "le Wi-Fi répond pareil ($("$avant".Trim()))" ((Reponse) -eq $avant)
 foreach ($outil in 'node.exe', 'cloudflared.exe') {
     $version = & (Join-Path $programme $outil) --version
     Verifier "$outil est accepté ($version)" ($LASTEXITCODE -eq 0)
 }
-cmd /c "`"$(Join-Path $env:ProgramFiles 'Trombine\DESINSTALLER.cmd')`" -SansQuestion <nul" | Out-Null
-Verifier 'la désinstallation va au bout' (-not (Test-Path (Join-Path $env:ProgramFiles 'Trombine')))
+cmd /c call "$installe\DEMARRER.cmd"
+Verifier 'Trombine se lance' ((curl.exe -s --max-time 5 http://localhost:8420/sante) -eq 'trombine')
+$route = Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Sort-Object RouteMetric | Select-Object -First 1
+$ip = (Get-NetIPAddress -InterfaceIndex $route.ifIndex -AddressFamily IPv4 | Select-Object -First 1).IPAddress
+& (Join-Path $PSScriptRoot 'essai-accord.ps1') -Installe $installe -Ip $ip
+cmd /c "`"$(Join-Path $installe 'DESINSTALLER.cmd')`" -SansQuestion <nul" | Out-Null
+Verifier 'la désinstallation va au bout' (-not (Test-Path $installe))
+$refus = @(Refus $depuis 'Trombine|powershell|csc\.exe|borne')
+$refus | ForEach-Object { Dire "    $_" 'Yellow' }
+Verifier 'du début à la fin, Windows n''a rien refusé : aucun message n''inquiète la personne' ($refus.Count -eq 0)
 Dire 'Tout marche avec Smart App Control.' 'Green'

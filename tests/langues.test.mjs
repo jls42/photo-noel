@@ -11,12 +11,18 @@ import { DOSSIER, fichierDe, LANGUES } from '../outils/langues/liste.mjs';
 const RACINE = path.join(import.meta.dirname, '..');
 const ICI = path.join(RACINE, DOSSIER);
 const LIEN = /(?:\]\(|src=")([^)"]+)/g;
+const TELECHARGE = /releases\/latest\/download\/([\w.-]+)/g;
 const PAGES = new Map([
   ['fr', path.join(RACINE, 'README.md')],
   ...Object.keys(LANGUES).map((langue) => [langue, path.join(ICI, fichierDe(langue))]),
 ]);
 
 const lire = (fichier) => fs.readFile(fichier, 'utf8');
+
+/** Les fichiers d'une version que cette page fait télécharger, chacun une fois. */
+const telecharges = async (page) =>
+  new Set([...(await lire(page)).matchAll(TELECHARGE)].map(([, fichier]) => fichier));
+
 const ancres = async (fichier) => new Set(titres(await lire(fichier)).map(ancre));
 const existe = (fichier) =>
   fs.access(fichier).then(
@@ -43,10 +49,24 @@ for (const [langue, page] of PAGES) {
   });
 }
 
+test('chaque README commence par le logo, puis le titre, puis les langues', async () => {
+  for (const [langue, page] of PAGES) {
+    const lignes = (await lire(page)).split(/\r?\n/).filter(Boolean); // sous Windows, git change les fins de ligne
+    const debuts = lignes.slice(0, 3).map((ligne) => ligne.split(' ')[0]);
+    assert.deepEqual(debuts, ['<p', '#', '<!--'], langue);
+  }
+});
+
 test('chaque README mène à toutes les autres langues', async () => {
   for (const [langue, page] of PAGES) {
     const texte = await lire(page);
     for (const autre of Object.keys(LANGUES).filter((une) => une !== langue))
       assert.ok(texte.includes(`${fichierDe(autre)})`), `${langue} -> ${autre}`);
   }
+});
+
+test('chaque README fait télécharger les mêmes fichiers que le français', async () => {
+  const attendus = await telecharges(PAGES.get('fr'));
+  assert.ok(attendus.has('installer.ps1') && attendus.has('installer.sh'), [...attendus].join(', '));
+  for (const [langue, page] of PAGES) assert.deepEqual(await telecharges(page), attendus, langue);
 });

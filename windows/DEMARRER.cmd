@@ -2,10 +2,11 @@
 rem Lance le programme, attend sa reponse, puis ouvre le diaporama. ASCII pur, comme INSTALLER.cmd.
 title Diaporama de photos
 cd /d "%~dp0"
-start "Diaporama de photos - ne pas fermer" /min cmd /c call "%~dp0programme\lancer.cmd"
+rem Un chemin relatif : le nom du compte, avec ses accents ou son "&", n'a pas a etre relu par cmd.
+start "Diaporama de photos - ne pas fermer" /min cmd /c programme\lancer.cmd
 
 echo Un instant, le diaporama arrive...
-for /l %%i in (1,1,30) do (
+for /l %%i in (1,1,45) do (
   curl.exe -s -o nul --max-time 1 http://localhost:8420/sante && goto pret
   timeout /t 1 /nobreak >nul
 )

@@ -1,3 +1,5 @@
+<p align="center"><img src="../../docs/logo.png" width="128" alt="Il logo di Trombine: un viso che ride, con un cappellino da festa, nel mirino di una macchina fotografica" /></p>
+
 # Trombine
 
 <!-- langues -->
@@ -13,7 +15,7 @@
 
 > Trombine parla francese: i suoi pulsanti, i suoi messaggi e le sue istruzioni non sono ancora tradotti.
 
-[![Installa](https://img.shields.io/badge/Installa-2_min-a3161f?style=for-the-badge)](#installare)
+[![Installa](https://img.shields.io/badge/Installa-2_min-a3161f?style=for-the-badge)](#installazione)
 [![☕ Offri una cioccolata calda](https://img.shields.io/badge/%E2%98%95_Offri_una_cioccolata_calda-7b3f00?style=for-the-badge)](https://paypal.me/jls)
 
 ![CI](https://img.shields.io/github/actions/workflow/status/jls42/trombine/ci.yml?branch=main)
@@ -32,10 +34,10 @@
 [![Righe di codice](https://sonarcloud.io/api/project_badges/measure?project=jls42_trombine&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=jls42_trombine)
 
 **Tutte le facce sul grande schermo!** Fotografi le persone con il telefono. Due secondi dopo, eccole
-nel paese del Natale, e tutta la sala le vede sul grande schermo.
+nel mondo del Natale, e tutta la sala le vede sul grande schermo.
 
 <p align="center">
-  <img src="../../docs/films/magie.webp" width="900" alt="Filmato, prima e dopo: quattro gruppi fotografati in una sala semplicissima si ritrovano in una radura innevata, in un villaggio di pan di zenzero, sotto la luna piena e poi sotto un'aurora boreale, con corna di renna, corone di agrifoglio e un piccolo personaggio accanto a loro" />
+  <img src="../../docs/films/magie.webp" width="900" alt="Filmato, prima e dopo: quattro gruppi fotografati in una sala semplicissima si ritrovano in una radura innevata, in un villaggio di pan di zenzero, sotto la luna piena, poi sotto un'aurora boreale, con corna di renna, corone di agrifoglio e un piccolo personaggio accanto a loro" />
 </p>
 
 Come un filtro Snapchat, ma **sul posto**: nessuna app da installare sui telefoni, nessun account, nessuna pubblicità, e le
@@ -44,22 +46,22 @@ foto restano da te. Ti servono un telefono, un PC con Windows o Linux e un proie
 Un progetto di **[jls42.org](https://jls42.org)**, il mio blog sul cloud e sull'intelligenza artificiale. Una domanda, un'idea?
 Scrivetemi: [contact@jls42.org](mailto:contact@jls42.org).
 
-## In immagini
+## Per immagini
 
-**Dal telefono al grande schermo**: una foto, un'ambientazione, una corona di agrifoglio, un piccolo elfo, ed eccola sullo schermo.
+**Dal telefono al grande schermo**: una foto, uno sfondo, una corona di agrifoglio, un piccolo elfo, ed eccola sullo schermo.
 
 <p align="center">
-  <img src="../../docs/films/fete.webp" width="960" alt="Filmato: sul telefono, quattro amici fotografati si ritrovano in un villaggio di elfi, con corone di agrifoglio e papillon; un tocco su Invia, e la stessa foto arriva sul grande schermo della sala" />
+  <img src="../../docs/films/fete.webp" width="960" alt="Filmato: sul telefono, quattro amici fotografati si ritrovano in un villaggio di elfi, con corone di agrifoglio e papillon; un tocco su Invia, e la stessa foto arriva in grande sullo schermo della sala" />
 </p>
 
-- **Cambiare ambientazione**: un tocco, e tutti cambiano luogo.
+- **Cambiare sfondo**: un tocco, e tutti cambiano luogo.
 - **Vestire le persone**: corona di agrifoglio, corna di renna, sciarpa, paraorecchie o berretto, per tutti o per una sola persona.
 - **Invitare un piccolo personaggio**: pupazzo di neve, omino di pan di zenzero, elfo o volpe. Si sposta con un dito e si ingrandisce con due dita.
 
-In alto in ogni filmato, il grande schermo: la foto vi arriva appena viene inviata.
+Nella parte alta di ogni filmato, il grande schermo: la foto ci arriva appena viene inviata.
 
 <p align="center">
-  <img src="../../docs/films/decor.webp" width="270" alt="Filmato: una coppia passa da un angolo accanto al camino a una foresta ghiacciata, a un'aurora boreale e poi a una notte di luna piena; la foto inviata arriva sul grande schermo" />
+  <img src="../../docs/films/decor.webp" width="270" alt="Filmato: una coppia passa da un angolo accanto al camino a una foresta ghiacciata, a un'aurora boreale, poi a una notte di luna piena; la foto inviata arriva sul grande schermo" />
   <img src="../../docs/films/accessoires.webp" width="270" alt="Filmato: due amiche indossano corone di agrifoglio, poi corna di renna; una prova un paraorecchie, e la foto inviata arriva sul grande schermo" />
   <img src="../../docs/films/bonhomme.webp" width="270" alt="Filmato: un pupazzo di neve si sposta con un dito e si ingrandisce con due dita, un omino di pan di zenzero lo raggiunge, e la foto inviata arriva sul grande schermo" />
 </p>
@@ -73,13 +75,13 @@ In alto in ogni filmato, il grande schermo: la foto vi arriva appena viene invia
 **Sul grande schermo**, le foto passano una alla volta, su una parete, su un albero di Natale o in una palla di neve:
 
 <p align="center">
-  <img src="../../docs/films/ecran.webp" width="800" alt="Filmato: il grande schermo mostra una foto, poi una parete di venti foto, un albero di Natale le cui palline sono le foto e una palla di neve" />
+  <img src="../../docs/films/ecran.webp" width="800" alt="Filmato: il grande schermo mostra una foto, poi una parete di venti foto, un albero di Natale con le foto al posto delle palline e una palla di neve" />
 </p>
 
 **E per Capodanno**, si cambia festa con un clic:
 
 <p align="center">
-  <img src="../../docs/films/nouvel-an.webp" width="900" alt="Filmato, prima e dopo: cinque gruppi fotografati in una sala semplicissima si ritrovano in una discoteca con un panda DJ, su una spiaggia al tramonto con occhiali a forma di ananas, in un grande albergo con cilindri dorati, in una stazione spaziale e poi davanti alla torre Eiffel sotto i fuochi d'artificio" />
+  <img src="../../docs/films/nouvel-an.webp" width="900" alt="Filmato, prima e dopo: cinque gruppi fotografati in una sala semplicissima si ritrovano in una discoteca con un panda DJ, su una spiaggia al tramonto con occhiali ad ananas, in un grande albergo con un cilindro dorato, in una stazione spaziale, poi davanti alla torre Eiffel sotto i fuochi d'artificio" />
 </p>
 
 È l'app vera, filmata mentre funziona. Le persone, invece, non esistono: sono state inventate da un'IA.
@@ -93,23 +95,23 @@ cioccolata calda. O una birra!
 
 ## Come funziona
 
-- **Telefono**: una pagina aperta scansionando un QR code. Foto semplice o filtro in tempo reale. Pensato per
+- **Telefono**: una pagina aperta scansionando un QR code. Foto semplice o filtro in diretta. Pensato per
   Android; su iPhone, provato solo nel motore di Safari.
 - **PC**, con Windows o Linux: un piccolo programma che serve la pagina, riceve le foto e le mostra.
-- **Rete**: basta la condivisione della connessione del telefono. Altrimenti, il PC crea il proprio Wi-Fi o passa da Internet:
+- **Rete**: basta la connessione condivisa del telefono. Altrimenti, il PC crea il proprio Wi-Fi o passa da Internet:
   si sceglie in alto sullo schermo.
 
-Natale e Capodanno sono pronti. Per un matrimonio, un compleanno o Halloween, basta aggiungere immagini:
+Natale e Capodanno sono pronti. Per un matrimonio, un compleanno o Halloween, basta aggiungere delle immagini:
 vedi [«Creare un tema»](#creare-un-tema-aggiungere-uno-sfondo).
 
-## Installare
+## Installazione
 
 Due minuti, una sola volta per PC, con Internet. Vai al tuo sistema: [Windows](#su-windows) o [Linux](#su-linux).
 Poi, lo schermo, i tasti e i telefoni funzionano allo stesso modo.
 
 ### Su Windows
 
-Windows 10 o 11. Devi poter rispondere «Sì» quando Windows richiede un'autorizzazione.
+Windows 10 o 11. Tutto viene installato nel tuo account: Windows non chiede alcuna autorizzazione.
 
 1. Apri il menu **Start**, digita `powershell`, poi fai clic su **Windows PowerShell**.
 2. Copia questa riga con il pulsante alla sua destra, incollala nella finestra con un clic destro, poi premi **Invio**:
@@ -120,91 +122,96 @@ Windows 10 o 11. Devi poter rispondere «Sì» quando Windows richiede un'autori
 
    «irm non è riconosciuto»? È l'altra finestra nera, il prompt dei comandi: quella giusta mostra `PS` all'inizio della riga.
 
-3. Windows richiede un'autorizzazione: **Sì**.
-4. Quando la finestra dice `C'est prêt`, apri l'icona **Trombine** sul desktop.
+3. Quando nella finestra compare `C'est prêt`, apri l'icona **Trombine** sul desktop.
 
 ### Su Linux
 
-Un PC a 64 bit (x86-64). Nessun diritto di amministratore per Trombine in sé: tutto va nella tua cartella personale.
+Un PC a 64 bit (x86-64). Tutto viene installato nella tua cartella personale: nessuna password da inserire.
 
 1. Apri un **terminale** dal menu delle applicazioni.
-2. Trombine usa `curl`, che Ubuntu non include di default. Su Ubuntu o Debian, questa riga lo aggiunge se manca:
-
-   ```bash
-   sudo apt install curl
-   ```
-
-3. Copia questa riga con il pulsante alla sua destra, incollala con **Ctrl + Maiusc + V**, poi premi **Invio**:
+2. Copia questa riga con il pulsante alla sua destra, incollala con **Ctrl + Maiusc + V**, poi premi **Invio**:
 
    ```bash
    curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
    ```
 
-4. Quando il terminale dice `C'est prêt`, apri **Trombine** nel menu delle applicazioni.
-5. **Solo se il firewall è attivo**: bloccherebbe i telefoni. Su Ubuntu è disattivato di default; `sudo ufw status`
-   te lo indica. Se è attivo, questa riga lascia passare i dispositivi della tua rete, e solo quelli:
+   «curl: comando non trovato»? Succede spesso su Ubuntu. Questa fa la stessa cosa:
 
    ```bash
-   for r in 192.168.0.0/16 10.0.0.0/8 172.16.0.0/12; do sudo ufw allow proto tcp from $r to any port 8420,8421; done
+   wget -qO- https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
    ```
 
-   Su Fedora Workstation non c'è nulla da fare, tranne per `Le Wi-Fi de ce PC`: [il comando è qui](../../INSTALLATION.md#le-pare-feu).
+3. Quando nel terminale compare `C'est prêt`, apri **Trombine** dal menu delle applicazioni.
 
 Installato e avviato su sistemi appena installati, il 14 dicembre 2026: Ubuntu 22.04, 24.04 e 26.04, Debian 12 e 13, Fedora 45, openSUSE Leap
 15.6 e Arch.
 
-### A mano o senza Internet
+### Bisogna essere amministratori?
+
+**No, né per installarlo, né per usarlo con `Par Internet`.** Per i due modi di collegare i telefoni tramite Wi-Fi, occorre
+che il PC li lasci entrare, e questo dipende dal suo firewall:
+
+| I telefoni si collegano       | Su Windows                                | Su Linux                                                                   |
+| ----------------------------- | ----------------------------------------- | -------------------------------------------------------------------------- |
+| tramite Internet              | nulla da autorizzare                      | nulla da autorizzare                                                       |
+| tramite lo stesso Wi-Fi       | un «Sì», una sola volta, quando lo scegli | nulla su Ubuntu e Fedora, con le impostazioni predefinite                  |
+| tramite il Wi-Fi di questo PC | lo stesso «Sì»: vale per entrambi         | nulla su Ubuntu; [un comando](../../INSTALLATION.md#le-pare-feu) su Fedora |
+
+Lo schermo te lo propone al momento giusto e ti spiega il perché. Su un PC di lavoro, dove non hai questo diritto, scegli `Par Internet`.
+Su Linux, se hai attivato `ufw` tu stesso, [il comando è qui](../../INSTALLATION.md#le-pare-feu).
+
+### Manualmente, o senza Internet
 
 Per un PC senza Internet, con una chiavetta USB, o semplicemente se preferisci.
 
 **Windows**
 
 1. Scarica [`Trombine.zip`](https://github.com/jls42/trombine/releases/latest/download/Trombine.zip), circa 155 MB.
-2. Clic destro sullo ZIP, **Proprietà**, seleziona **Annulla blocco** in fondo alla finestra, poi **OK**. Senza questo passaggio, Windows 11 può
-   bloccare il seguito: «Controllo intelligente delle app ha bloccato un file potenzialmente pericoloso».
+2. Clic destro sullo ZIP, **Proprietà**, seleziona **Sblocca** in fondo alla finestra, poi **OK**. Altrimenti, Windows 11 potrebbe
+   bloccare i passaggi successivi: «Controllo intelligente delle app ha bloccato un file potenzialmente pericoloso».
 3. Di nuovo clic destro, poi **Estrai tutto**. Per un altro PC, copia la cartella ottenuta sulla chiavetta.
-4. Apri la cartella `Trombine`, poi quella con lo stesso nome al suo interno. Doppio clic su **INSTALLER**, poi **Sì**.
+4. Apri la cartella `Trombine`, poi quella con lo stesso nome al suo interno. Doppio clic su **INSTALLER**.
 
 **Linux**
 
 1. Scarica [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), circa 165 MB.
-   Per un altro PC, copia questo file così com'è sulla chiavetta, senza estrarlo: su una chiavetta USB spesso si perde il permesso di eseguire un programma.
+   Per un altro PC, copia questo file così com'è sulla chiavetta, senza estrarlo: una chiavetta USB spesso perde il permesso di eseguire un programma.
 2. Sul PC, clic destro sul file, poi **Estrai qui**.
-3. Apri un terminale nella cartella in cui l'hai estratto e avvia `bash Trombine/installer.sh`. `curl` deve essere già presente.
+3. Apri un terminale nella cartella in cui l'hai estratto ed esegui `bash Trombine/installer.sh`.
 
 ### Windows e Linux, fianco a fianco
 
-|                           | Windows                                                 | Linux                                                                             |
-| ------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Aprire                    | «Trombine», sul desktop                                 | «Trombine», nel menu delle applicazioni                                           |
-| Il grande schermo         | in Edge, a schermo intero                               | in Chrome, Edge o Chromium, a schermo intero; altrimenti nel tuo browser, tasto F |
-| Il proiettore             | Windows + P, poi «Duplica»                              | le impostazioni dello schermo, o spesso Windows + P                               |
-| Ritrovare le foto         | `Photos de Trombine`, sul desktop                       | `Photos de Trombine`, nel menu                                                    |
-| La loro cartella          | `Trombine\photos`, nella tua cartella personale         | `~/Trombine/photos`                                                               |
-| Uscire                    | tasto E                                                 | tasto E                                                                           |
-| Aggiornare                | menu Start, `Mettre à jour Trombine`, o la stessa riga  | menu, `Mettre à jour Trombine`, o la stessa riga                                  |
-| Disinstallare             | Impostazioni, «App installate»                          | menu, `Désinstaller Trombine`                                                     |
-| Dove va il programma      | `C:\Program Files\Trombine`, 260 MB                     | `~/.local/share/trombine`, 280 MB                                                 |
-| Per chi                   | tutti gli account del PC                                | solo il tuo account                                                               |
-| Diritti di amministratore | un «Sì», per questa cartella e il firewall              | nessuno, tranne per `curl` e il firewall                                          |
-| Firewall                  | una regola, aggiunta e poi rimossa insieme al programma | non viene modificato: sei tu a eseguire il comando                                |
+|                                    | Windows                                                                 | Linux                                                                             |
+| ---------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Aprire                             | «Trombine», sul desktop                                                 | «Trombine», nel menu delle applicazioni                                           |
+| Il grande schermo                  | in Edge, a schermo intero                                               | in Chrome, Edge o Chromium, a schermo intero; altrimenti nel tuo browser, tasto F |
+| Il proiettore                      | Windows + P, poi «Duplica»                                              | le impostazioni dello schermo, o spesso Windows + P                               |
+| Ritrovare le foto                  | `Photos de Trombine`, sul desktop                                       | `Photos de Trombine`, nel menu                                                    |
+| La loro cartella                   | `Trombine\photos`, nella tua cartella personale                         | `~/Trombine/photos`                                                               |
+| Uscire                             | tasto E                                                                 | tasto E                                                                           |
+| Aggiornare                         | menu Start, `Mettre à jour Trombine`, o la stessa riga                  | menu, `Mettre à jour Trombine`, o la stessa riga                                  |
+| Disinstallare                      | Impostazioni, «App installate»                                          | menu, `Désinstaller Trombine`                                                     |
+| Dove viene installato il programma | `AppData\Local\Programs\Trombine`, nella tua cartella personale, 260 MB | `~/.local/share/trombine`, 280 MB                                                 |
+| Per chi                            | solo il tuo account                                                     | solo il tuo account                                                               |
+| Diritti di amministratore          | nessuno, tranne per collegare i telefoni tramite Wi-Fi                  | nessuno, tranne se è attivo un firewall                                           |
+| Firewall                           | una regola, se l'accetti, rimossa insieme al programma                  | non viene modificato: sei tu a eseguire il comando                                |
 
 Nulla si avvia insieme al PC. L'aggiornamento conserva le tue foto e le tue impostazioni; anche la disinstallazione, a meno che tu non chieda di eliminarle.
 
 **Vuoi sapere cosa fa la riga prima di incollarla?** [INSTALLATION.md](../../INSTALLATION.md) lo spiega parola per parola, per
 [Windows](../../INSTALLATION.md#la-ligne-à-coller-mot-à-mot) e per [Linux](../../INSTALLATION.md#sous-linux).
 
-Le [istruzioni](../../GUIDE.pdf) stanno su una pagina fronte e retro e si aprono anche nel programma con il tasto A. Sono scritte per
+Le [istruzioni](../../GUIDE.pdf) stanno su un foglio fronte-retro e si aprono anche nel programma con il tasto A. Sono scritte per
 Windows; su Linux, usa la tabella per le icone e il proiettore: il resto è uguale.
 
 ## Cosa si può fare
 
 - **Scegliere la festa** dalla schermata iniziale, con un clic: Natale o **Capodanno**. I luoghi, gli accessori, i titoli e il breve messaggio si
   adattano alla scelta. Per Capodanno, otto mondi e quasi sessanta luoghi: Parigi, Rio, il dorso di una balena, una serata disco, i ruggenti
-  anni Venti o una spiaggia al sole. Con occhiali a forma di ananas, una lingua di Menelik, un panda DJ, champagne e birre da aggiungere
-  singolarmente. Una casella elimina tutti gli alcolici.
+  anni Venti o una spiaggia al sole. Con occhiali ad ananas, una lingua di Menelik, un panda DJ, champagne e birre
+  singole. Una casella elimina tutte le bevande alcoliche.
 - **Cambiare luogo**: laboratorio degli elfi, aurora boreale, parete di regali, slitta davanti alla luna… Il telefono separa le
-  persone dalla parete della sala, poltrona compresa, e le porta lì. **Oppure senza sfondo**: la foto resta intera, con i suoi berretti, quando la
+  persone dalla parete della sala, poltrona compresa, e le porta lì. **Oppure senza sfondo**: la foto rimane intera, con i suoi berretti, quando la
   sala è già decorata. Si può scegliere sia prima sia dopo la foto.
 - **Indossare un berretto, corna di renna o una corona** e invitare elfi, renne o una volpe. Tutto si sposta con un
   dito, si rimpicciolisce e si ingrandisce. Un accessorio può essere applicato a tutti o a una sola persona, e un berretto si può indossare con una sciarpa.
@@ -212,41 +219,41 @@ Windows; su Linux, usa la tabella per le icone e il proiettore: il resto è ugua
   foto, oppure _a disegno_, con 20 luoghi, 49 accessori e 40 personaggi. O entrambe insieme.
 - **`Surprise`** sceglie tutto a caso, a ogni foto.
 - **Sul PC si sceglie** cosa propongono i telefoni, casella per casella. Una sola elimina ogni traccia di Babbo Natale, se qualcuno
-  ne ha paura; un'altra elimina gli esseri umani e gli elfi che somigliano a loro.
-- **Una cabina fotografica**: il telefono su un supporto, il filtro in tempo reale e un timer di tre secondi.
-- **Quattro modi per mostrare le foto**: una alla volta, su una parete, su un albero di Natale le cui palline sono le foto, oppure
+  ne ha paura; un'altra, gli umani e gli elfi che gli assomigliano.
+- **Una cabina fotografica**: il telefono su un supporto, il filtro in diretta e un timer di tre secondi.
+- **Quattro modi per mostrare le foto**: una alla volta, su una parete, su un albero di Natale con le foto al posto delle palline, oppure
   in una palla di neve. O un po' di tutto.
 - **Anche su una TV**: il tasto T invia lo schermo a un Chromecast, a una TV compatibile o a un secondo schermo, da Chrome o
   Edge.
-- **Gli invitati** possono anche scattare foto con il proprio telefono. Le foto aspettano l'approvazione del
+- **Anche gli invitati** possono scattare foto con il proprio telefono. Aspettano l'approvazione del
   telefono principale prima di essere mostrate.
 - **Ognuno decide**: l'anteprima viene mostrata prima dell'invio, e `Retirer` elimina davvero la foto.
 
-Gli invitati, l'approvazione, il breve messaggio e il logo sulle foto si configurano sul PC, con il tasto R. Le
+Gli invitati, l'approvazione, il breve messaggio e il logo applicati alle foto si configurano sul PC, con il tasto R. Le
 istruzioni complete si aprono con il tasto A.
 
 ## Collegare i telefoni, ovunque
 
-| Metodo                | Quando                                             | Cosa serve                                         |
-| --------------------- | -------------------------------------------------- | -------------------------------------------------- |
-| Lo stesso Wi-Fi       | un modem, un router o la condivisione del telefono | nient'altro                                        |
-| Il Wi-Fi di questo PC | una sala senza alcuna rete                         | una scheda Wi-Fi recente; su Linux, NetworkManager |
-| Tramite Internet      | un Wi-Fi che isola i dispositivi, o ciascuno in 4G | Internet sul PC                                    |
+| Modalità              | Quando                                                      | Cosa serve                                         |
+| --------------------- | ----------------------------------------------------------- | -------------------------------------------------- |
+| Lo stesso Wi-Fi       | un modem, un router o la connessione condivisa del telefono | nient'altro                                        |
+| Il Wi-Fi di questo PC | una sala senza alcuna rete                                  | una scheda Wi-Fi recente; su Linux, NetworkManager |
+| Tramite Internet      | un Wi-Fi che isola i dispositivi, o ciascuno in 4G          | Internet sul PC                                    |
 
-Il terzo passa attraverso un tunnel [Cloudflare](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), senza
-account: le foto passano quindi dai suoi server ([cosa cambia](../../CONFIDENTIALITE.md#le-rôle-de-cloudflare)). È disattivato all'inizio e si chiude
+La terza passa attraverso un tunnel [Cloudflare](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), senza
+account: le foto passano quindi dai suoi server ([cosa cambia](../../CONFIDENTIALITE.md#le-rôle-de-cloudflare)). È disattivata all'inizio e si chiude
 insieme al programma.
 
 La prima apertura della pagina pesa circa quaranta MB per telefono, sessanta con entrambe le famiglie di immagini, ed è il PC
-a inviarli: in Wi-Fi bastano pochi secondi, mentre si inquadra la prima foto. Tramite Internet si limita a circa trenta
-MB; con una connessione debole, è meglio far scansionare il codice agli invitati uno alla volta.
+a inviarli: tramite Wi-Fi, pochi secondi, mentre si inquadra la prima foto. Tramite Internet, si limita a circa trenta
+MB; con una connessione debole, è meglio far scansionare il codice agli invitati uno dopo l'altro.
 
 ## Privacy e sicurezza
 
-Le foto restano sul PC e sul telefono, e `Retirer` le elimina davvero. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) spiega dove va
-ogni cosa e le buone abitudini da seguire quando si organizza. Un [avviso da stampare](../../AFFICHETTE.pdf) informa le persone.
+Le foto restano sul PC e sul telefono, e `Retirer` le elimina davvero. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) spiega dove finisce
+ogni cosa e le buone pratiche da seguire quando si organizza. Un [avviso da stampare](../../AFFICHETTE.pdf) informa le persone.
 
-- Il grande schermo e le foto si aprono solo sul PC. Un telefono accede con il codice segreto del proprio QR code.
+- Lo schermo grande e le foto si aprono solo sul PC. Un telefono accede con il codice segreto del suo QR code.
 - Il programma che comunica con la rete è isolato da Node: legge solo i propri file, scrive solo nella cartella
   della serata e non può avviare alcun programma.
 - Il tunnel espone solo questo programma, mai il resto del PC.
@@ -261,7 +268,7 @@ spiegato in [themes/LISEZMOI.md](../../themes/LISEZMOI.md).
 ## Sviluppare
 
 Node 24 o superiore e Chrome per i test. `npm install`, `npm start`, poi <http://localhost:8420/ecran>. Le
-regole, i comandi e la struttura del codice sono in [CLAUDE.md](../../CLAUDE.md). `node outils/films.mjs` ricrea i filmati di questa pagina.
+regole, i comandi e la struttura del codice sono in [CLAUDE.md](../../CLAUDE.md). `node outils/films.mjs` rigenera i video di questa pagina.
 
 ## Cosa proviene da altre fonti
 
@@ -272,12 +279,12 @@ regole, i comandi e la struttura del codice sono in [CLAUDE.md](../../CLAUDE.md)
 | « Selfie multiclass », il modello che separa le persone dalla parete (Google)                          |           | Apache 2.0  |
 | [qrcode-generator](https://www.npmjs.com/package/qrcode-generator)                                     | 2.0.4     | MIT         |
 | [Carter One](https://fonts.google.com/specimen/Carter+One), il font dei titoli                         |           | SIL OFL 1.1 |
-| Node.js, incluso nella build                                                                           | 24.24.0   | MIT         |
-| [cloudflared](https://github.com/cloudflare/cloudflared), per `Par Internet`, incluso nella build      | 2026.12.1 | Apache 2.0  |
+| Node.js, incluso nel pacchetto                                                                         | 24.24.0   | MIT         |
+| [cloudflared](https://github.com/cloudflare/cloudflared), per `Par Internet`, incluso nel pacchetto    | 2026.12.1 | Apache 2.0  |
 
-I testi di queste licenze accompagnano i file. Gli accessori, i personaggi e i luoghi sono stati generati tramite IA; i prompt sono in `themes/PROMPTS.txt`.
+I testi di queste licenze accompagnano i file. Gli accessori, i personaggi e i luoghi sono stati generati con l'IA; i prompt sono in `themes/PROMPTS.txt`.
 
 ## Licenza
 
 [AGPL-3.0 o successiva](../../LICENSE), immagini comprese. Chiunque può usarlo, modificarlo e condividerlo; una versione modificata
-offerta ad altri rimane aperta allo stesso modo.
+che viene proposta ad altri rimane aperta allo stesso modo.

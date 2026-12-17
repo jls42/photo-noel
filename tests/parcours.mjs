@@ -14,10 +14,18 @@ export class Parcours {
   erreurs = []; // erreurs JavaScript des pages
   dehors = []; // requêtes qui quittent le PC : il ne doit y en avoir aucune
 
-  /** @param {{sortie?: string, args?: string[], gardien?: object}} options captures, options de Chrome, gardien factice */
-  static async ouvrir({ sortie = path.join(os.tmpdir(), 'trombine-essai'), args = [], gardien } = {}) {
+  /**
+   * @param {{sortie?: string, args?: string[], gardien?: object, reseau?: object}} options captures, options de Chrome, gardien
+   *   factice, et ce que dit le pare-feu
+   */
+  static async ouvrir({
+    sortie = path.join(os.tmpdir(), 'trombine-essai'),
+    args = [],
+    gardien,
+    reseau,
+  } = {}) {
     const parcours = new Parcours();
-    parcours.soiree.gardien = gardien;
+    Object.assign(parcours.soiree, { gardien, reseau });
     parcours.sortie = sortie;
     await fs.mkdir(sortie, { recursive: true });
     await parcours.soiree.demarrer();

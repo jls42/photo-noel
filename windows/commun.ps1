@@ -2,16 +2,19 @@
 
 . (Join-Path $PSScriptRoot 'dire.ps1')
 
-$cible = Join-Path $env:ProgramFiles 'Trombine'
+# Dans le compte de la personne : rien n'y demande les droits d'administrateur.
+$cible = Join-Path $env:LOCALAPPDATA 'Programs\Trombine'
+# Jusqu'à la 0.5.0, il était installé pour tout le PC.
+$ancienne = Join-Path $env:ProgramFiles 'Trombine'
 $programme = Join-Path $cible 'programme'
 $node = Join-Path $programme 'node.exe'
 $tunnel = Join-Path $programme 'cloudflared.exe'
 $arret = Join-Path $programme 'arret'
-$bureau = Join-Path $env:PUBLIC 'Desktop'
-$menu = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Trombine'
-$regle = 'Trombine'
+$bureau = [Environment]::GetFolderPath('Desktop', 'Create') # OneDrive l'a parfois déplacé
+$menu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Trombine'
+$pareFeu = Join-Path $programme 'borne\pare-feu.ps1'
 # Ce que Windows montre dans « Applications installées ».
-$fiche = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
+$fiche = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
 
 function Etape($texte) { Dire "  - $texte" }
 

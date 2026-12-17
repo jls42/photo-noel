@@ -5,7 +5,8 @@ import { $ } from '../../commun/dom.mjs';
 import { ecouter, etat } from '../etat.mjs';
 import { agir, lire } from '../pc.mjs';
 import { demanderQR } from '../vues.mjs';
-import { montrerChoix } from './choix.mjs';
+import { brancherAccord, montrerAccord } from './accord.mjs';
+import { montrerChoix, voieChoisie } from './choix.mjs';
 import { montrerCodes } from './codes.mjs';
 import { expliquer } from './consignes.mjs';
 import { brancherRapides } from './rapides.mjs';
@@ -14,12 +15,13 @@ const INTERVALLE = 2000;
 
 function afficher(adresse) {
   montrerCodes(adresse);
+  montrerAccord(adresse);
   expliquer(adresse);
   montrerChoix(adresse, (voie) => (voie ? changer(voie) : actualiser()));
 }
 
-async function changer(voie) {
-  const adresse = await agir('voie', { corps: { voie } }).catch(() => null);
+async function changer(voie, accord = false) {
+  const adresse = await agir('voie', { corps: { voie, accord } }).catch(() => null);
   if (!adresse?.voie) return;
   afficher(adresse);
 }
@@ -37,6 +39,7 @@ export function brancherRelier() {
     demanderQR(false);
   });
   $('adresse-suivante').addEventListener('click', async () => afficher(await agir('adresse-suivante')));
+  brancherAccord(() => changer(voieChoisie(), true));
   brancherRapides();
   ecouter('vue', actualiser);
   setInterval(actualiser, INTERVALLE);

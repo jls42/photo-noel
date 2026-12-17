@@ -13,7 +13,7 @@ import prettier from 'prettier';
 
 import { comparer } from './langues/controle.mjs';
 import { remonter, suivreLesTitres, traduireLesBoutons } from './langues/liens.mjs';
-import { avecBarre, DOSSIER, fichierDe, LANGUES, sansBarre } from './langues/liste.mjs';
+import { avecBarre, DOSSIER, fichierDe, LANGUES, sansBarre, sousLeTitre } from './langues/liste.mjs';
 
 const lancer = promisify(execFile);
 const RACINE = path.join(import.meta.dirname, '..');
@@ -46,9 +46,10 @@ const garderLesLibelles = (texte) =>
 
 /** Ce que reçoit le traducteur : sans la barre, avec des liens qui partent de docs/langues. */
 const preparer = (francais) =>
-  garderLesLibelles(remonter(sansBarre(francais)))
-    .replace(/\bMo\b/g, 'MB')
-    .replace('\n\n', () => `\n\n${EN_FRANCAIS}\n\n`);
+  sousLeTitre(
+    garderLesLibelles(remonter(sansBarre(francais))).replace(/\bMo\b/g, 'MB'),
+    `${EN_FRANCAIS}\n\n`,
+  );
 
 async function demander(source, langue) {
   const atelier = await fs.mkdtemp(path.join(os.tmpdir(), `trombine-${langue}-`));
