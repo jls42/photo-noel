@@ -41,7 +41,7 @@ in a Christmas wonderland, and everyone in the room sees them on the big screen.
 </p>
 
 Like a Snapchat filter, but **on-site**: no app to install on phones, no accounts, no ads, and the
-photos stay with you. You need a phone, a PC running Windows or Linux, and a projector or TV.
+photos stay with you, unless you choose `Par Internet` (over the Internet). You need a phone, a PC running Windows or Linux, and a projector or TV.
 
 A project by **[jls42.org](https://jls42.org)**, my blog about the cloud and artificial intelligence. A question or an idea?
 Write to me: [contact@jls42.org](mailto:contact@jls42.org).
@@ -250,7 +250,7 @@ MB; on a slow connection, it's best to have guests scan one after another.
 
 ## Privacy and security
 
-Photos stay on the PC and phone, and `Retirer` really deletes them. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) explains where
+Photos stay on the PC and phone, unless you choose `Par Internet`. `Retirer` really deletes them. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) explains where
 everything goes, and good practices when organizing an event. A [printable sign](../../AFFICHETTE.pdf) lets people know.
 
 - The big screen and photos only open on the PC. A phone connects using the secret code in its QR code.

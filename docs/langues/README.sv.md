@@ -41,7 +41,7 @@ i julens värld, och hela lokalen ser dem på storbildsskärmen.
 </p>
 
 Som ett Snapchat-filter, men **på plats**: ingen app att installera på telefonerna, inget konto, ingen reklam, och
-bilderna stannar hos dig. Du behöver en telefon, en PC med Windows eller Linux och en projektor eller TV.
+bilderna stannar hos dig, om du inte väljer `Par Internet` (via internet). Du behöver en telefon, en PC med Windows eller Linux och en projektor eller TV.
 
 Ett projekt från **[jls42.org](https://jls42.org)**, min blogg om molnet och artificiell intelligens. En fråga eller en idé?
 Skriv till mig: [contact@jls42.org](mailto:contact@jls42.org).
@@ -250,7 +250,7 @@ MB; med en långsam anslutning är det bäst att låta gästerna skanna en i tag
 
 ## Integritet och säkerhet
 
-Bilderna stannar på datorn och telefonen, och `Retirer` raderar dem på riktigt. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) beskriver var
+Bilderna stannar på datorn och telefonen, om du inte väljer `Par Internet`. `Retirer` raderar dem på riktigt. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) beskriver var
 allt hamnar och vad man bör tänka på som arrangör. En [affisch att skriva ut](../../AFFICHETTE.pdf) informerar deltagarna.
 
 - Den stora skärmen och bilderna öppnas bara på datorn. En telefon ansluter med den hemliga koden i sin QR-kod.

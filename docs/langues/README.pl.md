@@ -41,7 +41,7 @@ w świątecznej krainie, a cała sala widzi ich na wielkim ekranie.
 </p>
 
 Jak filtr Snapchat, ale **na miejscu**: bez instalowania aplikacji na telefonach, bez kont, bez reklam, a
-zdjęcia zostają u ciebie. Potrzebujesz telefonu, komputera z Windows lub Linux oraz projektora albo telewizora.
+zdjęcia zostają u ciebie, chyba że wybierzesz `Par Internet` (przez internet). Potrzebujesz telefonu, komputera z Windows lub Linux oraz projektora albo telewizora.
 
 Projekt **[jls42.org](https://jls42.org)**, mojego bloga o chmurze i sztucznej inteligencji. Masz pytanie lub pomysł?
 Napisz do mnie: [contact@jls42.org](mailto:contact@jls42.org).
@@ -250,7 +250,7 @@ MB; przy słabym łączu lepiej poprosić gości, by skanowali kod po kolei.
 
 ## Prywatność i bezpieczeństwo
 
-Zdjęcia pozostają na komputerze i telefonie, a `Retirer` naprawdę je usuwa. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) wyjaśnia, dokąd trafiają
+Zdjęcia pozostają na komputerze i telefonie, chyba że wybierzesz `Par Internet`. `Retirer` naprawdę je usuwa. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) wyjaśnia, dokąd trafiają
 poszczególne dane i o czym warto pamiętać podczas organizacji. [Plakat do wydrukowania](../../AFFICHETTE.pdf) informuje uczestników.
 
 - Duży ekran i zdjęcia otwierają się tylko na komputerze. Telefon uzyskuje dostęp za pomocą tajnego kodu ze swojego kodu QR.
