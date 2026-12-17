@@ -4,6 +4,8 @@ title Diaporama de photos - ne pas fermer cette fenetre
 cd /d "%~dp0"
 rem Le dossier personnel : invisible pour les autres comptes de ce PC, et hors de OneDrive.
 set "TROMBINE_DOSSIER=%USERPROFILE%\Trombine"
+rem Le gardien demande au pare-feu si les telephones du Wi-Fi peuvent entrer.
+set "TROMBINE_INSTALLE=windows"
 echo Le diaporama tourne. Laisse cette fenetre ouverte, reduite si tu veux.
 :boucle
 rem Le gardien lance le programme enferme, et ouvre pour lui le Wi-Fi ou le passage par Internet.

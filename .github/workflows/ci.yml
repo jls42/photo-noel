@@ -135,10 +135,20 @@ jobs:
           name: Trombine
           path: kit
 
+      - name: Un compte sans droits d'administrateur
+        timeout-minutes: 6
+        shell: powershell
+        run: ./outils/essai-sans-droits.ps1 -Kit kit
+
       # Le pare-feu est vérifié depuis un conteneur, qui se présente comme un autre appareil du réseau.
-      - name: Installation, pare-feu, lancement, arrêt brutal, mise à jour et désinstallation
+      - name: Installation, lancement, pare-feu, arrêt brutal, mise à jour et désinstallation
         shell: powershell
         run: ./outils/essai-windows.ps1 -Kit kit -Captures "$PWD" -MachineJetable
+
+      - name: À la place de la 0.5.0, installée pour tout le PC
+        timeout-minutes: 6
+        shell: powershell
+        run: ./outils/essai-remplacement.ps1 -Kit kit
 
       - name: Avec Smart App Control, la protection des Windows 11 récents
         shell: powershell
@@ -147,12 +157,14 @@ jobs:
       - name: Journal du programme
         if: always()
         shell: powershell
-        run: Get-ChildItem journal-windows.log, "$env:TEMP\No*\Trombine\journal.log" -ErrorAction SilentlyContinue | Get-Content -Encoding utf8
+        run: Get-ChildItem journal-windows.log, "$env:SystemDrive\essai\No*\Trombine\journal.log" -ErrorAction SilentlyContinue | Get-Content -Encoding utf8
 
       - name: Capture de l'écran
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: capture-windows
-          path: ecran-windows.png
+          path: |
+            ecran-windows.png
+            accord*.png
           retention-days: 7

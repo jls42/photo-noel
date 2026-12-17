@@ -77,6 +77,23 @@ verifier "l'ancien programme est arrêté" aucun_programme
 "$CIBLE/trombine"
 verifier "le nouveau répond, et retrouve la photo" photos 1
 
+echo "Sans curl, comme un Ubuntu tout neuf : wget en tient lieu"
+"$CIBLE/trombine" --arreter
+mkdir "$JETABLE/outils"
+find /usr/bin /bin -maxdepth 1 ! -name curl -exec ln -sf -t "$JETABLE/outils" {} +
+python3 -m http.server 8429 --bind 127.0.0.1 --directory "$DIST" > /dev/null 2>&1 &
+serveur=$!
+verifier "les fichiers sont servis" curl -fsS http://127.0.0.1:8429/version.txt
+sans_curl() { PATH="$JETABLE/outils" TROMBINE_SOURCE=http://127.0.0.1:8429 "$@"; }
+verifier "curl manque (le contrôle est donc réel)" sans_curl bash -c '! command -v curl'
+sans_curl bash -c 'wget -qO- "$TROMBINE_SOURCE/installer.sh" | bash'
+sans_curl "$CIBLE/trombine"
+verifier "il s'installe et se lance" photos 1
+sans_curl "$CIBLE/trombine" --mettre-a-jour
+kill "$serveur"
+sans_curl "$CIBLE/trombine"
+verifier "il se met à jour aussi" photos 1
+
 echo "Depuis le dossier extrait, sans Internet"
 tar -xzf "$DIST/Trombine-linux.tar.gz" -C "$JETABLE"
 TROMBINE_SOURCE=nulle-part bash "$JETABLE/Trombine/installer.sh"

@@ -1,9 +1,8 @@
-﻿# Appelé par INSTALLER.cmd, avec les droits administrateur.
+﻿# Appelé par INSTALLER.cmd et par installer.ps1. Tout va dans le compte de la personne, comme Visual Studio Code et bien d'autres :
+# Windows n'a aucune autorisation à demander.
 #
-# Le programme va dans Program Files : Windows y interdit déjà aux comptes ordinaires
-# de remplacer un fichier. Les photos, elles, vont dans le dossier personnel de la
-# personne qui lance le diaporama (voir lancer.cmd) : aucun droit à ouvrir ici, les
-# autres comptes du PC ne les voient pas, et OneDrive ne copie pas cet endroit.
+# Le pare-feu, lui, en demande une. On ne le règle pas ici, mais quand quelqu'un choisit de relier les téléphones par le Wi-Fi :
+# voir borne\pare-feu.ps1. Les photos vont dans le dossier personnel (voir lancer.cmd), que OneDrive ne copie pas.
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'commun.ps1')
 $source = Split-Path -Parent $PSScriptRoot
@@ -48,51 +47,41 @@ function Declarer {
     Set-ItemProperty $fiche 'EstimatedSize' ([int]$poids) -Type DWord
 }
 
+# L'ancienne version est installée pour tout le PC, et elle seule sait s'enlever proprement. Elle laissait entrer les téléphones du
+# Wi-Fi : la nouvelle garde ce droit. Un seul « Oui » pour les deux.
+function RemplacerLAncienne {
+    Dire '  Ton ancienne version est installée pour tout le PC. La nouvelle va dans ton compte, et ne demandera plus rien.'
+    Dire '  Windows demande une dernière autorisation, pour enlever l''ancienne : réponds « Oui ».' 'Yellow'
+    $enlever = "& '{0}' -PartieDuPC" -f (Join-Path $ancienne 'programme\desinstallation.ps1')
+    $laisserEntrer = 'New-NetFirewallRule -DisplayName Trombine -Direction Inbound -Action Allow -Protocol TCP -LocalPort 8420, 8421 ' +
+        "-Program '{0}' -RemoteAddress LocalSubnet -Profile Any" -f $node.Replace("'", "''")
+    try { Start-Process powershell.exe "-NoProfile -ExecutionPolicy Bypass -Command `"$enlever; $laisserEntrer`"" -Verb RunAs -Wait }
+    catch { $null = $_ } # un « Non » : elle est donc toujours là
+    if (Test-Path (Join-Path $ancienne 'programme\node.exe')) {
+        throw 'l''ancienne version est toujours là, et rien n''a changé. Recommence, et réponds « Oui » à Windows.'
+    }
+    Etape 'ancienne version enlevée, photos et réglages gardés'
+}
+
 try {
     Dire
     Dire "Installation de Trombine $version" 'Green'
 
+    if (Test-Path (Join-Path $ancienne 'programme\node.exe')) { RemplacerLAncienne }
     if ($source.TrimEnd('\') -ne $cible) {
         ArreterLeProgramme
-        # Les scripts d'essai, livrés jusqu'à la 0.3.2, faisaient réagir des antivirus. Une vieille copie peut en garder.
-        $essais = 'essai.ps1', 'essai-wifi.ps1'
-        Copier $PSScriptRoot $programme /MIR /XF arret @essais
-        foreach ($nom in $essais) { Remove-Item (Join-Path $programme $nom) -Force -ErrorAction SilentlyContinue }
+        Copier $PSScriptRoot $programme /MIR /XF arret
         # Nos fichiers et rien d'autre : posé à la racine d'une clé USB, le kit a toute la clé autour de lui.
         Copier $source $cible INSTALLER.cmd DEMARRER.cmd DOSSIER.cmd METTRE-A-JOUR.cmd DESINSTALLER.cmd GUIDE.pdf AFFICHETTE.pdf CLAUDE.md
-        Remove-Item (Join-Path $cible 'PREPARER.cmd') -ErrorAction SilentlyContinue # son nom avant la 0.3
         Remove-Item $arret -Force -ErrorAction SilentlyContinue
         Get-ChildItem $cible -Recurse -File | Unblock-File -ErrorAction SilentlyContinue
         Etape "programme installé dans $cible"
     }
 
-    # Pare-feu : les deux ports du programme, depuis le réseau local seulement. « Any » parce
-    # qu'un partage de connexion est en général rangé dans les réseaux publics.
-    Get-NetFirewallRule -DisplayName $regle -ErrorAction SilentlyContinue | Remove-NetFirewallRule
-    # Un refus cliqué par erreur crée une règle de blocage, qui l'emporterait sur la nôtre.
-    Get-NetFirewallApplicationFilter -Program $node -ErrorAction SilentlyContinue |
-        Get-NetFirewallRule | Where-Object { $_.Action -eq 'Block' } | Remove-NetFirewallRule
-    New-NetFirewallRule -DisplayName $regle -Direction Inbound -Action Allow -Protocol TCP `
-        -LocalPort 8420, 8421 -Program $node -RemoteAddress LocalSubnet -Profile Any | Out-Null
-    Etape 'pare-feu : les téléphones de ton réseau peuvent joindre ce programme, et lui seul'
-    # Norton, McAfee et d'autres ont leur propre pare-feu, qui ignore la règle de Windows.
-    foreach ($autre in Get-CimInstance -Namespace root/SecurityCenter2 -ClassName FirewallProduct -ErrorAction SilentlyContinue) {
-        Dire "  ! $($autre.displayName) a son propre pare-feu : autorises-y « Node.js »," 'Yellow'
-        Dire "    sinon le téléphone n'ouvrira pas la page." 'Yellow'
-    }
-
     # Le Wi-Fi que ce PC peut créer lui-même, pour une salle sans réseau. Toutes les cartes ne savent pas le faire.
     $borne = Join-Path $programme 'borne'
     powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $borne 'borne.ps1') -Preparer 2>&1 | Out-Null
-    $prete = $LASTEXITCODE -eq 0
-    $directe = Get-NetAdapter -IncludeHidden -ErrorAction SilentlyContinue |
-        Where-Object { $_.InterfaceDescription -like '*Wi-Fi Direct*' }
-    if ($directe -and $prete) { Etape 'Wi-Fi de ce PC : possible' }
-    else {
-        Dire '  ! Ce PC ne pourra sans doute pas créer son propre Wi-Fi.' 'Yellow'
-        Dire '    Le partage de connexion du téléphone fera l''affaire.' 'Yellow'
-    }
-    if ($prete -and -not (Test-Path (Join-Path $borne 'borne.dll'))) {
+    if ($LASTEXITCODE -eq 0 -and -not (Test-Path (Join-Path $borne 'borne.dll'))) {
         Etape 'Windows a pu annoncer un fichier bloqué : sans conséquence, le programme s''en passe'
     }
 
@@ -105,9 +94,6 @@ try {
     Poser $menu 'Désinstaller Trombine' 'DESINSTALLER.cmd'
     Declarer
     Etape 'dans le menu Démarrer : mettre à jour, désinstaller'
-
-    $controle = (Get-MpComputerStatus -ErrorAction SilentlyContinue).SmartAppControlState
-    if ($controle) { Etape "Smart App Control : $controle" }
 
     Dire
     Dire "C'est prêt. Double-clique sur « Trombine », sur le bureau." 'Green'

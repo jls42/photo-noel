@@ -8,7 +8,8 @@ param([Parameter(Mandatory)][string]$Kit)
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '..\windows\dire.ps1')
-$programme = Join-Path $env:ProgramFiles 'Trombine\programme'
+$installe = Join-Path $env:LOCALAPPDATA 'Programs\Trombine'
+$programme = Join-Path $installe 'programme'
 $dll = Join-Path $programme 'borne\borne.dll'
 $rapport = Join-Path $env:USERPROFILE 'Trombine\essai-wifi.txt'
 
@@ -59,6 +60,6 @@ foreach ($outil in 'node.exe', 'cloudflared.exe') {
     $version = & (Join-Path $programme $outil) --version
     Verifier "$outil est accepté ($version)" ($LASTEXITCODE -eq 0)
 }
-cmd /c "`"$(Join-Path $env:ProgramFiles 'Trombine\DESINSTALLER.cmd')`" -SansQuestion <nul" | Out-Null
-Verifier 'la désinstallation va au bout' (-not (Test-Path (Join-Path $env:ProgramFiles 'Trombine')))
+cmd /c "`"$(Join-Path $installe 'DESINSTALLER.cmd')`" -SansQuestion <nul" | Out-Null
+Verifier 'la désinstallation va au bout' (-not (Test-Path $installe))
 Dire 'Tout marche avec Smart App Control.' 'Green'

@@ -12,7 +12,7 @@ param([int]$Patience = 120)
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '..\windows\dire.ps1')
-$ouvreur = Join-Path $env:ProgramFiles 'Trombine\programme\borne\borne.ps1'
+$ouvreur = Join-Path $env:LOCALAPPDATA 'Programs\Trombine\programme\borne\borne.ps1'
 if (-not (Test-Path $ouvreur)) { throw 'Trombine n''est pas installé sur ce PC.' }
 $nom = 'Photos essai'
 $cle = -join (1..10 | ForEach-Object { 'abcdefghjkmnpqrstuvwxyz23456789'[(Get-Random -Maximum 31)] })

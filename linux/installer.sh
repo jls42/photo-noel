@@ -3,6 +3,7 @@
 #
 #   curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
 #
+# Ubuntu n'a pas « curl », mais il a « wget » : wget -qO- <la même adresse> | bash
 # La même ligne met à jour. Sans Internet : extraire Trombine-linux.tar.gz, puis lancer ce fichier depuis son dossier.
 set -euo pipefail
 
@@ -27,7 +28,7 @@ principal() {
     TEMPORAIRE=$(mktemp -d)
     trap 'rm -rf "$TEMPORAIRE"' EXIT
     echo "1/3  Téléchargement…"
-    curl --fail --location --retry 3 --progress-bar -o "$TEMPORAIRE/kit.tar.gz" "$publiee/Trombine-linux.tar.gz"
+    telecharger "$publiee/Trombine-linux.tar.gz" "$TEMPORAIRE/kit.tar.gz"
     tar -xzf "$TEMPORAIRE/kit.tar.gz" -C "$TEMPORAIRE"
     kit="$TEMPORAIRE/Trombine"
   fi
@@ -49,9 +50,15 @@ principal() {
 
   echo
   echo "C'est prêt : « Trombine », dans le menu des applications."
-  if command -v ufw > /dev/null || command -v firewall-cmd > /dev/null; then
-    echo "Si les téléphones n'ouvrent pas la page, le pare-feu les bloque. Avec ufw, pour ton réseau local :"
-    echo "  sudo ufw allow from $(reseau) to any port 8420,8421 proto tcp"
+}
+
+# Avec ce que ce système a déjà : rien à ajouter, donc aucun mot de passe à donner.
+telecharger() {
+  local adresse=$1 fichier=$2
+  if command -v curl > /dev/null; then
+    curl --fail --location --retry 3 --progress-bar -o "$fichier" "$adresse"
+  else
+    wget --quiet --show-progress --tries=3 -O "$fichier" "$adresse"
   fi
 }
 
@@ -63,8 +70,5 @@ icone() {
     "Icon=$partage/icons/trombine.png" "Terminal=$terminal" "Categories=Graphics;Photography;" \
     > "$partage/applications/$fichier.desktop"
 }
-
-# Le réseau de la carte qui mène vers la box, comme 192.168.1.0/24.
-reseau() { ip -o -4 route show scope link 2> /dev/null | awk '$1 ~ /\// && $1 !~ /^169/ { print $1; exit }'; }
 
 principal "${BASH_SOURCE[0]:-}"

@@ -53,13 +53,8 @@
         Expand-Archive $zip $la -Force
         Remove-Item $zip
 
-        Dire (Fr '3/3  Windows demande une autorisation : r\u00e9ponds \u00ab Oui \u00bb. Elle sert \u00e0 trois choses :')
-        Dire (Fr '       - copier le programme dans Program Files ;')
-        Dire (Fr '       - laisser les t\u00e9l\u00e9phones de ton r\u00e9seau joindre ce PC (pare-feu) ;')
-        Dire (Fr '       - poser les ic\u00f4nes sur le bureau et dans le menu D\u00e9marrer.')
-        Start-Process (Join-Path $kit 'INSTALLER.cmd')
-        Dire
-        Dire (Fr 'Quand l''autre fen\u00eatre dit \u00ab C''est pr\u00eat \u00bb, double-clique sur \u00ab Trombine \u00bb, sur le bureau.') 'Green'
+        Dire (Fr '3/3  Installation dans ton compte, sans droits d''administrateur...')
+        powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $kit 'programme\installation.ps1')
     } catch {
         Dire
         Dire ((Fr 'L''installation a \u00e9chou\u00e9 : ') + $_.Exception.Message) 'Red'

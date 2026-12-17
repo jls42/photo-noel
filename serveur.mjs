@@ -12,24 +12,24 @@ import { lireLancement } from './lib/lancement.mjs';
 
 const FINI = 3; // on l'a quitté depuis l'écran
 const PRIS = 4; // son port est pris : gardien.mjs insiste un peu, puis renonce
-const { dossier, port, voie } = await lireLancement(import.meta.dirname);
+const { dossier, port, voie, reseau } = await lireLancement(import.meta.dirname);
 const journal = creerJournal(dossier);
 
 async function demarrer() {
   const gardien = lienAvecLeGardien();
   const quitter = () => process.exit(FINI);
-  const application = await creerApplication({ dossier, journal, quitter, gardien });
+  const application = await creerApplication({ dossier, journal, quitter, gardien, reseau });
   gardien?.ecouter((nouvelle) => application.voies.recevoir(nouvelle));
-  await ouvrirPorts(application, { dossier, port });
+  await ouvrirPorts(application, { dossier, port, reseau });
   await application.reglages.garder();
   resister(journal);
   application.comprimer().catch((error) => journal(`compression impossible : ${error.message}`));
   // Le code secret ne va pas dans le journal : seule l'adresse du PC aide au dépannage.
   const { url, carte } = await application.liaison.adresse();
-  const reseau = url ? `${new URL(url).host} (${carte})` : 'absent';
+  const acces = url ? `${new URL(url).host} (${carte})` : 'absent, ou à autoriser';
   const { themes, fonds } = application.catalogue;
   const contenu = `${themes.length} thème(s), ${fonds.length} fond(s)`;
-  journal(`prêt : écran http://localhost:${application.ports.http}/ecran, réseau ${reseau}, ${contenu}`);
+  journal(`prêt : écran http://localhost:${application.ports.http}/ecran, réseau ${acces}, ${contenu}`);
   application.voies.reprendre(voie);
 }
 

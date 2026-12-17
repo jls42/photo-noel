@@ -40,6 +40,7 @@ const ESSAIS = [
   ['essai-memoire', photos, dans('memoire')],
   ['essai-accueil', dans('accueil')],
   ['essai-voies', dans('voies')],
+  ['essai-accord', dans('accord')],
   ['essai-chargement', dans('chargement')],
   ['essai-pannes-telephone', groupe, dans('pannes-telephone')],
   ['essai-maladresses', groupe, dans('maladresses')],

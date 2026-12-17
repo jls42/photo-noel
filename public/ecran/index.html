@@ -22,6 +22,12 @@
           <figcaption id="titre-page"></figcaption>
           <canvas id="qr" aria-label="QR code à scanner avec le téléphone"></canvas>
         </figure>
+        <div id="accord" class="accord" hidden>
+          <h2 id="titre-accord"></h2>
+          <p id="texte-accord"></p>
+          <button type="button" id="demander-accord" class="plein">Autoriser les téléphones</button>
+          <p>Tu préfères éviter&nbsp;? «&nbsp;Par Internet&nbsp;», il n'y a rien à autoriser.</p>
+        </div>
       </div>
       <div class="consignes">
         <h1 id="titre-relier">Photos de Noël</h1>
@@ -39,7 +45,7 @@
         </div>
         <fieldset id="voies" class="voies" aria-label="Comment relier les téléphones" hidden></fieldset>
         <ol id="etapes"></ol>
-        <p class="reserve">
+        <p id="reserve-code" class="reserve">
           Ce code est pour le téléphone qui anime : scanne-le avant d'allumer le projecteur.
         </p>
         <output id="note-voie" class="reserve"></output>

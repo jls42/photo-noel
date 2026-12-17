@@ -67,7 +67,7 @@ for fichier in lancer.cmd dire.ps1 commun.ps1 installation.ps1 desinstallation.p
   en_crlf "windows/$fichier" "$PROGRAMME/$fichier"
 done
 # Les scripts d'essai n'y vont pas : ils coupent, relancent et désinstallent, et un antivirus les prend pour un virus.
-for fichier in borne.ps1 borne.cs; do en_crlf "borne/$fichier" "$PROGRAMME/borne/$fichier"; done
+for fichier in borne.ps1 borne.cs pare-feu.ps1; do en_crlf "borne/$fichier" "$PROGRAMME/borne/$fichier"; done
 cp windows/CLAUDE.md GUIDE.pdf AFFICHETTE.pdf "$WINDOWS/"
 (cd dist && zip -qr Trombine.zip Trombine)
 

@@ -10,11 +10,12 @@ import { fork } from 'node:child_process';
 import path from 'node:path';
 
 import { droitsDuProgramme } from './lib/gardien/droits.mjs';
+import { PareFeu } from './lib/gardien/pare-feu.mjs';
 import { Services } from './lib/gardien/services.mjs';
 import { environnement, lireLancement } from './lib/lancement.mjs';
 
 const ICI = import.meta.dirname;
-const { dossier, port } = await lireLancement(ICI);
+const { dossier, port, reseau } = await lireLancement(ICI);
 const FINI = 3; // voir serveur.mjs : on l'a quitté. Dit aussi aux lanceurs de ne pas nous relancer
 const PRIS = 4; // voir serveur.mjs : son port est pris
 const REPOS = 2000; // avant de relancer un programme qui vient de planter
@@ -23,10 +24,13 @@ let refus = 0;
 let programme = null;
 let relance;
 let arret = false;
+const pareFeu = new PareFeu({ programme: ICI, reseau });
 const services = new Services({
   dossier,
   programme: ICI,
   port,
+  pareFeu,
+  relancer: () => programme.kill(), // sa fin le fait repartir
   dire: (nouvelle) => programme?.connected && programme.send(nouvelle),
 });
 
@@ -51,7 +55,7 @@ function repos(code) {
 function lancer() {
   programme = fork(path.join(ICI, 'serveur.mjs'), {
     execArgv: droitsDuProgramme(ICI, dossier),
-    env: environnement({ dossier, port, voie: services.voie }),
+    env: environnement({ dossier, port, voie: services.voie, reseau: pareFeu.reseau }),
   });
   programme.on('error', () => null); // une nouvelle partie à l'instant où il mourait
   programme.on('message', (demande) => !arret && services.traiter(demande));
@@ -61,6 +65,7 @@ function lancer() {
     else relance = setTimeout(lancer, delai);
   });
 }
+await pareFeu.verifier(process.env.TROMBINE_INSTALLE === 'windows'); // voir windows/lancer.cmd
 lancer();
 
 // SIGHUP : la fenêtre noire vient d'être fermée. Le tunnel, qui n'y est pas attaché, resterait ouvert.

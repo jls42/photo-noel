@@ -21,9 +21,8 @@ jobs:
         shell: powershell
         run: |
           irm https://github.com/jls42/trombine/releases/latest/download/installer.ps1 | iex
-          $installe = Join-Path $env:ProgramFiles 'Trombine'
-          $fiche = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
-          foreach ($seconde in 1..120) { if (Test-Path $fiche) { break }; Start-Sleep 1 }
+          $installe = Join-Path $env:LOCALAPPDATA 'Programs\Trombine'
+          $fiche = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Trombine'
           "Version installée : $((Get-ItemProperty $fiche).DisplayVersion)"
           cmd /c "`"$installe\DEMARRER.cmd`""
           foreach ($seconde in 1..30) {

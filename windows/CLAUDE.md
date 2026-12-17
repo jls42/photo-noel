@@ -8,9 +8,8 @@ https://github.com/jls42/trombine`. Son `CLAUDE.md` dit comment il est fait et c
 
 ## Dans cet ordre
 
-1. **`INSTALLER.cmd`** : la personne accepte la demande d'administrateur. Noter tout message jaune ou rouge. Il dit si ce
-   PC peut créer son propre Wi-Fi, et signale un pare-feu d'antivirus : c'est chez lui qu'il faut alors autoriser
-   « Node.js ».
+1. **`INSTALLER.cmd`** : Windows ne doit demander aucune autorisation. Noter tout message jaune ou rouge. Seule exception :
+   remplacer une version 0.5.0 ou plus ancienne, installée pour tout le PC.
 2. **L'essai automatique**, dans un PowerShell administrateur, depuis le dépôt (il n'est pas dans ce dossier : un
    antivirus peut le prendre pour un virus) :
    `powershell -ExecutionPolicy Bypass -File outils\essai-windows.ps1 -Kit <ce dossier>`
@@ -20,10 +19,13 @@ https://github.com/jls42/trombine`. Son `CLAUDE.md` dit comment il est fait et c
 3. **Le Wi-Fi créé par ce PC**, deux minutes, un téléphone à la main, Trombine installé, depuis le dépôt aussi :
    `powershell -ExecutionPolicy Bypass -File outils\essai-wifi.ps1`
    Compte rendu dans `%USERPROFILE%\Trombine\essai-wifi.txt`.
-4. **L'icône « Trombine »** : Edge doit s'ouvrir en plein écran. Puis les trois façons de relier le téléphone, en haut
-   de l'écran. Pour chacune : scanner, prendre, envoyer, retirer, couper et rallumer le réseau.
-5. « Voir le filtre en direct », en passant l'avertissement du certificat (inutile par Internet).
-6. Redémarrer le PC, relancer l'icône : la voie choisie et les photos reviennent.
+4. **L'icône « Trombine »** : Edge doit s'ouvrir en plein écran, et proposer d'« Autoriser les téléphones ». Une petite fenêtre
+   prévient, puis Windows pose sa question : **les deux doivent passer devant le plein écran**. Essayer « Non », puis « Oui ».
+   L'intégration continue ne peut pas voir la question de Windows : c'est ici que ça se vérifie.
+5. Les trois façons de relier le téléphone, en haut de l'écran. Pour chacune : scanner, prendre, envoyer, retirer, couper et
+   rallumer le réseau. Un antivirus qui a son propre pare-feu est signalé sur l'écran : y autoriser « Node.js ».
+6. « Voir le filtre en direct », en passant l'avertissement du certificat (inutile par Internet).
+7. Redémarrer le PC, relancer l'icône : la voie choisie et les photos reviennent.
 
 ## À savoir
 

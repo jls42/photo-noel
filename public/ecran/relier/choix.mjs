@@ -10,6 +10,8 @@ const RESCANNER = 'Les téléphones déjà reliés devront scanner un nouveau co
 const confirmation = new Confirmation();
 let actuelle = 'commun';
 
+export const voieChoisie = () => actuelle;
+
 /** Ce qu'il faut afficher entre les deux appuis, ou undefined. */
 export const avertissement = () => (confirmation.enCours ? RESCANNER : undefined);
 
