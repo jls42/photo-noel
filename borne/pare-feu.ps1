@@ -20,7 +20,7 @@ function NosRegles {
 }
 
 function EstOuvert {
-    $regles = NosRegles
+    $regles = @(NosRegles) # une seule règle sort de la fonction toute nue, et ne sait pas dire qu'elle est une
     $permises = @($regles | Where-Object { $_.Action -eq 1 })
     $permises.Count -gt 0 -and $permises.Count -eq $regles.Count # une règle qui bloque l'emporterait
 }
