@@ -41,7 +41,7 @@
 </p>
 
 就像 Snapchat 滤镜一样，但**在本地运行**：手机无需安装任何应用，无需账号，没有广告，
-照片也保存在你这里。你只需要一部手机、一台运行 Windows 或 Linux 的电脑，以及一台投影仪或电视。
+照片也保存在你这里，除非你选择 `Par Internet`（通过互联网）。你只需要一部手机、一台运行 Windows 或 Linux 的电脑，以及一台投影仪或电视。
 
 这是我的云计算与人工智能博客 **[jls42.org](https://jls42.org)** 的一个项目。有问题或想法？
 请写信给我：[contact@jls42.org](mailto:contact@jls42.org)。
@@ -250,7 +250,7 @@ MB；如果网络较慢，最好让宾客依次扫码。
 
 ## 隐私与安全
 
-照片保留在电脑和手机上，`Retirer` 会将它们彻底删除。[CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) 说明了各项数据的去向，
+照片保留在电脑和手机上，除非你选择 `Par Internet`。`Retirer` 会将它们彻底删除。[CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) 说明了各项数据的去向，
 以及组织活动时应采取的隐私保护措施。一张[可打印的告示](../../AFFICHETTE.pdf) 用于提醒参与者。
 
 - 大屏幕和照片只能在电脑上打开。手机通过其二维码中的密码接入。

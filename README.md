@@ -39,7 +39,8 @@ au pays de Noël, et toute la salle les voit sur le grand écran.
 </p>
 
 Comme un filtre Snapchat, mais **sur place** : aucune appli à installer sur les téléphones, aucun compte, aucune publicité, et les
-photos restent chez toi. Il te faut un téléphone, un PC sous Windows ou Linux, et un projecteur ou une télé.
+photos restent chez toi, sauf si tu choisis « Par Internet ». Il te faut un téléphone, un PC sous Windows ou Linux, et un projecteur ou
+une télé.
 
 Un projet de **[jls42.org](https://jls42.org)**, mon blog sur le cloud et l'intelligence artificielle. Une question, une idée ?
 Écrivez-moi : [contact@jls42.org](mailto:contact@jls42.org).
@@ -248,8 +249,9 @@ de Mo ; sur une connexion faible, mieux vaut faire scanner les invités les uns 
 
 ## Vie privée et sécurité
 
-Les photos restent sur le PC et le téléphone, et « Retirer » les efface vraiment. [CONFIDENTIALITE.md](CONFIDENTIALITE.md) dit où va
-chaque chose, et les bons réflexes quand on organise. Une [affichette à imprimer](AFFICHETTE.pdf) prévient les gens.
+Les photos restent sur le PC et le téléphone, sauf si tu choisis « Par Internet ». « Retirer » les efface vraiment.
+[CONFIDENTIALITE.md](CONFIDENTIALITE.md) dit où va chaque chose, et les bons réflexes quand on organise. Une
+[affichette à imprimer](AFFICHETTE.pdf) prévient les gens.
 
 - Le grand écran et les photos ne s'ouvrent que sur le PC. Un téléphone entre avec le code secret de son QR code.
 - Le programme qui parle au réseau est enfermé par Node : il ne lit que ses propres fichiers, n'écrit que dans le dossier

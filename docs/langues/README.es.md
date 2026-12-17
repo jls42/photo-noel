@@ -41,7 +41,7 @@ en el mundo de la Navidad, y toda la sala los ve en la pantalla grande.
 </p>
 
 Como un filtro de Snapchat, pero **en el propio lugar**: ninguna app que instalar en los teléfonos, ninguna cuenta, ninguna publicidad, y las
-fotos se quedan contigo. Necesitas un teléfono, un PC con Windows o Linux y un proyector o un televisor.
+fotos se quedan contigo, salvo que elijas `Par Internet` (por Internet). Necesitas un teléfono, un PC con Windows o Linux y un proyector o un televisor.
 
 Un proyecto de **[jls42.org](https://jls42.org)**, mi blog sobre el cloud y la inteligencia artificial. ¿Alguna pregunta o idea?
 Escríbeme: [contact@jls42.org](mailto:contact@jls42.org).
@@ -250,7 +250,7 @@ MB; con una conexión lenta, es mejor que los invitados escaneen uno tras otro.
 
 ## Privacidad y seguridad
 
-Las fotos se quedan en el PC y en el teléfono, y `Retirer` las borra de verdad. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) indica adónde va
+Las fotos se quedan en el PC y en el teléfono, salvo que elijas `Par Internet`. `Retirer` las borra de verdad. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) indica adónde va
 cada cosa y las buenas prácticas al organizar un evento. Un [cartel para imprimir](../../AFFICHETTE.pdf) informa a la gente.
 
 - La pantalla grande y las fotos solo se abren en el PC. Un teléfono accede con el código secreto de su código QR.

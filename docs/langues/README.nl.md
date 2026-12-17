@@ -41,7 +41,7 @@ in een kerstwereld, en de hele zaal ziet ze op het grote scherm.
 </p>
 
 Net als een Snapchat-filter, maar **ter plaatse**: geen app om op de telefoons te installeren, geen account, geen reclame, en de
-foto's blijven bij jou. Je hebt een telefoon, een PC met Windows of Linux, en een projector of tv nodig.
+foto's blijven bij jou, tenzij je `Par Internet` (via internet) kiest. Je hebt een telefoon, een PC met Windows of Linux, en een projector of tv nodig.
 
 Een project van **[jls42.org](https://jls42.org)**, mijn blog over de cloud en kunstmatige intelligentie. Een vraag of een idee?
 Mail me: [contact@jls42.org](mailto:contact@jls42.org).
@@ -250,7 +250,7 @@ MB; bij een zwakke verbinding kun je de gasten beter één voor één laten scan
 
 ## Privacy en veiligheid
 
-De foto's blijven op de PC en de telefoon, en `Retirer` wist ze echt. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) legt uit waar
+De foto's blijven op de PC en de telefoon, tenzij je `Par Internet` kiest. `Retirer` wist ze echt. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) legt uit waar
 alles terechtkomt en waar je bij het organiseren op moet letten. Een [poster om af te drukken](../../AFFICHETTE.pdf) informeert de mensen.
 
 - Het grote scherm en de foto's worden alleen op de PC geopend. Een telefoon krijgt toegang met de geheime code uit zijn QR-code.

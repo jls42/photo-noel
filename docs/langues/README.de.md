@@ -41,7 +41,7 @@ im Weihnachtsland, und der ganze Saal sieht sie auf der großen Leinwand.
 </p>
 
 Wie ein Snapchat-Filter, aber **direkt vor Ort**: keine App auf den Handys installieren, kein Konto, keine Werbung, und die
-Fotos bleiben bei dir. Du brauchst ein Handy, einen PC mit Windows oder Linux und einen Beamer oder Fernseher.
+Fotos bleiben bei dir, außer du wählst `Par Internet` (über das Internet). Du brauchst ein Handy, einen PC mit Windows oder Linux und einen Beamer oder Fernseher.
 
 Ein Projekt von **[jls42.org](https://jls42.org)**, meinem Blog über Cloud und künstliche Intelligenz. Eine Frage, eine Idee?
 Schreib mir: [contact@jls42.org](mailto:contact@jls42.org).
@@ -250,7 +250,7 @@ MB aus; bei einer schwachen Verbindung lässt du die Gäste am besten nacheinand
 
 ## Datenschutz und Sicherheit
 
-Die Fotos bleiben auf dem PC und dem Telefon, und `Retirer` löscht sie wirklich. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) erklärt, wohin
+Die Fotos bleiben auf dem PC und dem Telefon, außer du wählst `Par Internet`. `Retirer` löscht sie wirklich. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) erklärt, wohin
 alles gelangt und worauf man bei der Organisation achten sollte. Ein [Aushang zum Ausdrucken](../../AFFICHETTE.pdf) informiert die Gäste.
 
 - Der große Bildschirm und die Fotos lassen sich nur auf dem PC öffnen. Ein Telefon erhält mit dem Geheimcode seines QR-Codes Zugang.

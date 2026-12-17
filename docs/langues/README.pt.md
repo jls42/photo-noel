@@ -41,7 +41,7 @@ no mundo do Natal, e toda a sala as vê no grande ecrã.
 </p>
 
 Como um filtro do Snapchat, mas **no local**: nenhuma aplicação para instalar nos telemóveis, nenhuma conta, nenhuma publicidade, e as
-fotografias ficam contigo. Precisas de um telemóvel, um PC com Windows ou Linux e um projetor ou uma televisão.
+fotografias ficam contigo, a não ser que escolhas `Par Internet` (pela Internet). Precisas de um telemóvel, um PC com Windows ou Linux e um projetor ou uma televisão.
 
 Um projeto de **[jls42.org](https://jls42.org)**, o meu blog sobre cloud e inteligência artificial. Tens uma pergunta ou uma ideia?
 Escreve-me: [contact@jls42.org](mailto:contact@jls42.org).
@@ -250,7 +250,7 @@ MB; numa ligação lenta, é melhor pedir aos convidados que leiam o código um 
 
 ## Privacidade e segurança
 
-As fotos ficam no PC e no telefone, e `Retirer` apaga-as de verdade. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) explica para onde vai
+As fotos ficam no PC e no telefone, a não ser que escolhas `Par Internet`. `Retirer` apaga-as de verdade. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) explica para onde vai
 cada coisa e as boas práticas ao organizar. Um [cartaz para imprimir](../../AFFICHETTE.pdf) avisa as pessoas.
 
 - O ecrã grande e as fotos só abrem no PC. Um telefone entra com o código secreto do seu QR code.

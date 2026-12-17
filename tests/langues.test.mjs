@@ -70,3 +70,12 @@ test('chaque README fait télécharger les mêmes fichiers que le français', as
   assert.ok(attendus.has('installer.ps1') && attendus.has('installer.sh'), [...attendus].join(', '));
   for (const [langue, page] of PAGES) assert.deepEqual(await telecharges(page), attendus, langue);
 });
+
+test('chaque README dit que « Par Internet » fait exception, en haut et dans « Vie privée »', async () => {
+  for (const [langue, page] of PAGES) {
+    const parties = (await lire(page)).split(/^## /m);
+    const viePrivee = parties.find((partie) => partie.includes('SECURITY.md)'));
+    assert.ok(parties[0].includes('Par Internet'), `${langue}, en haut`);
+    assert.ok(viePrivee?.includes('Par Internet'), `${langue}, « Vie privée »`);
+  }
+});

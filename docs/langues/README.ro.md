@@ -41,7 +41,7 @@ pe tărâmul Crăciunului, iar toată sala îi vede pe ecranul mare.
 </p>
 
 Ca un filtru Snapchat, dar **la fața locului**: nicio aplicație de instalat pe telefoane, niciun cont, nicio reclamă, iar
-fotografiile rămân la tine. Ai nevoie de un telefon, un PC cu Windows sau Linux și un proiector ori un televizor.
+fotografiile rămân la tine, cu excepția cazului în care alegi `Par Internet` (prin internet). Ai nevoie de un telefon, un PC cu Windows sau Linux și un proiector ori un televizor.
 
 Un proiect **[jls42.org](https://jls42.org)**, blogul meu despre cloud și inteligență artificială. Ai o întrebare, o idee?
 Scrie-mi: [contact@jls42.org](mailto:contact@jls42.org).
@@ -250,7 +250,7 @@ de MB; pe o conexiune slabă, este mai bine ca invitații să scaneze pe rând.
 
 ## Confidențialitate și securitate
 
-Fotografiile rămân pe PC și pe telefon, iar `Retirer` le șterge cu adevărat. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) explică unde ajunge
+Fotografiile rămân pe PC și pe telefon, cu excepția cazului în care alegi `Par Internet`. `Retirer` le șterge cu adevărat. [CONFIDENTIALITE.md](../../CONFIDENTIALITE.md) explică unde ajunge
 fiecare lucru și ce măsuri sunt recomandate când organizezi un eveniment. Un [afiș de tipărit](../../AFFICHETTE.pdf) îi informează pe participanți.
 
 - Ecranul mare și fotografiile se deschid doar pe PC. Un telefon se conectează cu codul secret din codul său QR.
