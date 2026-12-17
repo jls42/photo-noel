@@ -80,7 +80,7 @@ verifier "le nouveau répond, et retrouve la photo" photos 1
 echo "Sans curl, comme un Ubuntu tout neuf : wget en tient lieu"
 "$CIBLE/trombine" --arreter
 mkdir "$JETABLE/outils"
-find /usr/bin /bin -maxdepth 1 ! -name curl -exec ln -sf -t "$JETABLE/outils" {} +
+find /usr/bin -mindepth 1 -maxdepth 1 ! -name curl -exec ln -sf -t "$JETABLE/outils" {} +
 python3 -m http.server 8429 --bind 127.0.0.1 --directory "$DIST" > /dev/null 2>&1 &
 serveur=$!
 verifier "les fichiers sont servis" curl -fsS http://127.0.0.1:8429/version.txt
