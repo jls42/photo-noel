@@ -5,7 +5,7 @@ import { insecable } from '../../commun/texte.mjs';
 
 import { etat } from '../etat.mjs';
 import { avertissement } from './choix.mjs';
-import { tarde } from './sans-code.mjs';
+import { tarde } from './pourquoi.mjs';
 import { VOIES } from './voies.mjs';
 
 /** Un antivirus a parfois son propre pare-feu, et notre accord ne vaut pas chez lui. Inutile une fois un téléphone venu. */

@@ -4,7 +4,7 @@ import { Confirmation } from '../../commun/confirmation.mjs';
 import { $, creer } from '../../commun/dom.mjs';
 
 import { etat } from '../etat.mjs';
-import { auDepart } from './sans-code.mjs';
+import { auDepart } from './pourquoi.mjs';
 import { VOIES } from './voies.mjs';
 
 const RESCANNER = 'Les téléphones déjà reliés devront scanner un nouveau code. Appuie encore pour changer.';

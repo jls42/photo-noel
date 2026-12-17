@@ -55,8 +55,8 @@ dernière autorisation, pour l'enlever. Tes photos, tes réglages et l'accord do
 Le pare-feu de Windows empêche les autres appareils d'entrer sur ce PC, et c'est très bien. Pour « Le même Wi-Fi » et « Le Wi-Fi de
 ce PC », les téléphones doivent pourtant l'atteindre.
 
-- **Trombine ne le demande que si tu choisis le Wi-Fi** : « Par le Wi-Fi » à la première ouverture, ou « Autoriser les téléphones »
-  ensuite. Une petite fenêtre te prévient, puis Windows te pose sa question. Elle porte sur `netsh`, l'outil de Windows qui règle
+- **Trombine ne le demande que si tu choisis le Wi-Fi** : « Par le Wi-Fi » à l'ouverture, ou « Autoriser les téléphones »
+  plus tard. Une petite fenêtre te prévient, puis Windows te pose sa question. Elle porte sur `netsh`, l'outil de Windows qui règle
   le pare-feu.
 - **Ton « Oui » ne vaut que pour cela** : `netsh` ajoute une règle, et s'arrête. Trombine, lui, n'a jamais ces droits.
 - **La règle est étroite** : les ports 8420 et 8421, pour ce programme seulement, et depuis le réseau local seulement.

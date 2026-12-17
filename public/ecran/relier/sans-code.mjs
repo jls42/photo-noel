@@ -1,50 +1,35 @@
 // À la place du code, là où on le cherche : pourquoi il n'est pas encore là, et quoi faire.
 //
-// Au premier lancement sous Windows, le pare-feu ne laisse pas entrer les téléphones du Wi-Fi. Plutôt que de réclamer un droit
-// d'entrée de jeu, on demande à la personne ce qu'elle préfère, et ce que chaque choix change pour les photos.
+// Sous Windows, le pare-feu ne laisse pas entrer les téléphones du Wi-Fi tant qu'on ne l'a pas accordé. Plutôt que de réclamer ce
+// droit d'entrée de jeu, on demande à la personne ce qu'elle préfère, et on dit ce que chaque choix change pour les photos.
 
 import { $ } from '../../commun/dom.mjs';
 import { insecable } from '../../commun/texte.mjs';
 
-import { VOIES } from './voies.mjs';
+import { auDepart, DEMARCHES, textesDe } from './pourquoi.mjs';
+import { SE_PREPARE } from './voies.mjs';
 
-const DEMARCHES = {
-  depart: { titre: 'Comment relier les téléphones ?', texte: '' },
-  interdite: {
-    titre: 'Un « Oui » à donner, une seule fois',
-    texte: 'Pour le Wi-Fi, ce PC doit laisser entrer les téléphones. Windows va te demander ton accord.',
-  },
-  demandee: {
-    titre: 'Windows te pose la question',
-    texte:
-      'Réponds « Oui ». Rien ne s’affiche ? Appuie sur la touche Windows : la question attend en bas de l’écran.',
-  },
-};
-
-/** Rien n'est autorisé, et rien n'est encore choisi. */
-export const auDepart = ({ voie, etat }) => voie === 'commun' && etat === 'interdite';
-
-/** Une voie qui tarde dit pourquoi : c'est ici qu'on attend, donc ici qu'on le lit. */
-export const tarde = ({ etat, message }) => etat === 'attente' && Boolean(message);
-
-function textesDe(adresse) {
-  const { voie, etat, message } = adresse;
-  if (tarde(adresse)) return { titre: 'Encore un peu de patience…', texte: message };
-  const { attente, coupee } = VOIES.get(voie);
-  return DEMARCHES[etat] ?? (etat === 'coupee' ? coupee : attente);
+function ecrire({ titre, texte }, patience) {
+  $('patience').hidden = !patience;
+  $('titre-sans-code').textContent = insecable(titre);
+  $('texte-sans-code').textContent = insecable(texte);
 }
 
 export function montrerSansCode(adresse) {
   const { etat, url } = adresse;
   const depart = auDepart(adresse);
-  const { titre, texte } = depart ? DEMARCHES.depart : textesDe(adresse);
   $('sans-code').hidden = Boolean(url);
-  $('patience').hidden = etat !== 'attente';
-  $('titre-sans-code').textContent = insecable(titre);
-  $('texte-sans-code').textContent = insecable(texte);
+  $('sans-code').dataset.etat = etat;
+  ecrire(textesDe(adresse), etat === 'attente');
   $('depart').hidden = !depart;
   $('demander-accord').hidden = depart || etat !== 'interdite';
   for (const id of ['etapes', 'reserve-code']) $(id).hidden = etat in DEMARCHES; // « scanne ce code » : il n'y en a pas
+}
+
+/** Le programme se tait : après un « Oui », il se relance pour écouter le réseau, et la question n'est plus posée. */
+export function montrerRelance() {
+  if ($('sans-code').dataset.etat !== 'demandee') return;
+  ecrire({ titre: SE_PREPARE, texte: 'Trombine se relance. Quelques secondes.' }, true);
 }
 
 /** @param {(voie: string | null, accord?: boolean) => void} choisir null : la voie déjà choisie */

@@ -3,7 +3,7 @@
 // En plein écran, la barre de Windows est cachée : ce raccourci montre les Wi-Fi par-dessus.
 const OU_EST_LE_WIFI = /Windows/.test(navigator.userAgent) ? ' Les Wi-Fi sont sous Windows + A.' : '';
 
-const SE_PREPARE = 'Le QR code se prépare…';
+export const SE_PREPARE = 'Le QR code se prépare…';
 const SCANNER = "Scanne ce code avec l'appareil photo. S'il pose une question : « Autoriser ».";
 
 const TEXTES = {
@@ -15,7 +15,7 @@ const TEXTES = {
     ],
     attente: {
       titre: 'Il manque un réseau',
-      texte: "Ce PC n'est relié à aucun réseau. Relie-le, ou choisis « Le Wi-Fi de ce PC ».",
+      texte: "Ce PC n'est relié à aucun réseau. Connecte-le à un Wi-Fi, ou choisis « Le Wi-Fi de ce PC ».",
     },
   },
   borne: {

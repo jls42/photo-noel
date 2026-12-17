@@ -9,7 +9,7 @@ import { montrerChoix, voieChoisie } from './choix.mjs';
 import { montrerCodes } from './codes.mjs';
 import { expliquer } from './consignes.mjs';
 import { brancherRapides } from './rapides.mjs';
-import { brancherSansCode, montrerSansCode } from './sans-code.mjs';
+import { brancherSansCode, montrerRelance, montrerSansCode } from './sans-code.mjs';
 
 const INTERVALLE = 2000;
 
@@ -31,6 +31,7 @@ async function actualiser() {
   // Pendant un redémarrage du programme, on garde l'ancien code : le prochain passage corrigera.
   const adresse = await lire('adresse').catch(() => null);
   if (adresse) afficher(adresse);
+  else montrerRelance();
 }
 
 export function brancherRelier() {

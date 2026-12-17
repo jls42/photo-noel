@@ -29,7 +29,7 @@ async function choisirAvantDeDemander(page) {
     assert.equal(await page.isVisible(inutile), false, inutile);
   assert.ok(!services().includes('autoriser-reseau'), 'rien n’est demandé sans un appui');
   await verifierLaPlace(parcours, page, 'depart');
-  console.log('bon : au premier lancement, deux boutons et ce qu’ils changent, au lieu d’un code');
+  console.log('bon : au départ, deux boutons et ce qu’ils changent, au lieu d’un code');
 }
 
 async function passerParInternet(page) {
@@ -86,7 +86,13 @@ async function refuserPuisAccepter(page) {
   await parcours.capturer(page, 'refus');
 
   // D'accord : le gardien relance le programme, cette fois ouvert au réseau. La page, elle, n'a pas bougé.
+  // Pendant ce temps, elle ne dit plus de répondre à une question qui n'est plus posée.
+  await page.click('#demander-accord');
+  await page.waitForFunction(() => document.querySelector('#sans-code').dataset.etat === 'demandee');
   await soiree.arreter();
+  await page.waitForSelector('#patience', { state: 'visible' });
+  assert.match(await page.textContent('#sans-code'), /se prépare.*se relance/s);
+  await parcours.capturer(page, 'relance');
   soiree.reseau = { ouvert: true, autre: 'Pare-feu Exemple' };
   await soiree.demarrer();
   soiree.application.voies.reprendre();
