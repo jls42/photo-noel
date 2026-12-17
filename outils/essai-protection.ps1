@@ -77,6 +77,9 @@ foreach ($outil in 'node.exe', 'cloudflared.exe') {
 }
 cmd /c call "$installe\DEMARRER.cmd"
 Verifier 'Trombine se lance' ((curl.exe -s --max-time 5 http://localhost:8420/sante) -eq 'trombine')
+$route = Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Sort-Object RouteMetric | Select-Object -First 1
+$ip = (Get-NetIPAddress -InterfaceIndex $route.ifIndex -AddressFamily IPv4 | Select-Object -First 1).IPAddress
+& (Join-Path $PSScriptRoot 'essai-accord.ps1') -Installe $installe -Ip $ip
 cmd /c "`"$(Join-Path $installe 'DESINSTALLER.cmd')`" -SansQuestion <nul" | Out-Null
 Verifier 'la désinstallation va au bout' (-not (Test-Path $installe))
 $refus = @(Refus $depuis 'Trombine|powershell|csc\.exe|borne')

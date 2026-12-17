@@ -9,6 +9,7 @@
 import { fork } from 'node:child_process';
 import path from 'node:path';
 
+import { creerJournal } from './lib/demarrage.mjs';
 import { droitsDuProgramme } from './lib/gardien/droits.mjs';
 import { PareFeu } from './lib/gardien/pare-feu.mjs';
 import { Services } from './lib/gardien/services.mjs';
@@ -25,7 +26,7 @@ let programme = null;
 let relance;
 let arret = false;
 const installe = process.env.TROMBINE_INSTALLE === 'windows'; // voir windows/lancer.cmd
-const pareFeu = new PareFeu({ programme: ICI, reseau, installe });
+const pareFeu = new PareFeu({ programme: ICI, reseau, installe, journal: creerJournal(dossier) });
 const services = new Services({
   dossier,
   programme: ICI,

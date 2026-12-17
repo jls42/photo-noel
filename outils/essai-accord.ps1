@@ -87,4 +87,9 @@ Verifier 'elle accepte : la règle est posée, pour le réseau local seulement' 
         ($regle | Get-NetFirewallApplicationFilter).Program -eq $node -and $ports -contains '8420' -and $ports -contains '8421'
 }
 Verifier "le programme s'ouvre au réseau tout seul, et donne son adresse ($Ip)" { (Adresse).etat -eq 'ouverte' -and (Adresse).url -and (Repond $Ip) }
+Verifier 'le journal raconte le pare-feu' {
+    $dit = @(Get-Content (Join-Path $env:USERPROFILE 'Trombine\journal.log') -Encoding utf8 | Where-Object { $_ -match 'pare-feu : ' })
+    $dit | Select-Object -Last 3 | ForEach-Object { Dire "    $_" }
+    "$dit" -match 'peuvent entrer' -and "$dit" -match 'pas d.accord' -and "$dit" -notmatch 'illisible'
+}
 Dire 'La question se pose bien.' 'Green'

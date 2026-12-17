@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 
-import { lirePareFeu } from '../lib/gardien/pare-feu.mjs';
+import { lirePareFeu, PareFeu } from '../lib/gardien/pare-feu.mjs';
 import { Services } from '../lib/gardien/services.mjs';
 import { environnement, lireLancement } from '../lib/lancement.mjs';
 import { adressesPossibles } from '../lib/reseau.mjs';
@@ -86,7 +86,11 @@ test('l’accord donné, le programme se relance et s’ouvre au réseau', { ski
   // Un faux « powershell.exe », qui dit toujours oui.
   const outils = path.join(dossier, 'outils');
   await fs.mkdir(outils);
-  await fs.writeFile(path.join(outils, 'powershell.exe'), '#!/bin/sh\necho "etat ouvert"\n', { mode: 0o755 });
+  await fs.writeFile(
+    path.join(outils, 'powershell.exe'),
+    '#!/bin/sh\necho "etat ouvert"; echo "autre Un antivirus"\n',
+    { mode: 0o755 },
+  );
   const port = randomInt(20_000, 40_000);
   const env = {
     ...environnement({ dossier, port, reseau: { ouvert: false, autre: '' } }),
@@ -105,8 +109,32 @@ test('l’accord donné, le programme se relance et s’ouvre au réseau', { ski
     const corps = JSON.stringify({ voie: 'commun', accord: true });
     await fetch(`http://localhost:${port}/api/ecran/voie`, { method: 'POST', headers: ECRAN, body: corps });
     assert.ok(await attendre(ip), 'un téléphone peut entrer');
+    const journal = await fs.readFile(path.join(dossier, 'journal.log'), 'utf8');
+    assert.match(
+      journal,
+      /pare-feu : les téléphones du Wi-Fi peuvent entrer, autre pare-feu : Un antivirus \(\d/,
+    );
   } finally {
     gardien.kill();
     await once(gardien, 'exit');
   }
+});
+
+test('un pare-feu illisible ne s’ouvre pas, et le journal dit pourquoi', { skip: SANS_WINDOWS }, async () => {
+  const outils = path.join(dossier, 'en-panne');
+  await fs.mkdir(outils);
+  const panne = '#!/bin/sh\necho "Accès refusé\npar l’entreprise" >&2\nexit 7\n';
+  await fs.writeFile(path.join(outils, 'powershell.exe'), panne, { mode: 0o755 });
+  const avant = process.env.PATH;
+  process.env.PATH = `${outils}:${avant}`;
+  const dit = [];
+  const reseau = { ouvert: true, autre: '' };
+  const pareFeu = new PareFeu({ programme: RACINE, reseau, installe: true, journal: (m) => dit.push(m) });
+  try {
+    await pareFeu.verifier();
+  } finally {
+    process.env.PATH = avant;
+  }
+  assert.equal(pareFeu.reseau.ouvert, false);
+  assert.match(dit.join('\n'), /^pare-feu : illisible \(\d.*\), code 7, Accès refusé par l’entreprise/);
 });
