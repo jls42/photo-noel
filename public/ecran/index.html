@@ -22,11 +22,21 @@
           <figcaption id="titre-page"></figcaption>
           <canvas id="qr" aria-label="QR code à scanner avec le téléphone"></canvas>
         </figure>
-        <div id="accord" class="accord" hidden>
-          <h2 id="titre-accord">Autoriser les téléphones</h2>
-          <p id="texte-accord"></p>
-          <button type="button" id="demander-accord" class="plein">Autoriser les téléphones</button>
-          <p>Tu préfères éviter&nbsp;? «&nbsp;Par Internet&nbsp;», il n'y a rien à autoriser.</p>
+        <div id="sans-code" class="sans-code">
+          <div id="patience" class="patience" aria-hidden="true"></div>
+          <h2 id="titre-sans-code">Un instant…</h2>
+          <p id="texte-sans-code"></p>
+          <div id="depart" class="depart" hidden>
+            <button type="button" id="par-internet" class="plein">
+              <b>Par Internet</b>
+              Rien à autoriser. Les photos passent par un service extérieur, Cloudflare.
+            </button>
+            <button type="button" id="par-le-wifi" class="plein">
+              <b>Par le Wi-Fi</b>
+              Les photos restent sur place. Windows te demande un «&nbsp;Oui&nbsp;», une seule fois.
+            </button>
+          </div>
+          <button type="button" id="demander-accord" class="plein" hidden>Autoriser les téléphones</button>
         </div>
       </div>
       <div class="consignes">

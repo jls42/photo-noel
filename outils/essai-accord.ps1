@@ -29,7 +29,7 @@ function Photographier([string]$Nom) {
 function Repond([string]$Hote) { (curl.exe -s --max-time 2 "http://${Hote}:8420/sante") -eq 'trombine' }
 function Adresse { Invoke-RestMethod 'http://localhost:8420/api/ecran/adresse' }
 
-# Ce que fait le bouton « Autoriser les téléphones ».
+# Ce que fait le bouton « Par le Wi-Fi ».
 function Demander {
     Invoke-RestMethod 'http://localhost:8420/api/ecran/voie' -Method Post -Headers @{ 'X-Trombine' = 'ecran' } `
         -Body (@{ voie = 'commun'; accord = $true } | ConvertTo-Json) | Out-Null

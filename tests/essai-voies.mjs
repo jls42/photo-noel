@@ -25,9 +25,24 @@ const contenu = (page, code) => page.locator(code).getAttribute('data-texte');
 
 async function choisir(page, voie) {
   await page.click(`[data-voie=${voie}]`);
-  await page.waitForSelector('#carte-page', { state: 'hidden' });
+  await page.waitForSelector('#patience', { state: 'visible' });
+  assert.equal(await page.isVisible('#carte-page'), false, 'pas de vieux code pendant qu’on attend');
+  assert.match(await page.textContent('#sans-code'), /Le QR code se prépare/);
+  await verifierLaPlace(parcours, page, `${voie}-se-prepare`);
   raconter(voie, 'ouverte', { adresse: OUVERTES[voie] });
   await page.waitForSelector('#carte-page:not([hidden])');
+  assert.equal(await page.isVisible('#sans-code'), false);
+}
+
+/** Cloudflare tarde parfois de longues minutes : c'est dit là où on attend le code, et une seule fois. */
+async function patienter(page) {
+  raconter('internet', 'attente', { raison: 'Publication' });
+  await page.waitForFunction(() => document.querySelector('#sans-code').textContent.includes('20 minutes'));
+  assert.doesNotMatch(await page.textContent('#note-voie'), /20 minutes/);
+  await verifierLaPlace(parcours, page, 'internet-tarde');
+  raconter('internet', 'ouverte', { adresse: NOM_PUBLIC });
+  await page.waitForSelector('#carte-page:not([hidden])');
+  console.log('bon : un passage qui tarde le dit à la place du code');
 }
 
 async function passerParLesTroisVoies(page) {
@@ -38,6 +53,7 @@ async function passerParLesTroisVoies(page) {
   assert.equal(await contenu(page, '#qr'), `https://${NOM_PUBLIC}/t/${reglages.code}/`);
   assert.match(await page.textContent('#note-voie'), /service extérieur/);
   await verifierLaPlace(parcours, page, 'internet');
+  await patienter(page);
 
   await choisir(page, 'borne');
   const { nom, cle } = voies.wifi;
@@ -110,7 +126,7 @@ async function changerAvecDesTelephones(page) {
   await page.keyboard.press('q');
   await page.waitForSelector('#relier:not([hidden])');
   await page.waitForFunction(() =>
-    document.querySelector('#adresse').textContent.includes('Internet est coupé'),
+    document.querySelector('#sans-code').textContent.includes('Internet est coupé'),
   );
   raconter('internet', 'ouverte', { adresse: NOM_PUBLIC });
   await page.waitForSelector('#carte-page:not([hidden])');

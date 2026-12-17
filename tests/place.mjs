@@ -17,7 +17,7 @@ export async function verifierLaPlace(parcours, page, vue) {
     const place = await page.evaluate(() => {
       const visibles = (choix) => [...document.querySelectorAll(choix)].filter((e) => e.checkVisibility());
       const bas = Math.max(
-        ...visibles('.relier .carte, #fermer-qr').map((e) => e.getBoundingClientRect().bottom),
+        ...visibles('.relier .carte, .sans-code, #fermer-qr').map((e) => e.getBoundingClientRect().bottom),
       );
       return {
         libre: document.querySelector('#legende').getBoundingClientRect().top - bas,

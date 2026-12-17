@@ -55,50 +55,73 @@ body:has(#relier:not([hidden])) #neige {
   font-size: 0.95em;
   user-select: text;
 }
-/* Pendant qu'une voie s'ouvre, un carton vide garde la place du code. */
-.relier:has(#carte-page[hidden]):has(#accord[hidden]) .codes::before,
-.accord {
-  width: calc(min(64vh, 40vw) + 4.8vh);
-  aspect-ratio: 1;
-  border: 0.4vh dashed rgb(251 244 230 / 0.35);
-  border-radius: 2vh;
-}
-.codes::before {
-  content: none;
-}
-.relier:has(#carte-page[hidden]):has(#accord[hidden]) .codes::before {
-  content: '';
-}
-/* Là où on cherche le code : ce qui manque pour l'avoir. */
-.accord:not([hidden]) {
+/* Pas de code ? Sa place dit pourquoi, et quoi faire. */
+.sans-code:not([hidden]) {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 1.1em;
+  width: calc(min(64vh, 40vw) + 4.8vh);
+  min-height: calc(min(64vh, 40vw) + 4.8vh);
   padding: 2.4vw;
-  border-color: var(--or);
+  border: 0.4vh dashed var(--or);
+  border-radius: 2vh;
   text-align: center;
   text-wrap: balance;
 }
-.accord h2,
-.accord p {
+.sans-code h2,
+.sans-code p {
   margin: 0;
 }
-.accord h2 {
+.sans-code h2 {
   font-size: 1.5em;
   line-height: 1.2;
 }
-.accord button {
+.sans-code p:empty {
+  display: none;
+}
+#demander-accord {
   align-self: center;
   font-size: 1.15em;
 }
+.depart {
+  display: grid;
+  gap: 0.8em;
+}
+.depart button {
+  padding: 0.8em 1em;
+  font-size: 0.95em;
+  font-weight: 400;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.depart b {
+  display: block;
+  margin-bottom: 0.15em;
+  font-size: 1.35em;
+}
+/* Un anneau qui tourne doucement : quelque chose se passe, il suffit d'attendre. */
+.patience {
+  align-self: center;
+  width: 3.4em;
+  aspect-ratio: 1;
+  border: 0.35em solid rgb(251 244 230 / 0.18);
+  border-top-color: var(--or);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .patience {
+    animation: patienter 1.8s linear infinite;
+  }
+}
+@keyframes patienter {
+  to {
+    rotate: 1turn;
+  }
+}
 #etapes[hidden] ~ #note-voie {
   margin-top: 1.8vh;
-}
-.accord p:last-child {
-  color: var(--creme-doux);
-  font-size: 0.92em;
 }
 .voies {
   display: flex;
@@ -221,7 +244,10 @@ body:has(#relier:not([hidden])) #neige {
   .relier.deux-codes ol {
     font-size: 0.92em;
   }
-  .relier:not(:has(#carte-page[hidden])) #adresse {
+  #adresse {
+    display: none;
+  }
+  .relier:has(#carte-page[hidden]) #reserve-code {
     display: none;
   }
 }

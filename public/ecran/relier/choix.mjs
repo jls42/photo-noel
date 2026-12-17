@@ -4,6 +4,7 @@ import { Confirmation } from '../../commun/confirmation.mjs';
 import { $, creer } from '../../commun/dom.mjs';
 
 import { etat } from '../etat.mjs';
+import { auDepart } from './sans-code.mjs';
 import { VOIES } from './voies.mjs';
 
 const RESCANNER = 'Les téléphones déjà reliés devront scanner un nouveau code. Appuie encore pour changer.';
@@ -30,13 +31,16 @@ function bouton(voie, choisir) {
 }
 
 /**
- * @param {{possibles: string[], voie: string}} adresse ce que dit le PC
+ * Rien n'est encore choisi ? Deux gros boutons le demandent déjà, à la place du code.
+ *
+ * @param {{possibles: string[], voie: string, etat: string}} adresse ce que dit le PC
  * @param {(voie: string | null) => void} choisir reçoit la voie voulue, ou null s'il faut seulement réafficher
  */
-export function montrerChoix({ possibles, voie }, choisir) {
+export function montrerChoix(adresse, choisir) {
+  const { possibles, voie } = adresse;
   actuelle = voie;
   const choix = $('voies');
-  choix.hidden = possibles.length < 2;
+  choix.hidden = possibles.length < 2 || auDepart(adresse);
   if (choix.childElementCount !== possibles.length) {
     choix.replaceChildren(...possibles.map((nom) => bouton(nom, choisir)));
   }

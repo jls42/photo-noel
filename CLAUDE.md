@@ -131,8 +131,10 @@ du fichier.
   Control » le refuse, sans bouton pour continuer ; la ligne PowerShell, elle, passe.
 - **Le pare-feu de Windows** (`borne/pare-feu.ps1`, `lib/gardien/pare-feu.mjs`) est la seule chose qui demande un administrateur, et
   seulement pour les deux voies Wi-Fi. Sans cet accord, le programme n'écoute que `127.0.0.1` et `::1` (`lib/ecoute.mjs`) : écouter
-  le réseau ferait surgir une alerte de Windows, qui bloque le programme quoi qu'on réponde depuis un compte ordinaire. L'écran montre
-  « Autoriser les téléphones » à la place du code. Pour l'essayer sous Linux : `TROMBINE_RESEAU=ferme npm start`.
+  le réseau ferait surgir une alerte de Windows, qui bloque le programme quoi qu'on réponde depuis un compte ordinaire. À la
+  première ouverture, l'écran propose « Par Internet » ou « Par le Wi-Fi » à la place du code, et dit ce que chaque choix change pour les
+  photos (`public/ecran/relier/sans-code.mjs`) : Internet ne s'ouvre jamais sans qu'on l'ait choisi. Pour l'essayer sous Linux :
+  `TROMBINE_RESEAU=ferme npm start`.
 
 ## Intégration continue
 
