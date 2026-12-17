@@ -23,7 +23,7 @@ export function montrerSansCode(adresse) {
   ecrire(textesDe(adresse), etat === 'attente');
   $('depart').hidden = !depart;
   $('demander-accord').hidden = depart || etat !== 'interdite';
-  for (const id of ['etapes', 'reserve-code']) $(id).hidden = etat in DEMARCHES; // « scanne ce code » : il n'y en a pas
+  for (const id of ['etapes', 'reserve-code']) $(id).hidden = DEMARCHES.has(etat); // « scanne ce code » : il n'y en a pas
 }
 
 /** Le programme se tait : après un « Oui », il se relance pour écouter le réseau, et la question n'est plus posée. */

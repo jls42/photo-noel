@@ -86,10 +86,7 @@ Verifier 'elle accepte : la règle est posée, pour le réseau local seulement' 
         ($regle | Get-NetFirewallAddressFilter).RemoteAddress -eq 'LocalSubnet' -and
         ($regle | Get-NetFirewallApplicationFilter).Program -eq $node -and $ports -contains '8420' -and $ports -contains '8421'
 }
-Photographier 'accord-donne'
 Verifier "le programme s'ouvre au réseau tout seul, et donne son adresse ($Ip)" { (Adresse).etat -eq 'ouverte' -and (Adresse).url -and (Repond $Ip) }
-Start-Sleep -Seconds 4
-Photographier 'accord-code'
 Verifier 'le journal raconte le pare-feu' {
     $dit = @(Get-Content (Join-Path $env:USERPROFILE 'Trombine\journal.log') -Encoding utf8 | Where-Object { $_ -match 'pare-feu : ' })
     $dit | Select-Object -Last 3 | ForEach-Object { Dire "    $_" }
