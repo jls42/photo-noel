@@ -5,7 +5,9 @@ Windows ; [Linux](#sous-linux) vient ensuite, avec les mêmes questions.
 
 ## En bref
 
-- **Trombine pose un dossier, des icônes et, sous Windows, une règle de pare-feu.** C'est tout.
+- **Trombine pose un dossier et des icônes, dans ton compte.** C'est tout, et aucun droit d'administrateur n'est demandé.
+- **Une seule chose en demande, plus tard, et seulement si tu le choisis** : laisser entrer les téléphones du Wi-Fi, sous Windows.
+  « Par Internet » s'en passe.
 - **Rien ne démarre avec le PC.** « Quitter », touche E, arrête tout.
 - **Pas de compte, pas de statistiques.** Les photos restent sur le PC et le téléphone, sauf si tu choisis « Par Internet ».
 - **Tout s'enlève** depuis les Paramètres de Windows, ou depuis le menu des applications sous Linux.
@@ -35,29 +37,44 @@ irm https://github.com/jls42/trombine/releases/latest/download/installer.ps1 | i
 
 ### Étape par étape
 
-D'abord avec tes droits ordinaires :
+Tout se fait avec tes droits ordinaires :
 
 1. Il télécharge `Trombine.zip` depuis GitHub, environ 155 Mo.
-2. Il l'extrait dans tes Téléchargements, dossier `Trombine`.
-3. Il ouvre `INSTALLER`, et Windows te demande l'autorisation de continuer.
-
-Puis, après ton « Oui », [`installation.ps1`](windows/installation.ps1) prend le relais :
-
-4. Il arrête Trombine s'il tourne déjà, et aucun autre programme.
-5. Il le copie dans `C:\Program Files\Trombine`. De cette copie seulement, il retire la marque « téléchargé d'Internet », qui
-   pourrait la faire bloquer par Windows.
-6. Il ajoute une règle au pare-feu, pour que les téléphones puissent joindre ce PC. Si tu avais bloqué Trombine par erreur, il lève
-   ce blocage.
-7. Il prépare « Le Wi-Fi de ce PC » : l'outil fourni avec Windows transforme [`borne.cs`](borne/borne.cs), que tu peux lire, en un
+2. Il l'extrait dans tes Téléchargements, dossier `Trombine`, et lance [`installation.ps1`](windows/installation.ps1).
+3. Il arrête Trombine s'il tourne déjà, et aucun autre programme.
+4. Il le copie dans `AppData\Local\Programs\Trombine`, dans ton dossier personnel. De cette copie seulement, il retire la marque
+   « téléchargé d'Internet », qui pourrait la faire bloquer par Windows.
+5. Il prépare « Le Wi-Fi de ce PC » : l'outil fourni avec Windows transforme [`borne.cs`](borne/borne.cs), que tu peux lire, en un
    petit fichier `borne.dll`.
-8. Il pose les icônes du bureau et du menu Démarrer.
-9. Il s'inscrit dans « Applications installées », pour que tu puisses l'enlever.
+6. Il pose les icônes de ton bureau et de ton menu Démarrer.
+7. Il s'inscrit dans tes « Applications installées », pour que tu puisses l'enlever.
 
-Il regarde aussi si le PC a un autre pare-feu, comme Norton, et la protection « Smart App Control ». C'est seulement pour te le dire
-dans la fenêtre.
+**Tu avais la 0.5.0, ou une version d'avant ?** Elle était installée pour tout le PC, dans `C:\Program Files`. Windows demande alors une
+dernière autorisation, pour l'enlever. Tes photos, tes réglages et l'accord donné au pare-feu sont gardés.
 
-**Pourquoi ce « Oui » ?** Windows réserve aux administrateurs `C:\Program Files`, le pare-feu et le bureau commun à tous les
-comptes. Ensuite, Trombine tourne avec ton compte ordinaire, sans ces droits.
+### Le « Oui » du pare-feu
+
+Le pare-feu de Windows empêche les autres appareils d'entrer sur ce PC, et c'est très bien. Pour « Le même Wi-Fi » et « Le Wi-Fi de
+ce PC », les téléphones doivent pourtant l'atteindre.
+
+- **Trombine ne le demande que si tu choisis une de ces deux voies**, avec le bouton « Autoriser les téléphones ». Une petite fenêtre
+  te prévient, puis Windows te pose sa question. Elle porte sur `netsh`, l'outil de Windows qui règle le pare-feu.
+- **Ton « Oui » ne vaut que pour cela** : `netsh` ajoute une règle, et s'arrête. Trombine, lui, n'a jamais ces droits.
+- **La règle est étroite** : les ports 8420 et 8421, pour ce programme seulement, et depuis le réseau local seulement.
+- **Tant que tu n'as pas dit « Oui »**, Trombine n'écoute que ce PC : personne d'autre ne peut le joindre.
+- **« Par Internet » n'en a pas besoin** : c'est ton PC qui appelle Cloudflare, et rien n'entre chez lui.
+
+Pour le faire toi-même, sans le bouton, dans un PowerShell ouvert en administrateur avec ton compte. Rouvre ensuite Trombine, qui le verra :
+
+```powershell
+$node = "$env:LOCALAPPDATA\Programs\Trombine\programme\node.exe"
+New-NetFirewallRule -DisplayName Trombine -Direction Inbound -Action Allow -Protocol TCP -LocalPort 8420, 8421 -Program $node -RemoteAddress LocalSubnet
+```
+
+**Un antivirus peut avoir son propre pare-feu**, comme Norton, McAfee ou Bitdefender, et cette règle ne vaut pas chez lui. L'écran te le
+signale : autorises-y « Node.js ».
+
+### L'option « Bypass »
 
 Ces scripts sont lancés avec l'option `-ExecutionPolicy Bypass`. Elle ne vaut que pour ce lancement : le réglage du PC ne change pas.
 
@@ -65,8 +82,8 @@ Ces scripts sont lancés avec l'option `-ExecutionPolicy Bypass`. Elle ne vaut q
 
 | Où                                  | Quoi                                                                                            | À la désinstallation                    |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `C:\Program Files\Trombine`         | le programme, environ 260 Mo                                                                    | enlevé                                  |
-| Pare-feu, règle « Trombine »        | les ports 8420 et 8421, pour ce programme seulement, et depuis le réseau local seulement        | enlevée                                 |
+| `AppData\Local\Programs\Trombine`   | le programme, environ 260 Mo                                                                    | enlevé                                  |
+| Pare-feu, règle « Trombine »        | seulement si tu as dit « Oui » : deux ports, pour ce programme et le réseau local               | enlevée, avec un dernier « Oui »        |
 | Bureau                              | « Trombine » et « Photos de Trombine »                                                          | enlevés                                 |
 | Menu Démarrer, dossier « Trombine » | lancer, mettre à jour, désinstaller                                                             | enlevé                                  |
 | « Applications installées »         | une ligne « Trombine »                                                                          | enlevée                                 |
@@ -110,7 +127,7 @@ parler à Microsoft, comme d'habitude.
 - **Les deux programmes qui ne sont pas de nous.** La réponse doit être `Valid`, avec le nom de l'auteur :
 
   ```powershell
-  Get-AuthenticodeSignature "$env:ProgramFiles\Trombine\programme\node.exe", "$env:ProgramFiles\Trombine\programme\cloudflared.exe" | Format-List Status, SignerCertificate
+  Get-ChildItem "$env:LOCALAPPDATA\Programs\Trombine\programme\*.exe" | Get-AuthenticodeSignature | Format-List Status, SignerCertificate
   ```
 
 - **La règle de pare-feu** :
@@ -148,7 +165,7 @@ La même chose, en plus simple : tout va dans ton dossier personnel, et l'instal
 ### Ce qu'il faut
 
 - **Un PC 64 bits (x86-64)**, avec un système de moins de huit ans environ (glibc 2.28 ou plus récente).
-- **`curl`**, pour l'installer, le mettre à jour et le lancer. Ubuntu ne le fournit pas d'origine : `sudo apt install curl`.
+- **`curl` ou `wget`**, pour l'installer, le mettre à jour et le lancer. Presque tous les systèmes ont l'un ou l'autre ; Ubuntu a `wget`.
 - **Chrome, Edge ou Chromium**, de préférence : le grand écran s'y ouvre tout de suite en plein écran. Sinon, il s'ouvre dans ton
   navigateur habituel. Essayé dans Firefox : la touche F met en plein écran.
 - **NetworkManager**, seulement pour « Le Wi-Fi de ce PC ». Ubuntu et Fedora s'en servent d'origine. La carte Wi-Fi devient alors la
@@ -170,6 +187,8 @@ curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.
 | `\|`         | donne ce texte à la commande suivante                                                       |
 | `bash`       | l'exécute, comme si tu l'avais tapé toi-même                                                |
 
+Sans `curl`, `wget -qO-` fait la même chose, avec la même adresse.
+
 **Pour le lire sans le lancer**, remplace `bash` par `less` : il s'affiche, et rien ne s'exécute. Il est aussi
 [dans ce dépôt](linux/installer.sh).
 
@@ -181,8 +200,8 @@ curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.
 3. Il arrête Trombine s'il tourne déjà, et aucun autre programme.
 4. Il copie le programme dans `~/.local/share/trombine`.
 5. Il pose quatre icônes dans le menu, et la commande `trombine`.
-6. S'il trouve un pare-feu, il affiche une commande, sans la lancer. Suis plutôt [celles de cette page](#le-pare-feu) : la sienne ne vaut que
-   pour le réseau où tu es à ce moment-là.
+
+Il ne demande jamais de mot de passe. Si `ufw` est allumé, c'est l'écran d'accueil qui te le signale, au moment de relier un téléphone.
 
 ### Ce qui est posé dans ton dossier personnel
 
@@ -200,7 +219,7 @@ et notre code.
 
 ### Le pare-feu
 
-Trombine n'y touche pas. S'il est éteint, tu n'as rien à faire. S'il est allumé, il faut laisser les téléphones joindre les ports 8420
+Trombine n'y touche pas, et « Par Internet » n'en a pas besoin. S'il est éteint, comme sous Ubuntu d'origine, tu n'as rien à faire. S'il est allumé, il faut laisser les téléphones joindre les ports 8420
 et 8421.
 
 **Avec `ufw`** (Ubuntu, Debian), où `sudo ufw status` dit s'il est actif :

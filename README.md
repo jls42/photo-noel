@@ -109,7 +109,7 @@ Ensuite, l'écran, les touches et les téléphones sont les mêmes.
 
 ### Sous Windows
 
-Windows 10 ou 11. Il faut pouvoir répondre « Oui » quand Windows demande une autorisation.
+Windows 10 ou 11. Tout va dans ton compte : Windows ne demande aucune autorisation.
 
 1. Ouvre le menu **Démarrer**, tape `powershell`, puis clique sur **Windows PowerShell**.
 2. Copie cette ligne avec le bouton à sa droite, colle-la dans la fenêtre d'un clic droit, puis **Entrée** :
@@ -120,38 +120,43 @@ Windows 10 ou 11. Il faut pouvoir répondre « Oui » quand Windows demande une 
 
    « irm n'est pas reconnu » ? C'est l'autre fenêtre noire, l'invite de commandes : la bonne affiche `PS` au début de la ligne.
 
-3. Windows demande une autorisation : **Oui**.
-4. Quand la fenêtre dit « C'est prêt », ouvre l'icône **Trombine**, sur le bureau.
+3. Quand la fenêtre dit « C'est prêt », ouvre l'icône **Trombine**, sur le bureau.
 
 ### Sous Linux
 
-Un PC 64 bits (x86-64). Aucun droit d'administrateur pour Trombine lui-même : tout va dans ton dossier personnel.
+Un PC 64 bits (x86-64). Tout va dans ton dossier personnel : aucun mot de passe à donner.
 
 1. Ouvre un **terminal**, depuis le menu des applications.
-2. Trombine se sert de `curl`, qu'Ubuntu ne fournit pas d'origine. Sous Ubuntu ou Debian, cette ligne l'ajoute s'il manque :
-
-   ```bash
-   sudo apt install curl
-   ```
-
-3. Copie cette ligne avec le bouton à sa droite, colle-la avec **Ctrl + Maj + V**, puis **Entrée** :
+2. Copie cette ligne avec le bouton à sa droite, colle-la avec **Ctrl + Maj + V**, puis **Entrée** :
 
    ```bash
    curl -fsSL https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
    ```
 
-4. Quand le terminal dit « C'est prêt », ouvre **Trombine**, dans le menu des applications.
-5. **Seulement si ton pare-feu est allumé** : il bloquerait les téléphones. Sous Ubuntu, il est éteint d'origine ; `sudo ufw status`
-   te le dit. S'il est actif, cette ligne laisse passer les appareils de ton réseau, et eux seuls :
+   « curl : commande introuvable » ? C'est souvent le cas sous Ubuntu. Celle-ci fait la même chose :
 
    ```bash
-   for r in 192.168.0.0/16 10.0.0.0/8 172.16.0.0/12; do sudo ufw allow proto tcp from $r to any port 8420,8421; done
+   wget -qO- https://github.com/jls42/trombine/releases/latest/download/installer.sh | bash
    ```
 
-   Sous Fedora Workstation, rien à faire, sauf pour « Le Wi-Fi de ce PC » : [la commande est ici](INSTALLATION.md#le-pare-feu).
+3. Quand le terminal dit « C'est prêt », ouvre **Trombine**, dans le menu des applications.
 
 Installé et lancé sur des systèmes neufs, le 14 décembre 2026 : Ubuntu 22.04, 24.04 et 26.04, Debian 12 et 13, Fedora 45, openSUSE Leap
 15.6 et Arch.
+
+### Faut-il être administrateur ?
+
+**Non, ni pour l'installer, ni pour s'en servir « Par Internet ».** Pour les deux façons de relier les téléphones par le Wi-Fi, il faut
+que ce PC les laisse entrer, et cela dépend de son pare-feu :
+
+| Les téléphones passent | Sous Windows                                    | Sous Linux                                                                 |
+| ---------------------- | ----------------------------------------------- | -------------------------------------------------------------------------- |
+| par Internet           | rien à autoriser                                | rien à autoriser                                                           |
+| par le même Wi-Fi      | un « Oui », une seule fois, quand tu le choisis | rien sous Ubuntu et Fedora, d'origine                                      |
+| par le Wi-Fi de ce PC  | le même « Oui » : il vaut pour les deux         | rien sous Ubuntu ; [une commande](INSTALLATION.md#le-pare-feu) sous Fedora |
+
+L'écran te le propose au bon moment, et t'explique pourquoi. Sur un PC de travail, où tu n'as pas ce droit, choisis « Par Internet ».
+Sous Linux, si tu as allumé `ufw` toi-même, [la commande est ici](INSTALLATION.md#le-pare-feu).
 
 ### À la main, ou sans Internet
 
@@ -163,31 +168,31 @@ Pour un PC sans Internet, avec une clé USB, ou simplement si tu préfères.
 2. Clic droit sur le ZIP, **Propriétés**, coche **Débloquer** en bas de la fenêtre, puis **OK**. Sans cela, Windows 11 peut
    bloquer la suite : « Contrôle intelligent des applications a bloqué un fichier potentiellement dangereux ».
 3. Clic droit encore, puis **Extraire tout**. Pour un autre PC, copie le dossier obtenu sur la clé.
-4. Ouvre le dossier `Trombine`, puis celui du même nom qu'il contient. Double-clic sur **INSTALLER**, puis **Oui**.
+4. Ouvre le dossier `Trombine`, puis celui du même nom qu'il contient. Double-clic sur **INSTALLER**.
 
 **Linux**
 
 1. Télécharge [`Trombine-linux.tar.gz`](https://github.com/jls42/trombine/releases/latest/download/Trombine-linux.tar.gz), environ 165 Mo.
    Pour un autre PC, copie ce fichier tel quel sur la clé, sans l'extraire : une clé USB perd souvent le droit de lancer un programme.
 2. Sur le PC, clic droit sur le fichier, puis **Extraire ici**.
-3. Ouvre un terminal dans le dossier où tu l'as extrait, et lance `bash Trombine/installer.sh`. `curl` doit déjà y être.
+3. Ouvre un terminal dans le dossier où tu l'as extrait, et lance `bash Trombine/installer.sh`.
 
 ### Windows et Linux, côte à côte
 
-|                         | Windows                                                     | Linux                                                                               |
-| ----------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Ouvrir                  | « Trombine », sur le bureau                                 | « Trombine », dans le menu des applications                                         |
-| Le grand écran          | dans Edge, en plein écran                                   | dans Chrome, Edge ou Chromium, en plein écran ; sinon dans ton navigateur, touche F |
-| Le projecteur           | Windows + P, puis « Dupliquer »                             | les réglages d'affichage, ou souvent Windows + P                                    |
-| Retrouver les photos    | « Photos de Trombine », sur le bureau                       | « Photos de Trombine », dans le menu                                                |
-| Leur dossier            | `Trombine\photos`, dans ton dossier personnel               | `~/Trombine/photos`                                                                 |
-| Quitter                 | touche E                                                    | touche E                                                                            |
-| Mettre à jour           | menu Démarrer, « Mettre à jour Trombine », ou la même ligne | menu, « Mettre à jour Trombine », ou la même ligne                                  |
-| Désinstaller            | Paramètres, « Applications installées »                     | menu, « Désinstaller Trombine »                                                     |
-| Où va le programme      | `C:\Program Files\Trombine`, 260 Mo                         | `~/.local/share/trombine`, 280 Mo                                                   |
-| Pour qui                | tous les comptes du PC                                      | ton compte seulement                                                                |
-| Droits d'administrateur | un « Oui », pour ce dossier et le pare-feu                  | aucun, sauf pour `curl` et le pare-feu                                              |
-| Pare-feu                | une règle, posée puis enlevée avec le programme             | pas touché : c'est toi qui lances la commande                                       |
+|                         | Windows                                                               | Linux                                                                               |
+| ----------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Ouvrir                  | « Trombine », sur le bureau                                           | « Trombine », dans le menu des applications                                         |
+| Le grand écran          | dans Edge, en plein écran                                             | dans Chrome, Edge ou Chromium, en plein écran ; sinon dans ton navigateur, touche F |
+| Le projecteur           | Windows + P, puis « Dupliquer »                                       | les réglages d'affichage, ou souvent Windows + P                                    |
+| Retrouver les photos    | « Photos de Trombine », sur le bureau                                 | « Photos de Trombine », dans le menu                                                |
+| Leur dossier            | `Trombine\photos`, dans ton dossier personnel                         | `~/Trombine/photos`                                                                 |
+| Quitter                 | touche E                                                              | touche E                                                                            |
+| Mettre à jour           | menu Démarrer, « Mettre à jour Trombine », ou la même ligne           | menu, « Mettre à jour Trombine », ou la même ligne                                  |
+| Désinstaller            | Paramètres, « Applications installées »                               | menu, « Désinstaller Trombine »                                                     |
+| Où va le programme      | `AppData\Local\Programs\Trombine`, dans ton dossier personnel, 260 Mo | `~/.local/share/trombine`, 280 Mo                                                   |
+| Pour qui                | ton compte seulement                                                  | ton compte seulement                                                                |
+| Droits d'administrateur | aucun, sauf pour relier les téléphones par le Wi-Fi                   | aucun, sauf si un pare-feu est allumé                                               |
+| Pare-feu                | une règle, si tu l'acceptes, enlevée avec le programme                | pas touché : c'est toi qui lances la commande                                       |
 
 Rien ne démarre avec le PC. Mettre à jour garde tes photos et tes réglages ; désinstaller aussi, sauf si tu demandes de les effacer.
 
